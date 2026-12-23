@@ -127,7 +127,7 @@ const pageSize = 4;
       root.classList.add('has-cursor');
       let x = 0, y = 0, cx = 0, cy = 0, frame = 0;
       const place = () => {
-        const k = still.matches ? 1 : 0.22;
+        const k = still.matches ? 1 : 0.3;
         cx += (x - cx) * k;
         cy += (y - cy) * k;
         cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
@@ -278,7 +278,7 @@ const pageSize = 4;
     transition: scale 600ms var(--ease-out-soft);
   }
   .project article:hover :global(.project__img) {
-    scale: 1.04;
+    scale: 1.02;
   }
 
   /* The "View" circle (spice, white text) that follows the pointer over a card */
@@ -287,24 +287,25 @@ const pageSize = 4;
     left: 0;
     top: 0;
     z-index: 40;
-    width: 104px;
-    height: 104px;
-    margin: -52px 0 0 -52px;
+    /* Small and soft (owner: the first version was too much) */
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
     border-radius: 50%;
     background: var(--color-spice);
     color: var(--color-white);
     display: grid;
     place-items: center;
     font-family: var(--font-button);
-    font-size: var(--text-button-sm);
+    font-size: var(--text-ui);
     letter-spacing: var(--tracking-button);
     text-transform: uppercase;
     pointer-events: none;
     opacity: 0;
-    scale: 0.3;
+    scale: 0.7;
     transition:
-      opacity 200ms var(--ease-out-soft),
-      scale 300ms var(--ease-out-soft);
+      opacity 350ms var(--ease-out-soft),
+      scale 450ms var(--ease-out-soft);
   }
   .projects__cursor.is-on {
     opacity: 1;
