@@ -1,8 +1,10 @@
 ---
 // "A world of taste & spice": red section with six project images (Figma Rectangle 145).
-// Owner's animation 2: the heading pins in the middle of the screen, its words turn full colour
-// one by one, the images scroll past over it at different speeds, then it fades out.
-// Positions in Figma pixels relative to the section top (page y 2602).
+// Owner's animation 2 (design/motion-refs/world-of-taste-and-spice.mp4): the heading pins near the top
+// of the screen and its words turn full colour one by one; then the images rise from below, faster than
+// the page and each at its own speed, passing in front of the heading, which fades as the last ones cover it.
+// Static layout (reduced motion, older browsers): the Figma positions, in Figma pixels from the section top.
+// --lift: how far (Figma px) each image travels upward beyond the scroll, so each moves at its own speed.
 import Picture from '../ui/Picture.astro';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
@@ -12,12 +14,12 @@ import p5 from '../../assets/images/project-5.png';
 import p6 from '../../assets/images/project-6.png';
 
 const images = [
-  { src: p1, x: 196, y: -44, w: 352, drift: -40, alt: 'Website design for author Giana Darling' },
-  { src: p2, x: 622, y: 147, w: 235.47, drift: 60, alt: 'Igralishte brand poster: a face with pink eye make-up' },
-  { src: p3, x: 923, y: 6, w: 325, drift: -20, alt: 'Igralishte shop app screens' },
-  { src: p4, x: 150, y: 703, w: 359, drift: 90, alt: 'Online marketplace website design' },
-  { src: p5, x: 558, y: 839, w: 365, drift: 40, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
-  { src: p6, x: 972, y: 719, w: 324, drift: 120, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+  { src: p1, x: 196, y: -44, w: 352, lift: 760, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, lift: 980, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, lift: 860, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, lift: 300, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, lift: 400, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, lift: 340, alt: 'A hand in white lace holding a martini through red velvet curtains' },
 ];
 
 const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
@@ -45,7 +47,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   <ul class="taste__images">
     {
       images.map((img) => (
-        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--drift:${img.drift}px`}>
+        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--lift:${img.lift}`}>
           <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 45vw, ${Math.round(img.w)}px`} />
         </li>
       ))
@@ -111,27 +113,33 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     height: auto;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  /* Scroll-driven version: the section gets half a screen of extra height for the pinned heading,
+     the heading starts near the top, and the images start below it and fly up past it. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
     @supports (animation-timeline: view()) {
-      /* Words go from faint to full colour as the heading reaches the middle of the screen */
+      .taste {
+        height: calc(1413 * var(--u) + 50svh);
+        overflow: clip;
+      }
+      .taste__head {
+        position: sticky;
+        top: 0;
+        padding-top: max(96px, 14svh);
+        animation: head-out linear both;
+        animation-timeline: --taste;
+        animation-range: contain 82% contain 100%;
+      }
       .taste__word {
         animation: word-in linear both;
         animation-timeline: --taste;
-        animation-range: cover calc(28% + var(--i) * 3%) cover calc(33% + var(--i) * 3%);
+        animation-range: entry calc(55% + var(--i) * 6%) entry calc(70% + var(--i) * 6%);
       }
-      /* The heading pins in the middle of the screen and fades as the last images cover it */
-      .taste__head {
-        position: sticky;
-        top: calc(50svh - 75px);
-        animation: head-out linear both;
-        animation-timeline: --taste;
-        animation-range: cover 62% cover 74%;
-      }
-      /* Images drift at different speeds */
+      /* Every image starts 500 Figma px lower than in the static layout, below the heading */
       .taste__images li {
-        animation: drift linear both;
-        animation-timeline: view();
-        animation-range: cover;
+        top: calc((var(--y) + 500) * var(--u));
+        animation: rise linear both;
+        animation-timeline: --taste;
+        animation-range: contain 0% contain 100%;
       }
     }
   }
@@ -146,12 +154,9 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       opacity: 0;
     }
   }
-  @keyframes drift {
-    from {
-      transform: translateY(var(--drift));
-    }
+  @keyframes rise {
     to {
-      transform: translateY(calc(var(--drift) * -1));
+      transform: translateY(calc(var(--lift) * var(--u) * -1));
     }
   }
 
