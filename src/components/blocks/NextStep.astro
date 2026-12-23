@@ -1,6 +1,7 @@
 ---
 // "Where to, next?": photo on pink zebra paper and three big choice buttons.
-// Positions in Figma pixels relative to the section top (page y 7622).
+// From 1024px (64rem): the Figma composition, positions in Figma pixels from the section top (page y 7622).
+// Below: a grid, photo on zebra paper beside the heading and buttons (tablet) or under the heading (phone).
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import portrait from '../../assets/images/next-portrait.png';
@@ -99,7 +100,7 @@ import zebra from '../../assets/images/zebra-paper.png';
   .next__sub {
     width: calc(418 * var(--u));
     margin: calc(16 * var(--u)) 0 0 calc(11 * var(--u));
-    font-size: var(--text-body-alt);
+    font-size: max(14px, calc(18.49 * var(--u)));
     line-height: var(--text-body-alt--line-height);
     text-transform: uppercase;
   }
@@ -149,43 +150,88 @@ import zebra from '../../assets/images/zebra-paper.png';
     text-underline-offset: 2px;
   }
 
-  @media (max-width: 47.99rem) {
+  @media (max-width: 63.99rem) {
     .next {
-      padding: 88px 20px 0;
+      width: min(1040px, 100%);
+      padding: 96px var(--gutter) 0;
     }
     .next__stage {
       height: auto;
       display: grid;
-      gap: 20px;
+      grid-template-columns: 1fr;
+      grid-template-areas: 'head' 'photo' 'choices';
+      row-gap: 32px;
     }
     .next__head,
     .next__photo,
-    .next__choice {
+    .next__choice,
+    :global(.next__zebra) {
       position: relative;
       left: auto;
       top: auto;
       width: auto;
     }
-    :global(.next__zebra) {
-      display: none;
-    }
-    .next__photo :global(img) {
-      height: auto;
-    }
     .next__head {
-      order: -1;
+      grid-area: head;
+      text-align: center;
+    }
+    .next__title {
+      white-space: normal;
     }
     .next__sub {
       width: auto;
-      margin: 12px 0 0;
-      text-align: center;
+      max-width: 26em;
+      margin: 12px auto 0;
+      font-size: var(--text-body-alt);
+    }
+    :global(.next__zebra),
+    .next__photo {
+      grid-area: photo;
+      align-self: start;
+      justify-self: center;
+      width: min(400px, 82%);
+    }
+    :global(.next__zebra) {
+      translate: -7% -3%;
+    }
+    :global(.next__zebra img),
+    .next__photo :global(img) {
+      height: auto;
+      aspect-ratio: 496 / 648;
+      object-fit: cover;
+    }
+    .next__photo {
+      z-index: 1;
+      margin-top: 4%;
     }
     .next__choices {
+      grid-area: choices;
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
     .next__contact {
-      margin-top: 40px;
+      margin-top: 48px;
+    }
+  }
+
+  /* Tablet: photo on the left, heading and buttons on the right */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .next__stage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: 'photo head' 'photo choices';
+      grid-template-rows: auto 1fr;
+      column-gap: 48px;
+      align-items: start;
+    }
+    .next__head {
+      text-align: left;
+    }
+    .next__sub {
+      margin-left: 0;
+    }
+    :global(.next__zebra),
+    .next__photo {
+      width: 88%;
     }
   }
 </style>

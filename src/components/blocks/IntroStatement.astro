@@ -90,18 +90,49 @@ import martini from '../../assets/images/martini.png';
     height: auto;
   }
 
-  @media (max-width: 47.99rem) {
+  /* Below 1200px the heading no longer scales with the frame, so the cut-outs move
+     out of the text: lips above the heading on the right, martini beside the paragraph. */
+  @media (max-width: 74.99rem) {
     .intro {
-      padding-top: 88px;
+      padding-top: 136px;
     }
+    .intro__title {
+      width: min(600px, 100%);
+    }
+    /* The script word sits in the line instead of floating over a gap */
     .intro__skips {
-      width: 3.2em;
+      display: inline;
+      width: auto;
+      height: auto;
+    }
+    .intro__skips > span {
+      position: static;
+      translate: none;
+      font-size: 1.3em;
+      line-height: 0;
+      padding-inline: 0.08em;
     }
     :global(.intro__lips-wrap) {
       left: auto;
-      right: 12px;
-      top: 48px;
-      width: 72px;
+      right: max(var(--gutter), 50% - 340px);
+      top: 40px;
+      width: 104px;
+      rotate: 8deg;
+    }
+    :global(.intro__martini-wrap) {
+      left: max(8px, 50% - 400px);
+      top: auto;
+      bottom: -40px;
+      width: 84px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .intro {
+      padding-top: 104px;
+    }
+    :global(.intro__lips-wrap) {
+      top: 28px;
+      width: 76px;
     }
     :global(.intro__martini-wrap) {
       display: none;

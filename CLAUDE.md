@@ -73,10 +73,10 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
   - `TaglineBanner`: spice strip with three uppercase Momo Trust Sans phrases split by ✦, running as a marquee (CSS only; pauses on hover and focus, stands still under reduced motion; text present once for screen readers).
   - `IntroStatement`: large centred heading with a script word ("skips"), lips and martini cut-outs, paragraph.
   - `StoryLetter`: torn-paper letter with signature, tilted polaroid photo, envelope card "Read my story" linking to My story.
-  - `WorkCollage`: spice section, collage of six project images around the heading "A world of taste & spice" and a paragraph.
+  - `WorkCollage`: spice section, collage of six project images around the heading "A world of taste & spice" and a paragraph. In motion (768px and up) the heading pins near the top while the images rise past it, each at its own speed (owner's video).
   - `ServicesOffer`: full-width fabric photo, eyebrow, "Brand & Website Design", paragraph, outline button.
-  - `PortfolioCarousel`: wine section, "PORTFOLIO OF / past projects", a horizontal row of paired text card + project image with "View full project", intro line, "My spicy portfolio" button.
-  - `MethodCard`: cinema-seat photo, sage card with wax-seal stamp, heading, paragraph, outline button.
+  - `PortfolioCarousel`: wine section, "PORTFOLIO OF / past projects", a horizontal row of project images; on hover or keyboard focus the cream text card with "View full project" fades in over the image (on touch screens it sits under the image), intro line, "My spicy portfolio" button.
+  - `MethodCard`: cinema-seat photo, sage card with wax-seal stamp and the letter-paper grain (`method-grain.jpg`, overlay blend), heading, paragraph, outline button.
   - `Testimonials`: eyebrow, "hear it from them", three cards (outer two arched), heart icon, name, role, quote.
   - `NextStep`: tilted photo on pink zebra paper, "Where to, next?", three large choice buttons (wine, spice, ink), contact link line.
   - `Newsletter`: ink panel, heading, paragraph, email field + Subscribe. No provider yet: built to the design, but not shown on the live site until a provider is chosen (a form that goes nowhere breaks trust).
@@ -88,7 +88,7 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
 1. Build each page section by section.
 2. Run `scripts/compare.mjs` (or the built-in browser) at the exact frame width and compare with `design/frames/`. Name each difference precisely ("heading 48px, Figma 44px"; "gap 24px, Figma 32px").
 3. At least two rounds per section, until no visible difference remains.
-4. Between frame widths the layout must stay sound. Where no frame was designed, follow the nearest one and say what was interpreted.
+4. Between frame widths the layout must stay sound. Where no frame was designed, follow the nearest one and say what was interpreted. Breakpoints in use: the Figma compositions (letter, "Where to, next?") scale with the frame from 1200px (letter) and 1024px (next step); below that they flow as tablet (768px+) and phone layouts.
 
 Browsers draw text slightly differently from Figma; a pixel or two in text is acceptable, layout and spacing must match.
 
@@ -153,7 +153,7 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 
 - Received: `design/frames/landing-1440.png` and the landing images in `design/assets/`. Still needed: the landing page at 375 (phone), the open menu, the other pages, the logo as SVG
 - Exact sizes for the landing page at 1440: received (`design/css/landing.md`). Other pages: the owner pastes Figma's CSS into `design/css/<page>.md`
-- Images: re-export at 2x (most are 1x, the hero and the letter are smaller than they're shown, so they'd be blurry). Received since: `landing-heart-nobckg.png`, `paper-texture.png` (the torn letter paper, 628×805; faint marks in its white margins look like a stock-photo watermark: check its licence). Missing: the signature, the envelope, the texture behind the method card and newsletter (`download (11).jpg`). Every stock image needs a licence for web use
+- Images: re-export at 2x (most are 1x, the hero and the letter are smaller than they're shown, so they'd be blurry). Received since: `landing-heart-nobckg.png`, `paper-texture.png` (the torn letter paper, 628×805; faint marks in its white margins look like a stock-photo watermark: check its licence). The signature is cut from the frame for now (1x, slightly soft: a 2x export is still wanted); the envelope's white background was removed in code; the method card uses the letter paper as its grain (owner's call). Every stock image needs a licence for web use
 - Animations: the owner describes theirs and picks from the suggestions in `design/motion.md`
 - Pages: six for now (Portfolio, My story, Services, How it works, Blog, Contact) plus Privacy Policy and Terms & Conditions; "View full project" suggests one page per project later
 - Later: newsletter provider (none for now), the studio email address, the Instagram, TikTok and Pinterest profile links, real testimonials
