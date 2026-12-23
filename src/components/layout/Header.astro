@@ -128,6 +128,9 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     outline: none;
   }
   .site-header__bar {
+    /* Above a hero that starts under the header (portfolio) */
+    position: relative;
+    z-index: 20;
     padding-top: calc(44 * var(--u));
     padding-bottom: calc(26 * var(--u));
   }

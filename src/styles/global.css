@@ -94,10 +94,14 @@
 
   /* Display sizes scale with the viewport below 1440 (clamp: phone min, 1440 max).
      Body sizes stay fixed. */
+  --text-display-2xl: clamp(3.5rem, 7.826vw, 7.0438rem);    /* 112.7px, portfolio hero (measured from the frame) */
+  --text-display-2xl--line-height: 1.1;
   --text-display-xl: clamp(3.25rem, 6.536vw, 5.8825rem);    /* 94.12px */
   --text-display-xl--line-height: 1.0943;
   --text-display: clamp(3rem, 6.09vw, 5.4809rem);           /* 87.69px */
   --text-display--line-height: 1.0947;
+  --text-title: clamp(2.5rem, 4.958vw, 4.4625rem);          /* 71.4px, portfolio project names (measured) */
+  --text-title--line-height: 1.24;
   --text-h1: clamp(2.5rem, 4.811vw, 4.3297rem);             /* 69.28px */
   --text-h1--line-height: 1.0971;
   --text-h2: clamp(2.375rem, 4.261vw, 3.8351rem);           /* 61.36px */
@@ -178,6 +182,7 @@
   --overlay-services: rgb(0 0 0 / 0.41);
   --overlay-method: rgb(0 0 0 / 0.68);
   --overlay-project: rgb(0 0 0 / 0.47);
+  --overlay-portfolio-hero: rgb(0 0 0 / 0.4); /* the film darkens as it fills the screen (owner's recording) */
   --border-card: 1.77px;
   --photo-frame: 10px;
 }

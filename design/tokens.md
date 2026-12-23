@@ -61,7 +61,9 @@ Line heights in Figma are written as `124%` or `109.78%`; kept as ratios. Odd si
 
 | Token | Font | Size | Line height | Weight / case | Used for |
 |---|---|---|---|---|---|
+| `--text-display-2xl` | Instrument Serif | 112.7px (measured from the portfolio frame) | 1.1 | 400 | Portfolio hero "A Portfolio of projects" |
 | `--text-display-xl` | Instrument Serif | 94.12px | 103px | 400 | "Brand & Website Design" |
+| `--text-title` | Instrument Serif | 71.4px (measured from the portfolio frame) | 124% | 400 | Portfolio project names |
 | `--text-display` | Instrument Serif | 87.69px | 96px | 400 | "hear it from them", "Where to, next?" |
 | `--text-h1` | Instrument Serif | 69.28px | 76px | 400 | Hero heading, "Years of tasting…", "A world of taste & spice" |
 | `--text-h2` | Instrument Serif | 61.36px | 1.24 | 400 | "The Spark & Spice method", "A little spice in your inbox." |

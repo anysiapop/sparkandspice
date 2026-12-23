@@ -1,0 +1,277 @@
+---
+// Portfolio hero (frame portfolio-1440): "A Portfolio" and "of projects" either side of a small tilted
+// bokeh film. In motion (owner's recording): the stage pins, the film straightens and grows until it
+// fills the screen and darkens, the two halves of the heading slide together, and a short description
+// rises in once it's done. Reduced motion or no support: the frame's composition, description below.
+// The film is a 10-second seamless loop cut from design/assets/projects-hero-video.mp4 (no sound).
+import { getImage } from 'astro:assets';
+import poster from '../../assets/images/portfolio-hero-poster.jpg';
+
+const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
+---
+
+<section class="pf-hero" aria-labelledby="pf-hero-title" data-pf-hero>
+  <div class="pf-hero__stage">
+    <div class="pf-hero__media">
+      <video
+        class="pf-hero__video"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={posterImg.src}
+        aria-hidden="true"
+        data-pf-video
+      >
+        <source src="/video/portfolio-hero.webm" type="video/webm" />
+        <source src="/video/portfolio-hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <h1 id="pf-hero-title" class="pf-hero__title">
+      <span class="pf-hero__word pf-hero__word--l">A Portfolio</span>
+      <span class="pf-hero__word pf-hero__word--r">of projects</span>
+    </h1>
+    <!-- The same words in cream, shown only where they cross the film -->
+    <div class="pf-hero__title pf-hero__title--light" aria-hidden="true">
+      <span class="pf-hero__word pf-hero__word--l">A Portfolio</span>
+      <span class="pf-hero__word pf-hero__word--r">of projects</span>
+    </div>
+
+    <p class="pf-hero__lead">
+      Brands and websites cooked up for independent businesses with character, each one started from a story
+      and seasoned to sell.
+    </p>
+  </div>
+</section>
+
+<script>
+  // The film plays only when motion is welcome and the hero is on screen.
+  const video = document.querySelector<HTMLVideoElement>('[data-pf-video]');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (video) {
+    let visible = true;
+    const update = () => {
+      if (motion.matches && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(video);
+    motion.addEventListener('change', update);
+  }
+</script>
+
+<style>
+  /* The film's frame, as four corners around the stage's centre: 625 x 345 tilted -2.5deg (frame) */
+  .pf-hero {
+    --tlx: calc(-319.7 * var(--u));
+    --tly: calc(-158.7 * var(--u));
+    --trx: calc(304.7 * var(--u));
+    --try: calc(-186 * var(--u));
+    --brx: calc(319.7 * var(--u));
+    --bry: calc(158.7 * var(--u));
+    --blx: calc(-304.7 * var(--u));
+    --bly: calc(186 * var(--u));
+    --video-start: 0.6; /* the film inside the frame is shown smaller, then grows with it */
+    --header-h: calc(70 * var(--u) + 50px);
+    position: relative;
+    /* Starts under the header, as in the frame (the film's centre at 453 of the page) */
+    margin-top: calc(-1 * var(--header-h));
+  }
+  .pf-hero__stage {
+    position: relative;
+    height: max(calc(800 * var(--u)), 560px);
+    overflow: clip;
+  }
+  .pf-hero__media,
+  .pf-hero__title--light {
+    clip-path: polygon(
+      calc(50% + var(--tlx)) calc(50% + var(--tly)),
+      calc(50% + var(--trx)) calc(50% + var(--try)),
+      calc(50% + var(--brx)) calc(50% + var(--bry)),
+      calc(50% + var(--blx)) calc(50% + var(--bly))
+    );
+  }
+  .pf-hero__media {
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+  }
+  .pf-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-portfolio-hero);
+    opacity: 0;
+  }
+  .pf-hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(var(--video-start)) rotate(-2.5deg);
+  }
+
+  .pf-hero__title {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-2xl);
+    line-height: var(--text-display-2xl--line-height);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+  .pf-hero__title--light {
+    color: var(--color-paper);
+  }
+  .pf-hero__word {
+    white-space: nowrap;
+  }
+  /* The frame's spacing: the halves sit either side of the film */
+  .pf-hero__word--l {
+    translate: calc(-140 * var(--u)) 0;
+  }
+  .pf-hero__word--r {
+    translate: calc(124 * var(--u)) 0;
+  }
+
+  /* Static: the description sits below the film, in ink */
+  .pf-hero__lead {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 232 * var(--u));
+    translate: -50% 0;
+    width: min(543px, 100% - 32px);
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--color-ink);
+  }
+
+  /* Phones: the film fills most of the width and the two halves stack above and below it */
+  @media (max-width: 47.99rem) {
+    .pf-hero {
+      --tlx: -40.94cqw;
+      --tly: -20.73cqw;
+      --trx: 38.98cqw;
+      --try: -24.22cqw;
+      --brx: 40.94cqw;
+      --bry: 20.73cqw;
+      --blx: -38.98cqw;
+      --bly: 24.22cqw;
+      --video-start: 0.86;
+      --header-h: 76px;
+    }
+    .pf-hero__stage {
+      height: max(100svh, 560px);
+    }
+    .pf-hero__title {
+      flex-direction: column;
+      gap: 0;
+      font-size: 14cqw;
+    }
+    .pf-hero__word--l {
+      translate: -6cqw -22cqw;
+    }
+    .pf-hero__word--r {
+      translate: 6cqw 22cqw;
+    }
+    .pf-hero__lead {
+      top: calc(50% + 40cqw);
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* In motion: pinned while the film opens up to fill the screen */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pf-hero {
+        height: 260svh;
+        view-timeline: --pf-hero block;
+        view-timeline-inset: 0;
+      }
+      .pf-hero__stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+      .pf-hero__media,
+      .pf-hero__title--light {
+        animation: pf-open linear both;
+        animation-timeline: --pf-hero;
+        animation-range: contain 0% contain 62%;
+      }
+      .pf-hero__video {
+        animation: pf-film linear both;
+        animation-timeline: --pf-hero;
+        animation-range: contain 0% contain 62%;
+      }
+      .pf-hero__media::after {
+        animation: pf-darken linear both;
+        animation-timeline: --pf-hero;
+        animation-range: contain 20% contain 62%;
+      }
+      .pf-hero__word {
+        animation: pf-together linear both;
+        animation-timeline: --pf-hero;
+        animation-range: contain 0% contain 58%;
+      }
+      .pf-hero__lead {
+        top: calc(50% + 0.5 * var(--text-display-2xl) + 28px);
+        color: var(--color-paper);
+        animation: pf-lead linear both;
+        animation-timeline: --pf-hero;
+        animation-range: contain 64% contain 82%;
+      }
+      @media (max-width: 47.99rem) {
+        .pf-hero__lead {
+          top: calc(50% + 17cqw + 24px);
+        }
+      }
+    }
+  }
+
+  @keyframes pf-open {
+    to {
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+  }
+  @keyframes pf-film {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes pf-darken {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pf-together {
+    to {
+      translate: 0 0;
+    }
+  }
+  @keyframes pf-lead {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
