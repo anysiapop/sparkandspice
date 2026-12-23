@@ -144,7 +144,8 @@ import martini from '../../assets/images/martini-glass.png';
       left: 50%;
       top: auto;
       bottom: -8px;
-      translate: -50% 0;
+      /* -10px more: the glass sits right of centre in its image (57.5%) and the tilt adds to it */
+      translate: calc(-50% - 10px) 0;
       width: 64px;
       rotate: 6deg;
     }
