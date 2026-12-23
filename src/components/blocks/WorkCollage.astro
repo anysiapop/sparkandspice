@@ -1,0 +1,185 @@
+---
+// "A world of taste & spice": red section with six project images (Figma Rectangle 145).
+// Owner's animation 2: the heading pins in the middle of the screen, its words turn full colour
+// one by one, the images scroll past over it at different speeds, then it fades out.
+// Positions in Figma pixels relative to the section top (page y 2602).
+import Picture from '../ui/Picture.astro';
+import p1 from '../../assets/images/project-1.png';
+import p2 from '../../assets/images/project-2.png';
+import p3 from '../../assets/images/project-3.png';
+import p4 from '../../assets/images/project-4.png';
+import p5 from '../../assets/images/project-5.png';
+import p6 from '../../assets/images/project-6.png';
+
+const images = [
+  { src: p1, x: 196, y: -44, w: 352, drift: -40, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, drift: 60, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, drift: -20, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, drift: 90, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, drift: 40, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, drift: 120, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+];
+
+const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
+---
+
+<section class="taste" aria-labelledby="taste-title">
+  <div class="taste__head">
+    <h2 id="taste-title" class="taste__title">
+      {
+        words.map((w, i) => (
+          <>
+            <span class:list={['taste__word', i >= 3 && 'is-italic']} style={`--i:${i}`}>
+              {w}
+            </span>{' '}
+          </>
+        ))
+      }
+    </h2>
+    <p class="taste__text">
+      A taste of the brands, websites and visual worlds I’ve cooked up. Each one started with a story and ended with a
+      look you couldn’t mistake for anyone else’s.
+    </p>
+  </div>
+
+  <ul class="taste__images">
+    {
+      images.map((img) => (
+        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--drift:${img.drift}px`}>
+          <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 45vw, ${Math.round(img.w)}px`} />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .taste {
+    position: relative;
+    height: calc(1413 * var(--u));
+    background: var(--color-spice);
+    color: var(--color-paper);
+    view-timeline: --taste block;
+  }
+
+  .taste__head {
+    position: relative;
+    z-index: 1;
+    width: min(1440px, 100%);
+    margin: 0 auto;
+    padding-top: calc(517 * var(--u));
+    text-align: center;
+  }
+  .taste__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .taste__word.is-italic {
+    font-style: italic;
+  }
+  .taste__text {
+    width: min(570px, 100% - 40px);
+    margin: calc(22 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+
+  .taste__images {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    inset: 0;
+    width: min(1440px, 100%);
+    margin-inline: auto;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .taste__images li {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+  }
+  .taste__images :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Words go from faint to full colour as the heading reaches the middle of the screen */
+      .taste__word {
+        animation: word-in linear both;
+        animation-timeline: --taste;
+        animation-range: cover calc(28% + var(--i) * 3%) cover calc(33% + var(--i) * 3%);
+      }
+      /* The heading pins in the middle of the screen and fades as the last images cover it */
+      .taste__head {
+        position: sticky;
+        top: calc(50svh - 75px);
+        animation: head-out linear both;
+        animation-timeline: --taste;
+        animation-range: cover 62% cover 74%;
+      }
+      /* Images drift at different speeds */
+      .taste__images li {
+        animation: drift linear both;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+    }
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0.3;
+    }
+  }
+  @keyframes head-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateY(var(--drift));
+    }
+    to {
+      transform: translateY(calc(var(--drift) * -1));
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .taste {
+      height: auto;
+      padding: 72px 16px;
+    }
+    .taste__head {
+      position: relative;
+      top: auto;
+      padding-top: 0;
+    }
+    .taste__images {
+      position: relative;
+      inset: auto;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .taste__images li {
+      position: static;
+      width: auto;
+    }
+    .taste__images li:nth-child(even) {
+      margin-top: 32px;
+    }
+  }
+</style>

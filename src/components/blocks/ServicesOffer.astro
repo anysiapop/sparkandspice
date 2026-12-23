@@ -1,0 +1,82 @@
+---
+// Services on the fabric photo (Figma image 303, 1440 × 690, 41% black overlay).
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import fabric from '../../assets/images/services-fabric.png';
+---
+
+<section class="services" aria-labelledby="services-title">
+  <Picture src={fabric} alt="" sizes="100vw" class="services__bg" pictureClass="services__bg-wrap" />
+  <div class="services__inner">
+    <p class="services__eyebrow">SERVICES I OFFER</p>
+    <h2 id="services-title" class="services__title">Brand &amp; Website Design</h2>
+    <p class="services__text">
+      One signature package: your brand identity and a custom website, designed together so your Instagram, your site
+      and your offer finally tell the same story. Strategy comes first, so it doesn’t just look beautiful. It brings in
+      clients.
+    </p>
+    <Button href="/services" variant="outline-paper" uppercase class="services__cta">See what’s included</Button>
+  </div>
+</section>
+
+<style>
+  .services {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(690 * var(--u));
+    color: var(--color-paper);
+    text-align: center;
+    overflow: hidden;
+  }
+  :global(.services__bg-wrap) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  /* The 41% black overlay from Figma is already in the exported photo */
+  .services :global(.services__bg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .services__inner {
+    padding: calc(106 * var(--u)) var(--gutter) calc(117 * var(--u));
+  }
+  .services__eyebrow {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .services__title {
+    margin: calc(71 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .services__text {
+    width: min(570px, 100%);
+    margin: calc(41 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  :global(.services__cta) {
+    margin-top: calc(67 * var(--u));
+  }
+
+  @media (max-width: 47.99rem) {
+    .services__inner {
+      padding-block: 72px;
+    }
+    .services__title {
+      margin-top: 24px;
+    }
+    .services__text {
+      margin-top: 24px;
+    }
+    :global(.services__cta) {
+      margin-top: 32px;
+    }
+  }
+</style>

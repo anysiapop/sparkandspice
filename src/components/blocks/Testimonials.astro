@@ -1,0 +1,135 @@
+---
+// Client testimonials: three white cards, the outer two arched (Figma Rectangles 148–150).
+// TODO: real quotes, names and roles; the design has placeholders.
+import { Image } from 'astro:assets';
+import heart from '../../assets/images/heart.png';
+
+const quote =
+  'You’re ready to stand out, attract higher-paying clients, and finally have a brand and website that feel as premium as the work you deliver. I make that happen – without the cookie-cutter templates or six-month timelines.';
+const items = [
+  { name: 'Name Surname', role: 'Job Position', quote, shape: 'arch-left' },
+  { name: 'Name Surname', role: 'Job Position', quote, shape: 'square' },
+  { name: 'Name Surname', role: 'Job Position', quote, shape: 'arch-right' },
+];
+---
+
+<section class="testimonials" aria-labelledby="testimonials-title">
+  <p class="testimonials__eyebrow">CLIENT TESTIMONIALS</p>
+  <h2 id="testimonials-title" class="testimonials__title">hear it from <em>them</em></h2>
+
+  <ul class="testimonials__list">
+    {
+      items.map((t) => (
+        <li class:list={['card', `card--${t.shape}`]}>
+          <figure>
+            <Image src={heart} alt="" width={29} height={38} class="card__heart" />
+            <blockquote>
+              <p>{t.quote}</p>
+            </blockquote>
+            <figcaption>
+              <span class="card__name">{t.name}</span>
+              <span class="card__role">{t.role}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .testimonials {
+    padding: calc(120 * var(--u)) var(--gutter) 0;
+    text-align: center;
+  }
+  .testimonials__eyebrow {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .testimonials__title {
+    margin: calc(26 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .testimonials__title em {
+    color: var(--color-spice);
+  }
+
+  .testimonials__list {
+    list-style: none;
+    margin: calc(59.8 * var(--u)) auto 0;
+    padding: 0;
+    width: min(1137px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(28.9 * var(--u));
+  }
+  .card {
+    min-height: calc(460.3 * var(--u));
+    background: var(--color-white);
+    border: var(--border-card) solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .card--arch-left {
+    border-top-left-radius: calc(180.04 * var(--u));
+  }
+  .card--arch-right {
+    border-top-right-radius: calc(180.04 * var(--u));
+  }
+  .card figure {
+    margin: 0;
+    padding: calc(73 * var(--u)) calc(36.8 * var(--u)) 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card :global(.card__heart) {
+    display: block;
+    width: 29px;
+    height: auto;
+  }
+  .card blockquote {
+    order: 3;
+    margin: calc(31 * var(--u)) 0 0;
+    font-size: var(--text-card);
+    line-height: var(--text-card--line-height);
+  }
+  .card blockquote p {
+    margin: 0;
+  }
+  .card figcaption {
+    order: 2;
+    margin-top: calc(41 * var(--u));
+    display: grid;
+    gap: calc(13.5 * var(--u));
+    font-size: var(--text-card);
+    line-height: var(--text-card--line-height);
+  }
+  .card__name {
+    font-weight: 600;
+  }
+  .card__role {
+    font-weight: 300;
+  }
+
+  @media (max-width: 63.99rem) {
+    .testimonials__list {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+      gap: 20px;
+    }
+    .card--arch-left,
+    .card--arch-right {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+    .testimonials__list .card:first-child {
+      border-top-left-radius: 50% 120px;
+      border-top-right-radius: 50% 120px;
+    }
+  }
+</style>

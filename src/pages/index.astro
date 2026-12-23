@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/blocks/Hero.astro';
+import TaglineBanner from '../components/blocks/TaglineBanner.astro';
+import IntroStatement from '../components/blocks/IntroStatement.astro';
+import StoryLetter from '../components/blocks/StoryLetter.astro';
+import WorkCollage from '../components/blocks/WorkCollage.astro';
+import ServicesOffer from '../components/blocks/ServicesOffer.astro';
+import PortfolioCarousel from '../components/blocks/PortfolioCarousel.astro';
+import MethodCard from '../components/blocks/MethodCard.astro';
+import Testimonials from '../components/blocks/Testimonials.astro';
+import NextStep from '../components/blocks/NextStep.astro';
+import Newsletter from '../components/blocks/Newsletter.astro';
+import HeartDivider from '../components/blocks/HeartDivider.astro';
+import { site, socials } from '../lib/site';
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    sameAs: socials.map((s) => s.href),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url,
+  },
+];
+---
+
+<BaseLayout
+  title="Spark & Spice | Chic brands and websites with a spark of spice"
+  description="Signature brands and websites for independent businesses with character. Built from your story, made to sell the way your customers buy today."
+  ogImage="/og/home.jpg"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <TaglineBanner />
+  <IntroStatement />
+  <StoryLetter />
+  <WorkCollage />
+  <ServicesOffer />
+  <PortfolioCarousel />
+  <MethodCard />
+  <Testimonials />
+  <NextStep />
+  {showNewsletter && <Newsletter />}
+  <HeartDivider />
+</BaseLayout>

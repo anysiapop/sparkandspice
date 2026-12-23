@@ -1,0 +1,110 @@
+---
+// "Years of tasting…" with the script word "skips", lips and martini cut-outs.
+// Positions in Figma pixels from the 1440 frame (var(--u)).
+import Picture from '../ui/Picture.astro';
+import lips from '../../assets/images/lips.png';
+import martini from '../../assets/images/martini.png';
+---
+
+<section class="intro" aria-labelledby="intro-title">
+  <Picture src={lips} alt="" sizes="159px" pictureClass="intro__lips-wrap cutout" />
+  <Picture src={martini} alt="" sizes="143px" pictureClass="intro__martini-wrap cutout" />
+
+  <h2 id="intro-title" class="intro__title">
+    Years of tasting, testing and tweaking, so your brand{" "}<span class="intro__skips"><span>skips</span></span>{" "}the trial runs and lands on a style that sells.
+  </h2>
+  <p class="intro__text">
+    You’ve built something with real flavour. Your brand and website should taste like it too. I turn the story behind
+    your business into a signature look and a website that keeps the conversation going long after someone taps the
+    link in your bio.
+  </p>
+</section>
+
+<style>
+  .intro {
+    position: relative;
+    width: min(1440px, 100%);
+    margin-inline: auto;
+    padding: calc(167 * var(--u)) var(--gutter) 0;
+    text-align: center;
+  }
+  .intro__title {
+    position: relative;
+    z-index: 1;
+    width: min(calc(859 * var(--u)), 100%);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-ink);
+  }
+  .intro__skips {
+    position: relative;
+    display: inline-block;
+    width: calc(135 * var(--u));
+    height: 0;
+    vertical-align: baseline;
+  }
+  .intro__skips > span {
+    position: absolute;
+    left: calc(50% + 5 * var(--u));
+    top: -0.89em;
+    translate: -50% 0;
+    font-family: var(--font-script);
+    font-size: 1.4598em; /* 101.13px against the 69.28px heading */
+    line-height: 1.0978;
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+  }
+  .intro__text {
+    width: min(595px, 100%);
+    margin: calc(51 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+
+  :global(.intro__lips-wrap),
+  :global(.intro__martini-wrap) {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
+  :global(.intro__lips-wrap) {
+    left: calc(968 * var(--u));
+    top: calc(88 * var(--u));
+    width: calc(159 * var(--u));
+    z-index: 2;
+  }
+  :global(.intro__martini-wrap) {
+    left: calc(276.18 * var(--u));
+    top: calc(267.77 * var(--u));
+    width: calc(143 * var(--u));
+    rotate: 6.45deg;
+    z-index: 0;
+  }
+  .intro :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 47.99rem) {
+    .intro {
+      padding-top: 88px;
+    }
+    .intro__skips {
+      width: 3.2em;
+    }
+    :global(.intro__lips-wrap) {
+      left: auto;
+      right: 12px;
+      top: 48px;
+      width: 72px;
+    }
+    :global(.intro__martini-wrap) {
+      display: none;
+    }
+  }
+</style>

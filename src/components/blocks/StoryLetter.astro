@@ -1,0 +1,189 @@
+---
+// Torn-paper letter, tilted polaroid and the envelope card linking to My story.
+// Positions in Figma pixels relative to the section top (page y 1473).
+import Picture from '../ui/Picture.astro';
+import paper from '../../assets/images/letter-paper.png';
+import envelope from '../../assets/images/envelope.png';
+import portrait from '../../assets/images/story-portrait.png';
+---
+
+<section class="story" aria-labelledby="story-title">
+  <div class="story__letter">
+    <Picture src={paper} alt="" sizes="(max-width: 767px) 100vw, 628px" pictureClass="story__paper" />
+    <div class="story__text">
+      <h2 id="story-title" class="story__opening">Confession: I judge brands.</h2>
+      <p>
+        The fonts, the colours, the button nobody can find. I've spent years studying why some brands stop you
+        mid-scroll while others vanish, and I made plenty of mistakes along the way so you don't have to.
+      </p>
+      <p>
+        Maybe you know the feeling. You've poured yourself into your business, yet online it looks like everyone
+        else's. The website feels borrowed, the Instagram tells another story, and the curious ones slip away before
+        they ever say hello.
+      </p>
+      <p>
+        That's why I created Spark&amp;Spice, for businesses that already have the personality and just need it to
+        show up online.
+      </p>
+      <p>Let's make yours impossible to scroll past.</p>
+      <p>With love,</p>
+      <!-- TODO: signature image (not exported yet) -->
+    </div>
+  </div>
+
+  <a class="story__envelope" href="/my-story">
+    <Picture src={envelope} alt="" sizes="(max-width: 767px) 60vw, 310px" />
+    <span class="story__envelope-text">Read more about my story</span>
+  </a>
+
+  <figure class="story__polaroid">
+    <Picture
+      src={portrait}
+      alt="Portrait of the designer behind Spark & Spice, smiling in a herringbone coat under green leaves"
+      sizes="(max-width: 767px) 90vw, 496px"
+    />
+  </figure>
+</section>
+
+<style>
+  .story {
+    position: relative;
+    width: min(1440px, 100%);
+    height: calc(1129 * var(--u)); /* to the red section at page y 2602 */
+    margin: calc(156 * var(--u)) auto 0;
+  }
+  .story :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .story__letter {
+    position: absolute;
+    left: calc(196 * var(--u));
+    top: 0;
+    width: calc(628 * var(--u));
+    z-index: 1;
+    mix-blend-mode: darken; /* white paper background melts into the page */
+  }
+  :global(.story__paper) {
+    display: block;
+  }
+  .story__text {
+    position: absolute;
+    left: calc(98 * var(--u));
+    top: calc(103 * var(--u));
+    width: calc(392 * var(--u));
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-ink);
+  }
+  .story__opening {
+    margin: 0;
+    font: inherit;
+  }
+  .story__text p {
+    margin: calc(22 * var(--u)) 0 0;
+  }
+
+  .story__envelope {
+    position: absolute;
+    left: calc(540 * var(--u));
+    top: calc(415 * var(--u));
+    width: calc(310.14 * var(--u));
+    rotate: -5.3deg;
+    z-index: 2;
+    mix-blend-mode: darken;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: translate 400ms var(--ease-out-soft);
+  }
+  .story__envelope-text {
+    position: absolute;
+    left: calc(76.84 * var(--u));
+    top: calc(205.77 * var(--u));
+    width: calc(194.17 * var(--u));
+    rotate: -1.58deg;
+    font-family: var(--font-button);
+    font-size: var(--text-envelope);
+    line-height: var(--text-envelope--line-height);
+    letter-spacing: var(--tracking-button);
+    text-align: center;
+  }
+  .story__envelope :global(img) {
+    height: calc(551.18 * var(--u));
+    object-fit: cover;
+  }
+  .story__polaroid :global(img) {
+    height: calc(668 * var(--u));
+    object-fit: cover;
+  }
+  .story__envelope:hover,
+  .story__envelope:focus-visible {
+    translate: 0 -10px;
+  }
+
+  .story__polaroid {
+    position: absolute;
+    left: calc(720 * var(--u));
+    top: calc(57 * var(--u));
+    width: calc(516 * var(--u));
+    margin: 0;
+    border: var(--photo-frame) solid var(--color-white);
+    rotate: 3.12deg;
+    z-index: 3;
+    background: var(--color-white);
+  }
+
+  @media (max-width: 47.99rem) {
+    .story {
+      height: auto;
+      margin-top: 72px;
+      padding-inline: 16px;
+      display: grid;
+      gap: 24px;
+    }
+    .story__letter,
+    .story__envelope,
+    .story__polaroid,
+    .story__text {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+    }
+    .story__letter :global(.story__paper) {
+      position: absolute;
+      inset: 0;
+    }
+    .story__letter :global(.story__paper img) {
+      height: 100%;
+      object-fit: fill;
+    }
+    .story__text {
+      padding: 48px 32px 56px;
+    }
+    .story__envelope :global(img),
+    .story__polaroid :global(img) {
+      height: auto;
+    }
+    .story__text p {
+      margin-top: 18px;
+    }
+    .story__polaroid {
+      width: 86%;
+      justify-self: end;
+    }
+    .story__envelope {
+      width: 60%;
+      justify-self: center;
+      margin-top: -96px;
+      z-index: 4;
+    }
+    .story__envelope-text {
+      left: 25%;
+      top: 37%;
+      width: 63%;
+    }
+  }
+</style>

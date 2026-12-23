@@ -1,0 +1,191 @@
+---
+// "Where to, next?": photo on pink zebra paper and three big choice buttons.
+// Positions in Figma pixels relative to the section top (page y 7622).
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import portrait from '../../assets/images/next-portrait.png';
+import zebra from '../../assets/images/zebra-paper.png';
+---
+
+<section class="next" aria-labelledby="next-title">
+  <div class="next__stage">
+    <Picture src={zebra} alt="" sizes="(max-width: 767px) 80vw, 511px" pictureClass="next__zebra" />
+    <figure class="next__photo">
+      <Picture
+        src={portrait}
+        alt="The designer behind Spark & Spice in sunglasses, smiling on a garden path"
+        sizes="(max-width: 767px) 80vw, 496px"
+      />
+    </figure>
+
+    <div class="next__head">
+      <h2 id="next-title" class="next__title">Where to, <em>next?</em></h2>
+      <p class="next__sub">Ready for a brand that feels like you and sells like it? Pick your next move.</p>
+    </div>
+
+    <ul class="next__choices">
+      <li class="next__choice next__choice--1">
+        <Button href="/how-it-works" variant="wine" size="lg">I WANT TO KNOW HOW IT WORKS</Button>
+      </li>
+      <li class="next__choice next__choice--2">
+        <Button href="/portfolio" variant="spice" size="lg">I WANT TO SEE YOUR WORK</Button>
+      </li>
+      <li class="next__choice next__choice--3">
+        <Button href="/contact" variant="ink" size="lg">SIGN ME UP! LET’S DO THIS</Button>
+      </li>
+    </ul>
+  </div>
+
+  <p class="next__contact">
+    <a href="/contact">Have some questions? Do not hesitate to reach out and contact me.</a><br />
+    I reply within 24 hours.
+  </p>
+</section>
+
+<style>
+  .next {
+    width: min(1440px, 100%);
+    margin-inline: auto;
+  }
+  .next__stage {
+    position: relative;
+    height: calc(1043 * var(--u));
+  }
+  .next__stage :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  :global(.next__zebra) {
+    position: absolute;
+    left: calc(191.35 * var(--u));
+    top: calc(241.1 * var(--u));
+    width: calc(511 * var(--u));
+    rotate: -3deg;
+  }
+  .next__photo {
+    position: absolute;
+    left: calc(244 * var(--u));
+    top: calc(274 * var(--u));
+    width: calc(516 * var(--u));
+    margin: 0;
+    border: var(--photo-frame) solid var(--color-white);
+    background: var(--color-white);
+  }
+  .next__photo :global(img) {
+    height: calc(668 * var(--u));
+    object-fit: cover;
+  }
+  :global(.next__zebra img) {
+    height: calc(688 * var(--u));
+    object-fit: cover;
+  }
+  .next__head {
+    position: absolute;
+    left: calc(780 * var(--u));
+    top: calc(291 * var(--u));
+    width: calc(437 * var(--u));
+  }
+  .next__title {
+    margin: 0;
+    white-space: nowrap;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .next__sub {
+    width: calc(418 * var(--u));
+    margin: calc(16 * var(--u)) 0 0 calc(11 * var(--u));
+    font-size: var(--text-body-alt);
+    line-height: var(--text-body-alt--line-height);
+    text-transform: uppercase;
+  }
+
+  .next__choices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .next__choice {
+    position: absolute;
+    z-index: 2;
+  }
+  .next__choice :global(.btn) {
+    width: 100%;
+  }
+  .next__choice--1 {
+    left: calc(660 * var(--u));
+    top: calc(596 * var(--u));
+    width: calc(518.59 * var(--u));
+  }
+  .next__choice--2 {
+    left: calc(618 * var(--u));
+    top: calc(745 * var(--u));
+    width: calc(425.59 * var(--u));
+  }
+  .next__choice--3 {
+    left: calc(701 * var(--u));
+    top: calc(894 * var(--u));
+    width: calc(411.59 * var(--u));
+  }
+  .next__choice :global(.btn:hover) {
+    transform: translateX(6px);
+  }
+
+  .next__contact {
+    width: min(575px, 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    text-align: center;
+    font-size: var(--text-body-alt);
+    line-height: var(--text-body-alt--line-height);
+    color: var(--color-wine);
+  }
+  .next__contact a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .next {
+      padding: 88px 20px 0;
+    }
+    .next__stage {
+      height: auto;
+      display: grid;
+      gap: 20px;
+    }
+    .next__head,
+    .next__photo,
+    .next__choice {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+    }
+    :global(.next__zebra) {
+      display: none;
+    }
+    .next__photo :global(img) {
+      height: auto;
+    }
+    .next__head {
+      order: -1;
+    }
+    .next__sub {
+      width: auto;
+      margin: 12px 0 0;
+      text-align: center;
+    }
+    .next__choices {
+      display: grid;
+      gap: 12px;
+    }
+    .next__contact {
+      margin-top: 40px;
+    }
+  }
+</style>

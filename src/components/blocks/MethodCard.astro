@@ -1,0 +1,102 @@
+---
+// "The Spark & Spice method": cinema-seat photo (68% black overlay) with a sage card and wax seal.
+// The card uses sage-deep so its paragraph passes 4.5:1. TODO: paper texture (download (11).jpg) when exported.
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import seats from '../../assets/images/method-seats.png';
+import seal from '../../assets/images/wax-seal.png';
+---
+
+<section class="method" aria-labelledby="method-title">
+  <Picture src={seats} alt="" sizes="100vw" pictureClass="method__bg" />
+  <div class="method__card">
+    <Picture src={seal} alt="" sizes="131px" pictureClass="method__seal" />
+    <h2 id="method-title" class="method__title">The <em>Spark &amp; Spice</em> method</h2>
+    <p class="method__text">
+      Every project is served in three courses. We dig into your story, your values and the people you want to reach. I
+      turn that into strategy, your message and the path from first scroll to booking. Your visual identity and website
+      bring it all to the table.
+    </p>
+    <Button href="/how-it-works" variant="outline-paper" class="method__cta">SEE HOW IT WORKS</Button>
+  </div>
+</section>
+
+<style>
+  .method {
+    position: relative;
+    isolation: isolate;
+    padding: calc(236 * var(--u)) var(--gutter) calc(169 * var(--u));
+    color: var(--color-white);
+    text-align: center;
+  }
+  :global(.method__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  /* The 68% black overlay from Figma is already in the exported photo */
+  .method :global(.method__bg img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .method__card {
+    position: relative;
+    width: min(var(--container-narrow), 100%);
+    min-height: calc(447 * var(--u));
+    margin-inline: auto;
+    padding: calc(83.59 * var(--u)) 24px calc(73 * var(--u));
+    border-radius: var(--radius-lg);
+    background: var(--color-sage-deep);
+  }
+  :global(.method__seal) {
+    position: absolute;
+    left: 50%;
+    top: calc(-73 * var(--u));
+    width: calc(130.23 * var(--u));
+    translate: calc(-50% - 0.5 * var(--u)) 0;
+  }
+  .method :global(.method__seal img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .method__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .method__text {
+    width: min(765px, 100%);
+    margin: calc(32.4 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    color: var(--color-paper);
+  }
+  :global(.method__cta) {
+    margin-top: calc(47 * var(--u));
+  }
+
+  @media (max-width: 47.99rem) {
+    .method {
+      padding-block: 120px 72px;
+    }
+    .method__card {
+      padding: 72px 20px 40px;
+    }
+    :global(.method__seal) {
+      top: -52px;
+      width: 96px;
+    }
+    .method__text {
+      margin-top: 20px;
+    }
+    :global(.method__cta) {
+      margin-top: 28px;
+    }
+  }
+</style>
