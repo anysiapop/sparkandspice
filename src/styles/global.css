@@ -174,7 +174,6 @@
   --header-height: calc(50px + 2 * 22px);
   --focus-ring: 2px solid currentColor;
   --overlay-hero: rgb(0 0 0 / 0.2);
-  --overlay-hero-phone: rgb(0 0 0 / 0.42); /* owner's request: darker on phones */
   --overlay-services: rgb(0 0 0 / 0.41);
   --overlay-method: rgb(0 0 0 / 0.68);
   --overlay-project: rgb(0 0 0 / 0.47);
