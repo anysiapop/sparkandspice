@@ -1,0 +1,125 @@
+---
+// One look for links and actions: <a> when there's an href, <button> otherwise.
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'ink' | 'wine' | 'spice' | 'paper' | 'outline-paper' | 'outline-wine';
+type Size = 'sm' | 'md' | 'lg';
+
+type Props = {
+  variant?: Variant;
+  size?: Size;
+  href?: string;
+  uppercase?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'button'>, 'class'> &
+  Omit<HTMLAttributes<'a'>, 'class'>;
+
+const { variant = 'ink', size = 'md', href, uppercase = false, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--upper', className];
+---
+
+<Tag href={href} class:list={classes} {...(href ? {} : { type: 'button' })} {...rest}><slot /></Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-button);
+    font-weight: 400;
+    letter-spacing: var(--tracking-button);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color 250ms var(--ease-out-soft),
+      color 250ms var(--ease-out-soft),
+      transform 250ms var(--ease-out-soft);
+  }
+  .btn--upper {
+    text-transform: uppercase;
+  }
+
+  /* Sizes from Figma: header button, outline buttons, the three big choices */
+  .btn--sm {
+    padding: 12px 16px;
+    min-height: 46px;
+    font-size: var(--text-button-sm);
+    line-height: var(--text-button-sm--line-height);
+  }
+  .btn--md {
+    padding: 16px;
+    min-height: 60px;
+    font-size: var(--text-button);
+    line-height: var(--text-button--line-height);
+  }
+  .btn--lg {
+    padding: calc(21.29 * var(--u));
+    min-height: calc(77.59 * var(--u));
+    font-size: var(--text-button-lg);
+    line-height: var(--text-button-lg--line-height);
+  }
+  @media (max-width: 47.99rem) {
+    .btn--lg {
+      padding: 16px 18px;
+      min-height: 56px;
+      white-space: normal;
+    }
+  }
+  /* Solid buttons have no border in Figma; outline buttons include their 1px border */
+  .btn--ink,
+  .btn--wine,
+  .btn--spice,
+  .btn--paper {
+    border-width: 0;
+  }
+
+  .btn--ink {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .btn--wine {
+    background: var(--color-wine);
+    color: var(--color-paper);
+  }
+  .btn--spice {
+    background: var(--color-spice);
+    color: var(--color-paper);
+  }
+  .btn--paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn--outline-paper {
+    border-color: var(--color-paper);
+    color: var(--color-paper);
+  }
+  .btn--outline-wine {
+    border-color: var(--color-wine);
+    color: var(--color-wine);
+  }
+
+  @media (hover: hover) {
+    .btn--ink:hover,
+    .btn--wine:hover {
+      background: var(--color-spice);
+    }
+    .btn--spice:hover {
+      background: var(--color-wine);
+    }
+    .btn--paper:hover {
+      background: var(--color-blush);
+    }
+    .btn--outline-paper:hover {
+      background: var(--color-paper);
+      color: var(--color-wine);
+    }
+    .btn--outline-wine:hover {
+      background: var(--color-wine);
+      color: var(--color-paper);
+    }
+  }
+</style>

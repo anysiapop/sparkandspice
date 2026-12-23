@@ -1,0 +1,234 @@
+---
+// Header from the landing frame: Menu (left), script logo (centre), "Start your project" (right).
+// The open menu wasn't designed: a full-screen wine panel in the footer's style (interpretation).
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { nav, socials } from '../../lib/site';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="site-header__row">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+      <span>Menu</span>
+      <Icon name="menu" />
+    </button>
+
+    <a class="logo" href="/" aria-label="Spark & Spice, home" aria-current={current === '/' ? 'page' : undefined}>Spark &amp; Spice</a>
+
+    <Button href="/contact" size="sm" variant="ink" class="header-cta">Start your project</Button>
+  </div>
+</header>
+
+<dialog id="site-menu" class="site-menu" aria-label="Menu">
+  <div class="site-menu__top">
+    <button class="menu-close" type="button" data-menu-close>
+      <Icon name="close" size={20} />
+      <span>Close</span>
+    </button>
+    <span class="logo logo--light" aria-hidden="true">Spark &amp; Spice</span>
+    <span class="site-menu__spacer"></span>
+  </div>
+
+  <nav aria-label="Main">
+    <ul class="site-menu__links">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <ul class="site-menu__socials">
+    {
+      socials.map((s) => (
+        <li>
+          <a href={s.href} rel="noopener" target="_blank">
+            <Icon name={s.icon} size={22} />
+            <span class="sr-only">{s.label} (opens in a new tab)</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('site-menu') as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  if (dialog && openBtn) {
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+    closeBtn?.addEventListener('click', () => dialog.close());
+    // Escape closes a modal dialog natively; focus then returns to the Menu button.
+    dialog.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    });
+    dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
+  }
+</script>
+
+<style>
+  .site-header {
+    padding-top: calc(44 * var(--u));
+    padding-bottom: calc(26 * var(--u));
+  }
+  .site-header__row {
+    width: min(1145px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+    min-height: 50px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .menu-toggle,
+  .menu-close {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 21px;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+  .menu-close {
+    gap: 12px;
+  }
+
+  .logo {
+    font-family: var(--font-script);
+    font-size: var(--text-logo);
+    line-height: var(--text-logo--line-height);
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo--light {
+    color: var(--color-paper);
+  }
+
+  :global(.header-cta) {
+    justify-self: end;
+  }
+
+  @media (max-width: 47.99rem) {
+    .site-header {
+      padding-block: 14px 12px;
+    }
+    .menu-toggle span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .logo {
+      font-size: 1.625rem;
+    }
+    .site-header :global(.header-cta) {
+      padding: 10px 10px;
+      min-height: 44px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* Open menu */
+  .site-menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: calc(44 * var(--u)) var(--gutter) 48px;
+    border: 0;
+    background: var(--color-wine);
+    color: var(--color-paper);
+    overflow-y: auto;
+  }
+  .site-menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-in 450ms var(--ease-out-soft);
+  }
+  .site-menu::backdrop {
+    background: rgb(11 4 2 / 0.4);
+  }
+  .site-menu__top {
+    width: min(1145px, 100%);
+    margin-inline: auto;
+    min-height: 50px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .site-menu nav {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding-block: 48px;
+  }
+  .site-menu__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  .site-menu__links a {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: 1.24;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+  .site-menu__links a:hover,
+  .site-menu__links a[aria-current='page'] {
+    font-style: italic;
+    color: var(--color-blush);
+  }
+  .site-menu__socials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+  .site-menu__socials a {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-wine);
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+// Inline SVG icons. Decorative (aria-hidden) unless a label is given.
+import { siInstagram, siTiktok, siPinterest } from 'simple-icons';
+
+type Name = 'star' | 'instagram' | 'tiktok' | 'pinterest' | 'menu' | 'close';
+
+interface Props {
+  name: Name;
+  size?: number | string;
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 24, label, class: className } = Astro.props;
+
+const brand: Partial<Record<Name, string>> = {
+  instagram: siInstagram.path,
+  tiktok: siTiktok.path,
+  pinterest: siPinterest.path,
+};
+
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const, focusable: 'false' };
+---
+
+{
+  brand[name] ? (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" class={className} {...a11y}>
+      <path d={brand[name]} />
+    </svg>
+  ) : name === 'star' ? (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" class={className} {...a11y}>
+      <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+    </svg>
+  ) : name === 'menu' ? (
+    <svg viewBox="0 0 30 10" width="30" height="10" fill="none" stroke="currentColor" stroke-width="1" class={className} {...a11y}>
+      <path d="M0 1.5h30M0 9.5h30" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.25" class={className} {...a11y}>
+      <path d="M4 4l16 16M20 4L4 20" />
+    </svg>
+  )
+}

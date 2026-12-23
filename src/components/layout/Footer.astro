@@ -1,0 +1,231 @@
+---
+// Footer from the landing frame. Spacing in Figma pixels (var(--u) = 1px at 1440).
+import Icon from '../ui/Icon.astro';
+import { nav, socials, legal, site } from '../../lib/site';
+
+const year = new Date().getFullYear();
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <nav class="footer-nav" aria-labelledby="footer-menu-label">
+      <p id="footer-menu-label" class="footer-label footer-label--blush">Menu</p>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section class="footer-connect" aria-labelledby="footer-connect-label">
+      <h2 id="footer-connect-label" class="footer-label">Let’s connect</h2>
+      <p class="footer-connect__note">Mood boards, makeovers and spicy opinions,<br />all behind the scenes on Instagram.</p>
+      <ul class="footer-socials">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} rel="noopener" target="_blank">
+                <Icon name={s.icon} size={24} />
+                <span class="sr-only">{s.label} (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <div class="footer-mark">
+    <span class="footer-mark__word" aria-hidden="true">Spark &amp; Spice</span>
+    <span class="footer-mark__word footer-mark__word--echo" aria-hidden="true">Spark &amp; Spice</span>
+    <p class="footer-mark__logo">Spark &amp; Spice</p>
+  </div>
+
+  <div class="footer-small">
+    {site.email && <p>Questions can be submitted at <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+    <p>
+      © {year} Spark &amp; Spice | All rights reserved.{" "}
+      <a href={legal[0].href}>{legal[0].label}</a> and <a href={legal[1].href}>{legal[1].label}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-wine);
+    color: var(--color-paper);
+    padding: calc(127 * var(--u)) calc(123 * var(--u)) max(32px, calc(77 * var(--u))) calc(93 * var(--u));
+  }
+  .site-footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .footer-label {
+    margin: 0;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .footer-label--blush {
+    color: var(--color-blush);
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    margin: calc(28 * var(--u)) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    column-gap: calc(53 * var(--u));
+  }
+  .footer-nav a {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: var(--text-nav-lg);
+    line-height: calc(59.59 / 48.03);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+  .footer-nav a:hover,
+  .footer-nav a[aria-current='page'] {
+    font-style: italic;
+  }
+
+  .footer-connect {
+    margin-top: calc(71 * var(--u));
+    text-align: right;
+  }
+  .footer-connect__note {
+    margin: calc(17 * var(--u)) 0 0;
+    font-size: var(--text-ui);
+    line-height: 1.24;
+  }
+  .footer-socials {
+    list-style: none;
+    margin: calc(25 * var(--u)) 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .footer-socials a {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    color: var(--color-wine);
+    transition: transform 250ms var(--ease-out-soft), background-color 250ms;
+  }
+  .footer-socials a:hover {
+    background: var(--color-blush);
+    transform: translateY(-2px);
+  }
+
+  /* Big faint word with the script logo over it */
+  .footer-mark {
+    position: relative;
+    height: calc(292 * var(--u));
+    margin-inline: calc(-93 * var(--u)) calc(-123 * var(--u));
+  }
+  .footer-mark__word {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    transform: translateX(calc(-50% + 6.2 * var(--u)));
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-wordmark);
+    line-height: var(--text-wordmark--line-height);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(162 33 39 / 0.16);
+    mix-blend-mode: hard-light;
+    pointer-events: none;
+    user-select: none;
+  }
+  .footer-mark__word--echo {
+    transform: translateX(calc(-50% - 5.5 * var(--u)));
+  }
+  .footer-mark__logo {
+    position: absolute;
+    top: calc(110 * var(--u));
+    left: 50%;
+    transform: translateX(calc(-50% - 0.5 * var(--u)));
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: var(--text-logo-lg);
+    line-height: var(--text-logo-lg--line-height);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .footer-small {
+    /* Two lines tall even while the email line is hidden, so the © line keeps its place */
+    min-height: calc(48 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: center;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    transform: translateX(calc(15 * var(--u)));
+  }
+  .footer-small p {
+    margin: 0 0 calc(7 * var(--u));
+  }
+  .footer-small a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .site-footer {
+      padding: 56px 20px 32px;
+    }
+    .site-footer__top {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .footer-connect {
+      margin-top: 0;
+      text-align: left;
+    }
+    .footer-socials {
+      justify-content: flex-start;
+    }
+    .footer-mark {
+      height: 120px;
+      margin: 32px -20px 0;
+    }
+    .footer-mark__logo {
+      top: 34px;
+    }
+    .footer-mark__word,
+    .footer-mark__word--echo,
+    .footer-mark__logo {
+      transform: translateX(-50%);
+    }
+    .footer-small {
+      transform: none;
+    }
+  }
+</style>
