@@ -1,8 +1,11 @@
 ---
-// "Portfolio of past projects": wine section with a sideways-scrolling row of projects.
-// Owner's request: each project shows its image by default; on hover (or keyboard focus) the cream
+// "Portfolio of past projects": wine section with a row of projects.
+// Owner's requests: each project shows its image by default; on hover (or keyboard focus) the cream
 // text card with "View full project" fades in over it. On touch screens, which have no hover,
 // the text card sits under the image instead.
+// Pinned horizontal scroll (768px and up, motion allowed): the heading and row stay pinned while the page
+// scrolls, and the row slides right to left until the last project is in view; then the page carries on.
+// Elsewhere (phones, reduced motion, older browsers) the row is a normal sideways swipe/scroll.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import p1 from '../../assets/images/project-1.png';
@@ -22,14 +25,16 @@ const projects = [
 ];
 ---
 
-<section class="portfolio" aria-labelledby="portfolio-title">
+<section class="portfolio" aria-labelledby="portfolio-title" style={`--n:${projects.length}`} data-portfolio>
+  <div class="portfolio__pin" data-portfolio-pin>
+  <div class="portfolio__stage">
   <h2 id="portfolio-title" class="portfolio__heading">
     <span class="portfolio__eyebrow">PORTFOLIO OF</span>
     <span class="portfolio__script">past projects</span>
   </h2>
 
-  <div class="portfolio__scroller" tabindex="0" role="region" aria-label="Past projects, scroll sideways">
-    <ul class="portfolio__track">
+  <div class="portfolio__scroller" tabindex="0" role="region" aria-label="Past projects">
+    <ul class="portfolio__track" data-portfolio-track>
       {
         projects.map((p) => (
           <li class="project">
@@ -49,6 +54,8 @@ const projects = [
       }
     </ul>
   </div>
+  </div>
+  </div>
 
   <p class="portfolio__line">
     Every project starts with one question: what makes this business impossible to copy?<br />
@@ -59,8 +66,39 @@ const projects = [
   </div>
 </section>
 
+<script>
+  // Keyboard: in the pinned version the row moves with the page scroll, so when focus lands on a project
+  // that is off to the side, scroll the page to where that project is in view.
+  const section = document.querySelector<HTMLElement>('[data-portfolio]');
+  const pin = section?.querySelector<HTMLElement>('[data-portfolio-pin]');
+  const track = section?.querySelector<HTMLElement>('[data-portfolio-track]');
+  const pinned = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 48rem)');
+  if (section && pin && track && CSS.supports('animation-timeline: view()')) {
+    track.addEventListener('focusin', (event) => {
+      if (!pinned.matches) return;
+      const item = (event.target as HTMLElement).closest('li');
+      const width = document.body.clientWidth;
+      const overflow = track.offsetWidth - width;
+      if (!item || overflow <= 0) return;
+      // Where the item sits in the row (both boxes move together, so the difference is the layout offset)
+      const offset = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      const progress = Math.min(1, Math.max(0, (offset - (width - item.offsetWidth) / 2) / overflow));
+      const top = pin.getBoundingClientRect().top + window.scrollY;
+      // After the browser's own focus scrolling
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: top + progress * (pin.offsetHeight - window.innerHeight), behavior: 'instant' }),
+      );
+    });
+  }
+</script>
+
 <style>
   .portfolio {
+    /* Project size, gap and side padding (Figma: 554 × 537, 43, 120); the pinned row's travel uses them */
+    --pw: calc(554 * var(--u));
+    --ph: calc(537 * var(--u));
+    --gap: calc(43 * var(--u));
+    --pad: calc(120 * var(--u));
     background: var(--color-wine);
     color: var(--color-paper);
     padding: calc(119 * var(--u)) 0 calc(169 * var(--u));
@@ -94,7 +132,7 @@ const projects = [
     margin-top: calc(109 * var(--u));
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: calc(120 * var(--u));
+    scroll-padding-inline: var(--pad);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
@@ -108,16 +146,16 @@ const projects = [
   .portfolio__track {
     list-style: none;
     margin: 0;
-    padding: 0 calc(120 * var(--u));
+    padding: 0 var(--pad);
     display: flex;
-    gap: calc(43 * var(--u));
+    gap: var(--gap);
     width: max-content;
   }
   .project {
     position: relative;
     flex: none;
-    width: calc(554 * var(--u));
-    height: calc(537 * var(--u));
+    width: var(--pw);
+    height: var(--ph);
     scroll-snap-align: start;
   }
   .project__image {
@@ -202,6 +240,62 @@ const projects = [
   }
   .portfolio__cta {
     margin-top: calc(45 * var(--u));
+  }
+
+  /* Tablet: larger projects, so the row fills more of the screen */
+  @media (min-width: 48rem) and (max-width: 74.99rem) {
+    .portfolio {
+      --pw: 58cqw;
+      --ph: calc(58cqw * 537 / 554);
+      --gap: 24px;
+      --pad: var(--gutter);
+    }
+    .project__card {
+      padding: 32px 40px;
+    }
+    .project__card p {
+      margin-bottom: 28px;
+    }
+  }
+
+  /* Pinned horizontal scroll. The stage (heading + row) is one screen tall and centred;
+     the pin is one screen plus the distance the row has to travel (its width minus the page width). */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+    @supports (animation-timeline: view()) {
+      .portfolio {
+        --spare: calc((100svh - 221 * var(--u) - var(--ph)) / 2);
+        padding-top: max(0px, calc(119 * var(--u)) - var(--spare));
+      }
+      .portfolio__pin {
+        height: calc(100svh + max(0px, var(--n) * var(--pw) + (var(--n) - 1) * var(--gap) + 2 * var(--pad) - 100cqw));
+        view-timeline: --portfolio block;
+      }
+      .portfolio__stage {
+        position: sticky;
+        top: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .portfolio__scroller {
+        overflow: clip;
+        scroll-snap-type: none;
+      }
+      .portfolio__track {
+        animation: slide-row linear both;
+        animation-timeline: --portfolio;
+        animation-range: contain 0% contain 100%;
+      }
+      .portfolio__line {
+        margin-top: calc(77 * var(--u) - var(--spare));
+      }
+    }
+  }
+  @keyframes slide-row {
+    to {
+      translate: min(0px, 100cqw - var(--n) * var(--pw) - (var(--n) - 1) * var(--gap) - 2 * var(--pad)) 0;
+    }
   }
 
   @media (max-width: 47.99rem) {
