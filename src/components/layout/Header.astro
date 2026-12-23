@@ -2,7 +2,7 @@
 // Header from the landing frame: Menu (left), script logo (centre), "Start your project" (right).
 // The open menu wasn't designed: a full-screen wine panel in the footer's style (interpretation).
 // Owner's request: once the page has scrolled past the header, it tucks away while scrolling down and slides
-// back in (on a cream bar, fixed to the top) when scrolling up. Near the top it sits in its place as designed.
+// back in (on a see-through frosted bar, fixed to the top) when scrolling up. Near the top it sits in its place as designed.
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import { nav, socials } from '../../lib/site';
@@ -137,8 +137,10 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     inset: 0 0 auto;
     z-index: 50;
     padding-block: 12px;
-    background: var(--color-paper);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+    /* See-through (owner's request), frosted so the menu, logo and button stay readable over photos and colour */
+    background: color-mix(in srgb, var(--color-paper) 45%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
   .site-header.is-animated .site-header__bar {
     transition: translate var(--duration-fade) var(--ease-out-soft);
