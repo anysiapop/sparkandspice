@@ -1,0 +1,176 @@
+---
+// Services hero (frame services-1440): a stage curtain under two spotlights, full width and 923 tall,
+// running up behind the header; the heading with "good" in script and "generic" in italic, and an
+// uppercase line. The curtain is rebuilt from the frame (its text removed) until the original is exported.
+// Motion: the words rise in on arrival; while scrolling, the text lags a little and the curtain more slowly.
+import Picture from '../ui/Picture.astro';
+import curtain from '../../assets/images/services-curtain.jpg';
+---
+
+<section class="sv-hero" aria-labelledby="sv-hero-title">
+  <Picture src={curtain} alt="" sizes="100vw" priority pictureClass="sv-hero__photo" class="sv-hero__img" />
+  <div class="sv-hero__text">
+    <h1 id="sv-hero-title" class="sv-hero__title">
+      <span class="sv-hero__line">Signature brands and websites for</span>
+      {' '}
+      <span class="sv-hero__line">
+        businesses too{' '}<span class="sv-hero__script"><span>good</span></span>{' '}to look <em>generic</em>.
+      </span>
+    </h1>
+    <p class="sv-hero__sub">
+      Brand and website experiences for businesses with character.<br />{' '}Each one made from your story, never from a template.
+    </p>
+  </div>
+</section>
+
+<style>
+  .sv-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(923 * var(--u));
+    /* runs up behind the header (its bar: 44 + 50 + 26 at 1440) */
+    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--color-paper);
+    text-align: center;
+  }
+  .sv-hero :global(.sv-hero__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+  }
+  .sv-hero :global(.sv-hero__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sv-hero__text {
+    width: min(100% - 48px, calc(1100 * var(--u)));
+    padding-top: calc(52 * var(--u));
+  }
+  .sv-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .sv-hero__line {
+    display: block;
+  }
+  .sv-hero__title em {
+    font-style: italic;
+  }
+  /* "good": the script word floats bigger than the line, in a slot of its own width (as "skips") */
+  .sv-hero__script {
+    position: relative;
+    display: inline-block;
+    width: calc(182 * var(--u));
+    height: 0;
+    vertical-align: baseline;
+  }
+  .sv-hero__script > span {
+    position: absolute;
+    left: 50%;
+    top: -0.86em;
+    translate: -50% 0;
+    font-family: var(--font-script);
+    font-size: 1.46em;
+    line-height: 1.0978;
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+  }
+  .sv-hero__sub {
+    margin: calc(84 * var(--u)) 0 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 74.99rem) {
+    .sv-hero__sub {
+      max-width: 36em;
+      margin-inline: auto;
+    }
+    .sv-hero__sub br {
+      display: none;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .sv-hero {
+      height: max(100svh, 560px);
+      margin-top: -76px; /* the phone header bar: 14 + 50 + 12 */
+    }
+    .sv-hero__title {
+      font-size: var(--text-h1);
+    }
+    .sv-hero__line {
+      display: inline;
+    }
+    .sv-hero__script {
+      display: inline;
+      width: auto;
+      height: auto;
+    }
+    .sv-hero__script > span {
+      position: static;
+      translate: none;
+      font-size: 1.3em;
+      line-height: 0;
+      padding-inline: 0.06em;
+    }
+    .sv-hero__sub {
+      margin-top: 32px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sv-hero__line,
+    .sv-hero__sub {
+      animation: sv-rise 1000ms var(--ease-out-soft) both;
+    }
+    .sv-hero__line:nth-child(2) {
+      animation-delay: 180ms;
+    }
+    .sv-hero__sub {
+      animation-delay: 420ms;
+    }
+    @supports (animation-timeline: scroll()) {
+      .sv-hero__text {
+        animation: sv-text-lag linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 800px;
+      }
+      .sv-hero :global(.sv-hero__photo) {
+        animation: sv-curtain-lag linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 900px;
+      }
+    }
+  }
+  @keyframes sv-rise {
+    from {
+      opacity: 0;
+      translate: 0 32px;
+      filter: blur(6px);
+    }
+  }
+  @keyframes sv-text-lag {
+    to {
+      translate: 0 110px;
+    }
+  }
+  @keyframes sv-curtain-lag {
+    to {
+      translate: 0 180px;
+    }
+  }
+</style>

@@ -7,10 +7,16 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import { nav, socials } from '../../lib/site';
 
+// `tone="light"`: cream menu and logo while the header sits over a dark photo at the top of the page
+// (services); the floating bar is cream, so it always uses the dark tone.
+interface Props {
+  tone?: 'dark' | 'light';
+}
+const { tone = 'dark' } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="site-header" id="top" tabindex="-1" data-header>
+<header class:list={['site-header', { 'site-header--light': tone === 'light' }]} id="top" tabindex="-1" data-header>
   <div class="site-header__bar">
   <div class="site-header__row">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
@@ -193,6 +199,10 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     white-space: nowrap;
   }
   .logo--light {
+    color: var(--color-paper);
+  }
+  .site-header--light:not(.is-floating) .site-header__bar,
+  .site-header--light:not(.is-floating) .logo {
     color: var(--color-paper);
   }
 

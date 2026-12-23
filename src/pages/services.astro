@@ -1,0 +1,78 @@
+---
+// Services (frame services-1440): the curtain hero, the three experiences as folders that open one at a
+// time, the paper "Ready to be next?" card, the newsletter (development only) and the heart divider.
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicesHero from '../components/blocks/ServicesHero.astro';
+import ServiceFolders from '../components/blocks/ServiceFolders.astro';
+import ReadyNext from '../components/blocks/ReadyNext.astro';
+import Newsletter from '../components/blocks/Newsletter.astro';
+import HeartDivider from '../components/blocks/HeartDivider.astro';
+import curtain from '../assets/images/services-curtain.jpg';
+import { site } from '../lib/site';
+
+const og = await getImage({ src: curtain, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const offers = [
+  { name: 'The Website Experience', price: 2000, weeks: '1–2 weeks' },
+  { name: 'The Signature Experience', price: 3000, weeks: '2–3 weeks' },
+  { name: 'The Complete Brand Experience', price: 4500, weeks: '3–5 weeks' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: 'Spark & Spice experiences',
+    itemListElement: offers.map((o) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: o.name, description: `Delivered in ${o.weeks}.` },
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: o.price, priceCurrency: 'USD' },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Services | Brand and website experiences by Spark & Spice"
+  description="Three experiences for businesses with character: a website from $2,000, brand and website from $3,000, or the complete brand from $4,500. Made from your story."
+  ogImage={og.src}
+  jsonLd={jsonLd}
+  headerTone="light"
+>
+  <ServicesHero />
+  <ServiceFolders />
+  <div class="sv-ready">
+    <ReadyNext
+      variant="paper"
+      text={[
+        'There’s a spot on this string for a brand like yours.',
+        'Not sure which experience fits? Tell me about your business,',
+        'and on a short discovery call we’ll find your flavour together.',
+      ]}
+    />
+  </div>
+  {showNewsletter && <Newsletter before="Weekly" gap="calc(43 * var(--u))" />}
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  .sv-ready {
+    margin-top: calc(308 * var(--u));
+  }
+  @media (max-width: 47.99rem) {
+    .sv-ready {
+      margin-top: 120px;
+    }
+  }
+</style>

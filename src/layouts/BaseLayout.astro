@@ -12,9 +12,11 @@ interface Props {
   ogImage: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
+  /** "light" when the page opens on a dark photo behind the header (services) */
+  headerTone?: 'dark' | 'light';
 }
 
-const props = Astro.props;
+const { headerTone, ...props } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,7 +26,7 @@ const props = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header tone={headerTone} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
