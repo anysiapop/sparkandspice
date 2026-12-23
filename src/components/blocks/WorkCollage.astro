@@ -7,6 +7,7 @@
 // the heading (owner's screenshot), and the section moves on.
 // Static layout (reduced motion, older browsers): the Figma positions (x, y), in Figma pixels.
 // Motion layout: my = position inside the two stacked rows; extra = extra speed (Figma px of extra travel).
+// Phone motion layout: a smaller staggered collage, px / pw in % of the row width, py in % of the page width.
 import Picture from '../ui/Picture.astro';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
@@ -16,12 +17,12 @@ import p5 from '../../assets/images/project-5.png';
 import p6 from '../../assets/images/project-6.png';
 
 const images = [
-  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, alt: 'Website design for author Giana Darling' },
-  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, alt: 'Igralishte brand poster: a face with pink eye make-up' },
-  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, alt: 'Igralishte shop app screens' },
-  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, alt: 'Online marketplace website design' },
-  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
-  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: 6, py: 0, pw: 40, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 56, py: 20, pw: 36, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 52, py: 76, pw: 42, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: 4, py: 68, pw: 40, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: 8, py: 138, pw: 44, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 58, py: 136, pw: 36, alt: 'A hand in white lace holding a martini through red velvet curtains' },
 ];
 
 const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
@@ -49,7 +50,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   <ul class="taste__images">
     {
       images.map((img) => (
-        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--my:${img.my};--extra:${img.extra}`}>
+        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--my:${img.my};--extra:${img.extra};--px:${img.px};--py:${img.py};--pw:${img.pw}`}>
           <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 45vw, ${Math.round(img.w)}px`} />
         </li>
       ))
@@ -188,14 +189,14 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     }
   }
 
-  /* Phones, in motion: the same idea in one column pair. The heading pins in the middle; the two-column
-     grid of images starts below the screen and rises through it (the right column a little faster),
-     and the pin ends while the last images pass the heading. The grid is about 225% of the width tall;
-     its travel uses its own height (100%), so it always ends in the same place. */
+  /* Phones, in motion: the same idea as a smaller staggered collage (owner: the grid looked odd). The heading
+     pins in the middle; the collage (187% of the page width tall) starts below the screen and rises through it,
+     the right-hand column a little faster, and the pin ends while the last images pass the heading. Its travel
+     uses its own height (100%), so it always ends in the same place. */
   @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
     @supports (animation-timeline: view()) {
       .taste {
-        height: calc(106svh + 135cqw);
+        height: calc(106svh + 112cqw);
         padding: 0;
         overflow: clip;
       }
@@ -219,11 +220,24 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
         left: 16px;
         right: 16px;
         margin: 0;
+        display: block;
+        height: 187cqw;
         animation: rise-grid linear both;
         animation-timeline: --taste;
         animation-range: contain 0% contain 100%;
       }
+      .taste__images li {
+        position: absolute;
+        left: calc(var(--px) * 1%);
+        top: calc(var(--py) * 1cqw);
+        width: calc(var(--pw) * 1%);
+        margin: 0;
+      }
       .taste__images li:nth-child(even) {
+        margin-top: 0;
+      }
+      /* the right-hand column (2, 3, 6) moves a little faster as a whole, so no two images collide */
+      .taste__images li:is(:nth-child(2), :nth-child(3), :nth-child(6)) {
         animation: rise-faster linear both;
         animation-timeline: --taste;
         animation-range: contain 0% contain 100%;
@@ -232,7 +246,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   }
   @keyframes rise-grid {
     to {
-      transform: translateY(calc(-4svh - 100% + 135cqw));
+      transform: translateY(calc(-4svh - 100% + 112cqw));
     }
   }
   @keyframes rise-faster {
