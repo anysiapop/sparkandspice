@@ -3,7 +3,8 @@
 // Owner's animation 2 (design/motion-refs/world-of-taste-and-spice.mp4), a multi-speed (layered) parallax
 // over a pinned heading: the heading pins in the middle of the screen and its words turn full colour one by
 // one; then the images, stacked in two close rows, rise from below the screen and pass in front of it,
-// faster than the page and each at a slightly different speed. The section ends as the last image leaves.
+// faster than the page and each at a slightly different speed. The pin ends while the second row is passing
+// the heading (owner's screenshot), and the section moves on.
 // Static layout (reduced motion, older browsers): the Figma positions (x, y), in Figma pixels.
 // Motion layout: my = position inside the two stacked rows; extra = extra speed (Figma px of extra travel).
 import Picture from '../ui/Picture.astro';
@@ -114,14 +115,15 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     height: auto;
   }
 
-  /* Scroll-driven version. The section is one screen plus the pinned stretch (D = 60svh + 667 Figma px).
+  /* Scroll-driven version. The section is one screen plus the pinned stretch (D = 6svh + 695 Figma px).
      The heading fills one screen and stays pinned, centred, for the whole stretch. The two rows of images
-     start just below the screen and travel 100svh + 1112 (their height) by the end of the stretch, so they
-     move about 1.6x the page speed; --extra makes some a little faster than others. */
+     start just below the screen and travel 10svh + 1112 (their height) by the end of the stretch, so the
+     bottom of the second row ends at 90% of the screen; they move about 1.6x the page speed, and --extra
+     makes some a little faster than others. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
     @supports (animation-timeline: view()) {
       .taste {
-        height: calc(160svh + 667 * var(--u));
+        height: calc(106svh + 695 * var(--u));
         overflow: clip;
       }
       .taste__head {
@@ -154,7 +156,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   }
   @keyframes rise {
     to {
-      transform: translateY(calc(-40svh - (445 + var(--extra)) * var(--u)));
+      transform: translateY(calc(-4svh - (417 + var(--extra)) * var(--u)));
     }
   }
 
@@ -183,6 +185,59 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     }
     .taste__images li:nth-child(even) {
       margin-top: 32px;
+    }
+  }
+
+  /* Phones, in motion: the same idea in one column pair. The heading pins in the middle; the two-column
+     grid of images starts below the screen and rises through it (the right column a little faster),
+     and the pin ends while the last images pass the heading. The grid is about 225% of the width tall;
+     its travel uses its own height (100%), so it always ends in the same place. */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
+    @supports (animation-timeline: view()) {
+      .taste {
+        height: calc(106svh + 135cqw);
+        padding: 0;
+        overflow: clip;
+      }
+      .taste__head {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .taste__word {
+        animation: word-in linear both;
+        animation-timeline: --taste;
+        animation-range: entry calc(30% + var(--i) * 10%) entry calc(50% + var(--i) * 10%);
+      }
+      .taste__images {
+        position: absolute;
+        top: 100svh;
+        left: 16px;
+        right: 16px;
+        margin: 0;
+        animation: rise-grid linear both;
+        animation-timeline: --taste;
+        animation-range: contain 0% contain 100%;
+      }
+      .taste__images li:nth-child(even) {
+        animation: rise-faster linear both;
+        animation-timeline: --taste;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+  @keyframes rise-grid {
+    to {
+      transform: translateY(calc(-4svh - 100% + 135cqw));
+    }
+  }
+  @keyframes rise-faster {
+    to {
+      transform: translateY(-48px);
     }
   }
 </style>
