@@ -1,6 +1,6 @@
 # Spark & Spice website: standing rules
 
-Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440; Portfolio built from its 1440 frame (`portfolio-1440.png`, no Figma CSS: sizes measured from the frame); the other pages wait for their designs.**
+Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440; Portfolio and the project pages built from their 1440 frames (`portfolio-1440.png`, `project-detail-1440.png`, no Figma CSS: sizes measured from the frames); projects are edited in Pages CMS; the other pages wait for their designs.**
 
 ## Stack
 
@@ -34,9 +34,12 @@ sparkandspice/
       blocks/                page sections shared by several pages (built from the designs)
     layouts/                 BaseLayout.astro (html, head, header, main, footer)
     lib/                     site.ts (name, URL, socials, contact), seo.ts (titles, JSON-LD)
-    pages/                   index.astro, one file per page, 404.astro, privacy.astro, api/contact.ts
+    assets/projects/         project images, uploaded through Pages CMS
+    content/projects/        one .yml per project (Pages CMS writes these); schema in src/content.config.ts
+    pages/                   index.astro, one file per page, portfolio/[slug].astro (one page per project), 404.astro, privacy.astro, api/contact.ts
     styles/global.css        Tailwind import, @theme tokens, @font-face, base styles
   scripts/compare.mjs        (not built yet: comparisons run in the built-in browser at a 1455px viewport, so the page body is 1440)
+  .pages.yml               Pages CMS settings: the project fields and where images go
   astro.config.mjs  cloudflare.config.ts (when needed; the adapter's defaults are used for now)  package.json  .gitignore
 ```
 
@@ -84,11 +87,21 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
   - A heart divider before the footer.
 - `blocks/` for the portfolio page (`/portfolio`), top to bottom (the header, back-to-top, footer and heart divider are shared):
   - `PortfolioHero`: "A portfolio" and "of projects" (sentence case) either side of a small tilted bokeh film (a 10-second seamless loop in `public/video`, plays only when motion is welcome and the hero is on screen). In motion, a pinned zoom: the film starts almost black and white (a hint of colour), straightens and grows until it fills the screen, gaining its colour as it opens (owner's request), and darkens, the two halves of the heading slide together, then a short uppercase description rises in (my words, owner's request). A small pink guest check with "Good for the Plot" in red script (the owner's image, cut to clean edges) sits in the middle of the small film, a little askew, and slips away, shrinking and fading, as the film grows. The words are cream where they cross the film. Starts under the header, as in the frame. Phones (owner's request): the halves sit above and below the film and stack, and the film stops at a card 16px from the screen's sides that reaches the top of the screen (not full screen) and fits closely round the heading (settled 56px under the header) and the description; a shorter pin; the tabs follow 64px under it.
-  - `ProjectGrid`: filter tabs (All, Branding, Website design; the chosen one underlined in spice; buttons with `aria-pressed`, the count announced), project cards in two columns (white, ink border, square image, categories, name, line), cards rise softly as they scroll in. Each card is a link to its project page (/portfolio/<slug>, not built yet); on a mouse a spice circle with white "View" follows the pointer over a card and the image zooms slightly (owner's request); keyboard focus outlines the card; touch screens show a small spice "View project →" under the line instead (owner's request). "Load more" shows the next four and appears only once there are more than four projects. Names and lines are the frame's placeholders.
+  - `ProjectGrid`: filter tabs (All, Branding, Website design; the chosen one underlined in spice; buttons with `aria-pressed`, the count announced), project cards in two columns (white, ink border, square image, categories, name, line), cards rise softly as they scroll in. The cards come from `src/content/projects` (lowest `order` first). Each card is a link to its project page (/portfolio/<slug>); on a mouse a spice circle with white "View" follows the pointer over a card and the image zooms slightly (owner's request); keyboard focus outlines the card; touch screens show a small spice "View project →" under the line instead (owner's request). "Load more" shows the next four and appears only once there are more than four projects. Only Igralishte has real content; the other three are placeholders until the owner fills them in.
   - `Testimonials` (shared).
   - Three lines of text in normal case (my words, owner's request).
   - `ReadyNext`: spice card with the method card's paper texture multiplied over it, "Ready to be next?", paragraph, "Let's make it happen" (ink, to Contact) and "Browse services" (outline), the laptop polaroid and the owner's portrait in a tilted white frame over its top right corner; they settle into place as it scrolls in. Tablet: the photos sit beside the text inside the card, buttons share a row or stack at the same width. Phones: the photos over the card's top edge, then text, buttons full width, roomy inside (owner's requests).
   - `Newsletter` (shared; "Weekly spice in your inbox." here, 43 below the card).
+- Project pages (`/portfolio/<slug>`, `src/pages/portfolio/[slug].astro`), one per file in `src/content/projects`, edited by the owner in Pages CMS (app.pagescms.org, settings in `.pages.yml`; each save is a commit). Top to bottom:
+  - Eyebrow (categories, uppercase), title (`--text-title`), intro (`--text-prose`, 20px on 27px lines, measured).
+  - Big photo, full width, 822 tall at 1440; inside its frame it lags the scroll a little.
+  - The project's sections, in the order chosen in the CMS (`blocks/ProjectSection`): `feature` (4:5 photo, heading and text under it, a second 4:5 photo beside, bottoms aligned), `wide` (one photo, 857 wide, never wider than the file), `pair` (two photos 536 tall side by side), `story` (heading and text, centred), `gallery` (two 4:5 columns edge to edge, the right one 160 lower), `testimonial` (review image beside heading and text). Section headings 48px (`--text-nav-lg`). Photos rise softly as they scroll in (`reveal-rise` in `global.css`), headings use `reveal-heading`.
+  - `IntroStatement` without the cut-outs and with its own paragraph (my words).
+  - "← Back to portfolio" and "Next project →" (the next by order, wrapping round; `--text-h3`).
+  - `Newsletter` (shared, "Weekly"), heart divider.
+  - Below 1200px the feature's text moves under both photos, centred; phones: one column, the gallery stays two staggered columns, back / next stacked.
+  - Share image: the big photo (or the card image) cropped to 1200×630 at build; description: the intro, cut at about 155 characters.
+  - Copy: Igralishte's texts are mine (the frame's were samples); the client review is the owner's own image, its words in the alt text. Igralishte's images are 1x crops from the frame: to be replaced with sharper ones in the CMS.
 - Heading reveal: the global class `reveal-heading` (in `global.css`) makes a section heading rise softly into focus as it scrolls in; used on Services, Method, Testimonials, "Where to, next?" and the newsletter.
 - `ui/` additions: `ButtonOutline` (thin border, on dark or photo), `ButtonSolid` in ink/wine/spice, `Eyebrow`, `Polaroid` (tilted photo with white border), `Signature`, `BackToTop` (fixed bottom right, fades in after a screen of scrolling, a real link to the header `#top`).
 

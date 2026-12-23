@@ -4,14 +4,10 @@
 // projects (a button that loads nothing breaks trust).
 // Each card is a link (its name; the whole card is clickable) to the project's own page. On a mouse,
 // a red circle with "View" follows the pointer over a card (owner's request).
-// TODO: the names and lines are the frame's placeholders ("I will change this"); real projects,
-// their texts and their own pages (/portfolio/<slug>, not built yet) come later.
+// The projects come from src/content/projects (edited in Pages CMS), lowest "order" first.
+import { getCollection } from 'astro:content';
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
-import p1 from '../../assets/images/project-1.png';
-import p3 from '../../assets/images/project-3.png';
-import p4 from '../../assets/images/project-4.png';
-import p5 from '../../assets/images/project-5.png';
 
 type Category = 'branding' | 'website';
 const label: Record<Category, string> = { branding: 'Branding', website: 'Website design' };
@@ -21,12 +17,16 @@ const filters = [
   { id: 'website', label: 'Website design' },
 ] as const;
 
-const projects: { name: string; slug: string; text: string; image: ImageMetadata; alt: string; cats: Category[] }[] = [
-  { name: 'Fleur Folle', slug: 'fleur-folle', text: 'Florist in the making. I will change this.', image: p1, alt: 'Website design for author Giana Darling', cats: ['branding', 'website'] },
-  { name: 'Igralishte', slug: 'igralishte', text: 'Sustainable thrift shop for the local market.', image: p3, alt: 'Igralishte shop app screens', cats: ['branding', 'website'] },
-  { name: 'Crescent Studio', slug: 'crescent-studio', text: 'Florist in the making. I will change this.', image: p5, alt: 'Personal portfolio website, “Hi, I’m Tijana”', cats: ['branding', 'website'] },
-  { name: 'Vinstreet', slug: 'vinstreet', text: 'Sustainable thrift shop for the local market.', image: p4, alt: 'Online marketplace website design', cats: ['branding', 'website'] },
-];
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({
+    name: data.name,
+    slug: id,
+    text: data.summary,
+    image: data.cover.src,
+    alt: data.cover.alt,
+    cats: data.categories as Category[],
+  }));
 const pageSize = 4;
 ---
 

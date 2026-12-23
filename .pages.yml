@@ -1,0 +1,149 @@
+# Pages CMS (https://pagescms.org): lets the owner add and edit portfolio projects from the browser.
+# Each save is a commit to this repository; the site rebuilds from it.
+# Images are uploaded to src/assets/projects and optimised by Astro at build time.
+media:
+  - name: projects
+    label: Project images
+    input: src/assets/projects
+    output: ../../assets/projects
+    categories: [image]
+    rename: safe
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.yml'
+    format: yaml
+    view:
+      primary: name
+      fields: [name, order, categories]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Short name
+        type: string
+        required: true
+        description: On the portfolio card, and the page address (Igralishte → /portfolio/igralishte).
+      - name: title
+        label: Page title
+        type: string
+        required: true
+        description: The big heading at the top of the project page.
+      - name: order
+        label: Order
+        type: number
+        required: true
+        description: Position on the portfolio page, lowest first.
+      - name: categories
+        label: Categories
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: branding, label: Branding }
+            - { value: website, label: Website design }
+      - name: summary
+        label: Card line
+        type: string
+        required: true
+        description: One short line under the name on the portfolio card.
+      - name: cover
+        label: Card image
+        type: object
+        required: true
+        description: Shown square on the portfolio card.
+        fields:
+          - { name: src, label: Image, type: image, required: true }
+          - { name: alt, label: Description for screen readers, type: string, required: true }
+      - name: intro
+        label: Intro
+        type: text
+        required: true
+        description: The paragraph under the page title.
+      - name: hero
+        label: Big photo
+        type: object
+        description: Full width, under the intro. Wide photos work best (about 16:9).
+        fields:
+          - { name: src, label: Image, type: image }
+          - { name: alt, label: Description for screen readers, type: string }
+      - name: sections
+        label: Sections
+        type: block
+        list: true
+        blockKey: _block
+        description: The rest of the page, in this order. Add, remove and drag sections as you like.
+        blocks:
+          - name: feature
+            label: Photo, heading and text (with a second photo beside)
+            fields:
+              - name: image
+                label: Main photo (portrait, 4:5)
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, required: true }
+                  - { name: alt, label: Description for screen readers, type: string }
+              - name: image2
+                label: Second photo (portrait, 4:5, optional)
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image }
+                  - { name: alt, label: Description for screen readers, type: string }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - name: wide
+            label: One large photo
+            fields:
+              - name: image
+                label: Photo
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, required: true }
+                  - { name: alt, label: Description for screen readers, type: string }
+          - name: pair
+            label: Two photos side by side
+            fields:
+              - name: left
+                label: Left photo
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, required: true }
+                  - { name: alt, label: Description for screen readers, type: string }
+              - name: right
+                label: Right photo
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, required: true }
+                  - { name: alt, label: Description for screen readers, type: string }
+          - name: story
+            label: Heading and text
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - name: gallery
+            label: Photo gallery (two staggered columns, edge to edge)
+            fields:
+              - name: images
+                label: Photos (portrait, 4:5)
+                type: object
+                list: true
+                fields:
+                  - { name: src, label: Image, type: image, required: true }
+                  - { name: alt, label: Description for screen readers, type: string }
+          - name: testimonial
+            label: Client's words
+            fields:
+              - name: image
+                label: Review image (portrait, 4:5)
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, required: true }
+                  - { name: alt, label: The review's words, for screen readers, type: string, required: true }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }

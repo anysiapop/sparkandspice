@@ -1,0 +1,24 @@
+name: Vinstreet
+title: Vinstreet
+order: 4
+categories:
+  - branding
+  - website
+summary: Sustainable thrift shop for the local market.
+cover:
+  src: ../../assets/projects/vinstreet-cover.png
+  alt: Online marketplace website design
+intro: >-
+  An online marketplace for pre-loved finds, designed so buyers can trust what they see and sellers can list
+  in minutes. Clean enough to let every piece shine, with enough personality to feel like a favourite street
+  market.
+sections:
+  - _block: wide
+    image:
+      src: ../../assets/projects/vinstreet-cover.png
+      alt: Online marketplace website design
+  - _block: story
+    heading: Browse like a local
+    text: >-
+      Clear categories, honest photos and a checkout without surprises. The design gets out of the way, so
+      the finds can do the talking.

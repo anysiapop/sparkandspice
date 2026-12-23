@@ -1,0 +1,23 @@
+name: Fleur Folle
+title: Fleur Folle
+order: 1
+categories:
+  - branding
+  - website
+summary: Florist in the making. I will change this.
+cover:
+  src: ../../assets/projects/fleur-folle-cover.png
+  alt: Website design for author Giana Darling
+intro: >-
+  A florist in the making, with a name that already smells like spring. The brief was a brand that feels
+  hand-tied rather than mass-produced, and a website that lets the flowers do the talking.
+sections:
+  - _block: wide
+    image:
+      src: ../../assets/projects/fleur-folle-cover.png
+      alt: Website design for author Giana Darling
+  - _block: story
+    heading: Wild at heart, tidy at the till
+    text: >-
+      Loose, romantic styling up front; clear choices, prices and delivery days behind it. Ordering a bouquet
+      should feel as lovely as receiving one.

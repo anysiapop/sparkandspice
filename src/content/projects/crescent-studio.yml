@@ -1,0 +1,23 @@
+name: Crescent Studio
+title: Crescent Studio
+order: 3
+categories:
+  - branding
+  - website
+summary: Florist in the making. I will change this.
+cover:
+  src: ../../assets/projects/crescent-studio-cover.png
+  alt: Personal portfolio website, “Hi, I’m Tijana”
+intro: >-
+  A portfolio website that introduces the person before the projects. Warm, direct and easy to scan, so the
+  right clients know within a scroll that they have found their designer.
+sections:
+  - _block: wide
+    image:
+      src: ../../assets/projects/crescent-studio-cover.png
+      alt: Personal portfolio website, “Hi, I’m Tijana”
+  - _block: story
+    heading: A hello that does the selling
+    text: >-
+      A friendly first line, a clear offer and the work right behind it. Every page leads somewhere useful,
+      and the contact button is never more than a thumb away.

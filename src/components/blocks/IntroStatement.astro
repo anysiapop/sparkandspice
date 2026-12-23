@@ -5,19 +5,26 @@ import Picture from '../ui/Picture.astro';
 import lips from '../../assets/images/lips.png';
 // The glass alone: the white rectangle behind it and its grey right edge removed, 10px trimmed off the right
 import martini from '../../assets/images/martini-glass.png';
+
+// Project pages reuse the heading without the cut-outs and with their own paragraph.
+interface Props {
+  cutouts?: boolean;
+  text?: string;
+}
+const { cutouts = true, text } = Astro.props;
 ---
 
-<section class="intro" aria-labelledby="intro-title">
-  <Picture src={lips} alt="" sizes="159px" pictureClass="intro__lips-wrap cutout" />
-  <Picture src={martini} alt="" sizes="143px" pictureClass="intro__martini-wrap cutout" />
+<section class:list={['intro', { 'intro--plain': !cutouts }]} aria-labelledby="intro-title">
+  {cutouts && <Picture src={lips} alt="" sizes="159px" pictureClass="intro__lips-wrap cutout" />}
+  {cutouts && <Picture src={martini} alt="" sizes="143px" pictureClass="intro__martini-wrap cutout" />}
 
   <h2 id="intro-title" class="intro__title">
     Years of tasting, testing and tweaking, so your brand{" "}<span class="intro__skips"><span>skips</span></span>{" "}the trial runs and lands on a style that sells.
   </h2>
   <p class="intro__text">
-    You’ve built something with real flavour. Your brand and website should taste like it too. I turn the story behind
+    {text ?? <Fragment>You’ve built something with real flavour. Your brand and website should taste like it too. I turn the story behind
     your business into a signature look and a website that keeps the conversation going long after someone taps the
-    link in your bio.
+    link in your bio.</Fragment>}
   </p>
 </section>
 
@@ -149,6 +156,12 @@ import martini from '../../assets/images/martini-glass.png';
       width: 64px;
       rotate: 6deg;
     }
+  }
+
+  /* Without the cut-outs (project pages): no room kept for them */
+  .intro.intro--plain {
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   /* Scroll touch (stands still under reduced motion) */

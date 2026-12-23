@@ -1,0 +1,245 @@
+---
+// A project page (frame project-detail-1440), one per file in src/content/projects (edited in Pages CMS).
+// Eyebrow, title and intro, a full-width photo that lags the scroll a little, the project's sections in
+// order, the statement heading with its own paragraph, back / next links, newsletter, heart divider.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/ui/Picture.astro';
+import ProjectSection from '../../components/blocks/ProjectSection.astro';
+import IntroStatement from '../../components/blocks/IntroStatement.astro';
+import Newsletter from '../../components/blocks/Newsletter.astro';
+import HeartDivider from '../../components/blocks/HeartDivider.astro';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+const { project, next } = Astro.props;
+const p = project.data;
+
+const label = { branding: 'Branding', website: 'Website design' } as const;
+const eyebrow = p.categories.map((c) => label[c]).join(' · ');
+
+// Search description: the intro, cut at a word to about 155 characters
+const description =
+  p.intro.length <= 158 ? p.intro : `${p.intro.slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}…`;
+
+// Share image: the big photo (or the card image) cropped to 1200×630
+const og = await getImage({ src: (p.hero ?? p.cover).src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const url = `${site.url}/portfolio/${project.id}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${site.url}/portfolio` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${p.title} | Spark & Spice portfolio`} description={description} ogImage={og.src} jsonLd={jsonLd}>
+  <article class="pd">
+    <header class="pd-top">
+      <p class="pd-top__eyebrow">{eyebrow}</p>
+      <h1 class="pd-top__title">{p.title}</h1>
+      <p class="pd-top__intro">{p.intro}</p>
+    </header>
+
+    {
+      p.hero && (
+        <div class="pd-hero">
+          <Picture
+            src={p.hero.src}
+            alt={p.hero.alt}
+            sizes="100vw"
+            priority
+            pictureClass="pd-hero__photo"
+            class="pd-hero__img"
+          />
+        </div>
+      )
+    }
+
+    {p.sections.map((section) => <ProjectSection section={section} />)}
+  </article>
+
+  <div class="pd-statement">
+    <IntroStatement
+      cutouts={false}
+      text="Every project here started with a conversation about what makes a business impossible to forget. If yours deserves a brand and website that finally look the part, let’s find its flavour together."
+    />
+  </div>
+
+  <nav class="pd-nav" aria-label="More projects">
+    <a class="pd-nav__link" href="/portfolio"><span aria-hidden="true">←</span> Back to portfolio</a>
+    {
+      next.id !== project.id && (
+        <a class="pd-nav__link" href={`/portfolio/${next.id}`}>
+          Next project<span class="sr-only">: {next.data.name}</span> <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </nav>
+
+  {showNewsletter && <Newsletter before="Weekly" gap="calc(130 * var(--u))" />}
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  /* Top: eyebrow, title, intro (frame: eyebrow caps at 305, title at 383, intro 501–627) */
+  .pd-top {
+    width: min(calc(600 * var(--u)), 100% - 48px);
+    min-width: min(560px, 100% - 48px);
+    margin: calc(178 * var(--u)) auto 0;
+    text-align: center;
+    color: var(--color-ink);
+  }
+  .pd-top__eyebrow {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+  .pd-top__title {
+    margin: calc(50 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .pd-top__intro {
+    max-width: 564px;
+    margin: calc(30 * var(--u)) auto 0;
+    font-family: var(--font-body);
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  /* The big photo, full width; inside its frame it lags the scroll a little (like the landing's photos) */
+  .pd-hero {
+    position: relative;
+    height: calc(822 * var(--u));
+    margin-top: calc(107 * var(--u));
+    overflow: hidden;
+  }
+  .pd-hero :global(.pd-hero__photo) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .pd-hero :global(.pd-hero__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The statement: the landing's heading, its own paragraph, no cut-outs */
+  .pd-statement {
+    margin-top: calc(205 * var(--u));
+  }
+
+  /* Back / Next (frame: one row at 8674, the two links 101px apart) */
+  .pd-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 calc(101 * var(--u));
+    margin-top: calc(215 * var(--u));
+  }
+  .pd-nav__link {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--duration-fast, 0.2s) ease;
+  }
+  .pd-nav__link:hover {
+    color: var(--color-spice);
+  }
+  .pd-nav__link:focus-visible {
+    outline: 2px solid var(--color-spice);
+    outline-offset: 6px;
+  }
+
+  @media (max-width: 74.99rem) {
+    .pd-hero {
+      height: max(calc(822 * var(--u)), 52vw);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .pd-top {
+      margin-top: 64px;
+    }
+    .pd-top__eyebrow {
+      font-size: 0.875rem;
+    }
+    .pd-top__title {
+      margin-top: 16px;
+    }
+    .pd-top__intro {
+      margin-top: 20px;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+    .pd-hero {
+      height: auto;
+      aspect-ratio: 4 / 3;
+      margin-top: 48px;
+    }
+    .pd-statement {
+      margin-top: 104px;
+    }
+    .pd-nav {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 80px;
+    }
+    .pd-nav__link {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pd-hero :global(.pd-hero__photo) {
+        inset: calc(-70 * var(--u)) 0;
+        animation: pd-lag linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes pd-lag {
+    from {
+      translate: 0 calc(-60 * var(--u));
+    }
+    to {
+      translate: 0 calc(60 * var(--u));
+    }
+  }
+</style>

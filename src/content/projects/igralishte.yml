@@ -1,0 +1,73 @@
+name: Igralishte
+title: Igralishte Concept Store
+order: 2
+categories:
+  - branding
+  - website
+summary: Sustainable thrift shop for the local market.
+cover:
+  src: ../../assets/projects/igralishte-cover.png
+  alt: Igralishte shop app screens
+intro: >-
+  Igralishte means “playground”, and that was the whole brief: a concept store in Skopje where vintage and
+  pre-loved fashion feels like a treat, never a compromise. I built the brand from the name up, then carried
+  it into an online shop made for the way its customers already shop: on their phones, between scrolls.
+hero:
+  src: ../../assets/projects/igralishte-hero.jpg
+  alt: Two hands in pale blue gloves raising pink cocktails, the red Igralishte wordmark across them
+sections:
+  - _block: feature
+    image:
+      src: ../../assets/projects/igralishte-identity.jpg
+      alt: A woman with pink eye make-up and space buns behind the Igralishte wordmark, repeated in fading layers
+    image2:
+      src: ../../assets/projects/igralishte-app-detail.jpg
+      alt: Igralishte shop screens on a phone, resting on silver fabric
+    heading: A wordmark with a wink
+    text: >-
+      The logo plays with the name itself: a bold, high-contrast serif in poppy red, with a little sparkle
+      tucked into the letters like a find you weren’t expecting. It is loud enough for a poster and calm
+      enough for a phone screen, so every touchpoint feels like the same shop.
+  - _block: wide
+    image:
+      src: ../../assets/projects/igralishte-app-screens.jpg
+      alt: 'Igralishte online shop on phones: collections, product filters and the checkout form'
+  - _block: pair
+    left:
+      src: ../../assets/projects/igralishte-site-about.jpg
+      alt: The Igralishte website’s about page, with new arrivals below
+    right:
+      src: ../../assets/projects/igralishte-site-gift-cards.jpg
+      alt: The Igralishte website’s gift card page, three cards to choose from
+  - _block: story
+    heading: Shopping, made playful
+    text: >-
+      The website is built for browsing the way you would a rail of treasures: new arrivals up front, simple
+      filters by category and brand, and gift cards for when you can’t decide. It speaks to the local market
+      in its own language, and the checkout stays short, so the excitement never fades before the order is
+      placed.
+  - _block: gallery
+    images:
+      - src: ../../assets/projects/igralishte-boots.jpg
+        alt: Rows of pink boots on a pale blue background, the Igralishte wordmark in white
+      - src: ../../assets/projects/igralishte-wordmark.jpg
+        alt: The Igralishte wordmark repeated in red on soft pink, with a red dot
+      - src: ../../assets/projects/igralishte-tights.jpg
+        alt: Legs in blue tights and pink heels on a green velvet sofa, the Igralishte wordmark across them
+      - src: ../../assets/projects/igralishte-moodboard.jpg
+        alt: 'A black and white mood board for Igralishte: party invitations, a gift and a portrait in colour'
+  - _block: testimonial
+    image:
+      src: ../../assets/projects/igralishte-client-love.jpg
+      alt: >-
+        Client love, from Vera Angelakova, co-founder of Igralishte Skopje: “I highly recommend working with
+        Tijana. She designed an e-commerce website for our store along with 50 other candidates, and her
+        solution really stood out. She put an effort to fill all our requests with great attention to detail.
+        She understood our client and put extra work to design not only a functional but eye-catching website.
+        We had an amazing and easy workflow because of her knowledge, positivity and professional approach to
+        the project.”
+    heading: Hear it from the client
+    text: >-
+      Igralishte’s founders came with a clear picture of their shop and a lot of heart behind it. My job was
+      to make the outside match the inside, from the first sketch of the wordmark to the last button on the
+      checkout. Here is what they had to say once the doors, and the website, were open.
