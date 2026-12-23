@@ -135,50 +135,101 @@ import portrait from '../../assets/images/portfolio-portrait.jpg';
     object-fit: cover;
   }
 
-  /* Tablet: the photos are smaller next to the text, so the text keeps its room */
+  /* Tablet (owner's request, tablet only): text on the left, the two photos beside it inside the card,
+     buttons sharing a row or stacked at the same width */
   @media (max-width: 74.99rem) and (min-width: 48rem) {
-    .ready__body {
-      max-width: 62%;
-    }
-  }
-
-  /* Phones: the photos sit under the buttons, overlapping the card's foot */
-  @media (max-width: 47.99rem) {
-    .ready {
-      width: calc(100% - 32px);
+    .ready__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      min-height: 0;
     }
     .ready__body {
-      padding: 40px 22px 0;
       max-width: none;
+      padding: 56px 0 56px 48px;
     }
     .ready__text {
-      margin-top: 14px;
-      font-size: 1.0625rem;
+      margin-top: 16px;
     }
     .ready__actions {
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .ready__actions :global(.btn) {
+      flex: 1 1 240px;
     }
     .ready__photos {
       position: relative;
       left: auto;
       top: auto;
-      width: 100%;
-      height: 100vw;
-      max-height: 400px;
-      margin-top: 16px;
+      width: 236px;
+      height: 300px;
+      margin: 0 40px 0 28px;
     }
     .ready__photos :global(.ready__laptop) {
-      left: 10%;
-      top: 4%;
+      width: 148px;
+    }
+    .ready__portrait {
+      left: 52px;
+      top: 92px;
+      width: 176px;
+      height: 222px;
+      border-width: 8px;
+    }
+  }
+
+  /* Phones (owner's request, phones only): the two photos over the card's top edge, as on desktop,
+     then the heading and text, and the buttons full width, one under the other */
+  @media (max-width: 47.99rem) {
+    .ready {
+      width: calc(100% - 32px);
+      padding-top: 36px;
+    }
+    .ready__card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .ready__photos {
+      order: -1;
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: 64cqw;
+      margin-top: -36px;
+    }
+    .ready__photos :global(.ready__laptop) {
+      left: 7%;
+      top: 0;
       width: 44%;
     }
     .ready__portrait {
-      left: 40%;
-      top: 22%;
-      width: 48%;
+      left: 45%;
+      top: 7%;
+      width: 44%;
       height: auto;
       aspect-ratio: 230 / 291;
       border-width: 8px;
+    }
+    .ready__body {
+      max-width: none;
+      padding: 12px 22px 32px;
+    }
+    .ready__title {
+      font-size: 2.875rem;
+    }
+    .ready__text {
+      margin-top: 12px;
+      font-size: 1.0625rem;
+    }
+    .ready__actions {
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .ready__actions :global(.btn) {
+      width: 100%;
     }
   }
 
