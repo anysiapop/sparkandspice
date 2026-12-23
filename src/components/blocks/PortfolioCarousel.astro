@@ -28,6 +28,7 @@ const projects = [
 
 <section class="portfolio" aria-labelledby="portfolio-title" style={`--n:${projects.length}`} data-portfolio>
   <div class="portfolio__pin" data-portfolio-pin>
+  {projects.map((_, i) => <span class="portfolio__snap" style={`--i:${i}`} aria-hidden="true" />)}
   <div class="portfolio__stage">
   <h2 id="portfolio-title" class="portfolio__heading">
     <span class="portfolio__eyebrow">PORTFOLIO OF</span>
@@ -270,6 +271,8 @@ const projects = [
       .portfolio__pin {
         height: calc(100svh + max(0px, var(--n) * var(--pw) + (var(--n) - 1) * var(--gap) + 2 * var(--pad) - 100cqw));
         view-timeline: --portfolio block;
+        /* ignore the page's 24px scroll-padding-top, so the row moves exactly while the stage is pinned */
+        view-timeline-inset: 0;
       }
       .portfolio__stage {
         position: sticky;
@@ -332,7 +335,13 @@ const projects = [
     }
   }
 
-  /* Phones, pinned: the stage holds the heading, the image and its card (text kept to four lines) */
+  .portfolio__snap {
+    display: none;
+  }
+
+  /* Phones, pinned: the stage holds the heading, the image and its card (text kept to four lines).
+     Snap points (one per project, at the scroll position where that project is in view) let the page come
+     to rest on a whole project instead of half-way between two (proximity: only near those points). */
   @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (max-width: 47.99rem) {
     @supports (animation-timeline: view()) {
       .portfolio {
@@ -349,6 +358,24 @@ const projects = [
       }
       .portfolio__line {
         margin-top: 24px;
+      }
+      :global(html) {
+        scroll-snap-type: y proximity;
+      }
+      .portfolio__pin {
+        position: relative;
+      }
+      .portfolio__snap {
+        display: block;
+        position: absolute;
+        left: 0;
+        /* the pin scrolls 1:1 with the row, so project i is in place after i steps of (width + gap) */
+        top: min(calc(var(--i) * (var(--pw) + var(--gap))), calc(100% - 100svh));
+        width: 1px;
+        height: 1px;
+        scroll-snap-align: start;
+        /* cancel the page's 24px scroll-padding-top (global.css), so each point lands exactly */
+        scroll-margin-top: -24px;
       }
     }
   }
