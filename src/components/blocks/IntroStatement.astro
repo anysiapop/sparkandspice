@@ -135,13 +135,18 @@ import martini from '../../assets/images/martini-glass.png';
       top: 28px;
       width: 76px;
     }
-    /* The cocktail on phones too (owner's request): top left, opposite the lips */
+    /* The cocktail on phones (owner's request): centred under the paragraph. Only the cut-out moves;
+       the section keeps its own layout and gains room at the bottom for it. */
+    .intro {
+      padding-bottom: 104px;
+    }
     :global(.intro__martini-wrap) {
-      left: max(12px, var(--gutter) - 8px);
-      top: 8px;
-      bottom: auto;
+      left: 50%;
+      top: auto;
+      bottom: -8px;
+      translate: -50% 0;
       width: 64px;
-      rotate: -6deg;
+      rotate: 6deg;
     }
   }
 
