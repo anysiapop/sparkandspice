@@ -335,10 +335,10 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
       );
     }
   }
-  /* The film straightens and, as it grows, fills with colour from black and white (owner's request) */
+  /* The film straightens and, as it grows, fills with colour from almost black and white, a hint of colour left (owner's request) */
   @keyframes pf-film {
     from {
-      filter: grayscale(1);
+      filter: grayscale(0.78);
     }
     to {
       transform: none;
