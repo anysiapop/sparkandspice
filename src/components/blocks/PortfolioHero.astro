@@ -238,17 +238,22 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         animation-timeline: --pf-hero;
         animation-range: contain 64% contain 82%;
       }
-      /* Phones (owner's request): the film stops at a tall card 16px from the screen edges, not the
-         whole screen, on a shorter stage centred on the screen; less scrolling */
+      /* Phones (owner's requests): the film stops at a card 16px from the screen's sides that reaches
+         the top of the screen and ends 62% of the width below its middle, not the whole screen; less
+         scrolling. The cream under the card is taken back (negative margin) so the tabs follow closely,
+         sliding up under the card while it's still pinned; the stage lets clicks through to them. */
       @media (max-width: 47.99rem) {
         .pf-hero {
           --ex: 16px;
-          --ey: 60px;
-          height: calc(124cqw + 120px + 110svh);
+          height: 210svh;
+          margin-bottom: calc(62cqw - 50svh);
         }
         .pf-hero__stage {
-          top: calc(50svh - 62cqw - 60px);
-          height: calc(124cqw + 120px);
+          pointer-events: none;
+        }
+        .pf-hero__media,
+        .pf-hero__title--light {
+          animation-name: pf-open-card;
         }
         .pf-hero__lead {
           top: calc(50% + 17cqw + 24px);
@@ -265,6 +270,16 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         calc(100% - var(--ex)) var(--ey),
         calc(100% - var(--ex)) calc(100% - var(--ey)),
         var(--ex) calc(100% - var(--ey))
+      );
+    }
+  }
+  @keyframes pf-open-card {
+    to {
+      clip-path: polygon(
+        var(--ex) 0%,
+        calc(100% - var(--ex)) 0%,
+        calc(100% - var(--ex)) calc(50% + 62cqw),
+        var(--ex) calc(50% + 62cqw)
       );
     }
   }
