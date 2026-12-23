@@ -31,7 +31,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       <Icon name="close" size={20} />
       <span>Close</span>
     </button>
-    <span class="logo logo--light" aria-hidden="true">Spark &amp; Spice</span>
+    <a class="logo logo--light" href="/" aria-label="Spark & Spice, home" aria-current={current === '/' ? 'page' : undefined}>Spark &amp; Spice</a>
     <span class="site-menu__spacer"></span>
   </div>
 
