@@ -161,7 +161,7 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 ## Open questions (answer before building)
 
 - Received: `design/frames/landing-1440.png`, `design/frames/portfolio-1440.png` and their images in `design/assets/`. Still needed: phone frames, the open menu, the other pages, the logo as SVG
-- The portfolio frame shows a spice "Get Started" header button where the landing frame has an ink "Start your project": the shared header keeps the landing one until the owner says which is current
+- Header button on every page: ink "Start your project" (owner's choice; the portfolio frame's spice "Get Started" is not used)
 - Exact sizes for the landing page at 1440: received (`design/css/landing.md`). Other pages: the owner pastes Figma's CSS into `design/css/<page>.md` (portfolio: none yet, measured from the frame)
 - Images: re-export at 2x (most are 1x, the hero and the letter are smaller than they're shown, so they'd be blurry). Received since: `landing-heart-nobckg.png`, `paper-texture.png` (the torn letter paper, 628×805; faint marks in its white margins look like a stock-photo watermark: check its licence). The signature is a vector drawn from the owner's sketch; the envelope's white background was removed in code; the method card uses the letter paper as its texture (owner's call). Image fills checked against the frame: the exports already carry Figma's dark fills (hero 20% is added in CSS, services 41% and method 68% are baked in, portfolio 47% is added in CSS, the collage has none). Every stock image needs a licence for web use
 - Animations: the owner describes theirs and picks from the suggestions in `design/motion.md`
