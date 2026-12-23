@@ -13,6 +13,8 @@ interface Props {
   cutouts?: boolean;
   heading?: { before: string; script: string; after: string };
   scriptWidth?: number;
+  /** The script word in spice red instead of ink */
+  scriptRed?: boolean;
   text?: string;
 }
 const {
@@ -23,6 +25,7 @@ const {
     after: 'the trial runs and lands on a style that sells.',
   },
   scriptWidth = 135,
+  scriptRed = false,
   text,
 } = Astro.props;
 ---
@@ -32,7 +35,7 @@ const {
   {cutouts && <Picture src={martini} alt="" sizes="143px" pictureClass="intro__martini-wrap cutout" />}
 
   <h2 id="intro-title" class="intro__title">
-    {heading.before}{" "}<span class="intro__skips" style={`--script-w: ${scriptWidth}`}><span>{heading.script}</span></span>{" "}{heading.after}
+    {heading.before}{" "}<span class:list={['intro__skips', { 'intro__skips--red': scriptRed }]} style={`--script-w: ${scriptWidth}`}><span>{heading.script}</span></span>{" "}{heading.after}
   </h2>
   <p class="intro__text">
     {text ?? <Fragment>You’ve built something with real flavour. Your brand and website should taste like it too. I turn the story behind
@@ -78,6 +81,9 @@ const {
     line-height: 1.0978;
     letter-spacing: var(--tracking-tight);
     white-space: nowrap;
+  }
+  .intro__skips--red {
+    color: var(--color-spice);
   }
   .intro__text {
     width: min(595px, 100%);
