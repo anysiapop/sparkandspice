@@ -4,7 +4,7 @@
 // fills the screen and darkens, the two halves of the heading slide together, and a short description
 // rises in once it's done. Reduced motion or no support: the frame's composition, description below.
 // The film is a 10-second seamless loop cut from design/assets/projects-hero-video.mp4 (no sound).
-// A guest check, handwritten "served hot, slightly bitter, and dangerously addictive", sits in the middle of the small film between the two halves of the heading and slips away
+// A pink guest check, "Good for the Plot" in red script, sits in the middle of the small film between the two halves of the heading and slips away
 // (shrinks and fades) as the film grows (owner's request and image; its background removed in code).
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
@@ -33,9 +33,9 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     </div>
     <Picture
       src={guestCheck}
-      alt="A guest check, handwritten: served hot, slightly bitter, and dangerously addictive"
+      alt="A pink guest check with “Good for the Plot” written across it in red"
       sizes="(min-width: 48rem) 150px, 24vw"
-      widths={[150, 300, 513]}
+      widths={[150, 300, 450]}
       priority
       pictureClass="pf-hero__ball"
       class="pf-hero__ball-img"
