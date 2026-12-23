@@ -7,7 +7,9 @@
 // the heading (owner's screenshot), and the section moves on.
 // Static layout (reduced motion, older browsers): the Figma positions (x, y), in Figma pixels.
 // Motion layout: my = position inside the two stacked rows; extra = extra speed (Figma px of extra travel).
-// Phone motion layout: a smaller staggered collage, px / pw in % of the row width, py in % of the page width.
+// Phone layout (owner's request): two tidy columns 56% of the screen wide with 3% gaps, running a little past
+// both screen edges; the right column starts 10 lower. px / py / pw in % of the screen width (cqw).
+// Column heights from the images' proportions: left 1+4+5 ends at 229, right 2+3+6 ends at 242.
 import Picture from '../ui/Picture.astro';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
@@ -17,12 +19,12 @@ import p5 from '../../assets/images/project-5.png';
 import p6 from '../../assets/images/project-6.png';
 
 const images = [
-  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: 6, py: 0, pw: 40, alt: 'Website design for author Giana Darling' },
-  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 56, py: 20, pw: 36, alt: 'Igralishte brand poster: a face with pink eye make-up' },
-  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 52, py: 76, pw: 42, alt: 'Igralishte shop app screens' },
-  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: 4, py: 68, pw: 40, alt: 'Online marketplace website design' },
-  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: 8, py: 138, pw: 44, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
-  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 58, py: 136, pw: 36, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: -7.5, py: 0, pw: 56, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 51.5, py: 10, pw: 56, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 51.5, py: 83, pw: 56, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: -7.5, py: 87, pw: 56, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: -7.5, py: 176.1, pw: 56, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 51.5, py: 155.95, pw: 56, alt: 'A hand in white lace holding a martini through red velvet curtains' },
 ];
 
 const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
@@ -51,7 +53,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     {
       images.map((img) => (
         <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--my:${img.my};--extra:${img.extra};--px:${img.px};--py:${img.py};--pw:${img.pw}`}>
-          <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 45vw, ${Math.round(img.w)}px`} />
+          <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 56vw, ${Math.round(img.w)}px`} />
         </li>
       ))
     }
@@ -171,26 +173,32 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       top: auto;
       padding-top: 0;
     }
+    /* The heading on one line (owner's request) */
+    .taste__title {
+      font-size: 10cqw;
+      white-space: nowrap;
+    }
+    /* Two tidy columns, a little past both screen edges (owner: fine to go out of the screen) */
+    .taste {
+      overflow-x: clip;
+    }
     .taste__images {
       position: relative;
       inset: auto;
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-items: start;
+      margin: 40px -16px 0;
+      height: 242cqw;
     }
     .taste__images li {
-      position: static;
-      width: auto;
-    }
-    .taste__images li:nth-child(even) {
-      margin-top: 32px;
+      position: absolute;
+      left: calc(var(--px) * 1cqw);
+      top: calc(var(--py) * 1cqw);
+      width: calc(var(--pw) * 1cqw);
+      margin: 0;
     }
   }
 
-  /* Phones, in motion: the same idea as a smaller staggered collage (owner: the grid looked odd). The heading
-     pins in the middle; the collage (187% of the page width tall) starts below the screen and rises through it,
+  /* Phones, in motion: the same idea with the two columns. The heading pins in the middle; the columns
+     (242% of the screen width tall) start below the screen and rise through it,
      the right-hand column a little faster, and the pin ends while the last images pass the heading. Its travel
      uses its own height (100%), so it always ends in the same place. */
   @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
@@ -217,24 +225,12 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       .taste__images {
         position: absolute;
         top: 100svh;
-        left: 16px;
-        right: 16px;
+        left: 0;
+        right: 0;
         margin: 0;
-        display: block;
-        height: 187cqw;
         animation: rise-grid linear both;
         animation-timeline: --taste;
         animation-range: contain 0% contain 100%;
-      }
-      .taste__images li {
-        position: absolute;
-        left: calc(var(--px) * 1%);
-        top: calc(var(--py) * 1cqw);
-        width: calc(var(--pw) * 1%);
-        margin: 0;
-      }
-      .taste__images li:nth-child(even) {
-        margin-top: 0;
       }
       /* the right-hand column (2, 3, 6) moves a little faster as a whole, so no two images collide */
       .taste__images li:is(:nth-child(2), :nth-child(3), :nth-child(6)) {
