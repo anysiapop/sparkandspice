@@ -152,6 +152,10 @@ import hero from '../../assets/images/hero.jpg';
       height: auto;
       min-height: 72svh;
     }
+    /* Darker on phones only (owner's request) */
+    .hero__media::after {
+      background: var(--overlay-hero-phone);
+    }
     .hero__card {
       min-height: 72svh;
       padding: 96px 20px 64px;
