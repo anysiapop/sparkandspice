@@ -1,6 +1,6 @@
 ---
 // The three experiences as folders (frame services-1440), each with a tab and a body in its own colour:
-// Website (blush), Signature (wine), Complete brand (spice), from the lightest offer to the fullest.
+// Website (blush), Signature (spice), Complete brand (wine): the fuller the offer, the darker (owner's request).
 // Scrolling (owner's request): the folders are stacking cards. Each one scrolls up from below and sticks
 // near the top of the screen, a little lower than the one before, so it covers it and leaves the earlier
 // folders' tabs and top edges showing behind it, as in the frame. Once the third has landed, the stack
@@ -218,12 +218,12 @@ const folders = [
   }
   .folder--signature .folder__tab,
   .folder--signature .folder__body {
-    background: var(--color-wine);
+    background: var(--color-spice);
     color: var(--color-paper);
   }
   .folder--complete .folder__tab,
   .folder--complete .folder__body {
-    background: var(--color-spice);
+    background: var(--color-wine);
     color: var(--color-paper);
   }
 
@@ -297,7 +297,7 @@ const folders = [
   .folder--website .folder__items li::before {
     color: var(--color-wine);
   }
-  .folder--complete .folder__items li::before {
+  .folder--signature .folder__items li::before {
     color: var(--color-paper);
   }
   .folder :global(.folder__cta) {
