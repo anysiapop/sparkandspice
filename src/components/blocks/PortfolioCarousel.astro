@@ -9,21 +9,19 @@
 // sideways swipe/scroll.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
-import p1 from '../../assets/images/project-1.png';
-import p2 from '../../assets/images/project-2.png';
-import p3 from '../../assets/images/project-3.png';
-import p5 from '../../assets/images/project-5.png';
+import { getCollection } from 'astro:content';
 
-// TODO: real project names, texts and links from the owner. Only the first project's text is designed;
-// the others repeat it as a placeholder.
-const placeholder =
-  'Most small businesses have the personality. It just gets lost online. The website looks like a template, the Instagram says one thing and the site says another, and customers who were curious in the DMs quietly drift away. Hours go into trying fonts, colours and trends, and the result still doesn’t feel like you, or sell like it should.';
-const projects = [
-  { name: 'Fleur & Folle', href: '/portfolio', image: p3, alt: 'Fleur & Folle shop app screens', text: placeholder },
-  { name: 'Giana Darling', href: '/portfolio', image: p1, alt: 'Website design for author Giana Darling', text: placeholder },
-  { name: 'Igralishte', href: '/portfolio', image: p2, alt: 'Igralishte brand poster: a face with pink eye make-up', text: placeholder },
-  { name: 'Hi, I’m Tijana', href: '/portfolio', image: p5, alt: 'Personal portfolio website, “Hi, I’m Tijana”', text: placeholder },
-];
+// The projects come from src/content/projects (edited in Pages CMS), lowest "order" first: each one's
+// name, card image and intro, and "View full project" opens its page.
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({
+    name: data.name,
+    href: `/portfolio/${id}`,
+    image: data.cover.src,
+    alt: data.cover.alt,
+    text: data.intro,
+  }));
 ---
 
 <section class="portfolio" aria-labelledby="portfolio-title" style={`--n:${projects.length}`} data-portfolio>
