@@ -9,8 +9,8 @@
 // Motion layout: my = position inside the two stacked rows; extra = extra speed (Figma px of extra travel).
 // Phone layout (owner's request): two tidy columns 56% of the screen wide with 3% gaps, running a little past
 // both screen edges; the right column starts 10 lower. px / py / pw in % of the screen width (cqw).
-// Each image nudged off its column and tilted a little (pr, degrees) so the columns aren't symmetrical (owner's
-// request); gaps of at least 2 between neighbours. The collage ends at 248.
+// Straight but scattered (owner's request): each image its own width and place, a few running past the
+// screen edges, at least 4 apart. Heights from the images' proportions; the collage ends at 226.
 import Picture from '../ui/Picture.astro';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
@@ -20,12 +20,12 @@ import p5 from '../../assets/images/project-5.png';
 import p6 from '../../assets/images/project-6.png';
 
 const images = [
-  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: -5, py: 0, pw: 56, pr: -2, alt: 'Website design for author Giana Darling' },
-  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 53, py: 14, pw: 56, pr: 2.5, alt: 'Igralishte brand poster: a face with pink eye make-up' },
-  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 49.5, py: 88, pw: 56, pr: -2, alt: 'Igralishte shop app screens' },
-  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: -9, py: 89, pw: 56, pr: 1.5, alt: 'Online marketplace website design' },
-  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: -6, py: 178, pw: 56, pr: -1.5, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
-  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 52.5, py: 161, pw: 56, pr: 1.5, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: -6, py: 0, pw: 54, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 54, py: 22, pw: 44, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 50, py: 86, pw: 50, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: 4, py: 92, pw: 38, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: -4, py: 162, pw: 58, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 60, py: 158, pw: 44, alt: 'A hand in white lace holding a martini through red velvet curtains' },
 ];
 
 const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
@@ -53,7 +53,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   <ul class="taste__images">
     {
       images.map((img) => (
-        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--my:${img.my};--extra:${img.extra};--px:${img.px};--py:${img.py};--pw:${img.pw};--pr:${img.pr}`}>
+        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--my:${img.my};--extra:${img.extra};--px:${img.px};--py:${img.py};--pw:${img.pw}`}>
           <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 56vw, ${Math.round(img.w)}px`} />
         </li>
       ))
@@ -189,7 +189,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       position: relative;
       inset: auto;
       margin: 40px -16px 0;
-      height: 248cqw;
+      height: 226cqw;
     }
     .taste__images li {
       position: absolute;
@@ -197,12 +197,11 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       top: calc(var(--py) * 1cqw);
       width: calc(var(--pw) * 1cqw);
       margin: 0;
-      rotate: calc(var(--pr) * 1deg);
     }
   }
 
   /* Phones, in motion: the same idea with the two columns. The heading pins in the middle; the columns
-     (248% of the screen width tall) start half a screen under the section's top, just under the heading, so
+     (226% of the screen width tall) start half a screen under the section's top, just under the heading, so
      they arrive with it (owner: "too much time red"); the pin is 96% of the screen width long. They rise through it,
      the right-hand column a little faster, and the pin ends while the last images pass the heading. Its travel
      uses its own height (100%), so it always ends in the same place. */
