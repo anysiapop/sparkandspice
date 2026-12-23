@@ -26,7 +26,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 
     <section class="footer-connect" aria-labelledby="footer-connect-label">
       <h2 id="footer-connect-label" class="footer-label">Let’s connect</h2>
-      <p class="footer-connect__note">Mood boards, makeovers and spicy opinions,<br />all behind the scenes on Instagram.</p>
+      <p class="footer-connect__note">Mood boards, makeovers and spicy opinions, <br />all behind the scenes on Instagram.</p>
       <ul class="footer-socials">
         {
           socials.map((s) => (
@@ -52,7 +52,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     {site.email && <p>Questions can be submitted at <a href={`mailto:${site.email}`}>{site.email}</a></p>}
     <p>
       © {year} Spark &amp; Spice | All rights reserved.{" "}
-      <a href={legal[0].href}>{legal[0].label}</a> and <a href={legal[1].href}>{legal[1].label}</a>
+      <span class="footer-small__legal"><a href={legal[0].href}>{legal[0].label}</a> and <a href={legal[1].href}>{legal[1].label}</a></span>
     </p>
   </div>
 </footer>
@@ -197,27 +197,51 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     text-underline-offset: 2px;
   }
 
+  /* Phones only (owner: "more spacey and clean"): everything centred in one column, each part with room
+     around it and a faint hairline between them; the legal links on their own line, and enough room at
+     the bottom that the back-to-top button never covers them. */
   @media (max-width: 47.99rem) {
     .site-footer {
-      padding: 56px 20px 32px;
+      padding: 72px 24px 104px;
+      text-align: center;
     }
     .site-footer__top {
       flex-direction: column;
-      gap: 40px;
+      align-items: stretch;
+      gap: 0;
+    }
+    .footer-nav ul {
+      margin-top: 20px;
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-auto-flow: row;
+      row-gap: 2px;
+      justify-items: center;
     }
     .footer-connect {
-      margin-top: 0;
-      text-align: left;
+      margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
+      text-align: center;
+    }
+    .footer-connect__note {
+      max-width: 17.5rem;
+      margin: 12px auto 0;
+    }
+    .footer-connect__note br {
+      display: none;
     }
     .footer-socials {
-      justify-content: flex-start;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 28px;
     }
     .footer-mark {
-      height: 120px;
-      margin: 32px -20px 0;
+      height: 150px;
+      margin: 56px -24px 0;
     }
     .footer-mark__logo {
-      top: 34px;
+      top: 44px;
     }
     .footer-mark__word,
     .footer-mark__word--echo,
@@ -225,7 +249,17 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       transform: translateX(-50%);
     }
     .footer-small {
+      min-height: 0;
+      padding-top: 28px;
+      border-top: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
       transform: none;
+    }
+    .footer-small p {
+      margin: 0;
+    }
+    .footer-small__legal {
+      display: block;
+      margin-top: 8px;
     }
   }
 
