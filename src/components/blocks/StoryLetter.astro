@@ -247,6 +247,14 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
   }
 
+  /* Phones: photo and envelope centred under the letter (owner's request), the envelope over the photo's foot */
+  @media (max-width: 47.99rem) {
+    .story__polaroid,
+    .story__envelope {
+      justify-self: center;
+    }
+  }
+
   /* Tablet: letter on the left, polaroid and envelope on the right */
   @media (min-width: 48rem) and (max-width: 74.99rem) {
     .story {
