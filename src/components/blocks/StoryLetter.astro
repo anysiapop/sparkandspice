@@ -113,8 +113,10 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
   }
   .story__envelope-text {
     position: absolute;
-    left: calc(46 * var(--u));
-    top: calc(166 * var(--u));
+    /* Centred on the card's visible face (measured from the image: 48% across, 42.9% down the envelope,
+       down to the flap's V), owner's request */
+    left: calc(52 * var(--u));
+    top: calc(178 * var(--u));
     width: calc(194.17 * var(--u));
     rotate: -4.7deg; /* level with the card, which sits tilted in the envelope */
     font-family: var(--font-button);
@@ -240,8 +242,8 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
     .story__envelope-text {
       position: absolute;
-      left: 15%;
-      top: calc(40.7% - 18.6cqw); /* centred on the card in the envelope */
+      left: 16.7%;
+      top: calc(42.9% - 18.6cqw); /* centred on the card's visible face (48% across, 42.9% down) */
       width: 62.6%;
       font-size: 11.3cqw; /* 35.14 / 310.14, so it scales with the envelope */
     }
