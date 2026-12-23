@@ -1,6 +1,6 @@
 # Spark & Spice website: standing rules
 
-Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440 (the only frame so far); the other pages wait for their designs.**
+Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440; Portfolio built from its 1440 frame (`portfolio-1440.png`, no Figma CSS: sizes measured from the frame); the other pages wait for their designs.**
 
 ## Stack
 
@@ -24,6 +24,7 @@ sparkandspice/
     favicon.svg  favicon.ico  apple-touch-icon.png  site.webmanifest
     fonts/                   self-hosted .woff2 files
     og/                      social share images, 1200×630
+    video/                   short looping films (portfolio hero), cut and compressed from design/assets
   src/
     assets/images/           photos and graphics, optimised by astro:assets
     components/
@@ -49,7 +50,7 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
 |---|---|---|
 | Colour | `--color-spice` #A22127, `--color-paper` #FBF8EF, `--color-ink` #0B0402, `--color-wine` #450405, `--color-sage` #698D7E, `--color-sage-deep` #5A796C, `--color-blush` #F88294, `--color-white` #FFFFFF | Named after the brand, not the use. Every text/background pair used is checked: 4.5:1 for body text, 3:1 for large text, icons, borders of fields and the focus ring. Ratios in `design/tokens.md`. Never spice text on wine (2.19:1): the footer "MENU" is blush. Text on sage uses `sage-deep`. |
 | Fonts | `--font-display` Instrument Serif (-0.02em), `--font-body` Momo Trust Sans (-0.02em, also the tagline banner), `--font-script` Monsieur La Doulaise, `--font-button` Libertinus Serif (-0.03em) | All SIL Open Font License. Self-hosted woff2, `font-display: swap`, the main weights preloaded, a size-adjusted fallback to stop layout shift. |
-| Text styles | `--text-<name>` with its `--line-height` and `--letter-spacing`: 26 styles from `display-xl` (94.12px) to `small` (14px), listed in `design/tokens.md` | One per size and font used in the Figma CSS, sizes kept to two decimals. Large sizes scale between the phone and desktop frames with `clamp()`. |
+| Text styles | `--text-<name>` with its `--line-height` and `--letter-spacing`: 28 styles from `display-2xl` (112.7px, portfolio hero) to `small` (14px), listed in `design/tokens.md` | One per size and font used in the Figma CSS, sizes kept to two decimals. Large sizes scale between the phone and desktop frames with `clamp()`. |
 | Spacing | Figma has no grid unit: spacing is per section, written in `design/tokens.md` (Sections table) and `design/css/landing.md` | Section padding and gaps as given by Figma's CSS. |
 | Layout | `--container-max` 1262px, `--gutter` 89px, `--container-narrow` 1050px; breakpoints at the Figma frame widths | Only the 1440 frame so far. |
 | Shape | `--radius-lg` 24px, `--radius-md` 16px, `--radius-sm` 8px, `--radius-arch` (testimonial cards), `--border-card` 1.77px | No CSS shadows: shadows are baked into the images. |
@@ -81,6 +82,13 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
   - `NextStep`: tilted photo on pink zebra paper, "Where to, next?", three large choice buttons (wine, spice, ink), contact link line.
   - `Newsletter`: ink panel, heading, paragraph, email field + Subscribe. No provider yet: built to the design, but not shown on the live site until a provider is chosen (a form that goes nowhere breaks trust).
   - A heart divider before the footer.
+- `blocks/` for the portfolio page (`/portfolio`), top to bottom (the header, back-to-top, footer and heart divider are shared):
+  - `PortfolioHero`: "A Portfolio" and "of projects" either side of a small tilted bokeh film (a 10-second seamless loop in `public/video`, plays only when motion is welcome and the hero is on screen). In motion, a pinned zoom: the film straightens and grows until it fills the screen and darkens, the two halves of the heading slide together, then a short uppercase description rises in (my words, owner's request). The words are cream where they cross the film. Starts under the header, as in the frame. Phones: the halves sit above and below the film and stack.
+  - `ProjectGrid`: filter tabs (All, Branding, Website design; the chosen one underlined in spice; buttons with `aria-pressed`, the count announced), project cards in two columns (white, ink border, square image, categories, name, line), cards rise softly as they scroll in. "Load more" shows the next four and appears only once there are more than four projects. Names and lines are the frame's placeholders.
+  - `Testimonials` (shared).
+  - Three lines of text in normal case (my words, owner's request).
+  - `ReadyNext`: spice card with the method card's paper texture multiplied over it, "Ready to be next?", paragraph, "Let's make it happen" (ink, to Contact) and "Browse services" (outline), the laptop polaroid and the owner's portrait in a tilted white frame over its top right corner; they settle into place as it scrolls in.
+  - `Newsletter` (shared; "Weekly spice in your inbox." here, 43 below the card).
 - Heading reveal: the global class `reveal-heading` (in `global.css`) makes a section heading rise softly into focus as it scrolls in; used on Services, Method, Testimonials, "Where to, next?" and the newsletter.
 - `ui/` additions: `ButtonOutline` (thin border, on dark or photo), `ButtonSolid` in ink/wine/spice, `Eyebrow`, `Polaroid` (tilted photo with white border), `Signature`, `BackToTop` (fixed bottom right, fades in after a screen of scrolling, a real link to the header `#top`).
 
@@ -152,8 +160,9 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 
 ## Open questions (answer before building)
 
-- Received: `design/frames/landing-1440.png` and the landing images in `design/assets/`. Still needed: the landing page at 375 (phone), the open menu, the other pages, the logo as SVG
-- Exact sizes for the landing page at 1440: received (`design/css/landing.md`). Other pages: the owner pastes Figma's CSS into `design/css/<page>.md`
+- Received: `design/frames/landing-1440.png`, `design/frames/portfolio-1440.png` and their images in `design/assets/`. Still needed: phone frames, the open menu, the other pages, the logo as SVG
+- The portfolio frame shows a spice "Get Started" header button where the landing frame has an ink "Start your project": the shared header keeps the landing one until the owner says which is current
+- Exact sizes for the landing page at 1440: received (`design/css/landing.md`). Other pages: the owner pastes Figma's CSS into `design/css/<page>.md` (portfolio: none yet, measured from the frame)
 - Images: re-export at 2x (most are 1x, the hero and the letter are smaller than they're shown, so they'd be blurry). Received since: `landing-heart-nobckg.png`, `paper-texture.png` (the torn letter paper, 628×805; faint marks in its white margins look like a stock-photo watermark: check its licence). The signature is a vector drawn from the owner's sketch; the envelope's white background was removed in code; the method card uses the letter paper as its texture (owner's call). Image fills checked against the frame: the exports already carry Figma's dark fills (hero 20% is added in CSS, services 41% and method 68% are baked in, portfolio 47% is added in CSS, the collage has none). Every stock image needs a licence for web use
 - Animations: the owner describes theirs and picks from the suggestions in `design/motion.md`
 - Pages: six for now (Portfolio, My story, Services, How it works, Blog, Contact) plus Privacy Policy and Terms & Conditions; "View full project" suggests one page per project later

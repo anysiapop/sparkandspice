@@ -1,0 +1,212 @@
+---
+// "Ready to be next?" (frame portfolio-1440): spice card with a paper texture multiplied over it (as on
+// the method card), heading, paragraph, two buttons, and two photos pinned over its top right corner:
+// the laptop polaroid (exported tilted, with its white border) and the owner's portrait in a tilted
+// white frame. The photos settle into place as the card scrolls in.
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import grain from '../../assets/images/method-paper.jpg';
+import laptop from '../../assets/images/portfolio-laptop.png';
+import portrait from '../../assets/images/portfolio-portrait.jpg';
+---
+
+<section class="ready" aria-labelledby="ready-title">
+  <div class="ready__card">
+    <Picture src={grain} alt="" sizes="1050px" class="ready__grain" pictureClass="ready__grain-wrap" />
+    <div class="ready__body">
+      <h2 id="ready-title" class="ready__title reveal-heading">Ready to be <em>next</em>?</h2>
+      <p class="ready__text">
+        You already have the personality. Let's give it a brand and website that finally look the part, made from
+        your story and never from a template.
+      </p>
+      <div class="ready__actions">
+        <Button href="/contact" variant="ink">LET’S MAKE IT HAPPEN</Button>
+        <Button href="/services" variant="outline-paper">BROWSE SERVICES</Button>
+      </div>
+    </div>
+    <div class="ready__photos">
+      <div class="ready__portrait">
+        <Picture src={portrait} alt="The owner of Spark & Spice smiling in sunglasses in a garden" sizes="(min-width: 48rem) 211px, 40vw" />
+      </div>
+      <Picture
+        src={laptop}
+        alt="A laptop on a white bed showing a website, with flowers beside it"
+        sizes="(min-width: 48rem) 192px, 40vw"
+        pictureClass="ready__laptop"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ready {
+    width: min(var(--container-narrow), 100% - 2 * var(--gutter));
+    margin: 0 auto;
+  }
+  .ready__card {
+    position: relative;
+    min-height: calc(447 * var(--u));
+    border-radius: var(--radius-lg);
+    background: var(--color-spice);
+    color: var(--color-paper);
+    isolation: isolate;
+  }
+  /* The paper texture, multiplied over the spice as on the method card */
+  .ready__card :global(.ready__grain-wrap) {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    mix-blend-mode: multiply;
+    z-index: -1;
+  }
+  .ready__card :global(.ready__grain) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ready__body {
+    padding: calc(73 * var(--u)) 24px calc(70 * var(--u)) calc(67 * var(--u));
+    max-width: calc(620 * var(--u) + 67px);
+  }
+  .ready__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ready__title em {
+    font-style: italic;
+  }
+  .ready__text {
+    max-width: 540px;
+    margin: calc(26 * var(--u)) 0 0;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ready__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px calc(26 * var(--u) + 1px);
+    margin-top: calc(42 * var(--u));
+  }
+
+  /* Photos over the card's top right corner (frame positions, relative to the card) */
+  .ready__photos {
+    position: absolute;
+    left: calc(678 * var(--u));
+    top: calc(-31 * var(--u));
+    width: calc(310 * var(--u));
+    height: calc(420 * var(--u));
+    pointer-events: none;
+  }
+  .ready__photos :global(.ready__laptop) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(192 * var(--u));
+    display: block;
+  }
+  .ready__photos :global(.ready__laptop img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .ready__portrait {
+    position: absolute;
+    left: calc(46 * var(--u));
+    top: calc(109 * var(--u));
+    width: calc(230 * var(--u));
+    height: calc(291 * var(--u));
+    border: calc(10 * var(--u)) solid var(--color-white);
+    background: var(--color-white);
+    rotate: 3.73deg;
+  }
+  .ready__portrait :global(picture),
+  .ready__portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Tablet: the photos are smaller next to the text, so the text keeps its room */
+  @media (max-width: 74.99rem) and (min-width: 48rem) {
+    .ready__body {
+      max-width: 62%;
+    }
+  }
+
+  /* Phones: the photos sit under the buttons, overlapping the card's foot */
+  @media (max-width: 47.99rem) {
+    .ready {
+      width: calc(100% - 32px);
+    }
+    .ready__body {
+      padding: 40px 22px 0;
+      max-width: none;
+    }
+    .ready__text {
+      margin-top: 14px;
+      font-size: 1.0625rem;
+    }
+    .ready__actions {
+      margin-top: 28px;
+    }
+    .ready__photos {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: 100vw;
+      max-height: 400px;
+      margin-top: 16px;
+    }
+    .ready__photos :global(.ready__laptop) {
+      left: 10%;
+      top: 4%;
+      width: 44%;
+    }
+    .ready__portrait {
+      left: 40%;
+      top: 22%;
+      width: 48%;
+      height: auto;
+      aspect-ratio: 230 / 291;
+      border-width: 8px;
+    }
+  }
+
+  /* The two photos settle into their tilt as the card comes in */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ready__photos :global(.ready__laptop) {
+        animation: ready-laptop linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .ready__portrait {
+        animation: ready-portrait linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+  @keyframes ready-laptop {
+    from {
+      translate: -24px 40px;
+      rotate: -5deg;
+    }
+  }
+  @keyframes ready-portrait {
+    from {
+      translate: 32px 64px;
+      rotate: 10deg;
+    }
+  }
+</style>

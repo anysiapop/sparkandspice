@@ -2,10 +2,16 @@
 // "A little spice in your inbox." Ink panel (Figma Rectangle 151).
 // No newsletter provider yet: shown in development only, hidden on the live site (see index.astro).
 // TODO: paper texture (download (11).jpg) and the provider's form action.
+// `before`: the words before "spice" ("Weekly" on the portfolio frame). `gap`: space above the panel.
+interface Props {
+  before?: string;
+  gap?: string;
+}
+const { before = 'A little', gap } = Astro.props;
 ---
 
-<section class="newsletter" aria-labelledby="newsletter-title">
-  <h2 id="newsletter-title" class="newsletter__title reveal-heading">A little <em>spice</em> in your inbox.</h2>
+<section class="newsletter" aria-labelledby="newsletter-title" style={gap ? `--newsletter-gap: ${gap}` : undefined}>
+  <h2 id="newsletter-title" class="newsletter__title reveal-heading">{before} <em>spice</em> in your inbox.</h2>
   <p class="newsletter__text">
     One email a week: a spicy detail worth stealing, a brand I can’t stop thinking about, and one small fix that makes
     your website work harder. Never generic, and you can leave whenever you like.
@@ -21,7 +27,7 @@
   .newsletter {
     width: min(var(--container-narrow), 100% - 2 * var(--gutter));
     min-height: calc(389 * var(--u));
-    margin: calc(119 * var(--u)) auto 0;
+    margin: var(--newsletter-gap, calc(119 * var(--u))) auto 0;
     padding: calc(52.59 * var(--u)) 24px calc(82 * var(--u));
     border-radius: var(--radius-lg);
     background: var(--color-ink);
