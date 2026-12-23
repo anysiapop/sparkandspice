@@ -15,7 +15,7 @@ const items = [
 
 <section class="testimonials" aria-labelledby="testimonials-title">
   <p class="testimonials__eyebrow">CLIENT TESTIMONIALS</p>
-  <h2 id="testimonials-title" class="testimonials__title">hear it from <em>them</em></h2>
+  <h2 id="testimonials-title" class="testimonials__title reveal-heading">hear it from <em>them</em></h2>
 
   <ul class="testimonials__list">
     {
@@ -117,10 +117,23 @@ const items = [
   }
 
   @media (max-width: 63.99rem) {
+    .testimonials {
+      padding-top: 88px;
+    }
+    .testimonials__title {
+      margin-top: 12px;
+    }
     .testimonials__list {
       grid-template-columns: 1fr;
       max-width: 420px;
-      gap: 20px;
+      margin-top: 40px;
+      gap: 28px;
+    }
+    .card figure {
+      padding: 48px 28px 40px;
+    }
+    .testimonials__list .card:first-child figure {
+      padding-top: 72px;
     }
     .card--arch-left,
     .card--arch-right {

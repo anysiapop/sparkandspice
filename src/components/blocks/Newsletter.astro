@@ -5,7 +5,7 @@
 ---
 
 <section class="newsletter" aria-labelledby="newsletter-title">
-  <h2 id="newsletter-title" class="newsletter__title">A little <em>spice</em> in your inbox.</h2>
+  <h2 id="newsletter-title" class="newsletter__title reveal-heading">A little <em>spice</em> in your inbox.</h2>
   <p class="newsletter__text">
     One email a week: a spicy detail worth stealing, a brand I can’t stop thinking about, and one small fix that makes
     your website work harder. Never generic, and you can leave whenever you like.
@@ -99,6 +99,44 @@
     }
     .newsletter__form input {
       width: 100%;
+    }
+  }
+
+  /* The ink panel opens out from a smaller rounded shape as it scrolls in, then its text and form
+     rise in one after the other. Scroll-driven; still under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .newsletter {
+        view-timeline: --newsletter block;
+        animation: panel-open linear both;
+        animation-timeline: --newsletter;
+        animation-range: entry 0% cover 45%;
+      }
+      .newsletter__text,
+      .newsletter__form {
+        animation: panel-item linear both;
+        animation-timeline: --newsletter;
+      }
+      .newsletter__text {
+        animation-range: entry 50% cover 45%;
+      }
+      .newsletter__form {
+        animation-range: entry 70% cover 52%;
+      }
+    }
+  }
+  @keyframes panel-open {
+    from {
+      clip-path: inset(10% 14% round 120px);
+    }
+    to {
+      clip-path: inset(0 round var(--radius-lg));
+    }
+  }
+  @keyframes panel-item {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
     }
   }
 </style>
