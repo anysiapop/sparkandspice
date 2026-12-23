@@ -1,10 +1,11 @@
 ---
 // "A world of taste & spice": red section with six project images (Figma Rectangle 145).
-// Owner's animation 2 (design/motion-refs/world-of-taste-and-spice.mp4): the heading pins near the top
-// of the screen and its words turn full colour one by one; then the images rise from below, faster than
-// the page and each at its own speed, passing in front of the heading, which fades as the last ones cover it.
-// Static layout (reduced motion, older browsers): the Figma positions, in Figma pixels from the section top.
-// --lift: how far (Figma px) each image travels upward beyond the scroll, so each moves at its own speed.
+// Owner's animation 2 (design/motion-refs/world-of-taste-and-spice.mp4), a multi-speed (layered) parallax
+// over a pinned heading: the heading pins in the middle of the screen and its words turn full colour one by
+// one; then the images, stacked in two close rows, rise from below the screen and pass in front of it,
+// faster than the page and each at a slightly different speed. The section ends as the last image leaves.
+// Static layout (reduced motion, older browsers): the Figma positions (x, y), in Figma pixels.
+// Motion layout: my = position inside the two stacked rows; extra = extra speed (Figma px of extra travel).
 import Picture from '../ui/Picture.astro';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
@@ -14,12 +15,12 @@ import p5 from '../../assets/images/project-5.png';
 import p6 from '../../assets/images/project-6.png';
 
 const images = [
-  { src: p1, x: 196, y: -44, w: 352, lift: 760, alt: 'Website design for author Giana Darling' },
-  { src: p2, x: 622, y: 147, w: 235.47, lift: 980, alt: 'Igralishte brand poster: a face with pink eye make-up' },
-  { src: p3, x: 923, y: 6, w: 325, lift: 860, alt: 'Igralishte shop app screens' },
-  { src: p4, x: 150, y: 703, w: 359, lift: 300, alt: 'Online marketplace website design' },
-  { src: p5, x: 558, y: 839, w: 365, lift: 400, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
-  { src: p6, x: 972, y: 719, w: 324, lift: 340, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, alt: 'A hand in white lace holding a martini through red velvet curtains' },
 ];
 
 const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
@@ -47,7 +48,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   <ul class="taste__images">
     {
       images.map((img) => (
-        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--lift:${img.lift}`}>
+        <li style={`--x:${img.x};--y:${img.y};--w:${img.w};--my:${img.my};--extra:${img.extra}`}>
           <Picture src={img.src} alt={img.alt} sizes={`(max-width: 767px) 45vw, ${Math.round(img.w)}px`} />
         </li>
       ))
@@ -69,15 +70,15 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     z-index: 1;
     width: min(1440px, 100%);
     margin: 0 auto;
-    padding-top: calc(517 * var(--u));
+    padding-top: calc(500 * var(--u));
     text-align: center;
   }
   .taste__title {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: var(--text-h1);
-    line-height: var(--text-h1--line-height);
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
     letter-spacing: var(--tracking-tight);
   }
   .taste__word.is-italic {
@@ -113,30 +114,32 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     height: auto;
   }
 
-  /* Scroll-driven version: the section gets half a screen of extra height for the pinned heading,
-     the heading starts near the top, and the images start below it and fly up past it. */
+  /* Scroll-driven version. The section is one screen plus the pinned stretch (D = 60svh + 667 Figma px).
+     The heading fills one screen and stays pinned, centred, for the whole stretch. The two rows of images
+     start just below the screen and travel 100svh + 1112 (their height) by the end of the stretch, so they
+     move about 1.6x the page speed; --extra makes some a little faster than others. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
     @supports (animation-timeline: view()) {
       .taste {
-        height: calc(1413 * var(--u) + 50svh);
+        height: calc(160svh + 667 * var(--u));
         overflow: clip;
       }
       .taste__head {
         position: sticky;
         top: 0;
-        padding-top: max(96px, 14svh);
-        animation: head-out linear both;
-        animation-timeline: --taste;
-        animation-range: contain 82% contain 100%;
+        height: 100svh;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
       .taste__word {
         animation: word-in linear both;
         animation-timeline: --taste;
-        animation-range: entry calc(55% + var(--i) * 6%) entry calc(70% + var(--i) * 6%);
+        animation-range: entry calc(30% + var(--i) * 10%) entry calc(50% + var(--i) * 10%);
       }
-      /* Every image starts 500 Figma px lower than in the static layout, below the heading */
       .taste__images li {
-        top: calc((var(--y) + 500) * var(--u));
+        top: calc(100svh + var(--my) * var(--u));
         animation: rise linear both;
         animation-timeline: --taste;
         animation-range: contain 0% contain 100%;
@@ -149,14 +152,9 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       opacity: 0.3;
     }
   }
-  @keyframes head-out {
-    to {
-      opacity: 0;
-    }
-  }
   @keyframes rise {
     to {
-      transform: translateY(calc(var(--lift) * var(--u) * -1));
+      transform: translateY(calc(-40svh - (445 + var(--extra)) * var(--u)));
     }
   }
 
