@@ -104,6 +104,12 @@ import hero from '../../assets/images/hero.jpg';
     height: 100%;
     object-fit: cover;
   }
+  /* As in Figma: the bottom of the photo, zoomed 1.1x, so the disco ball sits on the top edge of the card */
+  .hero__media :global(img) {
+    object-position: 47% 100%;
+    scale: 1.1;
+    transform-origin: 47% 100%;
+  }
   .hero__card {
     position: relative;
     z-index: 6;
