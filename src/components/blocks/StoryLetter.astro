@@ -7,9 +7,10 @@ import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import paper from '../../assets/images/letter-paper.png';
 import envelope from '../../assets/images/envelope-open.png';
-import portrait from '../../assets/images/story-portrait.png';
-// Signature cut from the landing frame (1x, so slightly soft): replace with the owner's 2x export when it arrives.
-import signature from '../../assets/images/signature.png';
+import Signature from '../ui/Signature.astro';
+// The photo straightened out of the Figma export, without its baked-in frame: the white 10px stroke and the
+// rounded corners are drawn in CSS so they curve together.
+import portrait from '../../assets/images/story-photo.jpg';
 const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality: 80 });
 ---
 
@@ -34,7 +35,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       <p>Let's make yours impossible to scroll past.</p>
       <p>With love,</p>
     </div>
-    <Picture src={signature} alt="" sizes="150px" pictureClass="story__signature" />
+    <Signature class="story__signature" />
   </div>
 
   <a class="story__envelope" href="/my-story">
@@ -105,16 +106,17 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
   }
   :global(.story__signature) {
     position: absolute;
-    left: calc(94 * var(--u));
-    top: calc(610 * var(--u));
-    width: calc(150 * var(--u));
+    left: calc(88 * var(--u));
+    top: calc(596 * var(--u));
+    width: calc(126 * var(--u));
+    color: var(--color-ink);
   }
   .story__envelope-text {
     position: absolute;
-    left: calc(76.84 * var(--u));
-    top: calc(205.77 * var(--u));
+    left: calc(46 * var(--u));
+    top: calc(166 * var(--u));
     width: calc(194.17 * var(--u));
-    rotate: -1.58deg;
+    rotate: -4.7deg; /* level with the card, which sits tilted in the envelope */
     font-family: var(--font-button);
     font-size: calc(35.14 * var(--u));
     line-height: var(--text-envelope--line-height);
@@ -129,6 +131,9 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     height: calc(668 * var(--u));
     object-fit: cover;
   }
+  .story__polaroid :global(picture) {
+    display: block;
+  }
   .story__envelope:hover,
   .story__envelope:focus-visible {
     translate: 0 -10px;
@@ -141,9 +146,38 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     width: calc(516 * var(--u));
     margin: 0;
     border: var(--photo-frame) solid var(--color-white);
+    border-radius: var(--radius-md); /* the photo inside curves with it (16 - 10 = 6px) */
+    overflow: hidden;
     rotate: 3.12deg;
     z-index: 3;
     background: var(--color-white);
+  }
+
+  /* Scroll touches: the polaroid settles into its tilt, the envelope rises a little */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .story__polaroid {
+        animation: polaroid-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .story__envelope {
+        animation: envelope-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+    }
+  }
+  @keyframes polaroid-settle {
+    from {
+      rotate: 7deg;
+      translate: 0 calc(40 * var(--u));
+    }
+  }
+  @keyframes envelope-rise {
+    from {
+      translate: 0 calc(70 * var(--u));
+    }
   }
 
   /* Below 1200px: flowing layout */
@@ -182,8 +216,8 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
     :global(.story__signature) {
       display: block;
-      width: 128px;
-      margin: 8px 0 12px 8px;
+      width: 112px;
+      margin: 4px 0 8px 16px;
     }
     .story__polaroid {
       order: 1;
@@ -206,8 +240,8 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
     .story__envelope-text {
       position: absolute;
-      left: 24.8%;
-      top: 37.3%;
+      left: 15%;
+      top: calc(40.7% - 18.6cqw); /* centred on the card in the envelope */
       width: 62.6%;
       font-size: 11.3cqw; /* 35.14 / 310.14, so it scales with the envelope */
     }

@@ -1,0 +1,48 @@
+---
+// The owner's signature, redrawn as a vector from the owner's sketch. A broad-nib pen is imitated by drawing the
+// same line five times along the nib angle, so strokes go thick and thin like ink.
+// It writes itself on as it scrolls into view (stands still under reduced motion).
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const d =
+  'M72 341 C104 309 134 279 168 261 C220 233 291 199 317 152 C338 114 332 72 300 66 C268 61 248 86 244 118 C238 170 219 238 200 296 C182 352 163 420 142 471 C131 497 105 497 103 470 C101 440 136 401 168 357 C182 337 196 316 207 296 C209 306 211 313 218 313 C226 313 229 301 231 291 C232 302 235 313 243 312 C250 311 253 304 260 301';
+const nib = [0, 0.6, 1.2, 1.8, 2.4];
+---
+
+<svg class:list={['signature', className]} viewBox="60 50 290 460" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    {nib.map((t) => <path d={d} pathLength="1" transform={`translate(${t} ${-t * 0.9})`} />)}
+  </g>
+</svg>
+
+<style>
+  .signature {
+    display: block;
+    overflow: visible;
+    aspect-ratio: 290 / 460;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .signature {
+        view-timeline: --signature block;
+      }
+      .signature path {
+        stroke-dasharray: 1;
+        animation: sign linear both;
+        animation-timeline: --signature;
+        animation-range: entry 40% cover 60%;
+      }
+    }
+  }
+  @keyframes sign {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
