@@ -156,6 +156,14 @@
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-intro: 1400ms;
+  --duration-fade: 350ms;
+}
+
+/* Phones: the 20px lead paragraphs step down to the 18px body size (no phone frame in Figma yet) */
+@media (max-width: 47.99rem) {
+  :root {
+    --text-lead: 1.125rem;
+  }
 }
 
 /* Values that aren't Tailwind theme namespaces */

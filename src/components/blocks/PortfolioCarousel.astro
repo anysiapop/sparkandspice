@@ -1,27 +1,24 @@
 ---
-// "Portfolio of past projects": wine section with a sideways-scrolling row of project slides.
-// Each slide is a text card + image card (Figma image 304 + "3 2"); the next slide peeks in at the right.
+// "Portfolio of past projects": wine section with a sideways-scrolling row of projects.
+// Owner's request: each project shows its image by default; on hover (or keyboard focus) the cream
+// text card with "View full project" fades in over it. On touch screens, which have no hover,
+// the text card sits under the image instead.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
-import fleur from '../../assets/images/project-3.png';
-import about from '../../assets/images/project-5.png';
+import p1 from '../../assets/images/project-1.png';
+import p2 from '../../assets/images/project-2.png';
+import p3 from '../../assets/images/project-3.png';
+import p5 from '../../assets/images/project-5.png';
 
-// TODO: real project names, texts and links from the owner. Only the first slide is designed.
-const slides = [
-  {
-    name: 'Fleur & Folle',
-    href: '/portfolio',
-    image: fleur,
-    alt: 'Fleur & Folle shop app screens',
-    text: 'Most small businesses have the personality. It just gets lost online. The website looks like a template, the Instagram says one thing and the site says another, and customers who were curious in the DMs quietly drift away. Hours go into trying fonts, colours and trends, and the result still doesn’t feel like you, or sell like it should.',
-  },
-  {
-    name: '',
-    href: '/portfolio',
-    image: about,
-    alt: 'Personal portfolio website, “Hi, I’m Tijana”',
-    text: '',
-  },
+// TODO: real project names, texts and links from the owner. Only the first project's text is designed;
+// the others repeat it as a placeholder.
+const placeholder =
+  'Most small businesses have the personality. It just gets lost online. The website looks like a template, the Instagram says one thing and the site says another, and customers who were curious in the DMs quietly drift away. Hours go into trying fonts, colours and trends, and the result still doesn’t feel like you, or sell like it should.';
+const projects = [
+  { name: 'Fleur & Folle', href: '/portfolio', image: p3, alt: 'Fleur & Folle shop app screens', text: placeholder },
+  { name: 'Giana Darling', href: '/portfolio', image: p1, alt: 'Website design for author Giana Darling', text: placeholder },
+  { name: 'Igralishte', href: '/portfolio', image: p2, alt: 'Igralishte brand poster: a face with pink eye make-up', text: placeholder },
+  { name: 'Hi, I’m Tijana', href: '/portfolio', image: p5, alt: 'Personal portfolio website, “Hi, I’m Tijana”', text: placeholder },
 ];
 ---
 
@@ -34,19 +31,18 @@ const slides = [
   <div class="portfolio__scroller" tabindex="0" role="region" aria-label="Past projects, scroll sideways">
     <ul class="portfolio__track">
       {
-        slides.map((s) => (
-          <li class="portfolio__slide">
-            {s.text && (
-              <div class="portfolio__card">
-                <p>{s.text}</p>
-                <Button href={s.href} variant="outline-wine">
-                  View full project{s.name && <span class="sr-only">: {s.name}</span>}
-                </Button>
-              </div>
-            )}
-            <div class="portfolio__image">
-              <Picture src={s.image} alt={s.alt} sizes="(max-width: 767px) 85vw, 554px" />
-              {s.name && <p class="portfolio__name">{s.name}</p>}
+        projects.map((p) => (
+          <li class="project">
+            <div class="project__image">
+              <Picture src={p.image} alt={p.alt} sizes="(max-width: 767px) 85vw, 554px" />
+              <p class="project__name" aria-hidden="true">{p.name}</p>
+            </div>
+            <div class="project__card">
+              <h3 class="sr-only">{p.name}</h3>
+              <p>{p.text}</p>
+              <Button href={p.href} variant="outline-wine">
+                View full project<span class="sr-only">: {p.name}</span>
+              </Button>
             </div>
           </li>
         ))
@@ -117,47 +113,32 @@ const slides = [
     gap: calc(43 * var(--u));
     width: max-content;
   }
-  .portfolio__slide {
-    display: flex;
-    gap: calc(43 * var(--u));
-    scroll-snap-align: start;
-  }
-  .portfolio__card {
-    width: calc(556 * var(--u));
-    height: calc(537 * var(--u));
-    background: var(--color-paper);
-    color: var(--color-wine);
-    /* Figma sets the text and button 7px right of the card centre */
-    padding: calc(111 * var(--u)) calc(63 * var(--u)) 0 calc(77 * var(--u));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .portfolio__card p {
-    margin: 0 0 calc(40 * var(--u));
-    font-size: var(--text-lead);
-    line-height: 1.44;
-  }
-  .portfolio__image {
+  .project {
     position: relative;
+    flex: none;
     width: calc(554 * var(--u));
     height: calc(537 * var(--u));
+    scroll-snap-align: start;
+  }
+  .project__image {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
   }
-  .portfolio__image::after {
+  .project__image::after {
     content: '';
     position: absolute;
     inset: 0;
     background: var(--overlay-project);
   }
-  .portfolio__image :global(picture),
-  .portfolio__image :global(img) {
+  .project__image :global(picture),
+  .project__image :global(img) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .portfolio__name {
+  .project__name {
     position: absolute;
     z-index: 1;
     left: calc(53 * var(--u));
@@ -168,6 +149,49 @@ const slides = [
     line-height: var(--text-h3--line-height);
     letter-spacing: var(--tracking-tight);
     text-transform: uppercase;
+    text-align: left;
+  }
+  .project__card {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--color-paper);
+    color: var(--color-wine);
+    padding: calc(40 * var(--u)) calc(70 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--duration-fade) var(--ease-out-soft);
+  }
+  .project__card p {
+    margin: 0 0 calc(40 * var(--u));
+    font-size: var(--text-lead);
+    line-height: 1.44;
+  }
+  .project:hover .project__card,
+  .project:focus-within .project__card {
+    opacity: 1;
+  }
+
+  /* Touch screens: no hover, so the text card sits under the image */
+  @media (hover: none) {
+    .project {
+      height: auto;
+    }
+    .project__image {
+      position: relative;
+      aspect-ratio: 554 / 537;
+    }
+    .project__card {
+      position: static;
+      opacity: 1;
+      padding: 32px 24px;
+    }
+    .project__card p {
+      margin-bottom: 24px;
+    }
   }
 
   .portfolio__line {
@@ -195,23 +219,15 @@ const slides = [
       padding-inline: 20px;
       gap: 12px;
     }
-    .portfolio__slide {
-      flex-direction: column;
-      gap: 12px;
+    .project {
       width: 85vw;
-    }
-    .portfolio__card,
-    .portfolio__image {
-      width: 100%;
       height: auto;
     }
-    .portfolio__card {
-      padding: 32px 24px;
-    }
-    .portfolio__image {
+    .project__image {
+      position: relative;
       aspect-ratio: 554 / 537;
     }
-    .portfolio__name {
+    .project__name {
       left: 20px;
       bottom: 16px;
     }
