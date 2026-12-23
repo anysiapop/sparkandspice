@@ -85,6 +85,13 @@
     background: var(--color-blush);
   }
 
+  /* Below 1200px the Figma gap (7.3px at 1440, scaled down) gets too tight: a fixed 12px instead */
+  @media (max-width: 74.99rem) {
+    .newsletter__form {
+      gap: 12px;
+    }
+  }
+
   @media (max-width: 47.99rem) {
     .newsletter {
       padding: 40px 20px;
