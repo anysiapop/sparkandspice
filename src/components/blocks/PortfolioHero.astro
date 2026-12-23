@@ -4,8 +4,9 @@
 // fills the screen and darkens, the two halves of the heading slide together, and a short description
 // rises in once it's done. Reduced motion or no support: the frame's composition, description below.
 // The film is a 10-second seamless loop cut from design/assets/projects-hero-video.mp4 (no sound).
-// A disco-ball sticker sits in the middle of the small film and spins away (shrinks and fades) as the
-// film grows (owner's request; from the owner's image, cut round in code).
+// A disco-ball sticker sits at the bottom centre of the small film (on its edge; inside it on phones and
+// when still) and spins away (shrinks and fades) as the film grows (owner's request; from the owner's
+// image, cut round in code).
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import poster from '../../assets/images/portfolio-hero-poster.jpg';
@@ -129,12 +130,13 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     transform: scale(var(--video-start)) rotate(-2.5deg);
   }
 
-  /* The disco ball, centred on the small film */
+  /* The disco ball at the bottom centre of the small film, just inside its lower edge (the film's
+     bottom edge is 172u below the middle, on average across its tilt) */
   .pf-hero :global(.pf-hero__ball) {
     position: absolute;
     left: 50%;
-    top: 50%;
-    width: calc(180 * var(--u));
+    top: calc(50% + 91 * var(--u));
+    width: calc(130 * var(--u));
     translate: -50% -50%;
     pointer-events: none;
   }
@@ -209,7 +211,8 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
       height: max(100svh, 560px);
     }
     .pf-hero :global(.pf-hero__ball) {
-      width: 34cqw;
+      top: calc(50% + 8cqw);
+      width: 24cqw;
     }
     .pf-hero__title {
       flex-direction: column;
@@ -257,7 +260,9 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         animation-timeline: --pf-hero;
         animation-range: contain 20% contain 62%;
       }
+      /* In motion: centred on the film's bottom edge, riding down with it as it fades */
       .pf-hero :global(.pf-hero__ball) {
+        top: calc(50% + 172 * var(--u));
         animation: pf-ball linear both;
         animation-timeline: --pf-hero;
         animation-range: contain 4% contain 40%;
@@ -294,6 +299,8 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         }
         /* gone sooner here, before the rising "of projects" crosses it */
         .pf-hero :global(.pf-hero__ball) {
+          top: calc(50% + 8cqw);
+          animation-name: pf-ball-still;
           animation-range: contain 2% contain 24%;
         }
         .pf-hero__stage {
@@ -347,6 +354,14 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     }
   }
   @keyframes pf-ball {
+    to {
+      top: calc(82.5% + 60 * var(--u)); /* where the film's bottom edge has reached by then */
+      opacity: 0;
+      scale: 0.35;
+      rotate: 90deg;
+    }
+  }
+  @keyframes pf-ball-still {
     to {
       opacity: 0;
       scale: 0.35;
