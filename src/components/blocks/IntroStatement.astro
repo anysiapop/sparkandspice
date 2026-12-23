@@ -3,7 +3,8 @@
 // Positions in Figma pixels from the 1440 frame (var(--u)).
 import Picture from '../ui/Picture.astro';
 import lips from '../../assets/images/lips.png';
-import martini from '../../assets/images/martini.png';
+// The glass alone: the white rectangle behind it and its grey right edge removed, 10px trimmed off the right
+import martini from '../../assets/images/martini-glass.png';
 ---
 
 <section class="intro" aria-labelledby="intro-title">
@@ -80,7 +81,7 @@ import martini from '../../assets/images/martini.png';
   :global(.intro__martini-wrap) {
     left: calc(276.18 * var(--u));
     top: calc(267.77 * var(--u));
-    width: calc(143 * var(--u));
+    width: calc(134.64 * var(--u)); /* 143 × 161/171: the image is 10px narrower, the glass stays the same size */
     rotate: 6.45deg;
     z-index: 0;
   }
@@ -134,8 +135,13 @@ import martini from '../../assets/images/martini.png';
       top: 28px;
       width: 76px;
     }
+    /* The cocktail on phones too (owner's request): top left, opposite the lips */
     :global(.intro__martini-wrap) {
-      display: none;
+      left: max(12px, var(--gutter) - 8px);
+      top: 8px;
+      bottom: auto;
+      width: 64px;
+      rotate: -6deg;
     }
   }
 
