@@ -35,7 +35,7 @@ const {
   {cutouts && <Picture src={martini} alt="" sizes="143px" pictureClass="intro__martini-wrap cutout" />}
 
   <h2 id="intro-title" class="intro__title">
-    {heading.before}{" "}<span class:list={['intro__skips', { 'intro__skips--red': scriptRed }]} style={`--script-w: ${scriptWidth}`}><span>{heading.script}</span></span>{" "}{heading.after}
+    {heading.before}{" "}<span class:list={['intro__skips', { 'intro__skips--red': scriptRed }]} style={`--script-w: ${scriptWidth}`}><span>{heading.script}</span></span>{/^[.,!?;:]/.test(heading.after) ? '' : ' '}{heading.after}
   </h2>
   <p class="intro__text">
     {text ?? <Fragment>You’ve built something with real flavour. Your brand and website should taste like it too. I turn the story behind

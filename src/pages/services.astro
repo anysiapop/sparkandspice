@@ -1,10 +1,13 @@
 ---
-// Services (frame services-1440): the curtain hero, the three experiences as folders that open one at a
-// time, the paper "Ready to be next?" card, the newsletter (development only) and the heart divider.
+// Services (frame services-1440): the curtain hero, a short statement (not in the frame, owner's request),
+// the three experiences as stacking folders, what every experience comes with (not in the frame, owner's
+// request), the paper "Ready to be next?" card, the newsletter (development only) and the heart divider.
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesHero from '../components/blocks/ServicesHero.astro';
+import IntroStatement from '../components/blocks/IntroStatement.astro';
 import ServiceFolders from '../components/blocks/ServiceFolders.astro';
+import ServicesIncludes from '../components/blocks/ServicesIncludes.astro';
 import ReadyNext from '../components/blocks/ReadyNext.astro';
 import Newsletter from '../components/blocks/Newsletter.astro';
 import HeartDivider from '../components/blocks/HeartDivider.astro';
@@ -51,7 +54,17 @@ const jsonLd = [
   headerTone="light"
 >
   <ServicesHero />
+  <div class="sv-intro">
+    <IntroStatement
+      cutouts={false}
+      heading={{ before: 'Three ways to work together, all made from your story and a pinch of', script: 'spice', after: '.' }}
+      scriptWidth={128}
+      scriptRed
+      text="Every experience starts the same way: a conversation about what makes your business impossible to forget. From there, choose a website on its own, a brand and website made together, or the whole menu, from strategy to launch."
+    />
+  </div>
   <ServiceFolders />
+  <ServicesIncludes />
   <div class="sv-ready">
     <ReadyNext
       variant="paper"
@@ -67,10 +80,19 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
+  .sv-intro {
+    margin-top: calc(167 * var(--u));
+  }
   .sv-ready {
-    margin-top: calc(308 * var(--u));
+    margin-top: calc(220 * var(--u));
   }
   @media (max-width: 47.99rem) {
+    .sv-intro {
+      margin-top: 96px;
+    }
+    .sv-intro :global(.intro__text) {
+      margin-top: 28px;
+    }
     .sv-ready {
       margin-top: 120px;
     }
