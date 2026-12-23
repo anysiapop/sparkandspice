@@ -1,0 +1,163 @@
+# Spark & Spice website: standing rules
+
+Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440 (the only frame so far); the other pages wait for their designs.**
+
+## Stack
+
+- Astro (current stable), mostly static: every page is built to plain HTML at build time. The only server code is the contact form endpoint (`src/pages/api/contact.ts`, `prerender = false`), run on Cloudflare through `@astrojs/cloudflare`.
+- Tailwind CSS v4 through `@tailwindcss/vite`. Design tokens live in `src/styles/global.css` under `@theme`. Tailwind's default palette is switched off (`--color-*: initial;`), so only brand colours exist.
+- Hosting on Cloudflare (Workers with static assets, deployed with `wrangler`). `@astrojs/cloudflare` v15 reads `cloudflare.config.ts`, not `wrangler.jsonc`; images are optimised at build time (`imageService: 'compile'`). Headers in `public/_headers`, redirects in `public/_redirects`.
+- No UI framework (React, Vue). Interactivity is small vanilla `<script>` blocks in Astro components. Add a dependency only when it clearly earns its place.
+- Node 22+. `npm run dev` for local work, `npm run build` and `npm run preview` before each commit.
+
+## Folder structure
+
+```
+sparkandspice/
+  CLAUDE.md
+  design/                    Figma exports, reference only, never shipped
+    frames/                  one PNG per frame: <page>-<width>.png (home-1440.png, home-375.png)
+    assets/                  images, logos and icons as exported from Figma
+    tokens.md                colours, text styles, spacing and grid read from Figma
+  public/                    copied as is
+    _headers  _redirects  robots.txt
+    favicon.svg  favicon.ico  apple-touch-icon.png  site.webmanifest
+    fonts/                   self-hosted .woff2 files
+    og/                      social share images, 1200×630
+  src/
+    assets/images/           photos and graphics, optimised by astro:assets
+    components/
+      layout/                BaseHead, SkipLink, Header, Nav, Footer
+      ui/                    Button, Heading, Container, Section, Picture, Icon, Card
+      forms/                 ContactForm, Field
+      blocks/                page sections shared by several pages (built from the designs)
+    layouts/                 BaseLayout.astro (html, head, header, main, footer)
+    lib/                     site.ts (name, URL, socials, contact), seo.ts (titles, JSON-LD)
+    pages/                   index.astro, one file per page, 404.astro, privacy.astro, api/contact.ts
+    styles/global.css        Tailwind import, @theme tokens, @font-face, base styles
+  scripts/compare.mjs        (not built yet: comparisons run in the built-in browser at a 1455px viewport, so the page body is 1440)
+  astro.config.mjs  cloudflare.config.ts (when needed; the adapter's defaults are used for now)  package.json  .gitignore
+```
+
+URLs come from file names in `src/pages`: lowercase, words joined by hyphens, no `.html`, no trailing slash (`trailingSlash: 'never'`, `build.format: 'file'`).
+
+## Design tokens
+
+Every value comes from the Figma file (its colour styles, text styles and auto layout), written down first in `design/tokens.md`, then in `@theme`. Never invent a value, and never use a raw hex or pixel value in a component when a token exists.
+
+| Group | Token names | Notes |
+|---|---|---|
+| Colour | `--color-spice` #A22127, `--color-paper` #FBF8EF, `--color-ink` #0B0402, `--color-wine` #450405, `--color-sage` #698D7E, `--color-sage-deep` #5A796C, `--color-blush` #F88294, `--color-white` #FFFFFF | Named after the brand, not the use. Every text/background pair used is checked: 4.5:1 for body text, 3:1 for large text, icons, borders of fields and the focus ring. Ratios in `design/tokens.md`. Never spice text on wine (2.19:1): the footer "MENU" is blush. Text on sage uses `sage-deep`. |
+| Fonts | `--font-display` Instrument Serif (-0.02em), `--font-body` Momo Trust Sans (-0.02em, also the tagline banner), `--font-script` Monsieur La Doulaise, `--font-button` Libertinus Serif (-0.03em) | All SIL Open Font License. Self-hosted woff2, `font-display: swap`, the main weights preloaded, a size-adjusted fallback to stop layout shift. |
+| Text styles | `--text-<name>` with its `--line-height` and `--letter-spacing`: 26 styles from `display-xl` (94.12px) to `small` (14px), listed in `design/tokens.md` | One per size and font used in the Figma CSS, sizes kept to two decimals. Large sizes scale between the phone and desktop frames with `clamp()`. |
+| Spacing | Figma has no grid unit: spacing is per section, written in `design/tokens.md` (Sections table) and `design/css/landing.md` | Section padding and gaps as given by Figma's CSS. |
+| Layout | `--container-max` 1262px, `--gutter` 89px, `--container-narrow` 1050px; breakpoints at the Figma frame widths | Only the 1440 frame so far. |
+| Shape | `--radius-lg` 24px, `--radius-md` 16px, `--radius-sm` 8px, `--radius-arch` (testimonial cards), `--border-card` 1.77px | No CSS shadows: shadows are baked into the images. |
+| Motion | `--ease-<name>`, `--duration-<name>` | Everything that moves stops or fades under `prefers-reduced-motion: reduce`. |
+
+## Shared components
+
+- `BaseLayout` and `BaseHead`: language, title, description, canonical, Open Graph and Twitter tags, favicon set, theme colour, preloaded fonts, JSON-LD. Every page passes its own `title`, `description` and `ogImage`, and the build fails if one is missing.
+- `SkipLink`, `Header`, `Nav`: "Skip to content" as the first focusable element. A real `<nav>` with `aria-current="page"`. The phone menu is a `<button>` with `aria-expanded` and `aria-controls`; Escape closes it and focus returns to the button.
+- `Footer`: contact, socials, privacy link, ©.
+- `Heading`: the level (`h1`–`h6`) is separate from the look (`variant`), so the design never forces a wrong level. One `h1` per page.
+- `Button`: a `<button>` for actions and an `<a>` for links, styled the same. Visible `:focus-visible` ring from the tokens.
+- `Picture`: wraps Astro's `<Picture>` (AVIF and WebP, `srcset`, `sizes`, width and height, lazy loading except the first image on screen). `alt` is required; pass `alt=""` only for decoration.
+- `Icon`: inline SVG, `aria-hidden` unless it carries meaning alone.
+- `Container`, `Section`, `Card`: layout from the tokens.
+- `ContactForm`, `Field`: labels on every field, errors tied with `aria-describedby` and announced, works without JavaScript.
+- `Header` (from the landing frame): "Menu" button with two-line icon on the left (opens a full menu at every width, design of the open menu still needed), script logo in the middle linking home, "Start your project" button on the right.
+- `Footer` (from the landing frame): wine background, blush "MENU" label, six links in Instrument Serif (Portfolio, My story, Services, How it works, Blog, Contact), "Let's connect" with Instagram, TikTok and Pinterest icon links (the frame shows placeholder icons; draw all three in the same style), script logo over a large faint "SPARK & SPICE" word, contact line with the studio address (not ready yet; never the owner's personal address), ©, Privacy Policy and Terms & Conditions links.
+- `blocks/` for the landing page, top to bottom:
+  - `Hero`: rounded photo card with heading (italic accent words) and uppercase subline over the photo.
+  - `TaglineBanner`: spice strip with three uppercase Momo Trust Sans phrases split by ✦, running as a marquee (CSS only; pauses on hover and focus, stands still under reduced motion; text present once for screen readers).
+  - `IntroStatement`: large centred heading with a script word ("skips"), lips and martini cut-outs, paragraph.
+  - `StoryLetter`: torn-paper letter with signature, tilted polaroid photo, envelope card "Read my story" linking to My story.
+  - `WorkCollage`: spice section, collage of six project images around the heading "A world of taste & spice" and a paragraph.
+  - `ServicesOffer`: full-width fabric photo, eyebrow, "Brand & Website Design", paragraph, outline button.
+  - `PortfolioCarousel`: wine section, "PORTFOLIO OF / past projects", a horizontal row of paired text card + project image with "View full project", intro line, "My spicy portfolio" button.
+  - `MethodCard`: cinema-seat photo, sage card with wax-seal stamp, heading, paragraph, outline button.
+  - `Testimonials`: eyebrow, "hear it from them", three cards (outer two arched), heart icon, name, role, quote.
+  - `NextStep`: tilted photo on pink zebra paper, "Where to, next?", three large choice buttons (wine, spice, ink), contact link line.
+  - `Newsletter`: ink panel, heading, paragraph, email field + Subscribe. No provider yet: built to the design, but not shown on the live site until a provider is chosen (a form that goes nowhere breaks trust).
+  - A heart divider before the footer.
+- `ui/` additions: `ButtonOutline` (thin border, on dark or photo), `ButtonSolid` in ink/wine/spice, `Eyebrow`, `Polaroid` (tilted photo with white border).
+
+## Matching the designs
+
+1. Build each page section by section.
+2. Run `scripts/compare.mjs` (or the built-in browser) at the exact frame width and compare with `design/frames/`. Name each difference precisely ("heading 48px, Figma 44px"; "gap 24px, Figma 32px").
+3. At least two rounds per section, until no visible difference remains.
+4. Between frame widths the layout must stay sound. Where no frame was designed, follow the nearest one and say what was interpreted.
+
+Browsers draw text slightly differently from Figma; a pixel or two in text is acceptable, layout and spacing must match.
+
+## Rules for every task
+
+1. Semantic HTML first: `header`, `nav`, `main`, `section` with a heading, `footer`, lists for lists, buttons for actions, links for navigation.
+2. Everything works with the keyboard alone, in a sensible order, with the focus always visible.
+3. No secret keys in the repo. Public keys only (the Turnstile site key). Secrets live in Cloudflare (`wrangler secret put`) and in a local `.dev.vars`, which is git-ignored.
+4. No third-party script without the owner's OK. Each one is listed in the privacy page.
+5. Images go through `src/assets` and the `Picture` component, never a raw `<img>` from `public/`, except the favicon and share images.
+6. Commit per part with a short message, and push after every commit.
+7. `npm run build` must pass with no errors or warnings before a commit.
+
+## Launch checklist
+
+**Accessibility (WCAG 2.2 AA)**
+- [ ] Semantic landmarks, one `h1` per page, headings in order
+- [ ] Every function reachable and usable by keyboard; skip link; no keyboard trap; phone menu closes with Escape
+- [ ] Visible focus on everything focusable, never hidden behind a sticky header (2.4.11)
+- [ ] Contrast: 4.5:1 text, 3:1 large text and UI parts, checked per token pair
+- [ ] Alt text on meaningful images, `alt=""` on decoration
+- [ ] `prefers-reduced-motion` respected; nothing flashes; no autoplay with sound
+- [ ] Touch targets at least 24×24px (2.5.8); text readable at 200% zoom and at 320px wide
+- [ ] Form labels, error messages and success messages announced
+- [ ] `lang` set on `<html>`
+
+**SEO**
+- [ ] A unique title (about 60 characters) and description (about 155) per page
+- [ ] One `h1` per page
+- [ ] Clean URLs: lowercase, hyphens, no `.html`, no trailing slash
+- [ ] `sitemap-index.xml` from `@astrojs/sitemap`, named in `robots.txt`
+- [ ] Canonical URL on every page, on the final domain
+- [ ] A share image per page (1200×630) with Open Graph and Twitter tags
+- [ ] `_redirects`: `www` to the bare domain (or the other way), old URLs to new ones with 301
+- [ ] Structured data: `Organization` (or `LocalBusiness`) and `WebSite` on the home page, `BreadcrumbList` where it helps; checked with Google's Rich Results Test
+- [ ] 404 page returns status 404 and is `noindex`
+
+**Security**
+- [ ] HTTPS only: "Always Use HTTPS" on, HSTS with a long max-age
+- [ ] `public/_headers`: `Content-Security-Policy` (no `unsafe-inline` for scripts; only the sources actually used), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` turning off unused features, `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy: same-origin`
+- [ ] No secret keys in the repo or the built files
+- [ ] Forms: Cloudflare Turnstile plus a hidden honeypot field, validation on the server (required fields, lengths, email format), rate limiting, no HTML from input echoed back
+- [ ] `npm audit` clean; dependencies up to date; Dependabot or Renovate on the repo
+
+**Speed**
+- [ ] Images compressed and responsive (AVIF and WebP, `srcset` and `sizes`), width and height set, below-the-fold images lazy
+- [ ] Fonts self-hosted woff2, subset where possible, the main weights preloaded
+- [ ] Minimal JavaScript: none on a page that doesn't need it
+- [ ] Targets: LCP under 2.5 s, CLS under 0.1, INP under 200 ms on a phone
+
+**Essentials**
+- [ ] 404 page in the site's design
+- [ ] Favicon set: SVG, ICO, apple-touch-icon, web manifest
+- [ ] Contact form sends to the owner's inbox and shows a clear success or error
+- [ ] Analytics: Cloudflare Web Analytics (no cookies, so no consent banner needed for it)
+- [ ] Privacy page: what the form collects, where it goes, how long it is kept, analytics, contact
+- [ ] Cookie consent only if a tool that sets cookies or tracks is added (none planned)
+
+**Before launch:** the owner asks for an audit; I go through this list on the built site and report every item as passing, fixed or open. Then the owner checks it with Lighthouse (aims: 100 accessibility, best practices and SEO, 95+ performance on mobile), WAVE (no errors, no contrast errors) and securityheaders.com (aim A+).
+
+## Open questions (answer before building)
+
+- Received: `design/frames/landing-1440.png` and the landing images in `design/assets/`. Still needed: the landing page at 375 (phone), the open menu, the other pages, the logo as SVG
+- Exact sizes for the landing page at 1440: received (`design/css/landing.md`). Other pages: the owner pastes Figma's CSS into `design/css/<page>.md`
+- Images: re-export at 2x (most are 1x, the hero and the letter are smaller than they're shown, so they'd be blurry). Received since: `landing-heart-nobckg.png`, `paper-texture.png` (the torn letter paper, 628×805; faint marks in its white margins look like a stock-photo watermark: check its licence). Missing: the signature, the envelope, the texture behind the method card and newsletter (`download (11).jpg`). Every stock image needs a licence for web use
+- Animations: the owner describes theirs and picks from the suggestions in `design/motion.md`
+- Pages: six for now (Portfolio, My story, Services, How it works, Blog, Contact) plus Privacy Policy and Terms & Conditions; "View full project" suggests one page per project later
+- Later: newsletter provider (none for now), the studio email address, the Instagram, TikTok and Pinterest profile links, real testimonials
+- Where the code lives: a GitHub repository to push to
+- English only, or English and Macedonian
+- The domain, and whether it is already on Cloudflare
+- Where contact form messages should go

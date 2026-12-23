@@ -1,0 +1,27 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# secrets
+.env
+.env.*
+.dev.vars
+
+# large reference recordings
+design/motion-refs/
+
+# editor and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
+
+# Cloudflare adapter output
+.cloudflare/
+
+# Design exports stay local: the repo is public, the frames show personal
+# contact details, and the raw assets are already copied into src/assets
+design/frames/
+design/assets/
