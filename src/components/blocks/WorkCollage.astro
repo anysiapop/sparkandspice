@@ -125,18 +125,20 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
      makes some a little faster than others. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
     @supports (animation-timeline: view()) {
+      /* No empty red band (owner's request): the heading block sits 96px under the red's top edge and scrolls
+         in with it; once it reaches the middle of the screen it pins there (top = 50svh minus half its
+         height, --head-half). The bottom padding makes the pin let go when the section's end reaches the
+         bottom of the screen, as before. */
       .taste {
+        --head-half: 100px;
         height: calc(106svh + 695 * var(--u));
+        padding: 96px 0 calc(50svh - var(--head-half));
         overflow: clip;
       }
       .taste__head {
         position: sticky;
-        top: 0;
-        height: 100svh;
+        top: calc(50svh - var(--head-half));
         padding: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
       }
       .taste__word {
         animation: word-in linear both;
@@ -204,18 +206,15 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
   @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
     @supports (animation-timeline: view()) {
       .taste {
+        --head-half: 88px;
         height: calc(106svh + 112cqw);
-        padding: 0;
+        padding: 96px 0 calc(50svh - var(--head-half));
         overflow: clip;
       }
       .taste__head {
         position: sticky;
-        top: 0;
-        height: 100svh;
+        top: calc(50svh - var(--head-half));
         padding: 0 16px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
       }
       .taste__word {
         animation: word-in linear both;
