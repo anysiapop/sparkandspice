@@ -93,13 +93,13 @@ const jsonLd = [
     <IntroStatement
       cutouts={false}
       heading={{
-        before: 'Every project here started as a story, got a pinch of',
-        script: 'spice',
-        after: 'and was served as a brand that sells.',
+        before: 'Every project here started as a conversation and ended as a brand its owner is',
+        script: 'proud',
+        after: 'to show off.',
       }}
-      scriptWidth={138}
+      scriptWidth={204}
       scriptRed
-      text="Different businesses, different flavours, one recipe: listen first, design with intent, and build a brand and website that work as hard as you do. Yours could be next on the menu."
+      text="Each one began with the same questions: who your customers are, what they love about you, and what they should feel when they find you online. The answers shaped everything you see here."
     />
   </div>
 
@@ -272,6 +272,13 @@ const jsonLd = [
     }
     .pd-statement {
       margin-top: 104px;
+    }
+    /* "proud" ends in a long stroke: a little more room either side; the paragraph a little lower */
+    .pd-statement :global(.intro__skips > span) {
+      padding-inline: 0.12em 0.3em;
+    }
+    .pd-statement :global(.intro__text) {
+      margin-top: 28px;
     }
     .pd-nav {
       flex-direction: column;

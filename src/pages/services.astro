@@ -1,13 +1,12 @@
 ---
 // Services (frame services-1440): the curtain hero, a short statement (not in the frame, owner's request),
-// the three experiences as stacking folders, what every experience comes with (not in the frame, owner's
-// request), the paper "Ready to be next?" card, the newsletter (development only) and the heart divider.
+// the three experiences as stacking folders, a short note on the prices (not in the frame), the paper
+// "Ready to be next?" card, the newsletter (development only) and the heart divider.
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesHero from '../components/blocks/ServicesHero.astro';
 import IntroStatement from '../components/blocks/IntroStatement.astro';
 import ServiceFolders from '../components/blocks/ServiceFolders.astro';
-import ServicesIncludes from '../components/blocks/ServicesIncludes.astro';
 import ReadyNext from '../components/blocks/ReadyNext.astro';
 import Newsletter from '../components/blocks/Newsletter.astro';
 import HeartDivider from '../components/blocks/HeartDivider.astro';
@@ -57,14 +56,18 @@ const jsonLd = [
   <div class="sv-intro">
     <IntroStatement
       cutouts={false}
-      heading={{ before: 'Three ways to work together, all made from your story and a pinch of', script: 'spice', after: '.' }}
+      heading={{ before: 'Three ways to work together. Pick the one that', script: 'suits', after: 'your business today.' }}
       scriptWidth={128}
       scriptRed
-      text="Every experience starts the same way: a conversation about what makes your business impossible to forget. From there, choose a website on its own, a brand and website made together, or the whole menu, from strategy to launch."
+      text="Every experience starts the same way: a conversation about what makes your business impossible to forget. From there, choose a website on its own, a brand and website made together, or everything from strategy to launch."
     />
   </div>
   <ServiceFolders />
-  <ServicesIncludes />
+  <!-- A plain note on the prices after the folders (not in the frame; my words) -->
+  <p class="sv-note">
+    The prices are where each experience starts. A bigger shop, more pages or a tight launch date can change
+    things, and we’ll agree on all of it on the discovery call, before anything begins.
+  </p>
   <div class="sv-ready">
     <ReadyNext
       variant="paper"
@@ -83,8 +86,17 @@ const jsonLd = [
   .sv-intro {
     margin-top: calc(167 * var(--u));
   }
+  .sv-note {
+    width: min(600px, 100% - 48px);
+    margin: calc(120 * var(--u)) auto 0;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--tracking-tight);
+    text-align: center;
+  }
   .sv-ready {
-    margin-top: calc(220 * var(--u));
+    margin-top: calc(200 * var(--u));
   }
   @media (max-width: 47.99rem) {
     .sv-intro {
@@ -92,6 +104,10 @@ const jsonLd = [
     }
     .sv-intro :global(.intro__text) {
       margin-top: 28px;
+    }
+    .sv-note {
+      margin-top: 72px;
+      font-size: 1.0625rem;
     }
     .sv-ready {
       margin-top: 120px;
