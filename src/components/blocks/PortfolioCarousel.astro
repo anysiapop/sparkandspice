@@ -3,9 +3,10 @@
 // Owner's requests: each project shows its image by default; on hover (or keyboard focus) the cream
 // text card with "View full project" fades in over it. On touch screens, which have no hover,
 // the text card sits under the image instead.
-// Pinned horizontal scroll (768px and up, motion allowed): the heading and row stay pinned while the page
-// scrolls, and the row slides right to left until the last project is in view; then the page carries on.
-// Elsewhere (phones, reduced motion, older browsers) the row is a normal sideways swipe/scroll.
+// Pinned horizontal scroll (motion allowed, screens at least 600px tall, phones included): the heading and
+// row stay pinned while the page scrolls, and the row slides right to left until the last project is in view;
+// then the page carries on. Elsewhere (reduced motion, short screens, older browsers) the row is a normal
+// sideways swipe/scroll.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import p1 from '../../assets/images/project-1.png';
@@ -72,7 +73,7 @@ const projects = [
   const section = document.querySelector<HTMLElement>('[data-portfolio]');
   const pin = section?.querySelector<HTMLElement>('[data-portfolio-pin]');
   const track = section?.querySelector<HTMLElement>('[data-portfolio-track]');
-  const pinned = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 48rem)');
+  const pinned = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 37.5rem)');
   if (section && pin && track && CSS.supports('animation-timeline: view()')) {
     track.addEventListener('focusin', (event) => {
       if (!pinned.matches) return;
@@ -260,7 +261,7 @@ const projects = [
 
   /* Pinned horizontal scroll. The stage (heading + row) is one screen tall and centred;
      the pin is one screen plus the distance the row has to travel (its width minus the page width). */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) {
     @supports (animation-timeline: view()) {
       .portfolio {
         --spare: calc((100svh - 221 * var(--u) - var(--ph)) / 2);
@@ -300,6 +301,9 @@ const projects = [
 
   @media (max-width: 47.99rem) {
     .portfolio {
+      --pw: 85cqw;
+      --gap: 12px;
+      --pad: 20px;
       padding-block: 72px;
     }
     .portfolio__heading {
@@ -309,12 +313,7 @@ const projects = [
       margin-top: 40px;
       scroll-padding-inline: 20px;
     }
-    .portfolio__track {
-      padding-inline: 20px;
-      gap: 12px;
-    }
     .project {
-      width: 85vw;
       height: auto;
     }
     .project__image {
@@ -330,6 +329,27 @@ const projects = [
     }
     .portfolio__cta {
       margin-top: 32px;
+    }
+  }
+
+  /* Phones, pinned: the stage holds the heading, the image and its card (text kept to four lines) */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (max-width: 47.99rem) {
+    @supports (animation-timeline: view()) {
+      .portfolio {
+        padding-top: 0;
+      }
+      .portfolio__scroller {
+        margin-top: 28px;
+      }
+      .project__card p {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .portfolio__line {
+        margin-top: 24px;
+      }
     }
   }
 </style>
