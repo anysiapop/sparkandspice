@@ -65,6 +65,30 @@ import fabric from '../../assets/images/services-fabric.png';
     margin-top: calc(67 * var(--u));
   }
 
+  /* Background parallax: the photo lags a little behind the scroll (it is 180 Figma px taller than the
+     section and drifts down 140 as the section passes) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .services {
+        view-timeline: --services block;
+      }
+      :global(.services__bg-wrap) {
+        inset: calc(-90 * var(--u)) 0;
+        animation: bg-lag linear both;
+        animation-timeline: --services;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes bg-lag {
+    from {
+      translate: 0 calc(-70 * var(--u));
+    }
+    to {
+      translate: 0 calc(70 * var(--u));
+    }
+  }
+
   @media (max-width: 47.99rem) {
     .services__inner {
       padding-block: 72px;

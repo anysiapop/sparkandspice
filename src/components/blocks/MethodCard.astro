@@ -1,12 +1,12 @@
 ---
 // "The Spark & Spice method": cinema-seat photo (68% black overlay) with a sage card and wax seal.
-// The card uses sage-deep so its paragraph passes 4.5:1. Its paper grain is made from the letter paper
-// (grey, centred on mid grey) and laid over the sage with overlay blending.
+// The card uses sage-deep so its paragraph passes 4.5:1. As in Figma (background-blend-mode: multiply),
+// a paper texture (a centre crop of the letter paper) is multiplied over the sage: darker, with a soft grain.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import seats from '../../assets/images/method-seats.png';
 import seal from '../../assets/images/wax-seal.png';
-import grain from '../../assets/images/method-grain.jpg';
+import grain from '../../assets/images/method-paper.jpg';
 import { getImage } from 'astro:assets';
 const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quality: 70 });
 ---
@@ -32,6 +32,7 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
     padding: calc(236 * var(--u)) var(--gutter) calc(169 * var(--u));
     color: var(--color-white);
     text-align: center;
+    overflow: clip;
   }
   :global(.method__bg) {
     position: absolute;
@@ -62,8 +63,7 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
     z-index: -1;
     border-radius: inherit;
     background: var(--grain) center / cover;
-    mix-blend-mode: overlay;
-    opacity: 0.45;
+    mix-blend-mode: multiply;
     pointer-events: none;
   }
   :global(.method__seal) {
@@ -97,6 +97,30 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
     margin-top: calc(47 * var(--u));
   }
 
+  /* Background parallax: the photo lags a little behind the scroll (it is 180 Figma px taller than the
+     section and drifts down 140 as the section passes) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .method {
+        view-timeline: --method block;
+      }
+      :global(.method__bg) {
+        inset: calc(-90 * var(--u)) 0;
+        animation: bg-lag linear both;
+        animation-timeline: --method;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes bg-lag {
+    from {
+      translate: 0 calc(-70 * var(--u));
+    }
+    to {
+      translate: 0 calc(70 * var(--u));
+    }
+  }
+
   @media (max-width: 47.99rem) {
     .method {
       padding-block: 120px 72px;
@@ -113,6 +137,28 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
     }
     :global(.method__cta) {
       margin-top: 28px;
+    }
+  }
+
+  /* Scroll touch (stands still under reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :global(.method__seal) {
+        animation: seal-stamp linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 40%;
+      }
+    }
+  }
+  /* The wax seal stamps down onto the card */
+  @keyframes seal-stamp {
+    from {
+      opacity: 0;
+      transform: translateY(-40%) scale(1.6);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(0.94);
     }
   }
 </style>
