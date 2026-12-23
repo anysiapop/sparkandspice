@@ -58,7 +58,16 @@ const jsonLd = [
   <article class="pd">
     <header class="pd-top">
       <p class="pd-top__eyebrow">{eyebrow}</p>
-      <h1 class="pd-top__title">{p.title}</h1>
+      <h1 class="pd-top__title">
+        {
+          p.title.split(' ').map((word, i, all) => (
+            <Fragment>
+              <span class="pd-top__word" style={`--i: ${i}`}>{word}</span>
+              {i < all.length - 1 && ' '}
+            </Fragment>
+          ))
+        }
+      </h1>
       <p class="pd-top__intro">{p.intro}</p>
     </header>
 
@@ -141,6 +150,50 @@ const jsonLd = [
     font-size: var(--text-prose);
     line-height: var(--text-prose--line-height);
     letter-spacing: var(--tracking-tight);
+  }
+
+  .pd-top__word {
+    display: inline-block;
+  }
+
+  /* Headline: the title's words rise into focus one after another, the categories just before and the
+     intro just after; then, while scrolling, the block lags a little behind the page (like the landing
+     hero). Nothing moves under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pd-top__eyebrow,
+    .pd-top__word,
+    .pd-top__intro {
+      animation: pd-word-in 1000ms var(--ease-out-soft) both;
+    }
+    .pd-top__eyebrow {
+      animation-delay: 100ms;
+    }
+    .pd-top__word {
+      animation-delay: calc(250ms + var(--i) * 110ms);
+    }
+    .pd-top__intro {
+      animation-delay: 700ms;
+    }
+    @supports (animation-timeline: scroll()) {
+      .pd-top {
+        animation: pd-top-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 700px;
+      }
+    }
+  }
+  @keyframes pd-word-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(8px);
+    }
+  }
+  @keyframes pd-top-drift {
+    to {
+      translate: 0 90px;
+      opacity: 0.35;
+    }
   }
 
   /* The big photo, full width; inside its frame it lags the scroll a little (like the landing's photos) */
