@@ -1,14 +1,20 @@
 ---
 // Torn-paper letter, tilted polaroid and the envelope card linking to My story.
-// Positions in Figma pixels relative to the section top (page y 1473).
+// From 1200px (75rem): the Figma composition, positions in Figma pixels from the section top (page y 1473),
+// text scaled with the frame. Below 1200px: the letter flows (its torn paper drawn with border-image so
+// the edges never stretch), with the polaroid and envelope beside it (tablet) or under it (phone).
+import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import paper from '../../assets/images/letter-paper.png';
-import envelope from '../../assets/images/envelope.png';
+import envelope from '../../assets/images/envelope-open.png';
 import portrait from '../../assets/images/story-portrait.png';
+// Signature cut from the landing frame (1x, so slightly soft): replace with the owner's 2x export when it arrives.
+import signature from '../../assets/images/signature.png';
+const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality: 80 });
 ---
 
 <section class="story" aria-labelledby="story-title">
-  <div class="story__letter">
+  <div class="story__letter" style={`--paper:url(${paperBg.src})`}>
     <Picture src={paper} alt="" sizes="(max-width: 767px) 100vw, 628px" pictureClass="story__paper" />
     <div class="story__text">
       <h2 id="story-title" class="story__opening">Confession: I judge brands.</h2>
@@ -27,8 +33,8 @@ import portrait from '../../assets/images/story-portrait.png';
       </p>
       <p>Let's make yours impossible to scroll past.</p>
       <p>With love,</p>
-      <!-- TODO: signature image (not exported yet) -->
     </div>
+    <Picture src={signature} alt="" sizes="150px" pictureClass="story__signature" />
   </div>
 
   <a class="story__envelope" href="/my-story">
@@ -74,7 +80,7 @@ import portrait from '../../assets/images/story-portrait.png';
     left: calc(98 * var(--u));
     top: calc(103 * var(--u));
     width: calc(392 * var(--u));
-    font-size: var(--text-body);
+    font-size: max(15px, calc(18 * var(--u)));
     line-height: var(--text-body--line-height);
     color: var(--color-ink);
   }
@@ -92,11 +98,16 @@ import portrait from '../../assets/images/story-portrait.png';
     top: calc(415 * var(--u));
     width: calc(310.14 * var(--u));
     rotate: -5.3deg;
-    z-index: 2;
-    mix-blend-mode: darken;
+    z-index: 4; /* in front of the letter and the polaroid, as in Figma */
     color: var(--color-ink);
     text-decoration: none;
     transition: translate 400ms var(--ease-out-soft);
+  }
+  :global(.story__signature) {
+    position: absolute;
+    left: calc(94 * var(--u));
+    top: calc(610 * var(--u));
+    width: calc(150 * var(--u));
   }
   .story__envelope-text {
     position: absolute;
@@ -105,7 +116,7 @@ import portrait from '../../assets/images/story-portrait.png';
     width: calc(194.17 * var(--u));
     rotate: -1.58deg;
     font-family: var(--font-button);
-    font-size: var(--text-envelope);
+    font-size: calc(35.14 * var(--u));
     line-height: var(--text-envelope--line-height);
     letter-spacing: var(--tracking-button);
     text-align: center;
@@ -135,55 +146,97 @@ import portrait from '../../assets/images/story-portrait.png';
     background: var(--color-white);
   }
 
-  @media (max-width: 47.99rem) {
+  /* Below 1200px: flowing layout */
+  @media (max-width: 74.99rem) {
     .story {
       height: auto;
-      margin-top: 72px;
-      padding-inline: 16px;
+      width: min(560px, 100% - 2 * var(--gutter));
+      margin: 88px auto 0;
       display: grid;
-      gap: 24px;
+      gap: 0;
     }
     .story__letter,
     .story__envelope,
     .story__polaroid,
-    .story__text {
+    .story__text,
+    .story__text p,
+    :global(.story__signature) {
       position: relative;
       left: auto;
       top: auto;
       width: auto;
     }
-    .story__letter :global(.story__paper) {
-      position: absolute;
-      inset: 0;
+    .story__letter {
+      border: 34px solid transparent;
+      border-image: var(--paper) 46 fill / 34px stretch;
     }
-    .story__letter :global(.story__paper img) {
-      height: 100%;
-      object-fit: fill;
+    :global(.story__paper) {
+      display: none;
     }
     .story__text {
-      padding: 48px 32px 56px;
-    }
-    .story__envelope :global(img),
-    .story__polaroid :global(img) {
-      height: auto;
+      padding: 22px 14px 0;
+      font-size: var(--text-body);
     }
     .story__text p {
       margin-top: 18px;
     }
+    :global(.story__signature) {
+      display: block;
+      width: 128px;
+      margin: 8px 0 12px 8px;
+    }
     .story__polaroid {
-      width: 86%;
+      order: 1;
+      width: 84%;
+      margin-top: 48px;
       justify-self: end;
+      rotate: 3deg;
+    }
+    .story__polaroid :global(img),
+    .story__envelope :global(img) {
+      height: auto;
     }
     .story__envelope {
-      width: 60%;
-      justify-self: center;
-      margin-top: -96px;
-      z-index: 4;
+      order: 2;
+      width: min(52%, 280px);
+      margin-top: -34%;
+      justify-self: start;
+      rotate: -5.3deg;
+      container-type: inline-size;
     }
     .story__envelope-text {
-      left: 25%;
-      top: 37%;
-      width: 63%;
+      position: absolute;
+      left: 24.8%;
+      top: 37.3%;
+      width: 62.6%;
+      font-size: 11.3cqw; /* 35.14 / 310.14, so it scales with the envelope */
+    }
+  }
+
+  /* Tablet: letter on the left, polaroid and envelope on the right */
+  @media (min-width: 48rem) and (max-width: 74.99rem) {
+    .story {
+      width: min(1040px, 100% - 2 * var(--gutter));
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 32px;
+      align-items: start;
+    }
+    .story__letter {
+      grid-row: 1 / span 2;
+    }
+    .story__polaroid {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      margin-top: 32px;
+    }
+    .story__envelope {
+      grid-column: 2;
+      grid-row: 2;
+      width: 62%;
+      margin-top: -28%;
+      margin-left: -14%;
     }
   }
 </style>
