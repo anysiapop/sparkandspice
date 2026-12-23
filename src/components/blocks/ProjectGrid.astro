@@ -1,0 +1,285 @@
+---
+// Portfolio: filter tabs (All, Branding, Website design) and project cards in two columns (frame
+// portfolio-1440). "Load more" shows the next four; it only appears once there are more than four
+// projects (a button that loads nothing breaks trust).
+// TODO: the names and lines are the frame's placeholders ("I will change this"); real projects,
+// their texts and their own pages come later.
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import p1 from '../../assets/images/project-1.png';
+import p3 from '../../assets/images/project-3.png';
+import p4 from '../../assets/images/project-4.png';
+import p5 from '../../assets/images/project-5.png';
+
+type Category = 'branding' | 'website';
+const label: Record<Category, string> = { branding: 'Branding', website: 'Website design' };
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'branding', label: 'Branding' },
+  { id: 'website', label: 'Website design' },
+] as const;
+
+const projects: { name: string; text: string; image: ImageMetadata; alt: string; cats: Category[] }[] = [
+  { name: 'Fleur Folle', text: 'Florist in the making. I will change this.', image: p1, alt: 'Website design for author Giana Darling', cats: ['branding', 'website'] },
+  { name: 'Igralishte', text: 'Sustainable thrift shop for the local market.', image: p3, alt: 'Igralishte shop app screens', cats: ['branding', 'website'] },
+  { name: 'Crescent Studio', text: 'Florist in the making. I will change this.', image: p5, alt: 'Personal portfolio website, “Hi, I’m Tijana”', cats: ['branding', 'website'] },
+  { name: 'Vinstreet', text: 'Sustainable thrift shop for the local market.', image: p4, alt: 'Online marketplace website design', cats: ['branding', 'website'] },
+];
+const pageSize = 4;
+---
+
+<section class="projects" aria-labelledby="projects-title" data-projects data-page-size={pageSize}>
+  <h2 id="projects-title" class="sr-only">Projects</h2>
+
+  <div class="projects__filters" role="group" aria-label="Show projects">
+    {
+      filters.map((f, i) => (
+        <button type="button" class="projects__filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {f.label}
+        </button>
+      ))
+    }
+  </div>
+  <p class="sr-only" role="status" data-projects-status></p>
+
+  <ul class="projects__list">
+    {
+      projects.map((p, i) => (
+        <li class="project" data-cats={p.cats.join(' ')} hidden={i >= pageSize}>
+          <article>
+            <Picture
+              src={p.image}
+              alt={p.alt}
+              sizes="(min-width: 48rem) 416px, calc(100vw - 62px)"
+              pictureClass="project__picture"
+              class="project__img"
+            />
+            <p class="project__cats">{p.cats.map((c) => label[c]).join(' · ')}</p>
+            <h3 class="project__name">{p.name}</h3>
+            <p class="project__text">{p.text}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    projects.length > pageSize && (
+      <div class="projects__more">
+        <Button variant="outline-ink" data-projects-more>LOAD MORE</Button>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-projects]');
+  if (root) {
+    const pageSize = Number(root.dataset.pageSize) || 4;
+    const cards = [...root.querySelectorAll<HTMLElement>('.project')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const more = root.querySelector<HTMLButtonElement>('[data-projects-more]');
+    const status = root.querySelector<HTMLElement>('[data-projects-status]');
+    let filter = 'all';
+    let shown = pageSize;
+
+    const render = (announce: boolean) => {
+      const matching = cards.filter((c) => filter === 'all' || c.dataset.cats?.split(' ').includes(filter));
+      cards.forEach((c) => (c.hidden = true));
+      matching.slice(0, shown).forEach((c) => (c.hidden = false));
+      if (more) more.closest<HTMLElement>('.projects__more')!.hidden = matching.length <= shown;
+      if (announce && status) {
+        const n = Math.min(shown, matching.length);
+        status.textContent = `Showing ${n} project${n === 1 ? '' : 's'}`;
+      }
+    };
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        filter = b.dataset.filter || 'all';
+        shown = pageSize;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render(true);
+      }),
+    );
+    more?.addEventListener('click', () => {
+      const firstNew = shown;
+      shown += pageSize;
+      render(true);
+      // Focus moves to the first project that just appeared
+      const visible = cards.filter((c) => !c.hidden);
+      visible[firstNew]?.querySelector<HTMLElement>('h3')?.setAttribute('tabindex', '-1');
+      visible[firstNew]?.querySelector<HTMLElement>('h3')?.focus();
+    });
+    render(false);
+  }
+</script>
+
+<style>
+  .projects {
+    padding-top: calc(101 * var(--u));
+    padding-bottom: calc(65 * var(--u)); /* with the testimonials' own top space: 189 to its eyebrow, as in the frame */
+  }
+
+  /* Tabs: uppercase, the chosen one underlined in spice */
+  .projects__filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px calc(42 * var(--u) + 8px);
+  }
+  .projects__filter {
+    position: relative;
+    padding: 4px 7px;
+    border: 0;
+    background: none;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .projects__filter::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--color-spice);
+    scale: 0 1;
+    transition: scale var(--duration-fade) var(--ease-out-soft);
+  }
+  .projects__filter:hover::after {
+    scale: 0.5 1;
+  }
+  .projects__filter[aria-pressed='true']::after {
+    scale: 1 1;
+  }
+  .projects__filter:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Cards: two columns of 454, 72 apart */
+  .projects__list {
+    list-style: none;
+    margin: calc(107 * var(--u)) auto 0;
+    padding: 0;
+    width: min(980px, 100% - 2 * var(--gutter));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(72 * var(--u));
+  }
+  .project[hidden] {
+    display: none;
+  }
+  .project article {
+    height: 100%;
+    padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(31 * var(--u));
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
+  }
+  .project :global(.project__picture) {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .project :global(.project__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project__cats {
+    margin: calc(18 * var(--u)) 0 0 calc(3 * var(--u));
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+  .project__name {
+    margin: calc(14 * var(--u)) 0 0 calc(3 * var(--u));
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .project__name:focus {
+    outline: none;
+  }
+  .project__text {
+    margin: calc(13 * var(--u)) 0 0 calc(3 * var(--u));
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .projects__more {
+    display: flex;
+    justify-content: center;
+    margin-top: calc(86 * var(--u));
+  }
+  .projects__more[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    .projects {
+      padding-top: 64px;
+    }
+    .projects__filters {
+      gap: 4px 12px;
+    }
+    .projects__filter {
+      font-size: 1rem;
+    }
+    .projects__list {
+      margin-top: 40px;
+      width: calc(100% - 32px);
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .project article {
+      padding: 14px 14px 22px;
+    }
+    .project__cats {
+      margin: 16px 0 0;
+      font-size: 0.875rem;
+    }
+    .project__name {
+      margin: 8px 0 0;
+      font-size: 2.75rem;
+    }
+    .project__text {
+      margin: 6px 0 0;
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* Each card rises softly into place as it scrolls in */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .project article {
+        animation: project-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+  @keyframes project-rise {
+    from {
+      opacity: 0.2;
+      transform: translateY(56px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

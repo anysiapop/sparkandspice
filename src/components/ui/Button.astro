@@ -2,7 +2,7 @@
 // One look for links and actions: <a> when there's an href, <button> otherwise.
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'ink' | 'wine' | 'spice' | 'paper' | 'outline-paper' | 'outline-wine';
+type Variant = 'ink' | 'wine' | 'spice' | 'paper' | 'outline-paper' | 'outline-wine' | 'outline-ink';
 type Size = 'sm' | 'md' | 'lg';
 
 type Props = {
@@ -101,6 +101,10 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--up
     border-color: var(--color-wine);
     color: var(--color-wine);
   }
+  .btn--outline-ink {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
 
   @media (hover: hover) {
     .btn--ink:hover,
@@ -116,6 +120,10 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--up
     .btn--outline-paper:hover {
       background: var(--color-paper);
       color: var(--color-wine);
+    }
+    .btn--outline-ink:hover {
+      background: var(--color-ink);
+      color: var(--color-paper);
     }
     .btn--outline-wine:hover {
       background: var(--color-wine);
