@@ -21,6 +21,7 @@ Rules for all of them:
 | 5 | Whole site | **Little delights, all scroll-driven, subtle, only on things that draw the eye:** signature writes itself on; polaroid settles into its tilt and the envelope rises a little; lips "kiss" in and the martini tips into its tilt; the wax seal stamps down; testimonial hearts pop in; the heart divider beats once; the "Where to, next?" photo and zebra paper settle; the big faint SPARK & SPICE in the footer rises into place; the back-to-top button fades in after a screen of scrolling. The signature draws quickly as it comes into view and ends with a dot. | owner's message |
 | 6 | Section headings | **Heading reveal** "here and there": Services, Method, Testimonials, "Where to, next?" and the newsletter headings rise softly into focus (fade, rise, blur to sharp) as they scroll in. | owner's message |
 | 7 | Newsletter | **Panel opens:** the ink panel opens out from a smaller rounded shape as it scrolls in; its text and form rise in after it. | owner's message |
+| 8 | Header | **Shows on scroll up:** once the page is past the header, it hides while scrolling down and slides back in, on a cream bar at the top, when scrolling up. | owner's message |
 
 ## Confirmed
 
