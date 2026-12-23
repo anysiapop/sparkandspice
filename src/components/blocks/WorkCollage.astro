@@ -240,23 +240,6 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       }
     }
   }
-  /* Every width (owner's request): no hard cream/red edge with an empty red band under the letter. The
-     section starts in the page's cream and turns red as it scrolls in, so the colour arrives with the
-     heading. Plain red under reduced motion. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .taste {
-        animation: taste-red linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 55%;
-      }
-    }
-  }
-  @keyframes taste-red {
-    from {
-      background-color: var(--color-paper);
-    }
-  }
   @keyframes rise-grid {
     to {
       transform: translateY(calc(-4svh - 100% + 112cqw));
