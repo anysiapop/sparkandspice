@@ -234,4 +234,31 @@ import zebra from '../../assets/images/zebra-paper.png';
       width: 88%;
     }
   }
+
+  /* Scroll touch (stands still under reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :global(.next__zebra) {
+        animation: zebra-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .next__photo {
+        animation: photo-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+  /* The photo and the zebra paper settle into place, tilting the opposite ways */
+  @keyframes zebra-settle {
+    from {
+      transform: rotate(-4deg) translateY(calc(40 * var(--u)));
+    }
+  }
+  @keyframes photo-settle {
+    from {
+      transform: rotate(4deg) translateY(calc(70 * var(--u)));
+    }
+  }
 </style>

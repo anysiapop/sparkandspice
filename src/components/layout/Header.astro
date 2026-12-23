@@ -8,7 +8,7 @@ import { nav, socials } from '../../lib/site';
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="site-header">
+<header class="site-header" id="top" tabindex="-1">
   <div class="site-header__row">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
       <span>Menu</span>
@@ -80,6 +80,9 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 </script>
 
 <style>
+  .site-header:focus {
+    outline: none;
+  }
   .site-header {
     padding-top: calc(44 * var(--u));
     padding-bottom: calc(26 * var(--u));

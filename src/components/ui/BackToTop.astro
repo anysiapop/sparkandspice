@@ -1,0 +1,107 @@
+---
+// "Back to top" button, fixed bottom right. It fades in once the page has scrolled about a screen
+// (a scroll-driven animation; a small script does the same where that isn't supported or motion is reduced).
+// A real link to the header (#top), so it works without JavaScript; with motion allowed it scrolls smoothly.
+---
+
+<a class="to-top" href="#top" data-to-top>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false">
+    <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="sr-only">Back to top</span>
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-to-top]');
+  const top = document.getElementById('top');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollDriven = CSS.supports('animation-timeline: scroll()');
+
+  if (link) {
+    // Fallback: show it with a class once the page is a screen down
+    if (!scrollDriven || reduce.matches) {
+      let ticking = false;
+      const update = () => {
+        link.classList.toggle('is-shown', window.scrollY > window.innerHeight);
+        ticking = false;
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true },
+      );
+      update();
+    }
+    link.addEventListener('click', (event) => {
+      if (reduce.matches || !top) return;
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      top.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .to-top {
+    position: fixed;
+    right: max(16px, calc(32 * var(--u)));
+    bottom: max(16px, calc(32 * var(--u)));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-paper);
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-fade) var(--ease-out-soft),
+      visibility var(--duration-fade);
+  }
+  .to-top.is-shown {
+    opacity: 1;
+    visibility: visible;
+  }
+  .to-top svg {
+    transition: translate var(--duration-fade) var(--ease-out-soft);
+  }
+  .to-top:hover svg,
+  .to-top:focus-visible svg {
+    translate: 0 -3px;
+  }
+  .to-top:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .to-top {
+        animation: to-top-in linear both;
+        animation-timeline: scroll(root);
+        animation-range: 80svh 110svh;
+      }
+    }
+  }
+  @keyframes to-top-in {
+    from {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 16px;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+    }
+  }
+</style>

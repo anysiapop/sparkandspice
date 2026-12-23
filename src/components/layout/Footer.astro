@@ -228,4 +228,22 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       transform: none;
     }
   }
+
+  /* Scroll touch (stands still under reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .footer-mark__word {
+        animation: word-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  /* The big faint SPARK & SPICE rises into place at the end of the page */
+  @keyframes word-rise {
+    from {
+      opacity: 0;
+      translate: 0 45%;
+    }
+  }
 </style>

@@ -132,4 +132,25 @@ const items = [
       border-top-right-radius: 50% 120px;
     }
   }
+
+  /* Scroll touch (stands still under reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .card :global(.card__heart) {
+        animation: heart-pop linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 40%;
+      }
+    }
+  }
+  @keyframes heart-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
 </style>
