@@ -4,12 +4,12 @@
 // fills the screen and darkens, the two halves of the heading slide together, and a short description
 // rises in once it's done. Reduced motion or no support: the frame's composition, description below.
 // The film is a 10-second seamless loop cut from design/assets/projects-hero-video.mp4 (no sound).
-// An olive martini with a ribbon sits in the middle of the small film and tips away (shrinks and fades) as the film
-// grows (owner's request and image; its grey background removed in code).
+// A guest check, handwritten "served hot, slightly bitter, and dangerously addictive", sits in the middle of the small film between the two halves of the heading and slips away
+// (shrinks and fades) as the film grows (owner's request and image; its background removed in code).
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import poster from '../../assets/images/portfolio-hero-poster.jpg';
-import martini from '../../assets/images/hero-olive-martini.png';
+import guestCheck from '../../assets/images/hero-guest-check.png';
 
 const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
 ---
@@ -32,10 +32,10 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
       </video>
     </div>
     <Picture
-      src={martini}
-      alt=""
-      sizes="(min-width: 48rem) 160px, 28vw"
-      widths={[160, 320, 518]}
+      src={guestCheck}
+      alt="A guest check, handwritten: served hot, slightly bitter, and dangerously addictive"
+      sizes="(min-width: 48rem) 150px, 24vw"
+      widths={[150, 300, 542]}
       priority
       pictureClass="pf-hero__ball"
       class="pf-hero__ball-img"
@@ -129,13 +129,14 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     transform: scale(var(--video-start)) rotate(-2.5deg);
   }
 
-  /* The olive martini, centred on the small film */
+  /* The guest check, centred on the small film, a little askew */
   .pf-hero :global(.pf-hero__ball) {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: calc(160 * var(--u));
+    width: calc(150 * var(--u));
     translate: -50% -50%;
+    rotate: 4deg;
     pointer-events: none;
   }
   .pf-hero :global(.pf-hero__ball-img) {
@@ -209,7 +210,7 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
       height: max(100svh, 560px);
     }
     .pf-hero :global(.pf-hero__ball) {
-      width: 28cqw;
+      width: 24cqw;
     }
     .pf-hero__title {
       flex-direction: column;
@@ -353,7 +354,7 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     to {
       opacity: 0;
       scale: 0.35;
-      rotate: -30deg; /* tips away like a glass being taken */
+      rotate: -14deg; /* slips away like a check being picked up */
     }
   }
   @keyframes pf-together-up {
