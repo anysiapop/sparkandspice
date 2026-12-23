@@ -5,7 +5,9 @@
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import seats from '../../assets/images/method-seats.png';
-import seal from '../../assets/images/wax-seal.png';
+// The Figma seal with its "D" painted out (face rebuilt as a smooth gold fill, 2x); the S&S monogram is
+// drawn over it as embossed vector text in the script font.
+import seal from '../../assets/images/wax-seal-ss.png';
 import grain from '../../assets/images/method-paper.jpg';
 import { getImage } from 'astro:assets';
 const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quality: 70 });
@@ -14,8 +16,15 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
 <section class="method" aria-labelledby="method-title">
   <Picture src={seats} alt="" sizes="100vw" pictureClass="method__bg" />
   <div class="method__card" style={`--grain:url(${grainImg.src})`}>
-    <Picture src={seal} alt="" sizes="131px" pictureClass="method__seal" />
-    <h2 id="method-title" class="method__title">The <em>Spark &amp; Spice</em> method</h2>
+    <div class="method__seal">
+      <Picture src={seal} alt="" sizes="131px" />
+      <svg class="method__monogram" viewBox="0 0 258 292" aria-hidden="true" focusable="false">
+        <text x="124.4" y="143.4" fill="#f6e3b6" stroke="#f6e3b6">S&amp;S</text>
+        <text x="122" y="141" fill="#6e4a1f" stroke="#6e4a1f" opacity="0.7">S&amp;S</text>
+        <text x="123" y="142" fill="#b98c4b" stroke="#b98c4b">S&amp;S</text>
+      </svg>
+    </div>
+    <h2 id="method-title" class="method__title reveal-heading">The <em>Spark &amp; Spice</em> method</h2>
     <p class="method__text">
       Every project is served in three courses. We dig into your story, your values and the people you want to reach. I
       turn that into strategy, your message and the path from first scroll to booking. Your visual identity and website
@@ -66,12 +75,27 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
     mix-blend-mode: multiply;
     pointer-events: none;
   }
-  :global(.method__seal) {
+  .method__seal {
     position: absolute;
     left: 50%;
     top: calc(-73 * var(--u));
     width: calc(130.23 * var(--u));
     translate: calc(-50% - 0.5 * var(--u)) 0;
+  }
+  .method__monogram {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .method__monogram text {
+    font-family: var(--font-script);
+    font-size: 58px;
+    letter-spacing: -0.06em;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    stroke-width: 1.4px;
   }
   .method :global(.method__seal img) {
     display: block;
@@ -128,7 +152,7 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
     .method__card {
       padding: 72px 20px 40px;
     }
-    :global(.method__seal) {
+    .method__seal {
       top: -52px;
       width: 96px;
     }
@@ -143,7 +167,7 @@ const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quali
   /* Scroll touch (stands still under reduced motion) */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      :global(.method__seal) {
+      .method__seal {
         animation: seal-stamp linear both;
         animation-timeline: view();
         animation-range: entry 40% cover 40%;
