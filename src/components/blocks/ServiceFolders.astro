@@ -389,21 +389,27 @@ const folders = [
     .folders.is-stacked .folder :global(.folder__photo) {
       display: none;
     }
+    /* Roomier inside (owner's request) */
     .folder__body {
       flex-direction: column;
       gap: 32px;
-      padding: 32px 24px 40px;
+      padding: 40px 24px 48px;
     }
     .folder__title {
-      margin-top: 12px;
+      margin-top: 16px;
     }
     .folder__lead {
-      margin-top: 20px;
+      margin-top: 24px;
       font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+    .folder__items {
+      gap: 14px;
+      margin-top: 32px;
     }
     .folder :global(.folder__cta) {
       width: 100%;
-      margin-top: 32px;
+      margin-top: 40px;
     }
     .folder :global(.folder__photo) {
       width: 100%;
