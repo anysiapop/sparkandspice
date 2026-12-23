@@ -371,26 +371,23 @@ const folders = [
       margin-top: 72px;
     }
     .folder {
-      padding-top: 48px;
+      padding-top: 56px;
     }
+    /* Full names (owner's request): each tab a little wider than a third, so it overlaps the next one
+       only under that one's left foot; the words stay clear. The last still ends inside the body. */
     .folder .folder__tab {
       --cap-l: 14px;
-      --cap-r: 32px;
-      height: 49px;
-      padding: 4px 20px 0 12px;
-      font-size: 0.75rem;
+      --cap-r: 30px;
+      --third: calc((100% - 16px) / 3);
+      left: calc(8px + var(--i) * (var(--third) - 9px));
+      width: calc(var(--third) + 18px);
+      height: 57px;
+      padding: 4px 24px 0 14px;
+      font-size: 0.6875rem;
+      line-height: 1.12;
     }
     .folders.is-stacked .folder :global(.folder__photo) {
       display: none;
-    }
-    /* short names on the narrow tabs; the full name stays for screen readers */
-    .folder__tab-extra {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
     }
     .folder__body {
       flex-direction: column;
