@@ -289,7 +289,7 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
           /* everything below is measured from the middle less --lift, so the heading, the description and
              the card's end always move together and can never overlap, whatever the browser makes of it */
           --card-end: calc(50% - var(--lift) + 17cqw + 156px);
-          height: 170svh; /* a shorter pin: less bare cream under the card while it plays */
+          height: 140svh; /* a short pin, so the tabs come soon after the card opens (owner's request) */
           margin-bottom: calc(var(--title-top) + 32.4cqw + 156px - 100svh);
         }
         .pf-hero__word {
