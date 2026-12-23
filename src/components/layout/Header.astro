@@ -290,6 +290,14 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     background: var(--color-paper);
     color: var(--color-wine);
   }
+  /* Desktop only (owner's request): everything in the open menu fits on one screen, no scrolling. The six
+     links take what is left of the screen height after the rest of the panel (292px: top bar, padding,
+     social icons), at 1.24 line height each, and never grow past their design size. */
+  @media (min-width: 64rem) {
+    .site-menu__links a {
+      font-size: min(var(--text-display), calc((100svh - 300px) / (6 * 1.24)));
+    }
+  }
   @keyframes menu-in {
     from {
       opacity: 0;
