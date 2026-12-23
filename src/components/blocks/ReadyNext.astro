@@ -178,12 +178,12 @@ import portrait from '../../assets/images/portfolio-portrait.jpg';
     }
   }
 
-  /* Phones (owner's request, phones only): the two photos over the card's top edge, as on desktop,
-     then the heading and text, and the buttons full width, one under the other */
+  /* Phones (owner's requests, phones only): the two photos over the card's top edge, as on desktop,
+     then the heading and text, and the buttons full width, one under the other; roomy inside */
   @media (max-width: 47.99rem) {
     .ready {
       width: calc(100% - 32px);
-      padding-top: 36px;
+      padding-top: 40px;
     }
     .ready__card {
       display: flex;
@@ -196,37 +196,37 @@ import portrait from '../../assets/images/portfolio-portrait.jpg';
       left: auto;
       top: auto;
       width: 100%;
-      height: 64cqw;
-      margin-top: -36px;
+      height: 58cqw;
+      margin-top: -40px;
     }
     .ready__photos :global(.ready__laptop) {
-      left: 7%;
+      left: 10%;
       top: 0;
-      width: 44%;
+      width: 40%;
     }
     .ready__portrait {
-      left: 45%;
-      top: 7%;
-      width: 44%;
+      left: 46%;
+      top: 8%;
+      width: 40%;
       height: auto;
       aspect-ratio: 230 / 291;
       border-width: 8px;
     }
     .ready__body {
       max-width: none;
-      padding: 12px 22px 32px;
+      padding: 28px 28px 40px;
     }
     .ready__title {
       font-size: 2.875rem;
     }
     .ready__text {
-      margin-top: 12px;
+      margin-top: 18px;
       font-size: 1.0625rem;
     }
     .ready__actions {
       flex-direction: column;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 14px;
+      margin-top: 36px;
     }
     .ready__actions :global(.btn) {
       width: 100%;
