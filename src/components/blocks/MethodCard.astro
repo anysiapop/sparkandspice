@@ -1,15 +1,19 @@
 ---
 // "The Spark & Spice method": cinema-seat photo (68% black overlay) with a sage card and wax seal.
-// The card uses sage-deep so its paragraph passes 4.5:1. TODO: paper texture (download (11).jpg) when exported.
+// The card uses sage-deep so its paragraph passes 4.5:1. Its paper grain is made from the letter paper
+// (grey, centred on mid grey) and laid over the sage with overlay blending.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import seats from '../../assets/images/method-seats.png';
 import seal from '../../assets/images/wax-seal.png';
+import grain from '../../assets/images/method-grain.jpg';
+import { getImage } from 'astro:assets';
+const grainImg = await getImage({ src: grain, format: 'webp', width: 1056, quality: 70 });
 ---
 
 <section class="method" aria-labelledby="method-title">
   <Picture src={seats} alt="" sizes="100vw" pictureClass="method__bg" />
-  <div class="method__card">
+  <div class="method__card" style={`--grain:url(${grainImg.src})`}>
     <Picture src={seal} alt="" sizes="131px" pictureClass="method__seal" />
     <h2 id="method-title" class="method__title">The <em>Spark &amp; Spice</em> method</h2>
     <p class="method__text">
@@ -49,6 +53,18 @@ import seal from '../../assets/images/wax-seal.png';
     padding: calc(83.59 * var(--u)) 24px calc(73 * var(--u));
     border-radius: var(--radius-lg);
     background: var(--color-sage-deep);
+    isolation: isolate;
+  }
+  .method__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--grain) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.45;
+    pointer-events: none;
   }
   :global(.method__seal) {
     position: absolute;
