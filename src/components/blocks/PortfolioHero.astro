@@ -4,12 +4,12 @@
 // fills the screen and darkens, the two halves of the heading slide together, and a short description
 // rises in once it's done. Reduced motion or no support: the frame's composition, description below.
 // The film is a 10-second seamless loop cut from design/assets/projects-hero-video.mp4 (no sound).
-// A cherry martini sits in the middle of the small film and tips away (shrinks and fades) as the film
-// grows (owner's request and image; its white background removed in code).
+// An olive martini with a ribbon sits in the middle of the small film and tips away (shrinks and fades) as the film
+// grows (owner's request and image; its grey background removed in code).
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import poster from '../../assets/images/portfolio-hero-poster.jpg';
-import martini from '../../assets/images/hero-cherry-martini.png';
+import martini from '../../assets/images/hero-olive-martini.png';
 
 const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
 ---
@@ -34,8 +34,8 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     <Picture
       src={martini}
       alt=""
-      sizes="(min-width: 48rem) 150px, 26vw"
-      widths={[150, 300, 469]}
+      sizes="(min-width: 48rem) 160px, 28vw"
+      widths={[160, 320, 518]}
       priority
       pictureClass="pf-hero__ball"
       class="pf-hero__ball-img"
@@ -129,12 +129,12 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     transform: scale(var(--video-start)) rotate(-2.5deg);
   }
 
-  /* The cherry martini, centred on the small film */
+  /* The olive martini, centred on the small film */
   .pf-hero :global(.pf-hero__ball) {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: calc(150 * var(--u));
+    width: calc(160 * var(--u));
     translate: -50% -50%;
     pointer-events: none;
   }
@@ -209,7 +209,7 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
       height: max(100svh, 560px);
     }
     .pf-hero :global(.pf-hero__ball) {
-      width: 26cqw;
+      width: 28cqw;
     }
     .pf-hero__title {
       flex-direction: column;
