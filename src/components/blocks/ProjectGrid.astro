@@ -2,8 +2,10 @@
 // Portfolio: filter tabs (All, Branding, Website design) and project cards in two columns (frame
 // portfolio-1440). "Load more" shows the next four; it only appears once there are more than four
 // projects (a button that loads nothing breaks trust).
+// Each card is a link (its name; the whole card is clickable) to the project's own page. On a mouse,
+// a red circle with "View" follows the pointer over a card (owner's request).
 // TODO: the names and lines are the frame's placeholders ("I will change this"); real projects,
-// their texts and their own pages come later.
+// their texts and their own pages (/portfolio/<slug>, not built yet) come later.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import p1 from '../../assets/images/project-1.png';
@@ -19,11 +21,11 @@ const filters = [
   { id: 'website', label: 'Website design' },
 ] as const;
 
-const projects: { name: string; text: string; image: ImageMetadata; alt: string; cats: Category[] }[] = [
-  { name: 'Fleur Folle', text: 'Florist in the making. I will change this.', image: p1, alt: 'Website design for author Giana Darling', cats: ['branding', 'website'] },
-  { name: 'Igralishte', text: 'Sustainable thrift shop for the local market.', image: p3, alt: 'Igralishte shop app screens', cats: ['branding', 'website'] },
-  { name: 'Crescent Studio', text: 'Florist in the making. I will change this.', image: p5, alt: 'Personal portfolio website, “Hi, I’m Tijana”', cats: ['branding', 'website'] },
-  { name: 'Vinstreet', text: 'Sustainable thrift shop for the local market.', image: p4, alt: 'Online marketplace website design', cats: ['branding', 'website'] },
+const projects: { name: string; slug: string; text: string; image: ImageMetadata; alt: string; cats: Category[] }[] = [
+  { name: 'Fleur Folle', slug: 'fleur-folle', text: 'Florist in the making. I will change this.', image: p1, alt: 'Website design for author Giana Darling', cats: ['branding', 'website'] },
+  { name: 'Igralishte', slug: 'igralishte', text: 'Sustainable thrift shop for the local market.', image: p3, alt: 'Igralishte shop app screens', cats: ['branding', 'website'] },
+  { name: 'Crescent Studio', slug: 'crescent-studio', text: 'Florist in the making. I will change this.', image: p5, alt: 'Personal portfolio website, “Hi, I’m Tijana”', cats: ['branding', 'website'] },
+  { name: 'Vinstreet', slug: 'vinstreet', text: 'Sustainable thrift shop for the local market.', image: p4, alt: 'Online marketplace website design', cats: ['branding', 'website'] },
 ];
 const pageSize = 4;
 ---
@@ -42,6 +44,8 @@ const pageSize = 4;
   </div>
   <p class="sr-only" role="status" data-projects-status></p>
 
+  <div class="projects__cursor" aria-hidden="true" data-projects-cursor><span>View</span></div>
+
   <ul class="projects__list">
     {
       projects.map((p, i) => (
@@ -55,7 +59,9 @@ const pageSize = 4;
               class="project__img"
             />
             <p class="project__cats">{p.cats.map((c) => label[c]).join(' · ')}</p>
-            <h3 class="project__name">{p.name}</h3>
+            <h3 class="project__name">
+              <a class="project__link" href={`/portfolio/${p.slug}`}>{p.name}</a>
+            </h3>
             <p class="project__text">{p.text}</p>
           </article>
         </li>
@@ -112,6 +118,44 @@ const pageSize = 4;
       visible[firstNew]?.querySelector<HTMLElement>('h3')?.focus();
     });
     render(false);
+
+    // The "View" circle: mouse and trackpad only; it trails the pointer a little (straight on under reduced motion)
+    const cursor = root.querySelector<HTMLElement>('[data-projects-cursor]');
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (cursor && fine.matches) {
+      root.classList.add('has-cursor');
+      let x = 0, y = 0, cx = 0, cy = 0, frame = 0;
+      const place = () => {
+        const k = still.matches ? 1 : 0.22;
+        cx += (x - cx) * k;
+        cy += (y - cy) * k;
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        frame = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(place) : 0;
+      };
+      const move = (e: PointerEvent) => {
+        x = e.clientX;
+        y = e.clientY;
+        if (!frame) frame = requestAnimationFrame(place);
+      };
+      cards.forEach((card) => {
+        const box = card.querySelector('article')!;
+        box.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          cx = x = e.clientX;
+          cy = y = e.clientY;
+          place();
+          cursor.classList.add('is-on');
+        });
+        box.addEventListener('pointermove', move);
+        box.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
+      });
+      // Hide it if the page scrolls out from under a still pointer
+      window.addEventListener('scroll', () => {
+        const el = document.elementFromPoint(x, y);
+        if (!el || !el.closest('.project article')) cursor.classList.remove('is-on');
+      }, { passive: true });
+    }
   }
 </script>
 
@@ -177,6 +221,7 @@ const pageSize = 4;
     display: none;
   }
   .project article {
+    position: relative;
     height: 100%;
     padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(31 * var(--u));
     border: 1px solid var(--color-ink);
@@ -211,6 +256,77 @@ const pageSize = 4;
   }
   .project__name:focus {
     outline: none;
+  }
+  .project__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* The whole card is the link's click area */
+  .project__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .project__link:focus-visible {
+    outline: none;
+  }
+  .project article:has(.project__link:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+  .project :global(.project__img) {
+    transition: scale 600ms var(--ease-out-soft);
+  }
+  .project article:hover :global(.project__img) {
+    scale: 1.04;
+  }
+
+  /* The "View" circle (spice, white text) that follows the pointer over a card */
+  .projects__cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 40;
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 -52px;
+    border-radius: 50%;
+    background: var(--color-spice);
+    color: var(--color-white);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-button);
+    font-size: var(--text-button-sm);
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.3;
+    transition:
+      opacity 200ms var(--ease-out-soft),
+      scale 300ms var(--ease-out-soft);
+  }
+  .projects__cursor.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+  :global(.has-cursor) .project article,
+  :global(.has-cursor) .project__link {
+    cursor: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .projects__cursor {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .projects__cursor {
+      transition: opacity 200ms linear;
+      scale: 1;
+    }
+    .project :global(.project__img) {
+      transition: none;
+    }
   }
   .project__text {
     margin: calc(13 * var(--u)) 0 0 calc(3 * var(--u));
