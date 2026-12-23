@@ -6,12 +6,25 @@ import lips from '../../assets/images/lips.png';
 // The glass alone: the white rectangle behind it and its grey right edge removed, 10px trimmed off the right
 import martini from '../../assets/images/martini-glass.png';
 
-// Project pages reuse the heading without the cut-outs and with their own paragraph.
+// Project pages reuse the block without the cut-outs, with their own heading and paragraph.
+// `heading`: the words before and after the script word; `scriptWidth`: the room the script word takes
+// in the line, in Figma pixels ("skips" takes 135).
 interface Props {
   cutouts?: boolean;
+  heading?: { before: string; script: string; after: string };
+  scriptWidth?: number;
   text?: string;
 }
-const { cutouts = true, text } = Astro.props;
+const {
+  cutouts = true,
+  heading = {
+    before: 'Years of tasting, testing and tweaking, so your brand',
+    script: 'skips',
+    after: 'the trial runs and lands on a style that sells.',
+  },
+  scriptWidth = 135,
+  text,
+} = Astro.props;
 ---
 
 <section class:list={['intro', { 'intro--plain': !cutouts }]} aria-labelledby="intro-title">
@@ -19,7 +32,7 @@ const { cutouts = true, text } = Astro.props;
   {cutouts && <Picture src={martini} alt="" sizes="143px" pictureClass="intro__martini-wrap cutout" />}
 
   <h2 id="intro-title" class="intro__title">
-    Years of tasting, testing and tweaking, so your brand{" "}<span class="intro__skips"><span>skips</span></span>{" "}the trial runs and lands on a style that sells.
+    {heading.before}{" "}<span class="intro__skips" style={`--script-w: ${scriptWidth}`}><span>{heading.script}</span></span>{" "}{heading.after}
   </h2>
   <p class="intro__text">
     {text ?? <Fragment>You’ve built something with real flavour. Your brand and website should taste like it too. I turn the story behind
@@ -51,7 +64,7 @@ const { cutouts = true, text } = Astro.props;
   .intro__skips {
     position: relative;
     display: inline-block;
-    width: calc(135 * var(--u));
+    width: calc(var(--script-w) * var(--u));
     height: 0;
     vertical-align: baseline;
   }

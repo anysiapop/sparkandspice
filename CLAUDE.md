@@ -96,7 +96,7 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
   - Eyebrow (categories, uppercase), title (`--text-title`), intro (`--text-prose`, 20px on 27px lines, measured).
   - Big photo, full width, 822 tall at 1440; inside its frame it lags the scroll a little.
   - The project's sections, in the order chosen in the CMS (`blocks/ProjectSection`): `feature` (4:5 photo, heading and text under it, a second 4:5 photo beside, bottoms aligned), `wide` (one photo, 857 wide, never wider than the file), `pair` (two photos 536 tall side by side), `story` (heading and text, centred), `gallery` (two 4:5 columns edge to edge, the right one 160 lower), `testimonial` (review image beside heading and text). Section headings 48px (`--text-nav-lg`). Photos rise softly as they scroll in (`reveal-rise` in `global.css`), headings use `reveal-heading`.
-  - `IntroStatement` without the cut-outs and with its own paragraph (my words).
+  - `IntroStatement` without the cut-outs, with its own heading (script word "served") and paragraph that fit every project (my words, owner's request).
   - "← Back to portfolio" and "Next project →" (the next by order, wrapping round; `--text-h3`).
   - `Newsletter` (shared, "Weekly"), heart divider.
   - Below 1200px the feature's text moves under both photos, centred; phones: one column, the gallery stays two staggered columns, back / next stacked.
