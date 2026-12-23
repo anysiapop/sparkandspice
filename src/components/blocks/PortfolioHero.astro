@@ -75,6 +75,8 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     --blx: calc(-304.7 * var(--u));
     --bly: calc(186 * var(--u));
     --video-start: 0.6; /* the film inside the frame is shown smaller, then grows with it */
+    --ex: 0px; /* where the film stops growing: the stage's edges (desktop and tablet) */
+    --ey: 0px;
     --header-h: calc(70 * var(--u) + 50px);
     position: relative;
     /* Starts under the header, as in the frame (the film's centre at 453 of the page) */
@@ -236,9 +238,21 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         animation-timeline: --pf-hero;
         animation-range: contain 64% contain 82%;
       }
+      /* Phones (owner's request): the film stops at a tall card 16px from the screen edges, not the
+         whole screen, on a shorter stage centred on the screen; less scrolling */
       @media (max-width: 47.99rem) {
+        .pf-hero {
+          --ex: 16px;
+          --ey: 60px;
+          height: calc(124cqw + 120px + 110svh);
+        }
+        .pf-hero__stage {
+          top: calc(50svh - 62cqw - 60px);
+          height: calc(124cqw + 120px);
+        }
         .pf-hero__lead {
           top: calc(50% + 17cqw + 24px);
+          width: calc(100% - 72px); /* inside the card, 20px from its sides */
         }
       }
     }
@@ -246,7 +260,12 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
 
   @keyframes pf-open {
     to {
-      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+      clip-path: polygon(
+        var(--ex) var(--ey),
+        calc(100% - var(--ex)) var(--ey),
+        calc(100% - var(--ex)) calc(100% - var(--ey)),
+        var(--ex) calc(100% - var(--ey))
+      );
     }
   }
   @keyframes pf-film {
