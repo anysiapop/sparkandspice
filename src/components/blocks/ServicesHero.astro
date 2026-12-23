@@ -1,10 +1,11 @@
 ---
 // Services hero (frame services-1440): a stage curtain under two spotlights, full width and 923 tall,
 // running up behind the header; the heading with "good" in script and "generic" in italic, and an
-// uppercase line. The curtain is rebuilt from the frame (its text removed) until the original is exported.
+// uppercase line. The owner's photo (a heart-shaped spotlight on a red curtain) under a 55% black layer,
+// as the frame shows it; the heart's two lobes sit near the top, as in the frame.
 // Motion: the words rise in on arrival; while scrolling, the text lags a little and the curtain more slowly.
 import Picture from '../ui/Picture.astro';
-import curtain from '../../assets/images/services-curtain.jpg';
+import curtain from '../../assets/images/services-hero.jpg';
 ---
 
 <section class="sv-hero" aria-labelledby="sv-hero-title">
@@ -47,6 +48,14 @@ import curtain from '../../assets/images/services-curtain.jpg';
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 18%;
+  }
+  /* the frame's dark layer over the photo */
+  .sv-hero :global(.sv-hero__photo)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.55);
   }
   .sv-hero__text {
     width: min(100% - 48px, calc(1100 * var(--u)));

@@ -1,384 +1,247 @@
 ---
-// The three experiences as a stack of folders (frame services-1440): each has a tab and a sheet in its
-// own colour (Complete brand: spice, Website: blush, Signature: wine); the chosen one comes to the
-// front and opens, the others stay behind it, showing only their tab and top edge. One open at a time.
-// Scrolling (owner's request): the stack pins in the middle of the screen and the folders open one after
-// another as the page scrolls (Signature, Website, Complete brand), then the page moves on. Only where
-// motion is welcome and the folder fits the screen (phones hide its photo while pinned); otherwise tabs only.
-// A real tab set: buttons with role="tab", arrow keys, Home and End; each panel is labelled by its tab.
-// Choosing a tab while pinned scrolls to that folder's part of the pin.
-// On blush the text is wine, not white (white on blush is 2.3:1, too faint). Without JavaScript the
-// three folders simply sit one under the other, all open.
+// The three experiences as folders (frame services-1440), each with a tab and a body in its own colour:
+// Website (blush), Signature (wine), Complete brand (spice), from the lightest offer to the fullest.
+// Scrolling (owner's request): the folders are stacking cards. Each one scrolls up from below and sticks
+// near the top of the screen, a little lower than the one before, so it covers it and leaves the earlier
+// folders' tabs and top edges showing behind it, as in the frame. Once the third has landed, the stack
+// scrolls away and the page moves on. Only where a folder fits the screen (phones leave the photo out
+// while stacking; the tallest folder sets every folder's height); otherwise they sit one under the other.
+// Each folder is a section of its own: its tab is its heading. On blush the text is wine, not white
+// (white on blush is 2.3:1, too faint).
 // Copy, prices and inclusions: my words from the owner's three offers; inclusions to be confirmed.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import signature from '../../assets/images/services-signature.jpg';
+// Stand-ins until the owner's own photos: the portrait, the Igralishte identity
 import website from '../../assets/images/portfolio-portrait.jpg';
-// Stand-ins until the owner's own photos (suggestions in the reply): the Igralishte identity, the portrait
 import complete from '../../assets/projects/igralishte-identity.jpg';
 
 const folders = [
   {
-    id: 'complete',
-    tab: 'The Complete Brand Experience',
-    meta: 'From $4,500 · 3–5 weeks',
-    title: 'The whole menu',
-    text: 'For a new business or a full makeover: strategy, a complete identity, a website and the pieces that carry them into the world, all made from one story.',
-    items: ['Brand strategy and voice', 'Full identity and guidelines', 'A custom website, built to sell', 'Social kit and 4 weeks’ support'],
-    image: complete,
-    alt: 'A woman with pink eye make-up and space buns behind a red wordmark',
-    left: 81,
-  },
-  {
     id: 'website',
     tab: 'The Website Experience',
+    short: 'Website',
     meta: 'From $2,000 · 1–2 weeks',
     title: 'Your story, online',
     text: 'You already have a look you love, just not a website that does it justice. I design and build one around your story, made to turn visitors into customers.',
     items: ['Discovery call and page plan', 'Custom design for every page', 'Search and speed, set up', 'Walkthrough and 2 weeks’ support'],
     image: website,
     alt: 'The owner of Spark & Spice smiling in sunglasses in a garden',
-    left: 467,
+    left: 81,
   },
   {
     id: 'signature',
     tab: 'The Signature Experience',
+    short: 'Signature',
     meta: 'From $3,000 · 2–3 weeks',
     title: 'A look to remember',
     text: 'The favourite: a brand identity and a website made together, so the logo on your bag and the button on your checkout finally speak the same language.',
     items: ['Logo suite and palette', 'Type and a style guide', 'A custom website, built to sell', 'Two weeks’ launch support'],
     image: signature,
     alt: 'Hands with gold rings holding a navy clutch and a coupe glass, over a sequinned skirt',
-    left: 747,
+    left: 400,
+  },
+  {
+    id: 'complete',
+    tab: 'The Complete Brand Experience',
+    short: 'Complete Brand',
+    meta: 'From $4,500 · 3–5 weeks',
+    title: 'The whole menu',
+    text: 'For a new business or a full makeover: strategy, a complete identity, a website and the pieces that carry them into the world, all made from one story.',
+    items: ['Brand strategy and voice', 'Full identity and guidelines', 'A custom website, built to sell', 'Social kit and 4 weeks’ support'],
+    image: complete,
+    alt: 'A woman with pink eye make-up and space buns behind a red wordmark',
+    left: 0, // anchored to the right edge instead (its label is the longest)
   },
 ];
-const initial = 'signature';
-// Stack order: the open folder at the front (2), the others behind in their own order
-const layers = (active: string) => {
-  const rest = folders.filter((f) => f.id !== active).map((f) => f.id);
-  return Object.fromEntries([...rest.map((id, i) => [id, i]), [active, 2]]);
-};
-const start = layers(initial);
 ---
 
-<div class="folders-track" data-folders-track>
-<section class="folders" aria-labelledby="folders-title" data-folders data-order="signature website complete">
+<section class="folders" aria-labelledby="folders-title" data-folders>
   <h2 id="folders-title" class="sr-only">Experiences</h2>
-
-  <div class="folders__tabs" role="tablist" aria-label="Experiences">
-    {
-      folders.map((f) => (
-        <button
-          type="button"
-          role="tab"
-          id={`folder-tab-${f.id}`}
-          class:list={['folders__tab', `folders__tab--${f.id}`]}
-          aria-selected={f.id === initial ? 'true' : 'false'}
-          aria-controls={`folder-${f.id}`}
-          tabindex={f.id === initial ? 0 : -1}
-          data-folder-tab={f.id}
-          data-layer={start[f.id]}
-          style={`--left: ${f.left}`}
-        >
-          {f.tab}
-        </button>
-      ))
-    }
-  </div>
-
-  <div class="folders__sheets" aria-hidden="true">
-    {folders.map((f) => <span class:list={['folders__sheet', `folders__sheet--${f.id}`]} data-folder-sheet={f.id} data-layer={start[f.id]} />)}
-  </div>
-
   {
-    folders.map((f) => (
-      <div
-        role="tabpanel"
-        id={`folder-${f.id}`}
+    folders.map((f, i) => (
+      <article
         class:list={['folder', `folder--${f.id}`]}
-        aria-labelledby={`folder-tab-${f.id}`}
-        tabindex="0"
-        data-folder-panel={f.id}
-        data-initial={f.id === initial ? '' : undefined}
+        aria-labelledby={`folder-${f.id}`}
+        style={`--i: ${i}; --left: ${f.left}`}
+        data-folder
       >
-        <div class="folder__text">
-          <p class="folder__meta">{f.meta}</p>
-          <h3 class="folder__title">{f.title}</h3>
-          <p class="folder__lead">{f.text}</p>
-          <ul class="folder__items">
-            {f.items.map((item) => <li>{item}</li>)}
-          </ul>
-          <Button href="/contact" variant={f.id === 'website' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
-            START YOUR PROJECT<span class="sr-only">: {f.tab}</span>
-          </Button>
+        <h3 id={`folder-${f.id}`} class="folder__tab">
+          <span><span class="folder__tab-extra">The </span>{f.short}<span class="folder__tab-extra"> Experience</span></span>
+        </h3>
+        <div class="folder__body">
+          <div class="folder__text">
+            <p class="folder__meta">{f.meta}</p>
+            <p class="folder__title">{f.title}</p>
+            <p class="folder__lead">{f.text}</p>
+            <ul class="folder__items">
+              {f.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <Button href="/contact" variant={f.id === 'website' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
+              START YOUR PROJECT<span class="sr-only">: {f.tab}</span>
+            </Button>
+          </div>
+          <Picture src={f.image} alt={f.alt} sizes="(min-width: 48rem) 335px, calc(100vw - 80px)" pictureClass="folder__photo" class="folder__img" />
         </div>
-        <Picture src={f.image} alt={f.alt} sizes="(min-width: 48rem) 335px, calc(100vw - 80px)" pictureClass="folder__photo" class="folder__img" />
-      </div>
+      </article>
     ))
   }
+  <div class="folders__hold" aria-hidden="true"></div>
 </section>
-</div>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-folders]').forEach((root) => {
-    const track = root.closest<HTMLElement>('[data-folders-track]')!;
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-folder-tab]')];
-    const sheets = [...root.querySelectorAll<HTMLElement>('[data-folder-sheet]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-folder-panel]')];
-    const ids = tabs.map((t) => t.dataset.folderTab!);
-    const order = (root.dataset.order ?? ids.join(' ')).split(' ');
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    let current = panels.find((p) => 'initial' in p.dataset)?.dataset.folderPanel ?? ids[0];
-    let pinned = false;
-    let step = 0;
-    root.classList.add('is-ready');
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-folder]')];
+    const bodies = cards.map((c) => c.querySelector<HTMLElement>('.folder__body')!);
 
-    const open = (id: string, focus = false) => {
-      const changed = id !== current;
-      current = id;
-      const rest = ids.filter((i) => i !== id);
-      const layer = (i: string) => (i === id ? 2 : rest.indexOf(i));
-      tabs.forEach((t) => {
-        const on = t.dataset.folderTab === id;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        t.dataset.layer = String(layer(t.dataset.folderTab!));
-        if (on && focus) t.focus();
-      });
-      sheets.forEach((s) => (s.dataset.layer = String(layer(s.dataset.folderSheet!))));
-      panels.forEach((p) => {
-        const on = p.dataset.folderPanel === id;
-        p.hidden = !on;
-        if (on && changed) {
-          // restart the contents' rise
-          p.classList.remove('is-opening');
-          void p.offsetWidth;
-          p.classList.add('is-opening');
-        }
-      });
-    };
-
-    // Start with only the first folder open
-    panels.forEach((p) => (p.hidden = p.dataset.folderPanel !== current));
-
-    // Pinning: every folder gets the same stretch of scroll; the stack stays centred on the screen
-    const trackTop = () => track.getBoundingClientRect().top + scrollY;
-    const stickyTop = () => parseFloat(getComputedStyle(root).top) || 0;
     const layout = () => {
-      track.classList.add('is-pinned');
-      track.style.removeProperty('height');
+      root.classList.add('is-stacked');
       root.style.removeProperty('--folder-h');
-      // the tallest folder sets the height, so the stack never jumps
-      const was = panels.map((p) => p.hidden);
-      panels.forEach((p) => (p.hidden = false));
-      const tallest = Math.max(...panels.map((p) => p.offsetHeight));
-      panels.forEach((p, i) => (p.hidden = was[i]));
+      // every folder as tall as the tallest, so each one covers the last exactly
+      const tallest = Math.max(...bodies.map((b) => b.offsetHeight));
       root.style.setProperty('--folder-h', tallest + 'px');
-      const h = root.offsetHeight;
-      pinned = motion.matches && h + 32 <= innerHeight;
-      if (!pinned) {
-        track.classList.remove('is-pinned');
+      // each folder sticks this much lower than the one before (30 at 1440)
+      const step = Math.max(14, Math.round(30 * Math.min(1, root.offsetWidth / 1122)));
+      const stack = cards[0].offsetHeight + step * (cards.length - 1);
+      if (stack + 32 > innerHeight) {
+        root.classList.remove('is-stacked');
         root.style.removeProperty('--folder-h');
         return;
       }
-      step = Math.round(innerHeight * 0.6);
-      root.style.top = Math.max(16, Math.round((innerHeight - h) / 2)) + 'px';
-      track.style.height = h + order.length * step + 'px';
-      onScroll();
-    };
-    const onScroll = () => {
-      if (!pinned) return;
-      const progress = (scrollY + stickyTop() - trackTop()) / step;
-      const i = Math.min(order.length - 1, Math.max(0, Math.floor(progress)));
-      if (order[i] !== current) open(order[i]);
-    };
-    // Choosing a folder while pinned scrolls to its part of the pin
-    const choose = (id: string, focus = false) => {
-      open(id, focus);
-      if (!pinned) return;
-      const y = trackTop() - stickyTop() + (order.indexOf(id) + 0.5) * step;
-      scrollTo({ top: y, behavior: 'smooth' });
+      root.style.setProperty('--step', step + 'px');
+      root.style.setProperty('--stack-top', Math.max(16, Math.round((innerHeight - stack) / 2)) + 'px');
     };
 
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => choose(t.dataset.folderTab!));
-      t.addEventListener('keydown', (e) => {
-        let next = -1;
-        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        if (next < 0) return;
-        e.preventDefault();
-        choose(ids[next], true);
-      });
-    });
-
+    // A covered folder dims a touch as the next one slides over it, so the one in front reads first
     let ticking = false;
+    const dim = () => {
+      ticking = false;
+      if (!root.classList.contains('is-stacked')) {
+        cards.forEach((c) => c.style.removeProperty('filter'));
+        return;
+      }
+      cards.forEach((c, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        const a = c.getBoundingClientRect();
+        const covered = Math.min(1, Math.max(0, (a.bottom - next.getBoundingClientRect().top) / a.height));
+        c.style.filter = covered > 0 ? `brightness(${1 - 0.18 * covered})` : '';
+      });
+    };
     addEventListener(
       'scroll',
       () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          ticking = false;
-          onScroll();
-        });
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(dim);
+        }
       },
       { passive: true },
     );
-    let resizeTimer = 0;
+
+    let timer = 0;
     addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(layout, 150);
+      clearTimeout(timer);
+      timer = window.setTimeout(layout, 150);
     });
-    motion.addEventListener('change', layout);
     document.fonts.ready.then(layout);
     layout();
   });
 </script>
 
 <style>
-  /* Pinned (set by the script): the stack sticks while the track scrolls past */
-  .folders-track.is-pinned .folders {
-    position: sticky;
-  }
-  .folders-track.is-pinned .folder {
-    min-height: var(--folder-h, auto);
-  }
-  .folders-track {
-    margin-top: calc(144 * var(--u));
-  }
   .folders {
-    position: relative;
     width: min(calc(1122 * var(--u)), 100% - 32px);
-    margin: 0 auto;
-    /* room for the three tabs and the two top edges behind the open folder */
-    padding-top: calc(100 * var(--u));
-    isolation: isolate;
+    margin: calc(144 * var(--u)) auto 0;
   }
 
-  /* Tabs: each sits on its folder's layer (back 0, middle 30, front 56) at its own place along the top */
-  .folders__tab {
+  /* One folder: its tab on top at its own place along the edge, then the body */
+  .folder {
+    position: relative;
+    padding-top: calc(44 * var(--u));
+  }
+  .folder + .folder {
+    margin-top: 24px;
+  }
+  /* A folder tab: rounded top, a soft slope down on the right, and curved feet that flow into the body.
+     Drawn with a mask in three parts (left cap, middle, right cap), so it takes the folder's colour and
+     any width; the caps stretch only in height. */
+  .folder__tab {
+    --cap-l: 20px;
+    --cap-r: 60px;
+    --mask-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C6 44 8 41 8 35V12C8 5 12 0 19 0H20V44Z'/%3E%3C/svg%3E");
+    --mask-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0H8C15 0 19 3 23 9L40 36C44 42 49 44 60 44H0Z'/%3E%3C/svg%3E");
     position: absolute;
     top: 0;
-    left: calc(var(--left) * var(--u));
+    /* the frame's tab edge, less the left foot */
+    left: calc(var(--left) * var(--u) - 8px);
     display: inline-flex;
     align-items: center;
-    height: calc(44 * var(--u));
+    height: calc(44 * var(--u) + 1px);
     min-height: 36px;
-    padding: 3px calc(40 * var(--u)) 0 calc(42 * var(--u));
-    border: 0;
-    border-radius: 10px 0 0 0;
+    margin: 0;
+    padding: 3px calc(var(--cap-r) - 8px) 0 calc(var(--cap-l) + 14px);
+    -webkit-mask:
+      var(--mask-l) left top / var(--cap-l) 100% no-repeat,
+      linear-gradient(#000 0 0) calc(var(--cap-l) - 1px) 0 / calc(100% - var(--cap-l) - var(--cap-r) + 2px) 100% no-repeat,
+      var(--mask-r) right top / var(--cap-r) 100% no-repeat;
+    mask:
+      var(--mask-l) left top / var(--cap-l) 100% no-repeat,
+      linear-gradient(#000 0 0) calc(var(--cap-l) - 1px) 0 / calc(100% - var(--cap-l) - var(--cap-r) + 2px) 100% no-repeat,
+      var(--mask-r) right top / var(--cap-r) 100% no-repeat;
     font-family: var(--font-body);
+    font-weight: 400;
     font-size: var(--text-body);
     line-height: 1;
     letter-spacing: var(--tracking-tight);
     text-transform: uppercase;
     white-space: nowrap;
-    cursor: pointer;
-    transition: translate 450ms var(--ease-out-soft);
   }
-  /* the slanted, rounded right edge of a folder tab */
-  .folders__tab::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: calc(-26 * var(--u));
-    bottom: 0;
-    width: calc(52 * var(--u));
-    background: inherit;
-    border-radius: 0 12px 0 0;
-    transform: skewX(38deg);
-    transform-origin: 0 100%;
-    z-index: -1;
+  .folder--complete .folder__tab {
+    left: auto;
+    right: 8px;
   }
-  .folders__tab[data-layer='0'] {
-    z-index: 1;
-  }
-  .folders__tab[data-layer='1'] {
-    z-index: 3;
-    translate: 0 calc(30 * var(--u));
-  }
-  .folders__tab[data-layer='2'] {
-    z-index: 5;
-    translate: 0 calc(56 * var(--u));
-  }
-  .folders__tab:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
-  }
-  @media (hover: hover) {
-    .folders__tab[aria-selected='false']:hover {
-      translate: 0 calc(var(--hover-y, 0px) - 4px);
-    }
-    .folders__tab[data-layer='1'][aria-selected='false']:hover {
-      translate: 0 calc(30 * var(--u) - 4px);
-    }
-  }
-
-  /* Sheets: the folders' bodies, stacked; only their top edges show behind the open one */
-  .folders__sheets {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .folders__sheet {
-    position: absolute;
-    inset: calc(44 * var(--u)) 0 0;
-    border-radius: var(--radius-sm);
-    transition: translate 450ms var(--ease-out-soft);
-  }
-  .folders__sheet[data-layer='0'] {
-    z-index: 0;
-  }
-  .folders__sheet[data-layer='1'] {
-    z-index: 2;
-    translate: 0 calc(30 * var(--u));
-  }
-  .folders__sheet[data-layer='2'] {
-    z-index: 4;
-    translate: 0 calc(56 * var(--u));
-  }
-
-  /* Colours per folder */
-  .folders__tab--complete,
-  .folders__sheet--complete,
-  .folder--complete {
-    background: var(--color-spice);
-    color: var(--color-paper);
-  }
-  .folders__tab--website,
-  .folders__sheet--website,
-  .folder--website {
-    background: var(--color-blush);
-    color: var(--color-wine);
-  }
-  .folders__tab--signature,
-  .folders__sheet--signature,
-  .folder--signature {
-    background: var(--color-wine);
-    color: var(--color-paper);
-  }
-
-  /* The open folder: text on the left, the photo on the right (frame: text at 80, photo 335×447 at 100 from the right) */
-  .folder {
-    position: relative;
-    z-index: 6;
+  /* Body: text on the left, the photo on the right (frame: text at 80, photo 335×447 at 100 from the right) */
+  .folder__body {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 48px;
+    min-height: var(--folder-h, auto);
     padding: min(calc(92 * var(--u)), 7svh) calc(100 * var(--u)) min(calc(93 * var(--u)), 7svh) calc(80 * var(--u));
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    border-radius: var(--radius-sm);
   }
-  .folders.is-ready .folder {
-    background: transparent; /* the sheet behind gives the colour, so it can slide */
+  .folder--website .folder__tab,
+  .folder--website .folder__body {
+    background: var(--color-blush);
+    color: var(--color-wine);
   }
-  .folder:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 4px;
+  .folder--signature .folder__tab,
+  .folder--signature .folder__body {
+    background: var(--color-wine);
+    color: var(--color-paper);
   }
+  .folder--complete .folder__tab,
+  .folder--complete .folder__body {
+    background: var(--color-spice);
+    color: var(--color-paper);
+  }
+
+  /* Stacking (set by the script): each folder sticks a step lower than the last; the space between them
+     is the scroll it takes for the next one to rise from below; the stack holds a moment, then leaves */
+  .folders.is-stacked .folder {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--i) * var(--step));
+    /* bottoms in line with the last folder's, so the whole stack leaves together, steps kept */
+    margin-bottom: calc((2 - var(--i)) * var(--step));
+  }
+  .folders.is-stacked .folder + .folder {
+    margin-top: 40vh;
+  }
+  .folders.is-stacked .folders__hold {
+    height: 30vh;
+  }
+
   .folder__text {
     width: calc(545 * var(--u));
     min-width: min(100%, 380px);
@@ -454,87 +317,29 @@ const start = layers(initial);
     object-fit: cover;
   }
 
-  /* Opening: the chosen folder's contents rise in as it comes to the front */
-  @media (prefers-reduced-motion: no-preference) {
-    .folder.is-opening > * {
-      animation: folder-open 600ms var(--ease-out-soft) both;
-    }
-    .folder.is-opening > :global(.folder__photo) {
-      animation-delay: 80ms;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .folders__tab,
-    .folders__sheet {
-      transition: none;
-    }
-  }
-  @keyframes folder-open {
-    from {
-      opacity: 0;
-      translate: 0 24px;
-    }
-  }
-
-  /* Without JavaScript: every folder open, one under the other, each on its own colour */
-  .folders:not(.is-ready) .folder + .folder {
-    margin-top: 16px;
-    border-radius: var(--radius-sm);
-  }
-
-  /* Under 1200px (tablet and phones): three equal tabs side by side, each folder a step lower */
+  /* Under 1200px (tablet and phones): three equal tabs side by side, one place each */
   @media (max-width: 74.99rem) {
-    .folders-track {
-      margin-top: 96px;
-    }
     .folders {
       width: calc(100% - 64px);
-      padding-top: 80px;
+      margin-top: 96px;
     }
-    .folders__tab {
-      width: 33.4%;
-      height: 52px;
-      padding: 4px 16px 0;
+    .folder {
+      padding-top: 52px;
+    }
+    /* inside the body's rounded corners, so no foot hangs past them */
+    .folder .folder__tab {
+      left: calc(8px + var(--i) * (100% - 16px) / 3);
+      right: auto;
+      width: calc((100% - 16px) / 3);
+      height: 53px;
+      padding: 4px 40px 0 26px;
       justify-content: center;
       white-space: normal;
       text-align: center;
       font-size: 0.9375rem;
       line-height: 1.1;
-      border-radius: 10px 10px 0 0;
     }
-    .folders__tab::after {
-      display: none;
-    }
-    .folders__tab--complete {
-      left: 0;
-    }
-    .folders__tab--website {
-      left: 33.3%;
-    }
-    .folders__tab--signature {
-      left: 66.6%;
-    }
-    .folders__tab[data-layer='1'] {
-      translate: 0 14px;
-    }
-    .folders__tab[data-layer='2'] {
-      translate: 0 28px;
-    }
-    @media (hover: hover) {
-      .folders__tab[data-layer='1'][aria-selected='false']:hover {
-        translate: 0 10px;
-      }
-    }
-    .folders__sheet {
-      inset: 52px 0 0;
-    }
-    .folders__sheet[data-layer='1'] {
-      translate: 0 14px;
-    }
-    .folders__sheet[data-layer='2'] {
-      translate: 0 28px;
-    }
-    .folder {
+    .folder__body {
       gap: 40px;
       padding: 56px 48px;
     }
@@ -552,28 +357,35 @@ const start = layers(initial);
     }
   }
 
-  /* Phones: smaller tabs; the photo under the text */
+  /* Phones: smaller tabs; the photo under the text, left out while stacking so a folder fits the screen */
   @media (max-width: 47.99rem) {
-    .folders-track {
-      margin-top: 72px;
-    }
-    /* while pinned, the photo stays out so the folder fits the screen */
-    .folders-track.is-pinned .folder :global(.folder__photo) {
-      display: none;
-    }
     .folders {
       width: calc(100% - 24px);
-      padding-top: 76px;
-    }
-    .folders__tab {
-      height: 48px;
-      padding: 4px 8px 0;
-      font-size: 0.75rem;
-    }
-    .folders__sheet {
-      inset: 48px 0 0;
+      margin-top: 72px;
     }
     .folder {
+      padding-top: 48px;
+    }
+    .folder .folder__tab {
+      --cap-l: 14px;
+      --cap-r: 32px;
+      height: 49px;
+      padding: 4px 20px 0 12px;
+      font-size: 0.75rem;
+    }
+    .folders.is-stacked .folder :global(.folder__photo) {
+      display: none;
+    }
+    /* short names on the narrow tabs; the full name stays for screen readers */
+    .folder__tab-extra {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .folder__body {
       flex-direction: column;
       gap: 32px;
       padding: 32px 24px 40px;
