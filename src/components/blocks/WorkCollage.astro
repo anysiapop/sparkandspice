@@ -7,7 +7,8 @@
 // the heading (owner's screenshot), and the section moves on.
 // Static layout (reduced motion, older browsers): the Figma positions (x, y), in Figma pixels.
 // Motion layout: my = position inside the two stacked rows; extra = extra speed (Figma px of extra travel).
-// Phone motion layout: a smaller staggered collage, px / pw in % of the row width, py in % of the page width.
+// Phone layout: two tidy columns (masonry, 3% gaps, the right column 6 lower), px / pw / py in % of the row
+// width. The columns end at 199 (left) and 208 (right) of that width.
 import Picture from '../ui/Picture.astro';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
@@ -17,12 +18,12 @@ import p5 from '../../assets/images/project-5.png';
 import p6 from '../../assets/images/project-6.png';
 
 const images = [
-  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: 6, py: 0, pw: 40, alt: 'Website design for author Giana Darling' },
-  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 56, py: 20, pw: 36, alt: 'Igralishte brand poster: a face with pink eye make-up' },
-  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 52, py: 76, pw: 42, alt: 'Igralishte shop app screens' },
-  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: 4, py: 68, pw: 40, alt: 'Online marketplace website design' },
-  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: 8, py: 138, pw: 44, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
-  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 58, py: 136, pw: 36, alt: 'A hand in white lace holding a martini through red velvet curtains' },
+  { src: p1, x: 196, y: -44, w: 352, my: 0, extra: 120, px: 0, py: 0, pw: 48.5, alt: 'Website design for author Giana Darling' },
+  { src: p2, x: 622, y: 147, w: 235.47, my: 150, extra: 260, px: 51.5, py: 6, pw: 48.5, alt: 'Igralishte brand poster: a face with pink eye make-up' },
+  { src: p3, x: 923, y: 6, w: 325, my: 40, extra: 60, px: 51.5, py: 69.6, pw: 48.5, alt: 'Igralishte shop app screens' },
+  { src: p4, x: 150, y: 703, w: 359, my: 560, extra: 40, px: 0, py: 75.75, pw: 48.5, alt: 'Online marketplace website design' },
+  { src: p5, x: 558, y: 839, w: 365, my: 480, extra: 200, px: 0, py: 153.35, pw: 48.5, alt: 'Personal portfolio website, “Hi, I’m Tijana”' },
+  { src: p6, x: 972, y: 719, w: 324, my: 500, extra: 0, px: 51.5, py: 133.2, pw: 48.5, alt: 'A hand in white lace holding a martini through red velvet curtains' },
 ];
 
 const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
@@ -171,26 +172,29 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       top: auto;
       padding-top: 0;
     }
+    /* The heading on one line (owner's request) */
+    .taste__title {
+      font-size: 10.4cqw;
+      white-space: nowrap;
+    }
+    /* Two tidy columns, each image at its own height, even gaps */
     .taste__images {
       position: relative;
       inset: auto;
       margin-top: 40px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-items: start;
+      width: auto;
+      height: calc(2.08 * (100cqw - 32px));
     }
     .taste__images li {
-      position: static;
-      width: auto;
-    }
-    .taste__images li:nth-child(even) {
-      margin-top: 32px;
+      position: absolute;
+      left: calc(var(--px) * 1%);
+      top: calc(var(--py) / 208 * 100%);
+      width: calc(var(--pw) * 1%);
     }
   }
 
-  /* Phones, in motion: the same idea as a smaller staggered collage (owner: the grid looked odd). The heading
-     pins in the middle; the collage (187% of the page width tall) starts below the screen and rises through it,
+  /* Phones, in motion: the same idea with the two columns. The heading pins in the middle; the columns
+     (about 190% of the page width tall) start below the screen and rise through it,
      the right-hand column a little faster, and the pin ends while the last images pass the heading. Its travel
      uses its own height (100%), so it always ends in the same place. */
   @media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
@@ -220,21 +224,9 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
         left: 16px;
         right: 16px;
         margin: 0;
-        display: block;
-        height: 187cqw;
         animation: rise-grid linear both;
         animation-timeline: --taste;
         animation-range: contain 0% contain 100%;
-      }
-      .taste__images li {
-        position: absolute;
-        left: calc(var(--px) * 1%);
-        top: calc(var(--py) * 1cqw);
-        width: calc(var(--pw) * 1%);
-        margin: 0;
-      }
-      .taste__images li:nth-child(even) {
-        margin-top: 0;
       }
       /* the right-hand column (2, 3, 6) moves a little faster as a whole, so no two images collide */
       .taste__images li:is(:nth-child(2), :nth-child(3), :nth-child(6)) {
