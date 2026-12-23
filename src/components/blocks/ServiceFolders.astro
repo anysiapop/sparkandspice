@@ -359,6 +359,13 @@ const folders = [
 
   /* Phones: smaller tabs; the photo under the text, left out while stacking so a folder fits the screen */
   @media (max-width: 47.99rem) {
+    /* Phones (owner's request): each folder comes up sooner after the last, and the stack leaves sooner */
+    .folders.is-stacked .folder + .folder {
+      margin-top: 16vh;
+    }
+    .folders.is-stacked .folders__hold {
+      height: 8vh;
+    }
     .folders {
       width: calc(100% - 24px);
       margin-top: 72px;
