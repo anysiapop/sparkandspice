@@ -63,6 +63,9 @@ const pageSize = 4;
               <a class="project__link" href={`/portfolio/${p.slug}`}>{p.name}</a>
             </h3>
             <p class="project__text">{p.text}</p>
+            {/* Touch screens have no hover circle: a small visible cue that the card opens (owner's request).
+                Hidden from screen readers: the card's link already says where it goes. */}
+            <span class="project__cue" aria-hidden="true">View project <span class="project__arrow">→</span></span>
           </article>
         </li>
       ))
@@ -315,9 +318,25 @@ const pageSize = 4;
   :global(.has-cursor) .project__link {
     cursor: none;
   }
+  .project__cue {
+    display: none;
+  }
   @media (hover: none), (pointer: coarse) {
     .projects__cursor {
       display: none;
+    }
+    .project__cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 16px 0 0;
+      padding-bottom: 2px;
+      border-bottom: 1px solid currentColor;
+      color: var(--color-spice);
+      font-family: var(--font-button);
+      font-size: var(--text-ui);
+      letter-spacing: var(--tracking-button);
+      text-transform: uppercase;
     }
   }
   @media (prefers-reduced-motion: reduce) {
