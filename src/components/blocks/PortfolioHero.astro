@@ -4,8 +4,12 @@
 // fills the screen and darkens, the two halves of the heading slide together, and a short description
 // rises in once it's done. Reduced motion or no support: the frame's composition, description below.
 // The film is a 10-second seamless loop cut from design/assets/projects-hero-video.mp4 (no sound).
+// A disco-ball sticker with pink stars sits in the middle of the small film and spins away (shrinks
+// and fades) as the film grows (owner's request and image; its grey background removed in code).
 import { getImage } from 'astro:assets';
+import Picture from '../ui/Picture.astro';
 import poster from '../../assets/images/portfolio-hero-poster.jpg';
+import discoBall from '../../assets/images/disco-ball.png';
 
 const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
 ---
@@ -27,6 +31,15 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         <source src="/video/portfolio-hero.mp4" type="video/mp4" />
       </video>
     </div>
+    <Picture
+      src={discoBall}
+      alt=""
+      sizes="(min-width: 48rem) 190px, 38vw"
+      widths={[190, 380, 487]}
+      priority
+      pictureClass="pf-hero__ball"
+      class="pf-hero__ball-img"
+    />
 
     <h1 id="pf-hero-title" class="pf-hero__title">
       <span class="pf-hero__word pf-hero__word--l">A portfolio</span>{' '}
@@ -116,6 +129,21 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     transform: scale(var(--video-start)) rotate(-2.5deg);
   }
 
+  /* The disco ball, centred on the small film */
+  .pf-hero :global(.pf-hero__ball) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(190 * var(--u));
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .pf-hero :global(.pf-hero__ball-img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   .pf-hero__title {
     position: absolute;
     inset: 0;
@@ -180,6 +208,9 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     .pf-hero__stage {
       height: max(100svh, 560px);
     }
+    .pf-hero :global(.pf-hero__ball) {
+      width: 38cqw;
+    }
     .pf-hero__title {
       flex-direction: column;
       gap: 0;
@@ -226,6 +257,11 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         animation-timeline: --pf-hero;
         animation-range: contain 20% contain 62%;
       }
+      .pf-hero :global(.pf-hero__ball) {
+        animation: pf-ball linear both;
+        animation-timeline: --pf-hero;
+        animation-range: contain 4% contain 40%;
+      }
       .pf-hero__word {
         animation: pf-together linear both;
         animation-timeline: --pf-hero;
@@ -257,6 +293,10 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
         }
         .pf-hero__word {
           animation-name: pf-together-up;
+        }
+        /* gone sooner here, before the rising "of projects" crosses it */
+        .pf-hero :global(.pf-hero__ball) {
+          animation-range: contain 2% contain 24%;
         }
         .pf-hero__stage {
           pointer-events: none;
@@ -307,6 +347,13 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
   @keyframes pf-together {
     to {
       translate: 0 0;
+    }
+  }
+  @keyframes pf-ball {
+    to {
+      opacity: 0;
+      scale: 0.35;
+      rotate: 90deg;
     }
   }
   @keyframes pf-together-up {
