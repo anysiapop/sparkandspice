@@ -5,6 +5,8 @@
 //   softened; owner's requests). The screens switch on one at a time, then each shows its own picture on its
 //   own clock (owner's request: not all at once, not the same picture).
 // - 'single': one orange TV on a sideboard (the owner's photo), one picture at a time.
+// - 'red': the same with a red TV and a martini (the owner's photo); its glass is tilted, and the pictures lean
+//   with it.
 // A screen switches on as on an old set (a thin bright line opening up), catches snow, then shows a picture
 // with a vintage look (warm faded colour, moving grain, scanlines, dark corners, a slight flicker), snow
 // again, the next picture, and so on.
@@ -16,9 +18,10 @@ import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import wall from '../../assets/images/hero-tv-wall-dark.jpg';
 import orange from '../../assets/images/hero-tv-orange.jpg';
+import red from '../../assets/images/hero-tv-red.jpg';
 
 interface Props {
-  look?: 'wall' | 'single';
+  look?: 'wall' | 'single' | 'red';
 }
 const { look = 'wall' } = Astro.props;
 // What the screens show: the owner's photos (design/assets/hero-images/me2, 4, 6, cropped round the face to the
@@ -61,6 +64,16 @@ const looks = {
   wall: { photo: wall, photoW: 965, photoH: 750, focus: [0.5, 0.5], screens: wallScreens },
   // the orange TV, measured on the photo scaled to 1000 wide (1000 × 1500); the TV sits low and right
   single: { photo: orange, photoW: 1000, photoH: 1500, focus: [0.7, 0.83], screens: [[538, 994, 856, 1256, 44]] },
+  // the red TV (the same room, a martini on the sideboard), measured at 1000 wide (1000 × 1502). The set is
+  // turned a little, so its glass is tilted: the left side taller than the right, the top sloping down to the
+  // right; the pictures are laid onto those four corners
+  red: {
+    photo: red,
+    photoW: 1000,
+    photoH: 1502,
+    focus: [0.7, 0.83],
+    screens: [{ quad: [[551, 999], [850, 1019], [848, 1247], [551, 1249]], r: 20 }],
+  },
 };
 const { photo, photoW, photoH, focus, screens } = looks[look];
 ---
@@ -80,12 +93,20 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
 </div>
 
 <script>
-  type Screen = [number, number, number, number, number];
+  type Pt = [number, number];
+  // A screen as written in the frontmatter: a straight one [left, top, right, bottom, radius], or a tilted
+  // one { quad: [top left, top right, bottom right, bottom left], r: radius } (photo units)
+  type ScreenIn = [number, number, number, number, number] | { quad: [Pt, Pt, Pt, Pt]; r: number };
+  type Screen = { quad: [Pt, Pt, Pt, Pt]; r: number; straight: boolean };
 
   document.querySelectorAll<HTMLElement>('[data-tv]').forEach((root) => {
     const canvas = root.querySelector<HTMLCanvasElement>('.tv__canvas')!;
     const ctx = canvas.getContext('2d')!;
-    const screens: Screen[] = JSON.parse(root.dataset.screens!);
+    const screens: Screen[] = (JSON.parse(root.dataset.screens!) as ScreenIn[]).map((s) =>
+      Array.isArray(s)
+        ? { quad: [[s[0], s[1]], [s[2], s[1]], [s[2], s[3]], [s[0], s[3]]], r: s[4], straight: true }
+        : { ...s, straight: false },
+    );
     const urls: string[] = JSON.parse(root.dataset.shows!);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const PHOTO_W = Number(root.dataset.photoW);
@@ -154,10 +175,13 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
       draw(performance.now());
     };
 
+    // The screen's outline: its four corners, rounded
     const path = (s: Screen) => {
-      const [l, t, r, b, rad] = s;
+      const q = s.quad.map(([x, y]) => [x * k, y * k] as Pt);
       ctx.beginPath();
-      ctx.roundRect(l * k, t * k, (r - l) * k, (b - t) * k, rad * k);
+      ctx.moveTo((q[3][0] + q[0][0]) / 2, (q[3][1] + q[0][1]) / 2);
+      for (let i = 0; i < 4; i++) ctx.arcTo(q[i][0], q[i][1], q[(i + 1) % 4][0], q[(i + 1) % 4][1], s.r * k);
+      ctx.closePath();
     };
 
     // Each screen keeps its own programme: off until its turn, switching on, snow, then a photo, snow, the
@@ -198,21 +222,36 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
       }
     };
 
-    const drawSnow = (s: Screen, alpha = 1) => {
-      const [l, t, r, b] = s;
-      ctx.globalAlpha = alpha;
-      ctx.imageSmoothingEnabled = false;
-      const sx = Math.random() * 60;
-      const sy = Math.random() * 40;
-      ctx.drawImage(snow, sx, sy, 100, 80, l * k, t * k, (r - l) * k, (b - t) * k);
-      ctx.imageSmoothingEnabled = true;
-      ctx.globalAlpha = 1;
+    // What a screen shows, drawn flat into a rectangle (x, y, w, h) of a canvas c
+    const fillSnow = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, alpha = 1) => {
+      c.globalAlpha = alpha;
+      c.imageSmoothingEnabled = false;
+      c.drawImage(snow, Math.random() * 60, Math.random() * 40, 100, 80, x, y, w, h);
+      c.imageSmoothingEnabled = true;
+      c.globalAlpha = 1;
     };
 
-    const drawShow = (s: Screen, pic: HTMLCanvasElement, age: number, now: number) => {
-      const [l, t, r, b] = s;
-      const w = (r - l) * k;
-      const h = (b - t) * k;
+    const fillOn = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, p: number) => {
+      // switching on: a bright line in the middle opens to the full screen
+      c.fillStyle = 'rgba(12,4,4,0.9)';
+      c.fillRect(x, y, w, h);
+      const lineH = Math.max(1.5 * dpr, h * p * p);
+      const lineW = w * Math.min(1, 0.15 + p * 2);
+      if (p > 0.45) fillSnow(c, x, y, w, h, p);
+      c.fillStyle = `rgba(235,245,255,${1 - p * 0.85})`;
+      c.fillRect(x + (w - lineW) / 2, y + (h - lineH) / 2, lineW, lineH);
+    };
+
+    const fillShow = (
+      c: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      pic: HTMLCanvasElement,
+      age: number,
+      now: number,
+    ) => {
       // cover: crop the picture to the screen's shape
       const ratio = w / h;
       let sw = pic.width;
@@ -221,86 +260,137 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
         sh = pic.height;
         sw = sh * ratio;
       }
+      const sx = (pic.width - sw) / 2;
+      const sy = (pic.height - sh) / 2;
       // the picture rolls into place as the set finds the signal
       const settle = Math.max(0, 1 - age / 260);
-      const jitter = settle * (Math.random() - 0.5) * 14 * k;
+      const jitter = settle * (Math.random() - 0.5) * w * 0.08;
       const roll = settle * h * 0.35;
-      ctx.drawImage(pic, (pic.width - sw) / 2, (pic.height - sh) / 2, sw, sh, l * k + jitter, t * k - roll, w, h);
-      if (roll) ctx.drawImage(pic, (pic.width - sw) / 2, (pic.height - sh) / 2, sw, sh, l * k + jitter, t * k - roll + h, w, h);
+      c.drawImage(pic, sx, sy, sw, sh, x + jitter, y - roll, w, h);
+      if (roll) c.drawImage(pic, sx, sy, sw, sh, x + jitter, y - roll + h, w, h);
       // moving grain
-      ctx.globalCompositeOperation = 'overlay';
-      drawSnow(s, 0.22 + settle * 0.5);
-      ctx.globalCompositeOperation = 'source-over';
+      c.globalCompositeOperation = 'overlay';
+      fillSnow(c, x, y, w, h, 0.22 + settle * 0.5);
+      c.globalCompositeOperation = 'source-over';
       // scanlines
-      ctx.fillStyle = ctx.createPattern(lines, 'repeat')!;
-      ctx.fillRect(l * k, t * k, w, h);
+      c.fillStyle = c.createPattern(lines, 'repeat')!;
+      c.fillRect(x, y, w, h);
       // a soft bright band drifting down, as on an old set
-      const band = ((now / 2600) % 1) * (h + 60 * k) - 30 * k;
-      const g = ctx.createLinearGradient(0, t * k + band - 30 * k, 0, t * k + band + 30 * k);
+      const bh = h * 0.22;
+      const band = ((now / 2600) % 1) * (h + bh * 2) - bh;
+      const g = c.createLinearGradient(0, y + band - bh, 0, y + band + bh);
       g.addColorStop(0, 'rgba(255,240,220,0)');
       g.addColorStop(0.5, 'rgba(255,240,220,0.07)');
       g.addColorStop(1, 'rgba(255,240,220,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(l * k, t * k, w, h);
+      c.fillStyle = g;
+      c.fillRect(x, y, w, h);
       // dark corners
-      const cx = l * k + w / 2;
-      const cy = t * k + h / 2;
-      const v = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.25, cx, cy, Math.max(w, h) * 0.72);
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const v = c.createRadialGradient(cx, cy, Math.min(w, h) * 0.25, cx, cy, Math.max(w, h) * 0.72);
       v.addColorStop(0, 'rgba(0,0,0,0)');
       v.addColorStop(1, 'rgba(0,0,0,0.55)');
-      ctx.fillStyle = v;
-      ctx.fillRect(l * k, t * k, w, h);
+      c.fillStyle = v;
+      c.fillRect(x, y, w, h);
       // flicker
-      ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.07})`;
-      ctx.fillRect(l * k, t * k, w, h);
+      c.fillStyle = `rgba(0,0,0,${Math.random() * 0.07})`;
+      c.fillRect(x, y, w, h);
+    };
+
+    // A tilted screen: its picture is drawn flat into a buffer, then laid onto the screen's four corners in
+    // small triangles, so the picture, its scanlines and its grain lean with the glass
+    const buf = document.createElement('canvas');
+    const bctx = buf.getContext('2d')!;
+    const MESH = 8;
+    const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    const tri = (s0: Pt, s1: Pt, s2: Pt, d0: Pt, d1: Pt, d2: Pt) => {
+      // clip to the destination triangle, nudged outwards half a pixel so no seams show
+      const mx = (d0[0] + d1[0] + d2[0]) / 3;
+      const my = (d0[1] + d1[1] + d2[1]) / 3;
+      const grow = (p: Pt): Pt => {
+        const dx = p[0] - mx;
+        const dy = p[1] - my;
+        const len = Math.hypot(dx, dy) || 1;
+        return [p[0] + (dx / len) * 0.7, p[1] + (dy / len) * 0.7];
+      };
+      const [e0, e1, e2] = [grow(d0), grow(d1), grow(d2)];
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(e0[0], e0[1]);
+      ctx.lineTo(e1[0], e1[1]);
+      ctx.lineTo(e2[0], e2[1]);
+      ctx.closePath();
+      ctx.clip();
+      // the affine map taking the source triangle onto the destination one
+      const u1x = s1[0] - s0[0], u1y = s1[1] - s0[1], u2x = s2[0] - s0[0], u2y = s2[1] - s0[1];
+      const v1x = d1[0] - d0[0], v1y = d1[1] - d0[1], v2x = d2[0] - d0[0], v2y = d2[1] - d0[1];
+      const det = u1x * u2y - u2x * u1y;
+      const a = (v1x * u2y - v2x * u1y) / det;
+      const b = (v1y * u2y - v2y * u1y) / det;
+      const c = (v2x * u1x - v1x * u2x) / det;
+      const d = (v2y * u1x - v1y * u2x) / det;
+      ctx.transform(a, b, c, d, d0[0] - a * s0[0] - c * s0[1], d0[1] - b * s0[0] - d * s0[1]);
+      ctx.drawImage(buf, 0, 0);
+      ctx.restore();
+    };
+    const warp = (s: Screen) => {
+      const [tl, tr, br, bl] = s.quad.map(([x, y]) => [x * k, y * k] as Pt);
+      const at = (u: number, v: number) => lerp(lerp(tl, tr, u), lerp(bl, br, u), v);
+      const W = buf.width;
+      const H = buf.height;
+      for (let j = 0; j < MESH; j++)
+        for (let i = 0; i < MESH; i++) {
+          const u0 = i / MESH, u1 = (i + 1) / MESH, v0 = j / MESH, v1 = (j + 1) / MESH;
+          const s00: Pt = [u0 * W, v0 * H], s10: Pt = [u1 * W, v0 * H], s01: Pt = [u0 * W, v1 * H], s11: Pt = [u1 * W, v1 * H];
+          const d00 = at(u0, v0), d10 = at(u1, v0), d01 = at(u0, v1), d11 = at(u1, v1);
+          tri(s00, s10, s11, d00, d10, d11);
+          tri(s00, s11, s01, d00, d11, d01);
+        }
+    };
+
+    // Draw one screen's content: straight screens straight onto the canvas, tilted ones through the buffer
+    const paint = (s: Screen, fill: (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) => void) => {
+      const [tl, tr, br, bl] = s.quad;
+      if (s.straight) {
+        fill(ctx, tl[0] * k, tl[1] * k, (tr[0] - tl[0]) * k, (bl[1] - tl[1]) * k);
+        return;
+      }
+      const w = Math.round(Math.max(Math.hypot(tr[0] - tl[0], tr[1] - tl[1]), Math.hypot(br[0] - bl[0], br[1] - bl[1])) * k);
+      const h = Math.round(Math.max(Math.hypot(bl[0] - tl[0], bl[1] - tl[1]), Math.hypot(br[0] - tr[0], br[1] - tr[1])) * k);
+      if (buf.width !== w || buf.height !== h) {
+        buf.width = w;
+        buf.height = h;
+      }
+      bctx.clearRect(0, 0, w, h);
+      fill(bctx, 0, 0, w, h);
+      warp(s);
     };
 
     function draw(now: number) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (still) {
-        screens.forEach((s, n) => {
-          const pic = shows[tvs[n].pic];
-          if (!pic) return;
-          ctx.save();
-          path(s);
-          ctx.clip();
-          drawShow(s, pic, 1000, 0);
-          ctx.restore();
-        });
-        return;
-      }
-      freshSnow();
+      if (!still) freshSnow();
       screens.forEach((s, n) => {
         const tv = tvs[n];
         const age = now - tv.start;
-        const [l, t, r, b] = s;
         ctx.save();
         path(s);
         ctx.clip();
-        if (tv.kind === 'off') {
+        if (still) {
+          // without motion: one picture, still
+          const pic = shows[tv.pic];
+          if (pic) paint(s, (c, x, y, w, h) => fillShow(c, x, y, w, h, pic, 1000, 0));
+        } else if (tv.kind === 'off') {
           // switched off: the glass dark
           ctx.fillStyle = 'rgba(12,4,4,0.82)';
           ctx.fill();
         } else if (tv.kind === 'on') {
-          // switching on: a bright line in the middle opens to the full screen
           const p = Math.min(1, Math.max(0, age / tv.ms));
-          ctx.fillStyle = 'rgba(12,4,4,0.9)';
-          ctx.fill();
-          const w = (r - l) * k;
-          const h = (b - t) * k;
-          const lineH = Math.max(1.5 * dpr, h * p * p);
-          const lineW = w * Math.min(1, 0.15 + p * 2);
-          const cx = l * k + w / 2;
-          const cy = t * k + h / 2;
-          if (p > 0.45) drawSnow(s, p);
-          ctx.fillStyle = `rgba(235,245,255,${1 - p * 0.85})`;
-          ctx.fillRect(cx - lineW / 2, cy - lineH / 2, lineW, lineH);
+          paint(s, (c, x, y, w, h) => fillOn(c, x, y, w, h, p));
         } else if (tv.kind === 'snow') {
-          drawSnow(s);
+          paint(s, (c, x, y, w, h) => fillSnow(c, x, y, w, h));
         } else {
           const pic = shows[tv.pic];
-          if (pic) drawShow(s, pic, age, now);
-          else drawSnow(s);
+          paint(s, (c, x, y, w, h) => (pic ? fillShow(c, x, y, w, h, pic, age, now) : fillSnow(c, x, y, w, h)));
         }
         ctx.restore();
       });
