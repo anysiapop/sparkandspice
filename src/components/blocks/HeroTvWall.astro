@@ -1,16 +1,26 @@
 ---
-// The landing hero's photo as a wall of vintage TVs (owner's idea), in a dark, muted red (the photo's browns
-// turned red, then darkened and softened; owner's requests). The screens switch on one at a time, each a thin bright line opening up as on an old set,
-// catch snow, then each shows its own picture with a vintage look (warm faded colour, moving grain,
-// scanlines, dark corners, a slight flicker), snow again, another photo, each on its own clock (owner's request:
-// not all at once, not the same picture).
-// Drawn on one canvas laid over the photo's twelve screens (their outlines measured on the photo, in its own
-// 965 × 750 pixels); the photo itself covers the card like any hero photo.
+// The landing hero's photo as vintage TV screens that switch on and show pictures (owner's idea). Two looks,
+// chosen in Hero.astro with `look` (both kept, owner's request, to go back and forth):
+// - 'wall': a wall of twelve TVs in a dark, muted red (the photo's browns turned red, then darkened and
+//   softened; owner's requests). The screens switch on one at a time, then each shows its own picture on its
+//   own clock (owner's request: not all at once, not the same picture).
+// - 'single': one orange TV on a sideboard (the owner's photo), one picture at a time.
+// A screen switches on as on an old set (a thin bright line opening up), catches snow, then shows a picture
+// with a vintage look (warm faded colour, moving grain, scanlines, dark corners, a slight flicker), snow
+// again, the next picture, and so on.
+// Drawn on one canvas laid over the photo's screens (their outlines measured on the photo, in photo units:
+// `photoW` wide); the photo itself covers the card like any hero photo, kept at `focus` (as object-position).
 // Without motion (prefers-reduced-motion): each screen shows one photo, still. Off screen or in a hidden tab
 // the loop stops.
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
 import wall from '../../assets/images/hero-tv-wall-dark.jpg';
+import orange from '../../assets/images/hero-tv-orange.jpg';
+
+interface Props {
+  look?: 'wall' | 'single';
+}
+const { look = 'wall' } = Astro.props;
 // What the screens show: the owner's photos (design/assets/hero-images/me2, 4, 6, cropped round the face to the
 // screens' shape) mixed with the studio's work (Igralishte) and the mood of the brand (owner's request: not only
 // photos of the owner)
@@ -31,8 +41,8 @@ const pictures = [igHero, me2, confetti, igBoots, book, me4, igFace, disco, type
 const shows = await Promise.all(
   pictures.map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 74 })).src),
 );
-// Each screen: left, top, right, bottom, corner radius (photo pixels)
-const screens = [
+// Each screen: left, top, right, bottom, corner radius (photo units)
+const wallScreens = [
   [103, 28, 238, 145, 14],
   [389, 21, 527, 134, 14],
   [660, 31, 813, 150, 14],
@@ -46,18 +56,31 @@ const screens = [
   [385, 582, 514, 682, 12],
   [656, 571, 855, 673, 2],
 ];
+const looks = {
+  // the wall photo is 965 × 750 (its pixels are the units)
+  wall: { photo: wall, photoW: 965, photoH: 750, focus: [0.5, 0.5], screens: wallScreens },
+  // the orange TV, measured on the photo scaled to 1000 wide (1000 × 1500); the TV sits low and right
+  single: { photo: orange, photoW: 1000, photoH: 1500, focus: [0.7, 0.83], screens: [[538, 994, 856, 1256, 44]] },
+};
+const { photo, photoW, photoH, focus, screens } = looks[look];
 ---
 
-<div class="tv" data-tv data-shows={JSON.stringify(shows)} data-screens={JSON.stringify(screens)}>
+<div
+  class="tv"
+  data-tv
+  data-shows={JSON.stringify(shows)}
+  data-screens={JSON.stringify(screens)}
+  data-photo-w={photoW}
+  style={`--tv-ar: ${photoW / photoH}; --tv-fx: ${focus[0]}; --tv-fy: ${focus[1]}`}
+>
   <div class="tv__stage">
-    <Picture src={wall} alt="" sizes="100vw" priority class="tv__wall" />
+    <Picture src={photo} alt="" sizes="100vw" priority class="tv__wall" />
     <canvas class="tv__canvas" aria-hidden="true"></canvas>
   </div>
 </div>
 
 <script>
   type Screen = [number, number, number, number, number];
-  const PHOTO_W = 965;
 
   document.querySelectorAll<HTMLElement>('[data-tv]').forEach((root) => {
     const canvas = root.querySelector<HTMLCanvasElement>('.tv__canvas')!;
@@ -65,6 +88,7 @@ const screens = [
     const screens: Screen[] = JSON.parse(root.dataset.screens!);
     const urls: string[] = JSON.parse(root.dataset.shows!);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const PHOTO_W = Number(root.dataset.photoW);
 
     // Snow: a small field of random grey dots, made afresh every frame and stretched over each screen
     const snow = document.createElement('canvas');
@@ -326,7 +350,8 @@ const screens = [
 </script>
 
 <style>
-  /* The photo covers the card; the stage keeps the photo's own shape, so the screens stay put on it */
+  /* The photo covers the card (kept at --tv-fx / --tv-fy, as object-position); the stage keeps the photo's own
+     shape, so the screens stay put on it */
   .tv {
     position: absolute;
     inset: 0;
@@ -334,12 +359,12 @@ const screens = [
     overflow: hidden;
   }
   .tv__stage {
+    --tv-w: max(100cqw, 100cqh * var(--tv-ar));
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: max(100cqw, 100cqh * 965 / 750);
-    aspect-ratio: 965 / 750;
-    translate: -50% -50%;
+    left: calc((100cqw - var(--tv-w)) * var(--tv-fx));
+    top: calc((100cqh - var(--tv-w) / var(--tv-ar)) * var(--tv-fy));
+    width: var(--tv-w);
+    aspect-ratio: var(--tv-ar);
   }
   .tv__stage :global(picture),
   .tv__stage :global(img),

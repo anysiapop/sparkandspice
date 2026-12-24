@@ -7,11 +7,13 @@
 // hero-confetti-coupe.jpg; pink disco balls, hero-disco-balls.jpg). The frame's
 // photo had no licence (owner).
 import HeroTvWall from './HeroTvWall.astro';
+// Which TVs: 'single' (the orange TV, one picture at a time, on trial) or 'wall' (twelve TVs, kept to go back to)
+const TV_LOOK = 'single';
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__media" data-hero-media>
-    <HeroTvWall />
+    <HeroTvWall look={TV_LOOK} />
   </div>
   <div class="hero__card">
     <div class="hero__text" data-hero-text>
