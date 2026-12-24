@@ -53,6 +53,10 @@ const jsonLd = [
       No guesswork, no loose ends. When the last stage wraps, you walk away with <em>everything</em> you need to
       <span class="hw-bridge__script">show up</span> like you mean it.
     </p>
+    <p class="hw-bridge__text reveal-rise">
+      Every file, every guideline and every page, handed over ready to use, with a walkthrough so you know
+      exactly how to run it from day one.
+    </p>
     <HowGet />
     <div class="hw-close">
       <IntroStatement
@@ -115,8 +119,18 @@ const jsonLd = [
       margin-top: calc(150 * var(--u));
     }
   }
+  /* the uppercase body under it, as the page's other leads (owner's request; my words) */
+  .hw-bridge__text {
+    width: min(100% - 48px, 650px);
+    margin: calc(36 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+  }
   @media (max-width: 47.99rem) {
-    .hw-bridge {
+    .hw-bridge,
+    .hw-bridge__text {
       display: none;
     }
   }
