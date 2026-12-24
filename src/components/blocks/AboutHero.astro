@@ -1,7 +1,7 @@
 ---
-// My story, top (frame about-1440): the statement with "very" in italics and a small spice heart, three photos in a
-// row (the book where the frame has it, at x 547; the portrait and the coffee either side at their own heights, the
-// owner's request) and the story in two columns. The owner's words, as in the frame.
+// My story, top (frame about-1440): the statement with "very" in italics and a small spice heart, three scattered
+// photos placed as in the owner's screenshot (portrait high on the left, just under the headline; book lower in the
+// middle; coffee on the right between the two), and the story in two columns. The owner's words, as in the frame.
 // As the page scrolls, the photos rise straight up, faster than the page and each at its own speed, and the headline
 // lags a little, so it seems to slide down behind them (owner's request). Under reduced motion all stand still.
 import Picture from '../ui/Picture.astro';
@@ -123,19 +123,18 @@ import coffee from '../../assets/images/about-coffee.jpg';
     stroke-linejoin: round;
   }
 
-  /* Three photos in a row, 60 apart: the portrait (237 × 317) 40 higher, the book (246 square) at (547, 660) as in
-     the frame, the coffee (242 square) 40 lower */
+  /* Three photos placed as in the owner's screenshot (1440 px): portrait 237 × 317 at (209, 520), book 246 square at
+     (587, 658), coffee 242 square at (967, 581); the stage starts at the portrait's top, 7 px over the headline's
+     last line box */
   .ab-hero__photos {
     position: relative;
     z-index: 2;
-    display: flex;
-    align-items: flex-start;
-    gap: calc(60 * var(--u));
-    margin: calc(130 * var(--u)) 0 0 calc(250 * var(--u));
+    height: calc(384 * var(--u));
+    margin-top: calc(-7 * var(--u));
   }
   :global(.ab-hero__photo) {
+    position: absolute;
     display: block;
-    flex: none;
   }
   .ab-hero__photos :global(img) {
     display: block;
@@ -143,15 +142,19 @@ import coffee from '../../assets/images/about-coffee.jpg';
     height: auto;
   }
   :global(.ab-hero__photo--portrait) {
+    left: calc(209 * var(--u));
+    top: 0;
     width: calc(237 * var(--u));
-    margin-top: calc(-40 * var(--u));
   }
   :global(.ab-hero__photo--book) {
+    left: calc(587 * var(--u));
+    top: calc(138 * var(--u));
     width: calc(246 * var(--u));
   }
   :global(.ab-hero__photo--coffee) {
+    left: calc(967 * var(--u));
+    top: calc(61 * var(--u));
     width: calc(242 * var(--u));
-    margin-top: calc(40 * var(--u));
   }
 
   /* The story: two columns of 430 at x 270 and 776, 20px text on 27px lines */
@@ -159,7 +162,7 @@ import coffee from '../../assets/images/about-coffee.jpg';
     display: grid;
     grid-template-columns: calc(430 * var(--u)) calc(424 * var(--u));
     column-gap: calc(76 * var(--u));
-    margin: calc(73 * var(--u)) 0 0 calc(270 * var(--u));
+    margin: calc(64 * var(--u)) 0 0 calc(270 * var(--u));
     font-size: var(--text-prose);
     line-height: var(--text-prose--line-height);
   }
@@ -254,27 +257,32 @@ import coffee from '../../assets/images/about-coffee.jpg';
     .ab-hero {
       padding-top: 120px;
     }
+    /* Same scatter, in proportion to the width */
     .ab-hero__photos {
-      justify-content: center;
-      gap: 4vw;
-      margin: 96px auto 0;
+      height: auto;
+      aspect-ratio: 100 / 40;
+      margin-top: 40px;
     }
     :global(.ab-hero__photo--portrait) {
-      width: 23vw;
-      margin-top: -3vw;
+      left: 7%;
+      top: 0;
+      width: 22%;
     }
     :global(.ab-hero__photo--book) {
-      width: 24vw;
+      left: 39%;
+      top: 34%;
+      width: 23%;
     }
     :global(.ab-hero__photo--coffee) {
-      width: 23.5vw;
-      margin-top: 3vw;
+      left: 71%;
+      top: 15%;
+      width: 22.5%;
     }
     .ab-story {
       width: min(920px, 100% - 2 * var(--gutter));
       grid-template-columns: 1fr 1fr;
       column-gap: 56px;
-      margin: 96px auto 0;
+      margin: 48px auto 0;
     }
     .ab-story p + p {
       margin-top: 1.6em;
@@ -290,23 +298,28 @@ import coffee from '../../assets/images/about-coffee.jpg';
       padding-inline: 24px;
     }
     .ab-hero__photos {
-      gap: 3vw;
-      margin-top: 72px;
+      aspect-ratio: 100 / 62;
+      margin-top: 32px;
     }
     :global(.ab-hero__photo--portrait) {
-      width: 27vw;
+      left: 2%;
+      width: 31%;
     }
     :global(.ab-hero__photo--book) {
-      width: 30vw;
+      left: 35%;
+      top: 36%;
+      width: 31%;
     }
     :global(.ab-hero__photo--coffee) {
-      width: 28vw;
+      left: 68%;
+      top: 14%;
+      width: 30%;
     }
     .ab-story {
       width: calc(100% - 48px);
       grid-template-columns: 1fr;
       row-gap: 1.6em;
-      margin-top: 112px;
+      margin-top: 40px;
       font-size: 1.125rem;
       line-height: 1.5;
     }
