@@ -197,13 +197,14 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
   }
 
-  /* The uppercase line: from 1200px beside the envelope, under the polaroid */
+  /* The uppercase line: below the letter and the envelope, centred on the page (owner's request) */
   .story__note {
     position: absolute;
-    left: calc(905 * var(--u));
-    top: calc(800 * var(--u));
-    width: calc(340 * var(--u));
+    left: calc(395 * var(--u));
+    top: calc(1010 * var(--u));
+    width: calc(650 * var(--u));
     margin: 0;
+    text-align: center;
     font-size: calc(20 * var(--u));
     line-height: var(--text-lead--line-height);
     text-transform: uppercase;
@@ -274,6 +275,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       top: auto;
       width: min(420px, 100%);
       margin-top: 40px;
+      margin-bottom: 56px;
       justify-self: center;
       text-align: center;
       font-size: var(--text-lead);
@@ -332,9 +334,9 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       margin-left: -14%;
     }
     .story__note {
-      grid-column: 2;
+      grid-column: 1 / -1;
       grid-row: 3;
-      margin-top: 32px;
+      margin-top: 56px;
     }
   }
 </style>
