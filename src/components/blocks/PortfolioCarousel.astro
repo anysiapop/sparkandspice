@@ -312,14 +312,27 @@ const projects = (await getCollection('projects'))
       }
     }
   }
-  /* Tablet and desktop, pinned: on shorter screens the projects shrink (keeping their shape) so a band of wine
-     at least 80px tall always shows under them and over the heading (owner's request: never on the screen's
-     bottom edge) */
+  /* Tablet and desktop, pinned: the projects keep their size; the heading moves up and its gap to the row narrows
+     (never under 40px) so a band of wine shows under the row, 80px where the screen allows (owner's request: the
+     row never on the screen's bottom edge) */
   @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (min-width: 48rem) {
     @supports (animation-timeline: view()) {
       .portfolio {
-        --ph: min(calc(537 * var(--u)), calc(100svh - 221 * var(--u) - 160px));
-        --pw: calc(var(--ph) * 554 / 537);
+        --room: calc(100svh - 112 * var(--u) - var(--ph));
+        --g: clamp(40px, calc(var(--room) - 112px), calc(109 * var(--u)));
+        --top: max(32px, min(calc((var(--room) - var(--g)) / 2), calc(var(--room) - var(--g) - 80px)));
+        --bottom: calc(var(--room) - var(--g) - var(--top));
+        padding-top: max(0px, calc(119 * var(--u)) - var(--top));
+      }
+      .portfolio__stage {
+        justify-content: flex-start;
+        padding-top: var(--top);
+      }
+      .portfolio__scroller {
+        margin-top: var(--g);
+      }
+      .portfolio__line {
+        margin-top: calc(77 * var(--u) - var(--bottom));
       }
     }
   }
