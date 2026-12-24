@@ -4,8 +4,8 @@
 // the landing page's S&S wax seal (owner's request: the method card's stamp) half over the card's bottom edge.
 // Motion (owner's requests): the landing hero's intro (the photo fills the screen, then shrinks into the card)
 // while "the" drops in, the script name writes itself on and "method" rises, then the seal is pressed on.
-// While scrolling the words spread apart: "the" drifts up and left, "method" down and right, the name grows a
-// touch; the seal turns a little and the text lags the page. Scrolling up plays it back.
+// While scrolling the words spread apart: "the" drifts up and left, "method" down and right, the name softens
+// (it never grows: owner's request); the seal turns a little and the text lags the page. Scrolling up plays it back.
 import Picture from '../ui/Picture.astro';
 import photo from '../../assets/images/hiw-hero.jpg';
 import seal from '../../assets/images/wax-seal-monogram.png';
@@ -273,7 +273,6 @@ import seal from '../../assets/images/wax-seal-monogram.png';
   }
   @keyframes hw-name-out {
     to {
-      transform: scale(1.08);
       filter: blur(3px);
       opacity: 0.55;
     }
