@@ -1,0 +1,119 @@
+---
+// Terms & Conditions for using the website (my words, owner to confirm; not legal advice). They cover the site
+// only: each design project has its own written proposal and agreement. TODO (owner): the studio's registered
+// name and address, and which country's law applies (a "Governing law" section), once the business details exist.
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../lib/site';
+
+const sections = [
+  { id: 'about', label: 'About these terms' },
+  { id: 'using-the-site', label: 'Using the site' },
+  { id: 'my-work', label: 'My work and copyright' },
+  { id: 'services-prices', label: 'Services and prices' },
+  { id: 'inquiries', label: 'Sending an inquiry' },
+  { id: 'blog', label: 'The blog' },
+  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'other-sites', label: 'Links to other sites' },
+  { id: 'liability', label: 'Availability and liability' },
+  { id: 'changes', label: 'Changes to these terms' },
+  { id: 'contact', label: 'Questions' },
+];
+---
+
+<LegalLayout
+  heading="Terms & Conditions"
+  title="Terms & Conditions | Spark & Spice"
+  description="The terms for using the Spark & Spice website: copyright in the work shown, what the prices on the site mean, inquiries, the blog, links and liability."
+  path="/terms"
+  updated="2026-12-24"
+  sections={sections}
+>
+  <p slot="intro">
+    The house rules for sparkandspice.studio, kept short and in plain words. They are about using this website;
+    every design project gets its own written proposal and agreement.
+  </p>
+
+  <h2 id="about">About these terms</h2>
+  <p>
+    This website is run by Spark &amp; Spice, a brand and website design studio run by me, Tijana (“I”, “me”, “the
+    studio”). By using the site you agree to these terms. If you don’t agree, please don’t use it.
+  </p>
+
+  <h2 id="using-the-site">Using the site</h2>
+  <p>You are welcome to browse, read, get inspired and share links to any page. Please don’t:</p>
+  <ul>
+    <li>try to break into, disrupt or overload the site;</li>
+    <li>copy or collect its content automatically, in bulk;</li>
+    <li>use the contact form to send spam, advertising or anything unlawful or abusive.</li>
+  </ul>
+
+  <h2 id="my-work">My work and copyright</h2>
+  <p>
+    The text, photos, illustrations, the Spark &amp; Spice name and logo and the design of this website belong to
+    the studio, unless it says otherwise. The projects in the portfolio were made for clients and are shown with
+    their permission; their names, logos and trademarks belong to them.
+  </p>
+  <p>
+    You may share a link, or a single image with credit and a link back to this site. Anything more, such as copying
+    designs or text, reusing them in your own work, selling them or adding them to a dataset to train AI, needs my
+    written permission first.
+  </p>
+
+  <h2 id="services-prices">Services and prices</h2>
+  <p>
+    The experiences and prices on this site are a guide to how I work. Prices marked “from” are where a project
+    starts; the final scope, price, timeline and payment terms are set out in a written proposal and agreement
+    before any work begins. If that agreement and this website ever say different things, the agreement wins.
+  </p>
+  <p>
+    I may change the services or prices on the site at any time. The price in the proposal you accept is the one
+    that applies to your project.
+  </p>
+
+  <h2 id="inquiries">Sending an inquiry</h2>
+  <p>
+    Sending the contact form doesn’t create a contract or reserve a place in my calendar; it starts a conversation.
+    I reply to every inquiry, but I may decline a project if I don’t think I’m the right fit for it. What happens
+    to the details you send is explained in the <a href="/privacy">Privacy Policy</a>.
+  </p>
+
+  <h2 id="blog">The blog</h2>
+  <p>
+    The articles share my experience and opinions about branding and design. They are general information, not
+    legal, financial or other professional advice, and what works for one business may not work for yours.
+  </p>
+
+  <h2 id="testimonials">Testimonials</h2>
+  <p>
+    The testimonials are the real words of clients I have worked with, shown with their permission. Every project
+    is different, so they describe their experience, not a promise of the same result.
+  </p>
+
+  <h2 id="other-sites">Links to other sites</h2>
+  <p>
+    Links to other websites, such as Instagram, Pinterest or a client’s shop, are there for your convenience. I
+    don’t control those sites and I’m not responsible for their content or how they treat your information.
+  </p>
+
+  <h2 id="liability">Availability and liability</h2>
+  <p>
+    I take care to keep the site accurate and working, but I can’t promise it will always be available, error-free
+    or up to date, and I may change or remove any part of it at any time.
+  </p>
+  <p>
+    As far as the law allows, I am not liable for any indirect or consequential loss that comes from using the site
+    or relying on its content. Nothing in these terms limits any liability that the law does not allow to be
+    limited, or your rights as a consumer.
+  </p>
+
+  <h2 id="changes">Changes to these terms</h2>
+  <p>
+    I may update these terms from time to time. The date at the top shows when they last changed, and the version on
+    this page is the one that applies.
+  </p>
+
+  <h2 id="contact">Questions</h2>
+  <p>
+    Anything unclear? Write to me {site.email ? <a href={`mailto:${site.email}`}>at {site.email}</a> : <a href="/contact#inquiry">through the contact form</a>} and I’ll gladly explain.
+  </p>
+</LegalLayout>

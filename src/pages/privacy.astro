@@ -1,0 +1,169 @@
+---
+// Privacy Policy: written for what the site really does today (my words, owner to confirm; not legal advice).
+// Keep it true: when anything changes (analytics switched on, a newsletter provider, a new tool), update the
+// text and `updated`. TODO (owner): the studio's registered name and postal address, and the studio email
+// (site.email), belong in "Who I am" once they exist.
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../lib/site';
+
+// The newsletter section shows only while the newsletter itself does (development, until a provider is chosen)
+const showNewsletter = import.meta.env.DEV;
+
+const sections = [
+  { id: 'short-version', label: 'The short version' },
+  { id: 'who-i-am', label: 'Who I am' },
+  { id: 'what-i-collect', label: 'What I collect and why' },
+  { id: 'cookies', label: 'Cookies' },
+  { id: 'who-else', label: 'Who else sees it' },
+  ...(showNewsletter ? [{ id: 'newsletter', label: 'The newsletter' }] : []),
+  { id: 'how-long', label: 'How long I keep it' },
+  { id: 'your-rights', label: 'Your rights' },
+  { id: 'other-sites', label: 'Links to other sites' },
+  { id: 'changes', label: 'Changes to this policy' },
+  { id: 'contact', label: 'Questions' },
+];
+---
+
+<LegalLayout
+  heading="Privacy Policy"
+  title="Privacy Policy | Spark & Spice"
+  description="What the Spark & Spice website collects (only what you type into the contact form), why, who else sees it, how long it is kept and how to have it deleted."
+  path="/privacy"
+  updated="2026-12-24"
+  sections={sections}
+>
+  <p slot="intro">
+    You trust me with your story the moment you write to me, so here is, in plain words, what this website
+    collects, what happens to it and what you can ask me to do with it.
+  </p>
+
+  <h2 id="short-version">The short version</h2>
+  <ul class="legal__short">
+    <li>No ads, no tracking across other websites and no cookies for marketing.</li>
+    <li>I only receive what you choose to type into the contact form.</li>
+    <li>I use it to reply to you and to prepare your project, nothing else.</li>
+    <li>I never sell it, rent it or hand it to anyone for their own marketing.</li>
+    <li>You can ask me to show you, correct or delete it at any time.</li>
+  </ul>
+
+  <h2 id="who-i-am">Who I am</h2>
+  <p>
+    Spark &amp; Spice is a brand and website design studio run by me, Tijana. When this policy says “I”, “me” or
+    “the studio”, that is who it means. I decide what happens to the information collected on
+    sparkandspice.studio, so I am responsible for it.
+  </p>
+  <p>
+    The easiest way to reach me about anything on this page is {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact#inquiry">the contact form</a>}.
+  </p>
+
+  <h2 id="what-i-collect">What I collect and why</h2>
+  <h3>When you fill in the contact form</h3>
+  <p>
+    Your name, your email address, the name of your business, a link to your website or social profile (if you
+    add one), the experience you are interested in, what you tell me about your business and project, and, if
+    you answer them, when you would like to launch and how you found the studio.
+  </p>
+  <p>
+    I use it to reply to you, to understand your project and to prepare a proposal. I rely on the fact that you
+    asked me to get in touch, which means taking the steps you requested before we might work together. The form
+    is sent to my inbox by email; it is not stored in a database on the website.
+  </p>
+  <h3>Keeping spam out</h3>
+  <p>
+    The form has a hidden field that only bots fill in. It may also use Cloudflare Turnstile, which checks that a
+    real person is sending the form by looking at signals from your browser, without puzzles and without using
+    them for advertising.
+  </p>
+  <h3>When you simply visit</h3>
+  <p>
+    Like every website, this one is delivered by a server that sees your IP address, your browser and the page you
+    asked for. The site is hosted by Cloudflare, which processes this to show you the pages and to protect the site
+    from attacks. I do not use it to find out who you are.
+  </p>
+  <p>
+    To see which pages are read, I use Cloudflare Web Analytics. It counts visits without cookies, without
+    building a profile of you and without following you to other websites.
+  </p>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>
+    The website itself sets no cookies and stores nothing in your browser. Cloudflare may set a strictly necessary
+    security cookie to tell people apart from bots; it holds no information about who you are and is not used for
+    marketing. Because nothing is used for tracking, there is no cookie banner to click away.
+  </p>
+
+  <h2 id="who-else">Who else sees it</h2>
+  <p>Only the services that make the website and my inbox work:</p>
+  <ul>
+    <li><strong>Cloudflare</strong> hosts the website, delivers the contact form to my inbox, checks for spam and counts visits.</li>
+    <li><strong>My email provider</strong> stores the inquiries I receive, as with any email.</li>
+  </ul>
+  <p>
+    If we go on to work together, I will tell you which tools I use for the project (for example to share files or
+    send invoices) before anything goes into them. I may also have to share information when the law requires it.
+  </p>
+  <p>
+    Cloudflare runs data centres around the world, so your information may be processed outside your country. It
+    protects such transfers with the safeguards the law requires, such as the European Commission’s standard
+    contractual clauses.
+  </p>
+
+  {showNewsletter && (
+    <>
+      <h2 id="newsletter">The newsletter</h2>
+      <p>
+        If you sign up, I keep your email address to send you the newsletter and nothing else, every so often. Every
+        email has a link to unsubscribe; once you click it, your address is removed from the list.
+      </p>
+    </>
+  )}
+
+  <h2 id="how-long">How long I keep it</h2>
+  <ul>
+    <li>
+      <strong>Inquiries that don’t become a project:</strong> as long as our conversation needs, and deleted
+      within 12 months of my last message.
+    </li>
+    <li>
+      <strong>Clients:</strong> for the length of the project, and afterwards only what the law asks me to keep for
+      bookkeeping and taxes, for as long as it asks.
+    </li>
+    <li>
+      <strong>Visits:</strong> Cloudflare keeps security logs for a short time; the visit counts hold nothing that
+      identifies you.
+    </li>
+  </ul>
+
+  <h2 id="your-rights">Your rights</h2>
+  <p>Wherever you live, you can ask me to:</p>
+  <ul>
+    <li>tell you whether I hold information about you and send you a copy;</li>
+    <li>correct anything that is wrong or out of date;</li>
+    <li>delete it;</li>
+    <li>stop or limit using it, or object to how I use it;</li>
+    <li>send it to you, or to someone else, in a common format.</li>
+  </ul>
+  <p>
+    Just ask {site.email ? <a href={`mailto:${site.email}`}>by email</a> : <a href="/contact#inquiry">through the contact form</a>}.
+    It is free, and I will answer within 30 days, usually much sooner. If you feel I haven’t handled your
+    information properly, you can also complain to the data protection authority where you live.
+  </p>
+
+  <h2 id="other-sites">Links to other sites</h2>
+  <p>
+    This site links to Instagram, TikTok, Pinterest and the websites of clients I have worked with. Once you follow
+    a link, that site’s own privacy policy applies, not this one.
+  </p>
+  <p>The website is not made for children, and I don’t knowingly collect information from anyone under 16.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    If what the site does changes, for example a new tool or a newsletter, I will update this page first and change
+    the date at the top.
+  </p>
+
+  <h2 id="contact">Questions</h2>
+  <p>
+    Anything unclear, or anything you’d like me to do with your information? Write to me {site.email ? <a href={`mailto:${site.email}`}>at {site.email}</a> : <a href="/contact#inquiry">through the contact form</a>} and I’ll reply myself.
+  </p>
+</LegalLayout>

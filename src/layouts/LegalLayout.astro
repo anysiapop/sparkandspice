@@ -1,0 +1,217 @@
+---
+// The two small-print pages (/privacy, /terms): an eyebrow, the title, the date it was last changed, a short
+// intro, "On this page" (links to every section) and the sections in one readable column, as the blog posts.
+// The words are mine, written for what the site really does (owner to confirm; not legal advice).
+import BaseLayout from './BaseLayout.astro';
+import HeartDivider from '../components/blocks/HeartDivider.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  /** The page's h1 */
+  heading: string;
+  /** Browser tab and search title */
+  title: string;
+  description: string;
+  /** e.g. /privacy */
+  path: string;
+  /** When the text last changed, as YYYY-MM-DD */
+  updated: string;
+  /** The sections, for "On this page": each id is an h2's id in the slot */
+  sections: { id: string; label: string }[];
+}
+
+const { heading, title, description, path, updated, sections } = Astro.props;
+const updatedDate = new Date(`${updated}T12:00:00Z`);
+const updatedText = updatedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: heading, item: `${site.url}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: heading,
+    url: `${site.url}${path}`,
+    dateModified: updated,
+    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/home.jpg" jsonLd={jsonLd}>
+  <article class="legal">
+    <header class="legal__head">
+      <p class="legal__eyebrow">The small print</p>
+      <h1 class="legal__title">{heading}</h1>
+      <p class="legal__updated">Last updated <time datetime={updated}>{updatedText}</time></p>
+      <div class="legal__intro">
+        <slot name="intro" />
+      </div>
+    </header>
+
+    <nav class="legal__toc" aria-labelledby="legal-toc-title">
+      <h2 id="legal-toc-title" class="legal__toc-title">On this page</h2>
+      <ol>
+        {sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`}>{s.label}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="legal__body">
+      <slot />
+    </div>
+  </article>
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  .legal {
+    width: min(720px, 100% - 2 * var(--gutter));
+    margin: calc(120 * var(--u) + 64px) auto 0;
+  }
+  .legal__head {
+    text-align: center;
+  }
+  .legal__eyebrow,
+  .legal__updated,
+  .legal__toc-title {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    text-transform: uppercase;
+    --ls: 0.16em;
+  }
+  .legal__title {
+    margin: 16px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    color: var(--color-spice);
+  }
+  .legal__updated {
+    margin-top: 20px;
+  }
+  .legal__intro {
+    margin-top: 32px;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .legal__intro :global(p) {
+    margin: 0;
+  }
+
+  /* "On this page": a thin ink frame, numbered links in two columns where there is room */
+  .legal__toc {
+    margin-top: 48px;
+    padding: 28px 32px 24px;
+    border: 1px solid var(--color-ink);
+  }
+  .legal__toc ol {
+    margin: 16px 0 0;
+    padding-left: 1.4em;
+    columns: 2;
+    column-gap: 40px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .legal__toc li {
+    break-inside: avoid;
+    padding: 3px 0;
+  }
+  .legal__toc li::marker {
+    color: var(--color-spice);
+  }
+  .legal__toc a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-spice);
+    text-underline-offset: 3px;
+  }
+  .legal__toc a:hover {
+    color: var(--color-spice);
+  }
+
+  /* The sections: serif headings, readable body; links spice and underlined (spice next to ink is 2.7:1) */
+  .legal__body {
+    margin-top: 16px;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .legal__body :global(h2) {
+    margin: 56px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-envelope);
+    line-height: 1.2;
+    scroll-margin-top: 96px;
+  }
+  .legal__body :global(h3) {
+    margin: 28px 0 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .legal__body :global(p),
+  .legal__body :global(ul) {
+    margin: 14px 0 0;
+  }
+  .legal__body :global(ul) {
+    padding-left: 1.3em;
+  }
+  .legal__body :global(li) {
+    margin-top: 6px;
+  }
+  .legal__body :global(li::marker) {
+    color: var(--color-spice);
+  }
+  .legal__body :global(a) {
+    color: var(--color-spice);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal__body :global(strong) {
+    font-weight: 600;
+  }
+  .legal__body :global(.legal__short) {
+    margin-top: 20px;
+    padding: 24px 28px;
+    background: var(--color-petal);
+  }
+  .legal__body :global(.legal__short li:first-child) {
+    margin-top: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .legal {
+      width: calc(100% - 40px);
+      margin-top: 128px;
+    }
+    .legal__intro {
+      font-size: 1.0625rem;
+    }
+    .legal__toc {
+      padding: 22px 20px 18px;
+    }
+    .legal__toc ol {
+      columns: 1;
+    }
+    .legal__body {
+      font-size: 1rem;
+    }
+    .legal__body :global(h2) {
+      margin-top: 44px;
+    }
+    .legal__body :global(.legal__short) {
+      padding: 20px 20px 20px 18px;
+    }
+  }
+</style>
