@@ -24,9 +24,9 @@ export const nav = [
   { label: 'Contact', href: '/contact' },
 ] as const;
 
-// TODO: profile URLs
+// TODO: TikTok and Pinterest profile URLs (Instagram is the studio's own)
 export const socials = [
-  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/sparkandspice.studio/' },
   { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/' },
   { label: 'Pinterest', icon: 'pinterest', href: 'https://www.pinterest.com/' },
 ] as const;
