@@ -200,9 +200,9 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
   /* The uppercase line: below the letter and the envelope, centred on the page (owner's request) */
   .story__note {
     position: absolute;
-    left: calc(395 * var(--u));
-    top: calc(1010 * var(--u));
-    width: calc(650 * var(--u));
+    left: calc(490 * var(--u));
+    top: calc(990 * var(--u));
+    width: calc(460 * var(--u)); /* three lines (owner's request) */
     margin: 0;
     text-align: center;
     font-size: calc(20 * var(--u));
@@ -274,7 +274,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       left: auto;
       top: auto;
       width: min(420px, 100%);
-      margin-top: 40px;
+      margin-top: 24px;
       margin-bottom: 56px;
       justify-self: center;
       text-align: center;
@@ -336,7 +336,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     .story__note {
       grid-column: 1 / -1;
       grid-row: 3;
-      margin-top: 56px;
+      margin-top: 32px;
     }
   }
 </style>
