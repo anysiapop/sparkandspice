@@ -1,21 +1,26 @@
 ---
-// The landing hero's photo as a wall of vintage TVs (owner's idea): every screen switches on at once, a thin
-// bright line opening up as on an old set, catches snow, then shows a picture with a vintage look (warm faded
-// colour, moving grain, scanlines, dark corners, a slight flicker), snow again, the next picture, and so on.
+// The landing hero's photo as a wall of vintage TVs (owner's idea), lit red (the photo's browns turned to red,
+// owner's request). The screens switch on one at a time, each a thin bright line opening up as on an old set,
+// catch snow, then each shows its own photo of the owner with a vintage look (warm faded colour, moving grain,
+// scanlines, dark corners, a slight flicker), snow again, another photo, each on its own clock (owner's request:
+// not all at once, not the same picture).
 // Drawn on one canvas laid over the photo's twelve screens (their outlines measured on the photo, in its own
 // 965 × 750 pixels); the photo itself covers the card like any hero photo.
-// Without motion (prefers-reduced-motion): the screens show the first picture, still. Off screen or in a
-// hidden tab the loop stops.
+// Without motion (prefers-reduced-motion): each screen shows one photo, still. Off screen or in a hidden tab
+// the loop stops.
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
-import wall from '../../assets/images/hero-tv-wall.jpg';
-// What the screens show, in turn (free Pexels photos for now; the owner's own work can replace them)
-import show1 from '../../assets/images/hero-confetti-close.jpg';
-import show2 from '../../assets/images/hero-disco-balls.jpg';
-import show3 from '../../assets/images/hero-confetti-coupe.jpg';
+import wall from '../../assets/images/hero-tv-wall-red.jpg';
+// The owner's photos (design/assets/hero-images/me1–6, cropped round the face to the screens' shape)
+import me1 from '../../assets/images/tv-me-1.jpg';
+import me2 from '../../assets/images/tv-me-2.jpg';
+import me3 from '../../assets/images/tv-me-3.jpg';
+import me4 from '../../assets/images/tv-me-4.jpg';
+import me5 from '../../assets/images/tv-me-5.jpg';
+import me6 from '../../assets/images/tv-me-6.jpg';
 
 const shows = await Promise.all(
-  [show1, show2, show3].map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 72 })).src),
+  [me1, me2, me3, me4, me5, me6].map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 74 })).src),
 );
 // Each screen: left, top, right, bottom, corner radius (photo pixels)
 const screens = [
@@ -122,22 +127,43 @@ const screens = [
       ctx.roundRect(l * k, t * k, (r - l) * k, (b - t) * k, rad * k);
     };
 
-    // The programme: off, switching on, snow, then pictures with snow between, round and round
-    type Phase = { kind: 'off' | 'on' | 'snow' | 'show'; ms: number; show?: number };
-    const first: Phase[] = [
-      { kind: 'off', ms: 900 },
-      { kind: 'on', ms: 420 },
-      { kind: 'snow', ms: 800 },
-    ];
-    const loop: Phase[] = urls.flatMap((_, i): Phase[] => [
-      { kind: 'show', ms: 3200, show: i },
-      { kind: 'snow', ms: 600 },
-    ]);
-    let phases = first;
-    let index = 0;
-    let started = performance.now();
-    // each screen switches on a moment apart, so the wall feels real
-    const lag = screens.map(() => Math.random() * 160);
+    // Each screen keeps its own programme: off until its turn, switching on, snow, then a photo, snow, the
+    // next photo, and so on, each step a slightly different length so the screens never change together.
+    type Kind = 'off' | 'on' | 'snow' | 'show';
+    type Tv = { kind: Kind; start: number; ms: number; pic: number };
+    const rand = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
+    // the order the screens switch on in: shuffled, one every 260ms
+    const order = screens.map((_, n) => n).sort(() => Math.random() - 0.5);
+    const tvs: Tv[] = screens.map((_, n) => ({
+      kind: 'off',
+      start: 0,
+      ms: 500 + order.indexOf(n) * 260,
+      // neighbours start on different photos
+      pic: (n * 5) % urls.length,
+    }));
+    const restart = (now: number) =>
+      tvs.forEach((tv, n) => {
+        tv.kind = 'off';
+        tv.start = now;
+        tv.ms = 500 + order.indexOf(n) * 260;
+      });
+    const next = (tv: Tv) => {
+      tv.start += tv.ms;
+      if (tv.kind === 'off') {
+        tv.kind = 'on';
+        tv.ms = 420;
+      } else if (tv.kind === 'on') {
+        tv.kind = 'snow';
+        tv.ms = rand(500, 900);
+      } else if (tv.kind === 'snow') {
+        tv.kind = 'show';
+        tv.ms = rand(2600, 4200);
+      } else {
+        tv.kind = 'snow';
+        tv.ms = rand(350, 700);
+        tv.pic = (tv.pic + 1) % urls.length;
+      }
+    };
 
     const drawSnow = (s: Screen, alpha = 1) => {
       const [l, t, r, b] = s;
@@ -199,9 +225,9 @@ const screens = [
     function draw(now: number) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (still) {
-        const pic = shows[0];
-        if (!pic) return;
-        screens.forEach((s) => {
+        screens.forEach((s, n) => {
+          const pic = shows[tvs[n].pic];
+          if (!pic) return;
           ctx.save();
           path(s);
           ctx.clip();
@@ -210,22 +236,22 @@ const screens = [
         });
         return;
       }
-      const phase = phases[index];
-      const age = now - started;
       freshSnow();
       screens.forEach((s, n) => {
+        const tv = tvs[n];
+        const age = now - tv.start;
         const [l, t, r, b] = s;
         ctx.save();
         path(s);
         ctx.clip();
-        if (phase.kind === 'off') {
-          // switched off: the glass dark, a faint reflection of the room still showing
-          ctx.fillStyle = 'rgba(12,8,6,0.82)';
+        if (tv.kind === 'off') {
+          // switched off: the glass dark
+          ctx.fillStyle = 'rgba(12,4,4,0.82)';
           ctx.fill();
-        } else if (phase.kind === 'on') {
+        } else if (tv.kind === 'on') {
           // switching on: a bright line in the middle opens to the full screen
-          const p = Math.min(1, Math.max(0, (age - lag[n]) / (phase.ms - 160)));
-          ctx.fillStyle = 'rgba(12,8,6,0.9)';
+          const p = Math.min(1, Math.max(0, age / tv.ms));
+          ctx.fillStyle = 'rgba(12,4,4,0.9)';
           ctx.fill();
           const w = (r - l) * k;
           const h = (b - t) * k;
@@ -233,15 +259,13 @@ const screens = [
           const lineW = w * Math.min(1, 0.15 + p * 2);
           const cx = l * k + w / 2;
           const cy = t * k + h / 2;
-          if (p > 0) {
-            if (p > 0.45) drawSnow(s, p);
-            ctx.fillStyle = `rgba(235,245,255,${1 - p * 0.85})`;
-            ctx.fillRect(cx - lineW / 2, cy - lineH / 2, lineW, lineH);
-          }
-        } else if (phase.kind === 'snow') {
+          if (p > 0.45) drawSnow(s, p);
+          ctx.fillStyle = `rgba(235,245,255,${1 - p * 0.85})`;
+          ctx.fillRect(cx - lineW / 2, cy - lineH / 2, lineW, lineH);
+        } else if (tv.kind === 'snow') {
           drawSnow(s);
         } else {
-          const pic = shows[phase.show!];
+          const pic = shows[tv.pic];
           if (pic) drawShow(s, pic, age, now);
           else drawSnow(s);
         }
@@ -253,23 +277,24 @@ const screens = [
     let raf = 0;
     let last = 0;
     let visible = false;
+    let shownOnce = false;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       if (now - last < 1000 / 24) return;
       last = now;
-      while (now - started > phases[index].ms) {
-        started += phases[index].ms;
-        index += 1;
-        if (index >= phases.length) {
-          phases = loop;
-          index = 0;
-        }
-      }
+      tvs.forEach((tv) => {
+        while (now - tv.start > tv.ms) next(tv);
+      });
       draw(now);
     };
     const run = () => {
       if (raf || still || !visible || document.hidden) return;
-      started = performance.now() - (started ? 0 : 0);
+      const now = performance.now();
+      // the first time the screens switch on in turn; coming back later they pick up where they are
+      if (!shownOnce) {
+        restart(now);
+        shownOnce = true;
+      } else tvs.forEach((tv) => (tv.start = now - Math.min(now - tv.start, tv.ms)));
       raf = requestAnimationFrame(tick);
     };
     const stop = () => {
@@ -283,10 +308,8 @@ const screens = [
       if (still) return;
       new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        if (visible) {
-          started = performance.now() - 0;
-          run();
-        } else stop();
+        if (visible) run();
+        else stop();
       }).observe(root);
       document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
     });
