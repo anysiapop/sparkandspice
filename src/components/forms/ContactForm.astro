@@ -210,9 +210,10 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 </script>
 
 <style>
+  /* On wine, like the rest of the contact page (owner's request): the hero's wine runs on round the panel */
   .ct-form {
-    padding: calc(121 * var(--u)) var(--gutter) calc(150 * var(--u));
-    background: var(--color-paper);
+    padding: calc(24 * var(--u)) var(--gutter) calc(40 * var(--u));
+    background: var(--color-wine);
   }
   .ct-form__panel {
     width: min(862px, 100%);
@@ -449,7 +450,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
   @media (max-width: 47.99rem) {
     .ct-form {
-      padding: 64px 16px 88px;
+      padding: 16px 16px 24px;
     }
     .ct-form__panel {
       padding: 36px 20px 32px;
