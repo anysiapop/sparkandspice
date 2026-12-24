@@ -7,6 +7,8 @@
 // hero-confetti-coupe.jpg; pink disco balls, hero-disco-balls.jpg). The frame's
 // photo had no licence (owner).
 import HeroTvWall from './HeroTvWall.astro';
+// A tile of fine grey noise: film grain over the photo and the TV (owner's request)
+import grain from '../../assets/images/grain.png';
 // Which TVs: 'black' (one black TV, the owner's choice); also tried and kept: 'wall' (twelve TVs), 'red' (the
 // red TV) and 'single' (the orange TV)
 const TV_LOOK = 'black';
@@ -15,6 +17,7 @@ const TV_LOOK = 'black';
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__media" data-hero-media>
     <HeroTvWall look={TV_LOOK} />
+    <span class="hero__grain" aria-hidden="true" style={`--hero-grain: url(${grain.src})`}></span>
   </div>
   <div class="hero__card">
     <div class="hero__text" data-hero-text>
@@ -96,6 +99,34 @@ const TV_LOOK = 'black';
     overflow: hidden;
     border-radius: var(--radius-lg);
     background: var(--color-wine);
+  }
+  /* Film grain over the photo and the TV (owner's request); the words stay crisp above it. It flickers a
+     little, as film does, unless motion is unwelcome. */
+  .hero__grain {
+    position: absolute;
+    inset: -50%;
+    z-index: 1;
+    pointer-events: none;
+    /* the tile drawn a little larger than its pixels, so each grain is about 1.2px and doesn't blur away;
+       a plain blend, as overlay barely shows on a dark photo */
+    background: var(--hero-grain) repeat;
+    background-size: 300px;
+    opacity: 0.09;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__grain {
+      animation: hero-grain 0.9s steps(1) infinite;
+    }
+  }
+  @keyframes hero-grain {
+    0% { translate: 0 0; }
+    12% { translate: -3% 2%; }
+    25% { translate: 2% -4%; }
+    37% { translate: -4% -1%; }
+    50% { translate: 3% 3%; }
+    62% { translate: -1% 4%; }
+    75% { translate: 4% -2%; }
+    87% { translate: -2% -3%; }
   }
   .hero__media::after {
     content: '';
