@@ -4,8 +4,8 @@
 // the landing page's S&S wax seal (owner's request: the method card's stamp) half over the card's bottom edge.
 // Motion (owner's requests): the landing hero's intro (the photo fills the screen, then shrinks into the card)
 // while "the" drops in, the script name writes itself on and "method" rises, then the seal is pressed on.
-// While scrolling the words spread apart: "the" drifts up and left, "method" down and right, the name softens
-// (it never grows: owner's request); the seal turns a little and the text lags the page. Scrolling up plays it back.
+// While scrolling the words stay as they are (owner's request: no fading, no drifting apart); only the seal
+// turns a little.
 import Picture from '../ui/Picture.astro';
 import photo from '../../assets/images/hiw-hero.jpg';
 import seal from '../../assets/images/wax-seal-monogram.png';
@@ -191,32 +191,8 @@ import seal from '../../assets/images/wax-seal-monogram.png';
       animation: hw-stamp 700ms cubic-bezier(0.3, 1.4, 0.5, 1) 1900ms both;
     }
 
-    /* Scroll: the words spread apart, the seal turns, the text lags the page a little */
+    /* Scroll: the seal turns a little; the words stay put */
     @supports (animation-timeline: scroll()) {
-      .hw-hero__title {
-        animation: hw-lag linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0px 80svh;
-      }
-      .hw-hero__the {
-        animation:
-          hw-drop 1000ms var(--ease-out-soft) 250ms both,
-          hw-the-out linear both;
-        animation-timeline: auto, scroll(root);
-        animation-range: normal, 0px 70svh;
-      }
-      .hw-hero__method {
-        animation:
-          hw-rise 1000ms var(--ease-out-soft) 1300ms both,
-          hw-method-out linear both;
-        animation-timeline: auto, scroll(root);
-        animation-range: normal, 0px 70svh;
-      }
-      .hw-hero__name {
-        animation: hw-name-out linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0px 70svh;
-      }
       .hw-hero__seal :global(picture) {
         display: block;
         animation: hw-seal-turn linear both;
@@ -257,29 +233,6 @@ import seal from '../../assets/images/wax-seal-monogram.png';
       opacity: 1;
       scale: 1;
       rotate: 0deg;
-    }
-  }
-  @keyframes hw-the-out {
-    to {
-      transform: translate(-6vw, -0.8em);
-      opacity: 0.2;
-    }
-  }
-  @keyframes hw-method-out {
-    to {
-      transform: translate(6vw, 0.8em);
-      opacity: 0.2;
-    }
-  }
-  @keyframes hw-name-out {
-    to {
-      filter: blur(3px);
-      opacity: 0.55;
-    }
-  }
-  @keyframes hw-lag {
-    to {
-      translate: 0 calc(110 * var(--u));
     }
   }
   @keyframes hw-seal-turn {

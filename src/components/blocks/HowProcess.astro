@@ -81,12 +81,18 @@ const stages = [
       root.classList.remove('is-stacked');
       hold?.classList.remove('is-stacked');
       root.style.removeProperty('--card-h');
-      // every card as tall as the tallest, so each covers the last exactly
+      // every card as tall as the tallest, so each covers the last exactly; on a shorter screen the cards
+      // give up some of the frame's height (never their content) so the pile still fits (owner's request)
       const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      root.style.setProperty('--card-h', '0px');
+      const content = Math.max(...cards.map((c) => c.offsetHeight));
+      root.style.removeProperty('--card-h');
       const step = cards[0].querySelector<HTMLElement>('.hw-card__head')!.offsetHeight;
-      const stack = tallest + step * (cards.length - 1);
-      if (stack + 32 > innerHeight) return;
-      root.style.setProperty('--card-h', tallest + 'px');
+      const room = innerHeight - 32 - step * (cards.length - 1);
+      if (content > room) return;
+      const cardH = Math.min(tallest, room);
+      const stack = cardH + step * (cards.length - 1);
+      root.style.setProperty('--card-h', cardH + 'px');
       root.style.setProperty('--step', step + 'px');
       root.style.setProperty('--stack-top', Math.max(16, Math.round((innerHeight - stack) / 2)) + 'px');
       root.classList.add('is-stacked');
@@ -131,7 +137,7 @@ const stages = [
 
 <style>
   .hw-process {
-    padding: calc(134 * var(--u)) 0 0;
+    padding: calc(40 * var(--u)) 0 0;
     text-align: center;
   }
   .hw-process__title {

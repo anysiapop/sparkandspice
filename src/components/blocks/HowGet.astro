@@ -69,7 +69,8 @@ const run = Array.from({ length: 4 });
     isolation: isolate;
     margin: calc(265 * var(--u)) calc(27 * var(--u)) 0;
     padding: calc(13 * var(--u)) 0 calc(170 * var(--u));
-    overflow: hidden;
+    /* clip, not hidden: hidden would make the card its own scroller and stall the items' scroll animations */
+    overflow: clip;
     border-radius: var(--radius-lg);
     background: var(--color-sage-deep);
     color: var(--color-paper);
@@ -188,18 +189,18 @@ const run = Array.from({ length: 4 });
 
   @media (prefers-reduced-motion: no-preference) {
     .hw-get__track {
-      animation: hw-marquee 28s linear infinite;
+      animation: hw-marquee 52s linear infinite;
     }
     @supports (animation-timeline: view()) {
       .hw-get__item {
         animation: hw-item-in linear both;
         animation-timeline: view();
-        animation-range: entry calc(10% + var(--col) * 12%) cover calc(32% + var(--col) * 6%);
+        animation-range: entry calc(var(--col) * 12%) entry calc(70% + var(--col) * 12%);
       }
       .hw-get__item :global(.hw-get__photo) {
         animation: hw-frame-settle linear both;
         animation-timeline: view();
-        animation-range: entry calc(10% + var(--col) * 12%) cover calc(36% + var(--col) * 6%);
+        animation-range: entry calc(var(--col) * 12%) entry calc(80% + var(--col) * 10%);
       }
       .hw-get__lead {
         animation: hw-item-in linear both;

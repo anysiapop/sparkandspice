@@ -6,7 +6,10 @@
 // Motion (owner's request, as on the links page): the whole screen turns wine as the steps come in and back
 // to cream as they leave: a fixed layer behind the page (the page wrapper isolates it; this section must not
 // form a stacking context) whose opacity follows the section's view timeline. Without support the section
-// is simply wine. The collage swings into place and the titles rise in as each step scrolls in.
+// is simply wine.
+// One at a time (owner's request): where the screen is tall enough, the wine stage holds still while the page
+// scrolls through it, and each step takes the place of the one before: the current one rises out and fades,
+// the next rises in from below. Without support (or under reduced motion) the steps sit one under the other.
 import Picture from '../ui/Picture.astro';
 import collage from '../../assets/images/hiw-collage.png';
 
@@ -203,20 +206,147 @@ const steps = [
         animation-timeline: --hw-steps;
         animation-range: cover 0% cover 100%;
       }
-      .hw-step :global(.hw-step__collage) {
+      /* The first step arrives as the stage scrolls in */
+      .hw-step:first-child :global(.hw-step__collage) {
         animation: hw-swing linear both;
         animation-timeline: view();
         animation-range: entry 10% cover 40%;
       }
-      .hw-step--flip :global(.hw-step__collage) {
-        animation-name: hw-swing-flip;
-      }
-      .hw-step__n,
-      .hw-step__title {
+      .hw-step:first-child .hw-step__n,
+      .hw-step:first-child .hw-step__title {
         animation: hw-step-in linear both;
         animation-timeline: view();
         animation-range: entry 20% cover 35%;
       }
+    }
+  }
+  /* One step at a time: the list is a stage the height of the screen, held while the section (three
+     screens' worth of scroll) passes; the steps share its one place and take turns */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 36rem),
+    (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) and (min-height: 41rem) {
+    @supports (animation-timeline: view()) {
+      .hw-steps {
+        height: 280svh;
+        padding: 0;
+      }
+      .hw-steps__list {
+        position: sticky;
+        top: 0;
+        display: grid;
+        align-items: center;
+        height: 100svh;
+      }
+      .hw-step,
+      .hw-step + .hw-step {
+        grid-area: 1 / 1;
+        margin-top: 0;
+      }
+      /* phones: a smaller collage, and the step kept clear of the header, so it fits the held screen */
+      @media (max-width: 47.99rem) {
+        .hw-steps__list {
+          padding-top: 56px;
+        }
+        .hw-step {
+          gap: 20px;
+        }
+        .hw-step :global(.hw-step__collage) {
+          width: min(52%, 200px);
+        }
+      }
+      .hw-step:nth-child(1) {
+        animation: hw-turn-1 linear both;
+        animation-timeline: --hw-steps;
+        animation-range: contain 0% contain 100%;
+      }
+      .hw-step:nth-child(2) {
+        animation: hw-turn-2 linear both;
+        animation-timeline: --hw-steps;
+        animation-range: contain 0% contain 100%;
+      }
+      .hw-step:nth-child(3) {
+        animation: hw-turn-3 linear both;
+        animation-timeline: --hw-steps;
+        animation-range: contain 0% contain 100%;
+      }
+      /* the collage of each later step settles from a slight tilt as it comes in */
+      .hw-step:nth-child(2) :global(.hw-step__collage) {
+        animation: hw-tilt-2 linear both;
+        animation-timeline: --hw-steps;
+        animation-range: contain 0% contain 100%;
+      }
+      .hw-step:nth-child(3) :global(.hw-step__collage) {
+        animation: hw-tilt-3 linear both;
+        animation-timeline: --hw-steps;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+  @keyframes hw-turn-1 {
+    0%,
+    24% {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+    34%,
+    100% {
+      opacity: 0;
+      translate: 0 -64px;
+      filter: blur(6px);
+    }
+  }
+  @keyframes hw-turn-2 {
+    0%,
+    28% {
+      opacity: 0;
+      translate: 0 80px;
+      filter: blur(6px);
+    }
+    38%,
+    58% {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+    68%,
+    100% {
+      opacity: 0;
+      translate: 0 -64px;
+      filter: blur(6px);
+    }
+  }
+  @keyframes hw-turn-3 {
+    0%,
+    62% {
+      opacity: 0;
+      translate: 0 80px;
+      filter: blur(6px);
+    }
+    72%,
+    100% {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+  }
+  @keyframes hw-tilt-2 {
+    0%,
+    28% {
+      rotate: -6deg;
+    }
+    40%,
+    100% {
+      rotate: 0deg;
+    }
+  }
+  @keyframes hw-tilt-3 {
+    0%,
+    62% {
+      rotate: 6deg;
+    }
+    74%,
+    100% {
+      rotate: 0deg;
     }
   }
   /* In once the cream paragraph above has mostly left (the section's top past the middle of the screen),
@@ -227,10 +357,10 @@ const steps = [
       opacity: 0;
     }
     23%,
-    82% {
+    76% {
       opacity: 1;
     }
-    90%,
+    86%,
     100% {
       opacity: 0;
     }
