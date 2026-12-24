@@ -3,6 +3,7 @@
 // the three experiences as stacking folders, a short note on the prices (not in the frame), the paper
 // "Ready to be next?" card, the newsletter (development only) and the heart divider.
 import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesHero from '../components/blocks/ServicesHero.astro';
 import IntroStatement from '../components/blocks/IntroStatement.astro';
@@ -18,11 +19,11 @@ const og = await getImage({ src: curtain, width: 1200, height: 630, fit: 'cover'
 // No newsletter provider yet: the section shows while developing, never on the live site.
 const showNewsletter = import.meta.env.DEV;
 
-const offers = [
-  { name: 'The Website Experience', price: 2000, weeks: '1–2 weeks' },
-  { name: 'The Signature Experience', price: 3000, weeks: '2–3 weeks' },
-  { name: 'The Complete Brand Experience', price: 4500, weeks: '3–5 weeks' },
-];
+// The experiences, as the owner edits them in Pages CMS (src/content/services)
+const offers = (await getCollection('services')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const list = offers.map((o) => `${o.name} from ${usd(o.price)}`);
+const description = `Made from your story: ${list.slice(0, -1).join(', ')}${list.length > 1 ? ' or ' : ''}${list.at(-1)}.`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -38,7 +39,7 @@ const jsonLd = [
     name: 'Spark & Spice experiences',
     itemListElement: offers.map((o) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: o.name, description: `Delivered in ${o.weeks}.` },
+      itemOffered: { '@type': 'Service', name: o.name, description: `${o.title}. Delivered in ${o.time}.` },
       priceSpecification: { '@type': 'PriceSpecification', minPrice: o.price, priceCurrency: 'USD' },
     })),
   },
@@ -47,7 +48,7 @@ const jsonLd = [
 
 <BaseLayout
   title="Services | Brand and website experiences by Spark & Spice"
-  description="Three experiences for businesses with character: a website from $2,000, brand and website from $3,000, or the complete brand from $4,500. Made from your story."
+  description={description}
   ogImage={og.src}
   jsonLd={jsonLd}
   headerTone="light"

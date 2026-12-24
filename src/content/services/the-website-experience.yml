@@ -1,0 +1,18 @@
+name: The Website Experience
+short: Website
+order: 1
+colour: blush
+price: 2000
+time: 1–2 weeks
+title: Your story, online
+text: >-
+  You already have a look you love, just not a website that does it justice. I design and build one around
+  your story, made to turn visitors into customers.
+items:
+  - Discovery call and page plan
+  - Custom design for every page
+  - Search and speed, set up
+  - Walkthrough and 2 weeks’ support
+image:
+  src: ../../assets/services/website.jpg
+  alt: The owner of Spark & Spice smiling in sunglasses in a garden

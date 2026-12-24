@@ -1,0 +1,18 @@
+name: The Signature Experience
+short: Signature
+order: 2
+colour: spice
+price: 3000
+time: 2–3 weeks
+title: A look to remember
+text: >-
+  The favourite: a brand identity and a website made together, so the logo on your bag and the button on
+  your checkout finally speak the same language.
+items:
+  - Logo suite and palette
+  - Type and a style guide
+  - A custom website, built to sell
+  - Two weeks’ launch support
+image:
+  src: ../../assets/services/signature.jpg
+  alt: Hands with gold rings holding a navy clutch and a coupe glass, over a sequinned skirt

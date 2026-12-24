@@ -1,0 +1,18 @@
+name: The Complete Brand Experience
+short: Complete Brand
+order: 3
+colour: wine
+price: 4500
+time: 3–5 weeks
+title: The whole menu
+text: >-
+  For a new business or a full makeover: strategy, a complete identity, a website and the pieces that carry
+  them into the world, all made from one story.
+items:
+  - Brand strategy and voice
+  - Full identity and guidelines
+  - A custom website, built to sell
+  - Social kit and 4 weeks’ support
+image:
+  src: ../../assets/services/complete-brand.jpg
+  alt: A woman with pink eye make-up and space buns behind a red wordmark

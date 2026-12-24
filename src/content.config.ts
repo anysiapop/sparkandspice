@@ -1,5 +1,6 @@
-// Content collections. Projects are edited by the owner in Pages CMS (.pages.yml at the repo root):
-// one YAML file per project in src/content/projects, images in src/assets/projects.
+// Content collections, edited by the owner in Pages CMS (.pages.yml at the repo root):
+// one YAML file per project in src/content/projects, images in src/assets/projects;
+// one YAML file per experience on the services page in src/content/services, images in src/assets/services.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -46,4 +47,22 @@ const projects = defineCollection({
   },
 });
 
-export const collections = { projects };
+// The experiences on the services page, shown as folders (lowest order first). The page is designed for three.
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/services' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(), // the full name, on the folder's tab
+      short: z.string(), // the part of the name kept on small tabs ("Website")
+      order: z.number(),
+      colour: z.enum(['blush', 'spice', 'wine']), // the folder's colour
+      price: z.number(), // the starting price in US dollars
+      time: z.string(), // how long it takes ("1–2 weeks")
+      title: z.string(), // one line under the price
+      text: z.string(),
+      items: z.array(z.string()).min(1).max(6), // what's included
+      image: z.object({ src: image(), alt: z.string().default('') }),
+    }),
+});
+
+export const collections = { projects, services };

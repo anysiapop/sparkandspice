@@ -8,52 +8,36 @@
 // while stacking; the tallest folder sets every folder's height); otherwise they sit one under the other.
 // Each folder is a section of its own: its tab is its heading. On blush the text is wine, not white
 // (white on blush is 2.3:1, too faint).
-// Copy, prices and inclusions: my words from the owner's three offers; inclusions to be confirmed.
+// The experiences come from src/content/services (one file each, edited by the owner in Pages CMS), lowest
+// order first. Copy and inclusions are my words from the owner's three offers, to be confirmed. The layout is
+// made for three: the first two tabs sit where the frame puts them, the last is anchored to the right.
+import { getCollection } from 'astro:content';
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
-import signature from '../../assets/images/services-signature.jpg';
-// Stand-ins until the owner's own photos: the portrait, the Igralishte identity
-import website from '../../assets/images/portfolio-portrait.jpg';
-import complete from '../../assets/projects/igralishte-identity.jpg';
 
-const folders = [
-  {
-    id: 'website',
-    tab: 'The Website Experience',
-    short: 'Website',
-    meta: 'From $2,000 · 1–2 weeks',
-    title: 'Your story, online',
-    text: 'You already have a look you love, just not a website that does it justice. I design and build one around your story, made to turn visitors into customers.',
-    items: ['Discovery call and page plan', 'Custom design for every page', 'Search and speed, set up', 'Walkthrough and 2 weeks’ support'],
-    image: website,
-    alt: 'The owner of Spark & Spice smiling in sunglasses in a garden',
-    left: 81,
-  },
-  {
-    id: 'signature',
-    tab: 'The Signature Experience',
-    short: 'Signature',
-    meta: 'From $3,000 · 2–3 weeks',
-    title: 'A look to remember',
-    text: 'The favourite: a brand identity and a website made together, so the logo on your bag and the button on your checkout finally speak the same language.',
-    items: ['Logo suite and palette', 'Type and a style guide', 'A custom website, built to sell', 'Two weeks’ launch support'],
-    image: signature,
-    alt: 'Hands with gold rings holding a navy clutch and a coupe glass, over a sequinned skirt',
-    left: 400,
-  },
-  {
-    id: 'complete',
-    tab: 'The Complete Brand Experience',
-    short: 'Complete Brand',
-    meta: 'From $4,500 · 3–5 weeks',
-    title: 'The whole menu',
-    text: 'For a new business or a full makeover: strategy, a complete identity, a website and the pieces that carry them into the world, all made from one story.',
-    items: ['Brand strategy and voice', 'Full identity and guidelines', 'A custom website, built to sell', 'Social kit and 4 weeks’ support'],
-    image: complete,
-    alt: 'A woman with pink eye make-up and space buns behind a red wordmark',
-    left: 0, // anchored to the right edge instead (its label is the longest)
-  },
-];
+const entries = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const tabLeft = [81, 400]; // the frame's tab edges for the first two folders
+const folders = entries.map((e, i) => {
+  const d = e.data;
+  // On small tabs only the short part of the name shows; the rest stays for screen readers
+  const at = d.name.indexOf(d.short);
+  return {
+    id: e.id,
+    colour: d.colour,
+    last: i === entries.length - 1,
+    left: tabLeft[i] ?? 0,
+    tab: d.name,
+    before: at >= 0 ? d.name.slice(0, at) : '',
+    short: at >= 0 ? d.short : d.name,
+    after: at >= 0 ? d.name.slice(at + d.short.length) : '',
+    meta: `From $${d.price.toLocaleString('en-US')} · ${d.time}`,
+    title: d.title,
+    text: d.text,
+    items: d.items,
+    image: d.image.src,
+    alt: d.image.alt,
+  };
+});
 ---
 
 <section class="folders" aria-labelledby="folders-title" data-folders>
@@ -61,13 +45,13 @@ const folders = [
   {
     folders.map((f, i) => (
       <article
-        class:list={['folder', `folder--${f.id}`]}
+        class:list={['folder', `folder--${f.colour}`, f.last && 'folder--last']}
         aria-labelledby={`folder-${f.id}`}
         style={`--i: ${i}; --left: ${f.left}`}
         data-folder
       >
         <h3 id={`folder-${f.id}`} class="folder__tab">
-          <span><span class="folder__tab-extra">The </span>{f.short}<span class="folder__tab-extra"> Experience</span></span>
+          <span>{f.before && <span class="folder__tab-extra">{f.before}</span>}{f.short}{f.after && <span class="folder__tab-extra">{f.after}</span>}</span>
         </h3>
         <div class="folder__body">
           <div class="folder__text">
@@ -77,7 +61,7 @@ const folders = [
             <ul class="folder__items">
               {f.items.map((item) => <li>{item}</li>)}
             </ul>
-            <Button href="/contact" variant={f.id === 'website' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
+            <Button href="/contact" variant={f.colour === 'blush' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
               START YOUR PROJECT<span class="sr-only">: {f.tab}</span>
             </Button>
           </div>
@@ -197,7 +181,7 @@ const folders = [
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .folder--complete .folder__tab {
+  .folder--last .folder__tab {
     left: auto;
     right: 8px;
   }
@@ -211,18 +195,18 @@ const folders = [
     padding: min(calc(92 * var(--u)), 7svh) calc(100 * var(--u)) min(calc(93 * var(--u)), 7svh) calc(80 * var(--u));
     border-radius: var(--radius-sm);
   }
-  .folder--website .folder__tab,
-  .folder--website .folder__body {
+  .folder--blush .folder__tab,
+  .folder--blush .folder__body {
     background: var(--color-blush);
     color: var(--color-wine);
   }
-  .folder--signature .folder__tab,
-  .folder--signature .folder__body {
+  .folder--spice .folder__tab,
+  .folder--spice .folder__body {
     background: var(--color-spice);
     color: var(--color-paper);
   }
-  .folder--complete .folder__tab,
-  .folder--complete .folder__body {
+  .folder--wine .folder__tab,
+  .folder--wine .folder__body {
     background: var(--color-wine);
     color: var(--color-paper);
   }
@@ -294,10 +278,10 @@ const folders = [
     font-size: 0.8em;
     color: var(--color-blush);
   }
-  .folder--website .folder__items li::before {
+  .folder--blush .folder__items li::before {
     color: var(--color-wine);
   }
-  .folder--signature .folder__items li::before {
+  .folder--spice .folder__items li::before {
     color: var(--color-paper);
   }
   .folder :global(.folder__cta) {

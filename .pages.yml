@@ -1,11 +1,18 @@
-# Pages CMS (https://pagescms.org): lets the owner add and edit portfolio projects from the browser.
+# Pages CMS (https://pagescms.org): lets the owner edit portfolio projects and the services from the browser.
 # Each save is a commit to this repository; the site rebuilds from it.
-# Images are uploaded to src/assets/projects and optimised by Astro at build time.
+# Images are uploaded to src/assets/projects (projects) and src/assets/services (services) and optimised by
+# Astro at build time.
 media:
   - name: projects
     label: Project images
     input: src/assets/projects
     output: ../../assets/projects
+    categories: [image]
+    rename: safe
+  - name: services
+    label: Services images
+    input: src/assets/services
+    output: ../../assets/services
     categories: [image]
     rename: safe
 
@@ -59,7 +66,7 @@ content:
         required: true
         description: Shown square on the portfolio card.
         fields:
-          - { name: src, label: Image, type: image, required: true }
+          - { name: src, label: Image, type: image, required: true, options: { media: projects } }
           - { name: alt, label: Description for screen readers, type: string, required: true }
       - name: intro
         label: Intro
@@ -71,7 +78,7 @@ content:
         type: object
         description: Full width, under the intro. Wide photos work best (about 16:9).
         fields:
-          - { name: src, label: Image, type: image }
+          - { name: src, label: Image, type: image, options: { media: projects } }
           - { name: alt, label: Description for screen readers, type: string }
       - name: sections
         label: Sections
@@ -87,13 +94,13 @@ content:
                 label: Main photo (portrait, 4:5)
                 type: object
                 fields:
-                  - { name: src, label: Image, type: image, required: true }
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
                   - { name: alt, label: Description for screen readers, type: string }
               - name: image2
                 label: Second photo (portrait, 4:5, optional)
                 type: object
                 fields:
-                  - { name: src, label: Image, type: image }
+                  - { name: src, label: Image, type: image, options: { media: projects } }
                   - { name: alt, label: Description for screen readers, type: string }
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, type: text, required: true }
@@ -104,7 +111,7 @@ content:
                 label: Photo
                 type: object
                 fields:
-                  - { name: src, label: Image, type: image, required: true }
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
                   - { name: alt, label: Description for screen readers, type: string }
           - name: pair
             label: Two photos side by side
@@ -113,13 +120,13 @@ content:
                 label: Left photo
                 type: object
                 fields:
-                  - { name: src, label: Image, type: image, required: true }
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
                   - { name: alt, label: Description for screen readers, type: string }
               - name: right
                 label: Right photo
                 type: object
                 fields:
-                  - { name: src, label: Image, type: image, required: true }
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
                   - { name: alt, label: Description for screen readers, type: string }
           - name: story
             label: Heading and text
@@ -134,7 +141,7 @@ content:
                 type: object
                 list: true
                 fields:
-                  - { name: src, label: Image, type: image, required: true }
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
                   - { name: alt, label: Description for screen readers, type: string }
           - name: testimonial
             label: Client's words
@@ -143,7 +150,86 @@ content:
                 label: Review image (portrait, 4:5)
                 type: object
                 fields:
-                  - { name: src, label: Image, type: image, required: true }
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
                   - { name: alt, label: The review's words, for screen readers, type: string, required: true }
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, type: text, required: true }
+
+  - name: services
+    label: Services
+    type: collection
+    path: src/content/services
+    filename: '{primary}.yml'
+    format: yaml
+    description: The experiences on the services page, shown as folders. The page is designed for three.
+    view:
+      primary: name
+      fields: [name, order, price, time]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: On the folder's tab, e.g. The Website Experience.
+      - name: short
+        label: Short name
+        type: string
+        required: true
+        description: The part of the name kept on small tabs (tablets), e.g. Website. Must appear in the name.
+      - name: order
+        label: Order
+        type: number
+        required: true
+        description: Position on the page, lowest first (the first sits at the back of the stack).
+      - name: colour
+        label: Folder colour
+        type: select
+        required: true
+        description: Lightest first, darkest for the fullest experience.
+        options:
+          values:
+            - { value: blush, label: Blush pink }
+            - { value: spice, label: Spice red }
+            - { value: wine, label: Wine }
+      - name: price
+        label: Starting price (US dollars)
+        type: number
+        required: true
+        description: Shown as "From $2,000". Numbers only.
+      - name: time
+        label: How long it takes
+        type: string
+        required: true
+        description: e.g. 1–2 weeks
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: One short line under the price.
+      - name: text
+        label: Text
+        type: text
+        required: true
+      - name: items
+        label: What's included
+        type: string
+        list: { min: 1, max: 6 }
+        required: true
+        description: Short items, shown with a ✦ each. Four fit best.
+      - name: image
+        label: Photo
+        type: object
+        required: true
+        description: Portrait, 3:4 (shown 335×447).
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+            options:
+              media: services
+          - { name: alt, label: Description for screen readers, type: string, required: true }
