@@ -2,9 +2,11 @@
 // Links hero (frame links-1440): a rounded photo card (the film shot with its red light leak, darkening already in
 // the file) inset 39 from the sides and 25 from the top, running up behind the header (light header); the script
 // "Spark & Spice" and an uppercase line in the middle. Under it the black "Follow me on" bar with the socials.
-// Motion as on the other heroes: the words rise in on arrival. While scrolling (owner's request, the portfolio
-// hero's zoom in reverse): the photo card eases inward and grows smaller, and the name and the line drift apart,
-// the name to the left and the line to the right; scrolling back up plays it backwards.
+// Motion as on the other heroes: the words rise in on arrival. While scrolling (owner's requests), the first
+// screen (photo card and "Follow me on" bar) holds still while the photo card shrinks, the name drifting left and
+// the line right, uncovering a wine card of the same size behind it ("Psst… the good stuff is right below.");
+// the photo fades away, the wine card's words rise in, then the page carries on. Scrolling up plays it backwards.
+// Without motion (or support): the frame's photo card alone.
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
 import photo from '../../assets/images/links-hero.jpg';
@@ -13,7 +15,10 @@ import { socials } from '../../lib/site';
 const instagram = socials.find((s) => s.icon === 'instagram')!;
 ---
 
-<section class="lk-hero" aria-labelledby="lk-title">
+<section class="lk-top" aria-labelledby="lk-title">
+<div class="lk-top__pin">
+<div class="lk-stage">
+<div class="lk-hero">
   <Picture
     src={photo}
     alt=""
@@ -26,7 +31,12 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     <h1 id="lk-title" class="lk-hero__title">Spark &amp; Spice</h1>
     <p class="lk-hero__sub">Bookings for 2027 open!</p>
   </div>
-</section>
+</div>
+<div class="lk-under">
+  <p class="lk-under__big">Psst… the <em>good</em> stuff is right below.</p>
+  <p class="lk-under__sub">Keep scrolling, darling</p>
+</div>
+</div>
 
 <div class="lk-follow">
   <p class="lk-follow__label">Follow me on</p>
@@ -45,8 +55,25 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     <a class="lk-follow__handle" href={instagram.href} aria-label="sparkandspice.studio on Instagram">sparkandspice.studio</a>
   </div>
 </div>
+</div>
+</section>
 
 <style>
+  /* 25 under the screen's top, running up behind the header (its bar: 70 + 50 at 1440) */
+  .lk-top {
+    --lk-pin: 70svh;
+    --lk-gap: calc(25 * var(--u));
+    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    padding-top: var(--lk-gap);
+  }
+  .lk-stage {
+    position: relative;
+    isolation: isolate;
+    margin: 0 calc(39 * var(--u));
+  }
+  .lk-under {
+    display: none;
+  }
   .lk-hero {
     position: relative;
     display: grid;
@@ -55,8 +82,6 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
        the screen less the card's 25 above, the bar's 24 + 67 and 24 under it */
     height: min(calc(703 * var(--u)), calc(100svh - 25 * var(--u) - 24 * var(--u) - 67 * var(--u) - 24px));
     min-height: 380px;
-    /* 25 under the screen's top, running up behind the header (its bar: 70 + 50 at 1440) */
-    margin: calc(25 * var(--u) - (70 * var(--u) + 50px)) calc(39 * var(--u)) 0;
     border-radius: var(--radius-lg);
     overflow: hidden;
     isolation: isolate;
@@ -164,18 +189,44 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
       animation-delay: 450ms;
     }
   }
-  /* Scroll: the card shrinks inward from its top edge, the words part. The drift uses `transform`, so it adds
-     to the arrival's `translate` instead of replacing it. */
+  /* Scroll: the first screen holds still (sticky) for --lk-pin of scrolling while the photo card shrinks and
+     fades over the wine card behind it. The words' drift uses `transform`, so it adds to the arrival's
+     `translate` instead of replacing it. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
+      .lk-top {
+        height: calc(100svh + var(--lk-pin));
+        padding-top: 0;
+      }
+      .lk-top__pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding-top: var(--lk-gap);
+      }
+      .lk-under {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        display: grid;
+        place-content: center;
+        gap: calc(32 * var(--u));
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        background: var(--color-wine);
+        color: var(--color-paper);
+        text-align: center;
+      }
       .lk-hero {
-        transform-origin: 50% 0;
-        animation: lk-shrink linear both;
+        animation: lk-close linear both;
         animation-timeline: scroll(root);
-        animation-range: 0px calc(650 * var(--u) + 100px);
+        animation-range: 0px var(--lk-pin);
       }
       .lk-hero__text {
         display: grid;
+        animation: lk-part linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--lk-pin);
       }
       .lk-hero__title {
         transform: translateX(var(--lk-part, 0px));
@@ -183,28 +234,69 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
       .lk-hero__sub {
         transform: translateX(calc(-1 * var(--lk-part, 0px)));
       }
-      .lk-hero__text {
-        animation: lk-part linear both;
+      .lk-under__big,
+      .lk-under__sub {
+        animation: lk-under-in linear both;
         animation-timeline: scroll(root);
-        animation-range: 0px calc(650 * var(--u) + 100px);
+        animation-range: 0px var(--lk-pin);
       }
+    }
+  }
+  .lk-under__big {
+    width: min(100%, calc(820 * var(--u)), 13em);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .lk-under__big em {
+    font-style: italic;
+    color: var(--color-blush);
+  }
+  .lk-under__sub {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  @keyframes lk-close {
+    55% {
+      scale: 0.72;
+      opacity: 1;
+      border-radius: calc(var(--radius-lg) * 2);
+    }
+    88%,
+    100% {
+      scale: 0.5;
+      opacity: 0;
+      border-radius: calc(var(--radius-lg) * 3);
+    }
+  }
+  @keyframes lk-part {
+    55%,
+    100% {
+      --lk-part: -32vw;
+    }
+  }
+  @keyframes lk-under-in {
+    0%,
+    62% {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(8px);
+    }
+    92%,
+    100% {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
     }
   }
   @property --lk-part {
     syntax: '<length>';
     inherits: true;
     initial-value: 0px;
-  }
-  @keyframes lk-shrink {
-    to {
-      scale: 0.82;
-      border-radius: calc(var(--radius-lg) * 2);
-    }
-  }
-  @keyframes lk-part {
-    to {
-      --lk-part: -32vw;
-    }
   }
   @keyframes lk-rise {
     from {
@@ -215,10 +307,20 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
   }
 
   @media (max-width: 47.99rem) {
+    .lk-top {
+      --lk-pin: 50svh;
+      --lk-gap: 12px;
+      margin-top: -76px;
+    }
+    .lk-stage {
+      margin: 0 12px;
+    }
     .lk-hero {
       height: 70svh;
       min-height: 440px;
-      margin: calc(12px - 76px) 12px 0;
+    }
+    .lk-under__big {
+      font-size: clamp(2.5rem, 12vw, 3.25rem);
     }
     .lk-hero__text {
       padding-top: 76px;
