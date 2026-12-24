@@ -1,7 +1,7 @@
 ---
-// The landing hero's photo as a wall of vintage TVs (owner's idea), lit red (the photo's browns turned to red,
-// owner's request). The screens switch on one at a time, each a thin bright line opening up as on an old set,
-// catch snow, then each shows its own photo of the owner with a vintage look (warm faded colour, moving grain,
+// The landing hero's photo as a wall of vintage TVs (owner's idea), in a dark, muted red (the photo's browns
+// turned red, then darkened and softened; owner's requests). The screens switch on one at a time, each a thin bright line opening up as on an old set,
+// catch snow, then each shows its own picture with a vintage look (warm faded colour, moving grain,
 // scanlines, dark corners, a slight flicker), snow again, another photo, each on its own clock (owner's request:
 // not all at once, not the same picture).
 // Drawn on one canvas laid over the photo's twelve screens (their outlines measured on the photo, in its own
@@ -10,17 +10,26 @@
 // the loop stops.
 import { getImage } from 'astro:assets';
 import Picture from '../ui/Picture.astro';
-import wall from '../../assets/images/hero-tv-wall-red.jpg';
-// The owner's photos (design/assets/hero-images/me1–6, cropped round the face to the screens' shape)
-import me1 from '../../assets/images/tv-me-1.jpg';
+import wall from '../../assets/images/hero-tv-wall-dark.jpg';
+// What the screens show: the owner's photos (design/assets/hero-images/me2, 4, 6, cropped round the face to the
+// screens' shape) mixed with the studio's work (Igralishte) and the mood of the brand (owner's request: not only
+// photos of the owner)
 import me2 from '../../assets/images/tv-me-2.jpg';
-import me3 from '../../assets/images/tv-me-3.jpg';
 import me4 from '../../assets/images/tv-me-4.jpg';
-import me5 from '../../assets/images/tv-me-5.jpg';
 import me6 from '../../assets/images/tv-me-6.jpg';
+import igHero from '../../assets/projects/igralishte-hero.jpg';
+import igFace from '../../assets/projects/igralishte-identity.jpg';
+import igBoots from '../../assets/projects/igralishte-boots.jpg';
+import igWordmark from '../../assets/projects/igralishte-wordmark.jpg';
+import book from '../../assets/images/about-book.jpg';
+import typewriter from '../../assets/images/hiw-get-3.jpg';
+import confetti from '../../assets/images/hero-confetti-close.jpg';
+import disco from '../../assets/images/hero-disco-balls.jpg';
 
+// in this order, so the owner's photos are spread among the others
+const pictures = [igHero, me2, confetti, igBoots, book, me4, igFace, disco, typewriter, me6, igWordmark];
 const shows = await Promise.all(
-  [me1, me2, me3, me4, me5, me6].map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 74 })).src),
+  pictures.map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 74 })).src),
 );
 // Each screen: left, top, right, bottom, corner radius (photo pixels)
 const screens = [
