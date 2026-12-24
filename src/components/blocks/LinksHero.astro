@@ -2,7 +2,9 @@
 // Links hero (frame links-1440): a rounded photo card (the film shot with its red light leak, darkening already in
 // the file) inset 39 from the sides and 25 from the top, running up behind the header (light header); the script
 // "Spark & Spice" and an uppercase line in the middle. Under it the black "Follow me on" bar with the socials.
-// Motion as on the other heroes: the words rise in on arrival.
+// Motion as on the other heroes: the words rise in on arrival. While scrolling (owner's request, the portfolio
+// hero's zoom in reverse): the photo card eases inward and grows smaller, and the name and the line drift apart,
+// the name to the left and the line to the right; scrolling back up plays it backwards.
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
 import photo from '../../assets/images/links-hero.jpg';
@@ -158,6 +160,48 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     }
     .lk-hero__sub {
       animation-delay: 450ms;
+    }
+  }
+  /* Scroll: the card shrinks inward from its top edge, the words part. The drift uses `transform`, so it adds
+     to the arrival's `translate` instead of replacing it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .lk-hero {
+        transform-origin: 50% 0;
+        animation: lk-shrink linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px calc(650 * var(--u) + 100px);
+      }
+      .lk-hero__text {
+        display: grid;
+      }
+      .lk-hero__title {
+        transform: translateX(var(--lk-part, 0px));
+      }
+      .lk-hero__sub {
+        transform: translateX(calc(-1 * var(--lk-part, 0px)));
+      }
+      .lk-hero__text {
+        animation: lk-part linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px calc(650 * var(--u) + 100px);
+      }
+    }
+  }
+  @property --lk-part {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @keyframes lk-shrink {
+    to {
+      scale: 0.82;
+      border-radius: calc(var(--radius-lg) * 2);
+    }
+  }
+  @keyframes lk-part {
+    to {
+      --lk-part: -32vw;
     }
   }
   @keyframes lk-rise {
