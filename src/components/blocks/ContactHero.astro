@@ -12,11 +12,16 @@ import grain from '../../assets/images/method-paper.jpg';
 // The owner's gilded oval frame, its carved band unrolled into straight sides with mitred corners (a 9-slice
 // for border-image; the source is design/assets/contact-gold-frame-oval.webp)
 import goldFrame from '../../assets/images/contact-gold-frame.png';
+// The owner's red velvet curtain, faint over the wine round the opener, fading as the card opens (owner's request)
+import curtain from '../../assets/images/contact-curtain.jpg';
 const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
 ---
 
 <section class="ct-hero" aria-labelledby="ct-title" style={`--ct-frame: url(${frame.src})`}>
   <div class="ct-hero__pin">
+    <div class="ct-hero__curtain" aria-hidden="true">
+      <Image src={curtain} alt="" widths={[960, 1440, 2000]} sizes="100vw" loading="eager" />
+    </div>
     <div class="ct-hero__card">
       <div class="ct-hero__grain-wrap" aria-hidden="true">
         <Image class="ct-hero__grain" src={grain} alt="" widths={[720, 1440, 2160]} sizes="100vw" loading="eager" />
@@ -59,6 +64,21 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
     margin-top: calc(-1 * (70 * var(--u) + 50px));
     padding: calc(29 * var(--u)) calc(28 * var(--u)) calc(94 * var(--u));
     background: var(--color-wine);
+  }
+  /* The curtain: only its texture shows, faintly, over the wine */
+  .ct-hero__pin {
+    position: relative;
+  }
+  .ct-hero__curtain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .ct-hero__curtain :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .ct-hero__card {
     position: relative;
@@ -244,6 +264,17 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
         animation: ct-gold linear both;
         animation-timeline: --ct-hero;
         animation-range: contain 8% contain 45%;
+      }
+      /* the curtain fades away as the card opens */
+      .ct-hero__curtain {
+        animation: ct-curtain linear both;
+        animation-timeline: --ct-hero;
+        animation-range: contain 0% contain 55%;
+      }
+      @keyframes ct-curtain {
+        to {
+          opacity: 0;
+        }
       }
       @keyframes ct-gold {
         to {
