@@ -18,6 +18,7 @@ Hex values given by the owner, confirmed by the Figma CSS and by sampling the fr
 | `--color-sage-deep` | `#5A796C` | sage, a bit darker (owner's choice) | Method card, so its paragraph passes 4.5:1 |
 | `--color-blush` | `#F88294` | here and there | Pink zebra paper, footer "MENU" label |
 | `--color-petal` | `#FAE3DF` | (not named) | The blog post's author card |
+| `--color-gold-deep`, `--color-gold`, `--color-gold-light` | `#9A7432`, `#C9A55C`, `#F2DEB0` | (not in Figma) | The contact opener's gold frame (owner's request), drawn as a metal sheen; decoration only, never text |
 | `--color-white` | `#FFFFFF` | (not named) | Testimonial cards, photo borders, headings on photos |
 
 **Near-blacks merged into `ink`.** The Figma CSS uses seven blacks that are indistinguishable on screen: `#000000` (most text), `#0F0403` (intro heading), `#131315` (testimonials), `#1C0B09` (card borders), `#090201` / `#080200` (buttons), `#0D0503` (newsletter panel). All become `ink`. Likewise `#FAF9F4` (one button border) becomes `paper`.

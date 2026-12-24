@@ -84,6 +84,10 @@
   --color-blush: #f88294;
   --color-petal: #fae3df; /* the blog post's author card (frame blog-detail-1440) */
   --color-white: #ffffff;
+  /* Gold for the contact opener's frame (owner's request, not in Figma): deep, mid and light for a metal sheen */
+  --color-gold-deep: #9a7432;
+  --color-gold: #c9a55c;
+  --color-gold-light: #f2deb0;
   --color-transparent: transparent;
   --color-current: currentColor;
 

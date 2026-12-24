@@ -4,7 +4,9 @@
 // until it fills the screen as the paper card of the contact frame (28 from the sides, 29 from the top); the
 // description rises in once it has opened (owner's request). The card keeps its centre, so the heading stays
 // put while the card grows round it; as the description comes in, heading and description together settle in the
-// card's centre (owner's request). Without motion: the final card, the header dark inside it.
+// card's centre (owner's request). On arrival the heading's words rise into focus one after another and the
+// script "best" writes itself in; the small card wears a gold frame that fades as it opens (owner's requests).
+// Without motion: the final card, the header dark inside it.
 import { Image } from 'astro:assets';
 import grain from '../../assets/images/method-paper.jpg';
 ---
@@ -17,7 +19,8 @@ import grain from '../../assets/images/method-paper.jpg';
       </div>
       <div class="ct-hero__text">
         <h1 id="ct-title" class="ct-hero__title">
-          Get ready for your <span class="ct-hero__line"><span class="ct-hero__script">best</span> looks ever.</span>
+          {'Get ready for your'.split(' ').map((w, i) => <><span class="ct-hero__word" style={`--i: ${i}`}>{w}</span>{' '}</>)}
+          <span class="ct-hero__line"><span class="ct-hero__script" style="--i: 4">best</span> <span class="ct-hero__word" style="--i: 5">looks</span> <span class="ct-hero__word" style="--i: 6">ever.</span></span>
         </h1>
         <div class="ct-hero__lead-row">
           <p class="ct-hero__lead">
@@ -100,6 +103,35 @@ import grain from '../../assets/images/method-paper.jpg';
   }
   .ct-hero__line {
     display: block;
+  }
+  .ct-hero__word {
+    display: inline-block;
+  }
+  /* Arrival: the words rise into focus one after another, "best" writes itself in from the left */
+  @media (prefers-reduced-motion: no-preference) {
+    .ct-hero__word {
+      animation: ct-word-in 1000ms var(--ease-out-soft) both;
+      animation-delay: calc(250ms + var(--i) * 110ms);
+    }
+    .ct-hero__script {
+      animation: ct-write 900ms cubic-bezier(0.55, 0, 0.3, 1) both;
+      animation-delay: calc(250ms + var(--i) * 110ms);
+    }
+  }
+  @keyframes ct-word-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(8px);
+    }
+  }
+  @keyframes ct-write {
+    from {
+      clip-path: inset(-1em 100% -1em -0.3em);
+    }
+    to {
+      clip-path: inset(-1em -0.3em -1em -0.3em);
+    }
   }
   .ct-hero__script {
     display: inline-block;
@@ -195,6 +227,42 @@ import grain from '../../assets/images/method-paper.jpg';
       .ct-hero__lead-row {
         overflow: hidden;
       }
+      /* The opener's gold frame: a metal sheen round the card's edge, fading as the card opens */
+      .ct-hero__card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        padding: max(4px, calc(6 * var(--u)));
+        border-radius: inherit;
+        background: conic-gradient(
+          from 40deg,
+          var(--color-gold-deep),
+          var(--color-gold-light),
+          var(--color-gold),
+          var(--color-gold-light),
+          var(--color-gold-deep),
+          var(--color-gold),
+          var(--color-gold-light),
+          var(--color-gold-deep)
+        );
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+          linear-gradient(#000 0 0) content-box exclude,
+          linear-gradient(#000 0 0);
+        pointer-events: none;
+        animation: ct-gold linear both;
+        animation-timeline: --ct-hero;
+        animation-range: contain 8% contain 45%;
+      }
+      @keyframes ct-gold {
+        to {
+          opacity: 0;
+        }
+      }
       .ct-hero__lead {
         animation: ct-lead linear both;
         animation-timeline: --ct-hero;
@@ -205,7 +273,7 @@ import grain from '../../assets/images/method-paper.jpg';
            request: the frame's sat too high, 39 above it; centred below the navigation was too low) */
         from {
           inset: calc(50% + 20 * var(--u) - 230 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 20 * var(--u) - 230 * var(--u));
-          border-color: var(--color-paper);
+          border-color: var(--color-gold-deep);
           padding-top: 0;
         }
         12% {
@@ -229,7 +297,7 @@ import grain from '../../assets/images/method-paper.jpg';
         @keyframes ct-open {
           from {
             inset: calc(50% + 20 * var(--u) - 180px) 32px calc(50% - 20 * var(--u) - 180px);
-            border-color: var(--color-paper);
+            border-color: var(--color-gold-deep);
             padding-top: 0;
           }
           12% {
@@ -262,7 +330,7 @@ import grain from '../../assets/images/method-paper.jpg';
         @keyframes ct-open {
           from {
             inset: calc(50% + 18px - 150px) 20px calc(50% - 18px - 150px);
-            border-color: var(--color-paper);
+            border-color: var(--color-gold-deep);
             border-top-width: var(--border-card);
             border-radius: var(--radius-lg);
             padding-top: 0;
