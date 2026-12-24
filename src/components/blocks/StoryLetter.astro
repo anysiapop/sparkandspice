@@ -50,6 +50,11 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       sizes="(max-width: 767px) 90vw, 496px"
     />
   </figure>
+
+  <!-- An uppercase line after the envelope (owner's request; my words, owner to confirm) -->
+  <p class="story__note">
+    Every brand I make starts with your story, then gets the taste and the details that make people stay.
+  </p>
 </section>
 
 <style>
@@ -192,6 +197,18 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
   }
 
+  /* The uppercase line: from 1200px beside the envelope, under the polaroid */
+  .story__note {
+    position: absolute;
+    left: calc(905 * var(--u));
+    top: calc(800 * var(--u));
+    width: calc(340 * var(--u));
+    margin: 0;
+    font-size: calc(20 * var(--u));
+    line-height: var(--text-lead--line-height);
+    text-transform: uppercase;
+  }
+
   /* Below 1200px: flowing layout */
   @media (max-width: 74.99rem) {
     .story {
@@ -250,6 +267,17 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       rotate: -5.3deg;
       container-type: inline-size;
     }
+    .story__note {
+      order: 3;
+      position: relative;
+      left: auto;
+      top: auto;
+      width: min(420px, 100%);
+      margin-top: 40px;
+      justify-self: center;
+      text-align: center;
+      font-size: var(--text-lead);
+    }
     .story__envelope-text {
       position: absolute;
       left: 16.7%;
@@ -272,6 +300,9 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     /* A bigger envelope on phones (owner's request); the handwriting scales with it (cqw) */
     .story__envelope {
       width: min(70%, 340px);
+    }
+    .story__note {
+      font-size: 1rem;
     }
   }
 
@@ -299,6 +330,11 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       width: 62%;
       margin-top: -28%;
       margin-left: -14%;
+    }
+    .story__note {
+      grid-column: 2;
+      grid-row: 3;
+      margin-top: 32px;
     }
   }
 </style>
