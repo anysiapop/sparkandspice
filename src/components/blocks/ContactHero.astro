@@ -7,11 +7,15 @@
 // card's centre (owner's request). On arrival the heading's words rise into focus one after another and the
 // script "best" writes itself in; the small card wears a gold frame that fades as it opens (owner's requests).
 // Without motion: the final card, the header dark inside it.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import grain from '../../assets/images/method-paper.jpg';
+// The owner's gilded oval frame, its carved band unrolled into straight sides with mitred corners (a 9-slice
+// for border-image; the source is design/assets/contact-gold-frame-oval.webp)
+import goldFrame from '../../assets/images/contact-gold-frame.png';
+const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
 ---
 
-<section class="ct-hero" aria-labelledby="ct-title">
+<section class="ct-hero" aria-labelledby="ct-title" style={`--ct-frame: url(${frame.src})`}>
   <div class="ct-hero__pin">
     <div class="ct-hero__card">
       <div class="ct-hero__grain-wrap" aria-hidden="true">
@@ -227,32 +231,15 @@ import grain from '../../assets/images/method-paper.jpg';
       .ct-hero__lead-row {
         overflow: hidden;
       }
-      /* The opener's gold frame: a metal sheen round the card's edge, fading as the card opens */
+      /* The opener's gold frame (owner's request, from their gilded oval): carved gold sides with mitred
+         corners round the small card, fading as the card opens */
       .ct-hero__card::after {
         content: '';
         position: absolute;
         inset: 0;
         z-index: 1;
-        padding: max(4px, calc(6 * var(--u)));
-        border-radius: inherit;
-        background: conic-gradient(
-          from 40deg,
-          var(--color-gold-deep),
-          var(--color-gold-light),
-          var(--color-gold),
-          var(--color-gold-light),
-          var(--color-gold-deep),
-          var(--color-gold),
-          var(--color-gold-light),
-          var(--color-gold-deep)
-        );
-        -webkit-mask:
-          linear-gradient(#000 0 0) content-box,
-          linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask:
-          linear-gradient(#000 0 0) content-box exclude,
-          linear-gradient(#000 0 0);
+        border: max(22px, calc(40 * var(--u))) solid transparent;
+        border-image: var(--ct-frame) 58 round;
         pointer-events: none;
         animation: ct-gold linear both;
         animation-timeline: --ct-hero;
@@ -274,9 +261,11 @@ import grain from '../../assets/images/method-paper.jpg';
         from {
           inset: calc(50% + 20 * var(--u) - 230 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 20 * var(--u) - 230 * var(--u));
           border-color: var(--color-gold-deep);
+          border-radius: 3px;
           padding-top: 0;
         }
         12% {
+          border-radius: 3px;
           inset: calc(50% + 20 * var(--u) - 230 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 20 * var(--u) - 230 * var(--u));
           padding-top: 0;
         }
@@ -298,9 +287,11 @@ import grain from '../../assets/images/method-paper.jpg';
           from {
             inset: calc(50% + 20 * var(--u) - 180px) 32px calc(50% - 20 * var(--u) - 180px);
             border-color: var(--color-gold-deep);
+            border-radius: 3px;
             padding-top: 0;
           }
           12% {
+            border-radius: 3px;
             inset: calc(50% + 20 * var(--u) - 180px) 32px calc(50% - 20 * var(--u) - 180px);
             padding-top: 0;
           }
@@ -332,14 +323,14 @@ import grain from '../../assets/images/method-paper.jpg';
             inset: calc(50% + 18px - 150px) 20px calc(50% - 18px - 150px);
             border-color: var(--color-gold-deep);
             border-top-width: var(--border-card);
-            border-radius: var(--radius-lg);
+            border-radius: 3px;
             padding-top: 0;
             padding-bottom: 0;
           }
           12% {
             inset: calc(50% + 18px - 150px) 20px calc(50% - 18px - 150px);
             border-top-width: var(--border-card);
-            border-radius: var(--radius-lg);
+            border-radius: 3px;
             padding-top: 0;
             padding-bottom: 0;
           }
