@@ -26,23 +26,23 @@ interface Props {
   look?: 'wall' | 'single' | 'red' | 'black';
 }
 const { look = 'wall' } = Astro.props;
-// What the screens show: the owner's photos (design/assets/hero-images/me2, 4, 6, cropped round the face to the
-// screens' shape) mixed with the studio's work (Igralishte) and the mood of the brand (owner's request: not only
-// photos of the owner)
+// What the screens show: only the owner's photos (design/assets/hero-images/me1–6, cropped round the face to
+// the screens' shape) and the studio's own work (Igralishte), owner's request
+import me1 from '../../assets/images/tv-me-1.jpg';
 import me2 from '../../assets/images/tv-me-2.jpg';
+import me3 from '../../assets/images/tv-me-3.jpg';
 import me4 from '../../assets/images/tv-me-4.jpg';
+import me5 from '../../assets/images/tv-me-5.jpg';
 import me6 from '../../assets/images/tv-me-6.jpg';
 import igHero from '../../assets/projects/igralishte-hero.jpg';
 import igFace from '../../assets/projects/igralishte-identity.jpg';
 import igBoots from '../../assets/projects/igralishte-boots.jpg';
 import igWordmark from '../../assets/projects/igralishte-wordmark.jpg';
-import book from '../../assets/images/about-book.jpg';
-import typewriter from '../../assets/images/hiw-get-3.jpg';
-import confetti from '../../assets/images/hero-confetti-close.jpg';
-import disco from '../../assets/images/hero-disco-balls.jpg';
+import igTights from '../../assets/projects/igralishte-tights.jpg';
+import igApp from '../../assets/projects/igralishte-app-screens.jpg';
 
-// in this order, so the owner's photos are spread among the others
-const pictures = [igHero, me2, confetti, igBoots, book, me4, igFace, disco, typewriter, me6, igWordmark];
+// in turn: a photo of the owner, then a piece of work
+const pictures = [me2, igHero, me4, igBoots, me1, igFace, me6, igTights, me3, igWordmark, me5, igApp];
 const shows = await Promise.all(
   pictures.map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 74 })).src),
 );
