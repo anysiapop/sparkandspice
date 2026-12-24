@@ -1,0 +1,180 @@
+---
+// The card that closes a blog post: the experience the post leads to (chosen per post in Pages CMS), in that
+// experience's folder colour, with its photo, price and time, three of its items, a discovery call button and
+// a link to it on the services page. With no experience chosen: the three together, from the lowest price.
+// No frame: my design, from the service folders (owner asked for a next step after each post).
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  service?: { collection: 'services'; id: string };
+}
+const { service } = Astro.props;
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const one: CollectionEntry<'services'> | undefined = service ? await getEntry(service) : undefined;
+if (service && !one) throw new Error(`Blog post names an experience that doesn't exist: ${service.id}`);
+const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const from = Math.min(...all.map((s) => s.data.price));
+const colour = one?.data.colour ?? 'spice';
+const solid = colour === 'blush' ? 'wine' : 'paper';
+const outline = colour === 'blush' ? 'outline-wine' : 'outline-paper';
+---
+
+<section class:list={['po', `po--${colour}`, !one && 'po--all']} aria-labelledby="po-title">
+  {
+    one && (
+      <Picture
+        src={one.data.image.src}
+        alt={one.data.image.alt}
+        sizes="(min-width: 48rem) 300px, calc(100vw - 32px)"
+        pictureClass="po__picture"
+        class="po__img"
+      />
+    )
+  }
+  <div class="po__text">
+    <p class="po__eyebrow">{one ? 'Want this for your brand?' : 'Ready when you are'}</p>
+    <h2 id="po-title" class="po__title">{one ? one.data.name : 'Three ways to work together'}</h2>
+    {
+      one ? (
+        <>
+          <p class="po__meta">
+            From {usd(one.data.price)} · {one.data.time}
+          </p>
+          <p class="po__lead">{one.data.title}</p>
+          <ul class="po__items">
+            {one.data.items.slice(0, 3).map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <p class="po__meta">From {usd(from)}</p>
+          <ul class="po__items">
+            {all.map((s) => (
+              <li>
+                {s.data.name}: from {usd(s.data.price)}, {s.data.time}
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    <div class="po__actions">
+      <Button href="/contact" variant={solid}>Book a discovery call</Button>
+      <Button href={one ? `/services#folder-${one.id}` : '/services'} variant={outline}>
+        {one ? 'See what’s included' : 'See the experiences'}
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .po {
+    display: grid;
+    grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr);
+    gap: calc(56 * var(--u));
+    align-items: center;
+    padding: calc(40 * var(--u));
+    border-radius: var(--radius-lg);
+    color: var(--color-paper);
+  }
+  .po--all {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(56 * var(--u)) calc(64 * var(--u));
+  }
+  /* The folders' colours; text on blush is wine (white on blush is 2.3:1) */
+  .po--blush {
+    background: var(--color-blush);
+    color: var(--color-wine);
+  }
+  .po--spice {
+    background: var(--color-spice);
+  }
+  .po--wine {
+    background: var(--color-wine);
+  }
+  .po :global(.po__picture) {
+    display: block;
+    aspect-ratio: 335 / 447;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+  .po :global(.po__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .po__eyebrow {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .po__title {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-nav-lg);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+  .po__meta {
+    margin: 12px 0 0;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .po__lead {
+    margin: 20px 0 0;
+    font-family: var(--font-body);
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .po__items {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding-left: 1.2em;
+    list-style: disc;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+  .po__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .po,
+    .po--all {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding: 28px 20px 32px;
+    }
+    .po :global(.po__picture) {
+      width: min(240px, 70%);
+    }
+    .po__title {
+      font-size: 2.25rem;
+    }
+    .po__lead {
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+    .po__actions {
+      flex-direction: column;
+    }
+    .po__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

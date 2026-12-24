@@ -14,6 +14,13 @@ description: >-
 cover:
   src: ../../assets/blog/unforgettable-websites-cover.jpg
   alt: Two hands clinking coupe glasses over the words Say yes, I do to unforgettable
+service: the-website-experience
+takeaways:
+  - Start with the story, not the mood board.
+  - Give every page one job and one idea.
+  - Pick type with character and use it the same way everywhere.
+  - Use your own photos, even a few.
+  - End every page with one clear next step.
 draft: true
 sections:
   - _block: text
@@ -27,12 +34,19 @@ sections:
       should they feel in the first three seconds on your site? The answers decide the colours, the words and the
       order of the pages, so nothing is decoration for its own sake.</p><h2>2. One big idea per page</h2><p>A home
       page that tries to say everything says nothing. I give each page one job and one idea, and let everything else
-      support it. Visitors remember one thing. Make sure it's the right one.</p>
+      support it. Visitors remember one thing. Make sure it's the right one. You can see it on the
+      <a href="/portfolio/igralishte">Igralishte website</a>.</p>
   - _block: photo
     image:
       src: ../../assets/blog/igralishte-about-page.jpg
       alt: The about page of the Igralishte website, a photo of the owner beside a short story in bold type
     caption: "One page, one idea: Igralishte's about page tells the shop's story and nothing else."
+  - _block: callout
+    heading: Sounds like your website?
+    text: >-
+      If your site looks like everyone else's, this is exactly what The Website Experience fixes, in one to two
+      weeks.
+    service: the-website-experience
   - _block: text
     body: >-
       <h2>3. Type with character</h2><p>Typefaces do half the talking before anyone reads a word. I pair one with

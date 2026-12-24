@@ -13,6 +13,7 @@ description: >-
 cover:
   src: ../../assets/blog/the-social-club-cover.jpg
   alt: Magazine-style cover reading The Social Club over a denim jacket and red ballet flats on a cracked street
+service: the-signature-experience
 draft: true
 sections:
   - _block: text

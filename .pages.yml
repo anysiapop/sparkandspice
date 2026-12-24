@@ -95,6 +95,22 @@ content:
             type: string
             required: true
             description: Say what's in the photo, e.g. "Two hands clinking coupe glasses".
+      - name: service
+        label: Experience to offer at the end
+        type: select
+        description: >-
+          The experience this post leads to: its card (price, time, a discovery call button) closes the post. Leave
+          empty to show all three. (If an experience is added or renamed in Services, its file name goes here too.)
+        options:
+          values:
+            - { value: the-website-experience, label: The Website Experience }
+            - { value: the-signature-experience, label: The Signature Experience }
+            - { value: the-complete-brand-experience, label: The Complete Brand Experience }
+      - name: takeaways
+        label: The short version (optional)
+        type: string
+        list: { max: 5 }
+        description: Up to five one-line points, shown in a box at the end. Great for skimmers and for Google.
       - name: draft
         label: Draft
         type: boolean
@@ -136,6 +152,24 @@ content:
             fields:
               - { name: quote, label: Quote, type: text, required: true }
               - { name: who, label: Who said it (optional), type: string }
+          - name: callout
+            label: Callout (a nudge to an experience)
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+                description: A question or one short line, e.g. "Sounds like your website?"
+              - { name: text, label: Text, type: text, required: true }
+              - name: service
+                label: Experience (optional)
+                type: select
+                description: Links to this experience. Leave empty to link to a discovery call instead.
+                options:
+                  values:
+                    - { value: the-website-experience, label: The Website Experience }
+                    - { value: the-signature-experience, label: The Signature Experience }
+                    - { value: the-complete-brand-experience, label: The Complete Brand Experience }
 
   - name: projects
     label: Projects

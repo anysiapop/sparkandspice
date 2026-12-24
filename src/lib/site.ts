@@ -10,6 +10,8 @@ export const site = {
   // TODO: studio email address (not the owner's personal address)
   email: '',
   themeColor: '#fbf8ef',
+  // The person behind the studio: named as the author of blog posts (as on the site: "Hi! I'm Tijana")
+  owner: { name: 'Tijana', story: '/my-story' },
 };
 
 // Pages exist in the footer and menu; only the home page is built so far.

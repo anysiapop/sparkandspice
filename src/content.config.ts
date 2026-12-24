@@ -2,7 +2,7 @@
 // one YAML file per project in src/content/projects, images in src/assets/projects;
 // one YAML file per experience on the services page in src/content/services, images in src/assets/services;
 // one YAML file per blog post in src/content/blog, images in src/assets/blog.
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -80,6 +80,13 @@ const blog = defineCollection({
       z.object({ _block: z.literal('photo'), image: pic, caption: z.string().optional() }),
       // A pull quote
       z.object({ _block: z.literal('quote'), quote: z.string(), who: z.string().optional() }),
+      // A short box that points to one experience (or to a discovery call), for the middle of a long post
+      z.object({
+        _block: z.literal('callout'),
+        heading: z.string(),
+        text: z.string(),
+        service: reference('services').optional(),
+      }),
     ]);
     return z.object({
       title: z.string(),
@@ -90,6 +97,10 @@ const blog = defineCollection({
       excerpt: z.string(), // on the blog page; also the search description unless one is given
       description: z.string().optional(), // for search engines and sharing (cut at about 155 characters)
       cover: pic,
+      // The experience offered at the end of the post (the card with its price and time); none: all three
+      service: reference('services').optional(),
+      // "The short version": up to five one-line points, shown at the end of the post
+      takeaways: z.array(z.string()).max(5).default([]),
       draft: z.boolean().default(false),
       sections: z.array(section).default([]),
     });

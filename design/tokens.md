@@ -17,6 +17,7 @@ Hex values given by the owner, confirmed by the Figma CSS and by sampling the fr
 | `--color-sage` | `#698D7E` | here and there | Accent |
 | `--color-sage-deep` | `#5A796C` | sage, a bit darker (owner's choice) | Method card, so its paragraph passes 4.5:1 |
 | `--color-blush` | `#F88294` | here and there | Pink zebra paper, footer "MENU" label |
+| `--color-petal` | `#FAE3DF` | (not named) | The blog post's author card |
 | `--color-white` | `#FFFFFF` | (not named) | Testimonial cards, photo borders, headings on photos |
 
 **Near-blacks merged into `ink`.** The Figma CSS uses seven blacks that are indistinguishable on screen: `#000000` (most text), `#0F0403` (intro heading), `#131315` (testimonials), `#1C0B09` (card borders), `#090201` / `#080200` (buttons), `#0D0503` (newsletter panel). All become `ink`. Likewise `#FAF9F4` (one button border) becomes `paper`.
@@ -38,6 +39,8 @@ Hex values given by the owner, confirmed by the Figma CSS and by sampling the fr
 | paper / white | sage | 3.46 / 3.68 | 4.5 | ❌ not used for body text |
 | paper | sage-deep `#5A796C` | 4.51 | 4.5 | ✅ method card text |
 | ink | sage | 5.53 | 4.5 | ✅ |
+| ink | petal | 16.58 | 4.5 | ✅ blog author card |
+| spice | ink (link next to body text) | 2.70 | 3 | ❌ so links in posts are spice **and** underlined |
 
 Text over photos sits on dark overlays from Figma (hero 20%, services 41%, method 68%, project image 47% black); checked once built.
 

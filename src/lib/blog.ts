@@ -55,3 +55,48 @@ export const postDescription = (post: Post) => clip(post.data.description?.trim(
 /** The CMS editor's HTML, with any first-level heading turned into a second-level one (the title is the h1) */
 export const cleanHtml = (html: string) =>
   html.replace(/<(\/?)h1(\s[^>]*)?>/gi, '<$1h2$2>').replace(/<script[\s\S]*?<\/script>/gi, '');
+
+const plain = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#39;|&rsquo;/g, '’')
+    .replace(/&[a-z#0-9]+;/gi, '')
+    .trim();
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'section';
+
+/**
+ * The post's blocks ready to show: text cleaned, and every subheading (h2) given an id so the contents list
+ * can link to it. Also returns those subheadings, in order.
+ */
+export function preparePost(post: Post) {
+  const used = new Set<string>();
+  const headings: { id: string; text: string }[] = [];
+  const sections = post.data.sections.map((s) => {
+    if (s._block !== 'text') return s;
+    const body = cleanHtml(s.body).replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_, attrs = '', inner) => {
+      const text = plain(inner);
+      let id = slugify(text);
+      for (let n = 2; used.has(id); n++) id = `${slugify(text)}-${n}`;
+      used.add(id);
+      headings.push({ id, text });
+      return `<h2${String(attrs).replace(/\sid="[^"]*"/i, '')} id="${id}">${inner}</h2>`;
+    });
+    return { ...s, body };
+  });
+  return { sections, headings };
+}
+
+/** Up to three other posts: the same topic first, then the newest */
+export function relatedPosts(post: Post, all: Post[], count = 3): Post[] {
+  const others = all.filter((p) => p.id !== post.id);
+  const same = others.filter((p) => p.data.category === post.data.category);
+  return [...same, ...others.filter((p) => p.data.category !== post.data.category)].slice(0, count);
+}
