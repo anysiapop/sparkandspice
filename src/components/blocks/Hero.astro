@@ -3,9 +3,10 @@
 // intro on load (photo fills the screen, text rises in, photo shrinks into the card)
 // and a very subtle parallax on the text while scrolling (it lags about 12% behind the page).
 import Picture from '../ui/Picture.astro';
-// A free Pexels photo (Pavel Kuznetsov), darkened to 72% so the small line reads over its reflections: the
-// frame's photo had no licence (owner)
-import hero from '../../assets/images/hero-disco-balls.jpg';
+// A free Pexels photo (N. Voitkevich): a coupe of pink champagne and gold confetti from above, darkened to 66%
+// (colour a touch richer) so the small line reads on the pink. The frame's photo had no licence (owner). The
+// other free choice, pink disco balls (Pavel Kuznetsov), is hero-disco-balls.jpg.
+import hero from '../../assets/images/hero-confetti-coupe.jpg';
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
@@ -106,9 +107,9 @@ import hero from '../../assets/images/hero-disco-balls.jpg';
     height: 100%;
     object-fit: cover;
   }
-  /* The disco balls fill the card; the band through the middle of the photo shows */
+  /* The photo fills the card, its middle in view */
   .hero__media :global(img) {
-    object-position: 50% 45%;
+    object-position: 50% 50%;
   }
   .hero__card {
     position: relative;
