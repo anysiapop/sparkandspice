@@ -61,7 +61,7 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
 <style>
   .ct-hero {
     /* runs up behind the header (its bar: 44 + 50 + 26 at 1440) */
-    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    margin-top: calc(-1 * var(--header-h));
     padding: calc(29 * var(--u)) calc(28 * var(--u)) calc(94 * var(--u));
     background: var(--color-wine);
   }
@@ -86,7 +86,7 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
     place-items: center;
     min-height: max(calc(764 * var(--u)), 540px);
     /* room for the header inside the card */
-    padding: calc(70 * var(--u) + 50px) 24px 48px;
+    padding: var(--header-h) 24px 48px;
     border: var(--border-card) solid var(--color-spice);
     border-radius: var(--radius-lg);
     background: var(--color-paper);
@@ -237,8 +237,8 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
         inset: calc(29 * var(--u)) calc(28 * var(--u)) calc(107 * var(--u));
         min-height: 0;
         /* opened: the text centres in the part below the navigation (owner's request); the header bar is
-           70 + 50 tall and the card starts 29 down */
-        padding: calc(41 * var(--u) + 50px) 24px 0;
+           --header-h tall and the card starts 29 down */
+        padding: calc(var(--header-h) - 29 * var(--u)) 24px 0;
         animation: ct-open cubic-bezier(0.45, 0, 0.25, 1) both;
         animation-timeline: --ct-hero;
         animation-range: contain 0% contain 72%;

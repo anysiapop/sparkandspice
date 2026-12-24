@@ -57,12 +57,12 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
 </section>
 
 <style>
-  /* 25 under the screen's top, running up behind the header (its bar: 70 + 50 at 1440) */
+  /* 25 under the screen's top, running up behind the header (its bar: --header-h) */
   .lk-top {
     --lk-pin: 70svh;
     --lk-drift: -32vw;
     --lk-gap: calc(25 * var(--u));
-    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    margin-top: calc(-1 * var(--header-h));
     padding-top: var(--lk-gap);
   }
   .lk-stage {

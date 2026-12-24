@@ -90,7 +90,7 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp' });
     --video-start: 0.6; /* the film inside the frame is shown smaller, then grows with it */
     --ex: 0px; /* where the film stops growing: the stage's edges (desktop and tablet) */
     --ey: 0px;
-    --header-h: calc(70 * var(--u) + 50px);
+    --header-h: calc(50 * var(--u) + 50px); /* the header bar, as in global.css */
     position: relative;
     /* Starts under the header, as in the frame (the film's centre at 453 of the page) */
     margin-top: calc(-1 * var(--header-h));

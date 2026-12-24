@@ -353,9 +353,9 @@ const marquee = Array.from({ length: 4 });
   .xp-hero {
     position: relative;
     isolation: isolate;
-    /* runs up behind the header (its bar: 70 + 50 at 1440), so the pattern starts at the top */
-    margin-top: calc(-1 * (70 * var(--u) + 50px));
-    padding: calc(70 * var(--u) + 50px + 202 * var(--u)) var(--gutter) 0;
+    /* runs up behind the header (its bar: --header-h), so the pattern starts at the top */
+    margin-top: calc(-1 * var(--header-h));
+    padding: calc(var(--header-h) + 202 * var(--u)) var(--gutter) 0;
     text-align: center;
   }
   .xp-hero::before {
