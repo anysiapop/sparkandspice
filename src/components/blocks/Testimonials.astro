@@ -17,6 +17,9 @@ const items = [
   {
     name: 'Vera Angelakova',
     role: 'Co-founder, Igralishte',
+    // her letter's first sentence, quoted on its own: the next sentence (about the other candidates) is left out,
+    // so the two are separate quotes rather than one joined without a mark (owner's request)
+    lead: 'I highly recommend working with Tijana.',
     quote:
       'She put an effort to fill all our requests with great attention to detail. She understood our client and put extra work to design not only a functional but eye-catching website. We had an amazing and easy workflow because of her knowledge, positivity and professional approach to the project.',
     shape: 'square',
@@ -52,6 +55,7 @@ const items = [
               ))}
             </span>
             <blockquote>
+              {t.lead && <p class="card__lead">“{t.lead}”</p>}
               <p>“{t.quote}”</p>
             </blockquote>
             <figcaption>
@@ -139,6 +143,10 @@ const items = [
   }
   .card blockquote p {
     margin: 0;
+  }
+  .card blockquote .card__lead {
+    margin-bottom: 0.6em;
+    font-weight: 600;
   }
   .card figcaption {
     order: 2;
