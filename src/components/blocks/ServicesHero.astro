@@ -1,6 +1,6 @@
 ---
 // Services hero (frame services-1440): a stage curtain under two spotlights, full width and 923 tall,
-// running up behind the header; the heading with "good" in script and "generic" in italic, and an
+// running up behind the header; the heading with "good" and "generic" in italic (owner's request: no script word here), and an
 // uppercase line. The owner's photo (a heart-shaped spotlight on a red curtain) under a 55% black layer,
 // as the frame shows it; the heart's two lobes sit near the top, as in the frame.
 // Motion: the words rise in on arrival; while scrolling, the text lags a little and the curtain more slowly.
@@ -15,7 +15,7 @@ import curtain from '../../assets/images/services-hero.jpg';
       <span class="sv-hero__line">Signature brands and websites for</span>
       {' '}
       <span class="sv-hero__line">
-        businesses too{' '}<span class="sv-hero__script"><span>good</span></span>{' '}to look <em>generic</em>.
+        businesses too <em>good</em> to look <em>generic</em>.
       </span>
     </h1>
     <p class="sv-hero__sub">
@@ -75,25 +75,6 @@ import curtain from '../../assets/images/services-hero.jpg';
   .sv-hero__title em {
     font-style: italic;
   }
-  /* "good": the script word floats bigger than the line, in a slot of its own width (as "skips") */
-  .sv-hero__script {
-    position: relative;
-    display: inline-block;
-    width: calc(182 * var(--u));
-    height: 0;
-    vertical-align: baseline;
-  }
-  .sv-hero__script > span {
-    position: absolute;
-    left: 50%;
-    top: -0.86em;
-    translate: -50% 0;
-    font-family: var(--font-script);
-    font-size: 1.46em;
-    line-height: 1.0978;
-    letter-spacing: var(--tracking-tight);
-    white-space: nowrap;
-  }
   .sv-hero__sub {
     margin: calc(84 * var(--u)) 0 0;
     font-family: var(--font-body);
@@ -122,18 +103,6 @@ import curtain from '../../assets/images/services-hero.jpg';
     }
     .sv-hero__line {
       display: inline;
-    }
-    .sv-hero__script {
-      display: inline;
-      width: auto;
-      height: auto;
-    }
-    .sv-hero__script > span {
-      position: static;
-      translate: none;
-      font-size: 1.3em;
-      line-height: 0;
-      padding-inline: 0.06em;
     }
     .sv-hero__sub {
       margin-top: 32px;

@@ -8,11 +8,12 @@ import Picture from '../ui/Picture.astro';
 import book from '../../assets/images/about-book.jpg';
 import portrait from '../../assets/images/about-portrait.jpg';
 import coffee from '../../assets/images/about-coffee.jpg';
-import glitter from '../../assets/images/about-glitter.jpg';
+// Fine gold sparkles on a clear ground, lifted from the glitter photo's glints, so the cream stays cream
+import glitter from '../../assets/images/about-sparkle.png';
 ---
 
 <section class="ab-hero" aria-labelledby="ab-hero-title">
-  <!-- A soft glow of red glitter behind the headline (owner's request), fading away as the page scrolls -->
+  <!-- Fine glitter on the cream behind the headline (owner's request), fading away as the page scrolls -->
   <div class="ab-hero__glitter" aria-hidden="true">
     <Picture src={glitter} alt="" sizes="100vw" priority />
   </div>
@@ -99,8 +100,8 @@ import glitter from '../../assets/images/about-glitter.jpg';
     padding-top: calc(182 * var(--u));
   }
 
-  /* The glitter: full width, faded out at every edge into the cream, light enough that the headline keeps
-     at least 5.8:1 over it (45% strength) */
+  /* The glitter: full width, faded out at every edge; the cream shows between the sparkles, so the headline
+     keeps its contrast */
   .ab-hero__glitter {
     position: absolute;
     z-index: -1;
@@ -109,7 +110,6 @@ import glitter from '../../assets/images/about-glitter.jpg';
     width: 100vw;
     height: calc(820 * var(--u));
     translate: -50% 0;
-    opacity: 0.45;
     pointer-events: none;
     -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
     mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
@@ -120,8 +120,6 @@ import glitter from '../../assets/images/about-glitter.jpg';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* brighter, redder sparkle, so it reads as glitter rather than grey on the cream */
-    filter: saturate(1.6) contrast(1.25) brightness(1.1);
   }
 
   .ab-hero__title {
