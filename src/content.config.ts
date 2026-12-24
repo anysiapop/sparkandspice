@@ -1,6 +1,7 @@
 // Content collections, edited by the owner in Pages CMS (.pages.yml at the repo root):
 // one YAML file per project in src/content/projects, images in src/assets/projects;
-// one YAML file per experience on the services page in src/content/services, images in src/assets/services.
+// one YAML file per experience on the services page in src/content/services, images in src/assets/services;
+// one YAML file per blog post in src/content/blog, images in src/assets/blog.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -65,4 +66,34 @@ const services = defineCollection({
     }),
 });
 
-export const collections = { projects, services };
+// Blog posts, newest first. A post's address comes from its file name (/blog/<file name>), so it stays the
+// same when the title changes. Every photo needs a description for screen readers and search engines.
+// Drafts are shown while developing, never on the live site.
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/blog' }),
+  schema: ({ image }) => {
+    const pic = z.object({ src: image(), alt: z.string().trim().min(1, 'Every photo needs a description') });
+    const section = z.discriminatedUnion('_block', [
+      // Formatted text (HTML from the CMS editor: paragraphs, subheadings, lists, links)
+      z.object({ _block: z.literal('text'), body: z.string() }),
+      // A photo with an optional caption
+      z.object({ _block: z.literal('photo'), image: pic, caption: z.string().optional() }),
+      // A pull quote
+      z.object({ _block: z.literal('quote'), quote: z.string(), who: z.string().optional() }),
+    ]);
+    return z.object({
+      title: z.string(),
+      date: z.coerce.date(), // published
+      updated: z.coerce.date().optional(), // last changed, for search engines
+      category: z.enum(['design', 'personal']), // the blog page's tabs
+      tags: z.array(z.string()).max(4).default([]),
+      excerpt: z.string(), // on the blog page; also the search description unless one is given
+      description: z.string().optional(), // for search engines and sharing (cut at about 155 characters)
+      cover: pic,
+      draft: z.boolean().default(false),
+      sections: z.array(section).default([]),
+    });
+  },
+});
+
+export const collections = { projects, services, blog };

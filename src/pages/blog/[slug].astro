@@ -1,0 +1,509 @@
+---
+// A blog post, one per file in src/content/blog (edited in Pages CMS). No frame yet: built in the style of the
+// project pages (my interpretation). Topic (a link to its tab's page), title, date and reading time, the excerpt
+// as the intro, the cover, then the post's own blocks (text, photos with captions, quotes), its tags, a way
+// back to the blog, the previous and next posts, newsletter and the heart divider.
+// Search: its own title and description, the cover as share image (with its description), shared as an
+// article with its dates, and BlogPosting and BreadcrumbList structured data.
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/ui/Picture.astro';
+import Newsletter from '../../components/blocks/Newsletter.astro';
+import HeartDivider from '../../components/blocks/HeartDivider.astro';
+import {
+  categoryLabel,
+  cleanHtml,
+  formatDate,
+  getPosts,
+  isoDate,
+  postDescription,
+  readingTime,
+  type Post,
+} from '../../lib/blog';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const p = post.data;
+const minutes = readingTime(post);
+const description = postDescription(post);
+const topic = categoryLabel(p.category);
+
+// Share image: the cover cropped to 1200×630
+const og = await getImage({ src: p.cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const url = `${site.url}/blog/${post.id}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog` },
+      { '@type': 'ListItem', position: 3, name: topic, item: `${site.url}/blog/category/${p.category}` },
+      { '@type': 'ListItem', position: 4, name: p.title, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description,
+    image: new URL(og.src, site.url).href,
+    datePublished: isoDate(p.date),
+    dateModified: isoDate(p.updated ?? p.date),
+    mainEntityOfPage: url,
+    url,
+    articleSection: topic,
+    ...(p.tags.length && { keywords: p.tags.join(', ') }),
+    wordCount: minutes * 220,
+    author: { '@type': 'Organization', name: site.name, url: site.url },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  },
+];
+---
+
+<BaseLayout
+  title={`${p.title} | Spark & Spice blog`}
+  description={description}
+  ogImage={og.src}
+  ogImageAlt={p.cover.alt}
+  article={{ published: p.date, modified: p.updated, section: topic, tags: p.tags }}
+  jsonLd={jsonLd}
+>
+  <article class="bp">
+    <header class="bp-top">
+      <p class="bp-top__eyebrow">
+        <a href={`/blog/category/${p.category}`}>{topic}</a>
+        {p.draft && <span class="bp-top__draft"> · Draft</span>}
+      </p>
+      <h1 class="bp-top__title">{p.title}</h1>
+      <p class="bp-top__meta">
+        <time datetime={isoDate(p.date)}>{formatDate(p.date)}</time> · {minutes} min read
+        {
+          p.updated && (
+            <Fragment>
+              {' '}
+              · Updated <time datetime={isoDate(p.updated)}>{formatDate(p.updated)}</time>
+            </Fragment>
+          )
+        }
+      </p>
+      <p class="bp-top__intro">{p.excerpt}</p>
+    </header>
+
+    <Picture
+      src={p.cover.src}
+      alt={p.cover.alt}
+      sizes="(min-width: 48rem) 640px, calc(100vw - 32px)"
+      pictureClass="bp-cover"
+      class="bp-cover__img"
+      style={`max-width: ${p.cover.src.width}px`}
+      priority
+    />
+
+    <div class="bp-body">
+      {
+        p.sections.map((s) => {
+          if (s._block === 'text') return <div class="bp-text" set:html={cleanHtml(s.body)} />;
+          if (s._block === 'photo')
+            return (
+              <figure class="bp-photo reveal-rise">
+                <Picture
+                  src={s.image.src}
+                  alt={s.image.alt}
+                  sizes="(min-width: 60rem) 857px, calc(100vw - 32px)"
+                  class="bp-photo__img"
+                  style={`max-width: ${s.image.src.width}px`}
+                />
+                {s.caption && <figcaption>{s.caption}</figcaption>}
+              </figure>
+            );
+          return (
+            <figure class="bp-quote">
+              <blockquote>
+                <p>{s.quote}</p>
+              </blockquote>
+              {s.who && <figcaption>{s.who}</figcaption>}
+            </figure>
+          );
+        })
+      }
+    </div>
+
+    <footer class="bp-end">
+      {
+        p.tags.length > 0 && (
+          <ul class="bp-end__tags" aria-label="Tags">
+            {p.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+      <nav class="bp-end__nav" aria-label="More posts">
+        <a class="bp-end__back" href="/blog"><span aria-hidden="true">←</span> Back to the blog</a>
+        <div class="bp-end__more">
+          {
+            older && (
+              <a href={`/blog/${older.id}`} rel="prev">
+                <span class="bp-end__label">Previous post</span>
+                <span class="bp-end__title">{older.data.title}</span>
+              </a>
+            )
+          }
+          {
+            newer && (
+              <a href={`/blog/${newer.id}`} rel="next" class="bp-end__next">
+                <span class="bp-end__label">Next post</span>
+                <span class="bp-end__title">{newer.data.title}</span>
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </footer>
+  </article>
+  {showNewsletter && <Newsletter before="Weekly" />}
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  .bp {
+    width: min(calc(1050 * var(--u)), 100% - 32px);
+    margin: 0 auto;
+  }
+
+  /* Top: as on the project pages, centred */
+  .bp-top {
+    width: min(calc(860 * var(--u)), 100%);
+    margin: calc(120 * var(--u)) auto 0;
+    text-align: center;
+  }
+  .bp-top__eyebrow {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    text-transform: uppercase;
+  }
+  .bp-top__eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .bp-top__eyebrow a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .bp-top__eyebrow a:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .bp-top__draft {
+    color: var(--color-spice);
+  }
+  .bp-top__title {
+    margin: 24px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-title);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+  .bp-top__meta {
+    margin: 24px 0 0;
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+  }
+  .bp-top__intro {
+    margin: 40px auto 0;
+    max-width: 680px;
+    font-family: var(--font-body);
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+
+  .bp :global(.bp-cover) {
+    display: block;
+    width: min(640px, 100%);
+    margin: calc(72 * var(--u)) auto 0;
+  }
+  .bp :global(.bp-cover__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The post: text 680 wide, 20px on 27px lines; photos up to 857 wide */
+  .bp-body {
+    margin-top: calc(72 * var(--u));
+  }
+  .bp-text {
+    max-width: 680px;
+    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .bp-text :global(p),
+  .bp-text :global(ul),
+  .bp-text :global(ol) {
+    margin: 0 0 1.1em;
+  }
+  .bp-text :global(ul),
+  .bp-text :global(ol) {
+    padding-left: 1.3em;
+  }
+  .bp-text :global(ul) {
+    list-style: disc;
+  }
+  .bp-text :global(ol) {
+    list-style: decimal;
+  }
+  .bp-text :global(li + li) {
+    margin-top: 0.35em;
+  }
+  .bp-text :global(h2),
+  .bp-text :global(h3) {
+    margin: 1.6em 0 0.5em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+  }
+  .bp-text :global(h2) {
+    font-size: var(--text-nav-lg);
+  }
+  .bp-text :global(h3) {
+    font-size: 2rem;
+  }
+  .bp-text :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-spice);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .bp-text :global(a:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .bp-text :global(strong) {
+    font-weight: 600;
+  }
+  .bp-text :global(blockquote) {
+    margin: 1.4em 0;
+    padding-left: 1em;
+    border-left: 3px solid var(--color-spice);
+  }
+
+  .bp-photo {
+    width: min(857px, 100%);
+    margin: 56px auto;
+  }
+  .bp-photo :global(picture) {
+    display: block;
+    margin-inline: auto;
+  }
+  .bp-photo :global(.bp-photo__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .bp-photo figcaption,
+  .bp-quote figcaption {
+    margin-top: 14px;
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .bp-quote {
+    max-width: 820px;
+    margin: 64px auto;
+    text-align: center;
+  }
+  .bp-quote blockquote {
+    margin: 0;
+  }
+  .bp-quote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-h3);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-spice);
+    text-wrap: balance;
+  }
+  .bp-quote figcaption {
+    text-transform: uppercase;
+  }
+
+  /* End: tags, the way back and the neighbouring posts */
+  .bp-end {
+    max-width: 860px;
+    margin: calc(96 * var(--u)) auto 0;
+  }
+  .bp-end__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bp-end__tags li {
+    padding: 6px 8px 5px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+    line-height: 1.4;
+  }
+  .bp-end__nav {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-ink);
+  }
+  .bp-end__nav a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .bp-end__nav a:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+  .bp-end__back {
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+  }
+  .bp-end__back:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .bp-end__more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .bp-end__more a {
+    display: block;
+  }
+  .bp-end__next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .bp-end__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--text-ui);
+    text-transform: uppercase;
+  }
+  .bp-end__title {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+  }
+  .bp-end__more a:hover .bp-end__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+  }
+
+  @media (max-width: 47.99rem) {
+    .bp-top {
+      margin-top: 56px;
+    }
+    .bp-top__eyebrow {
+      font-size: 0.9375rem;
+    }
+    .bp-top__title {
+      font-size: 2.5rem;
+    }
+    .bp-top__intro,
+    .bp-text {
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+    .bp-top__intro {
+      margin-top: 28px;
+    }
+    .bp :global(.bp-cover),
+    .bp-body {
+      margin-top: 40px;
+    }
+    .bp-text :global(h2) {
+      font-size: 2rem;
+    }
+    .bp-text :global(h3) {
+      font-size: 1.625rem;
+    }
+    .bp-photo,
+    .bp-quote {
+      margin: 40px auto;
+    }
+    .bp-quote p {
+      font-size: 2rem;
+    }
+    .bp-end {
+      margin-top: 64px;
+    }
+    .bp-end__more {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .bp-end__next {
+      grid-column: 1;
+      text-align: left;
+    }
+    .bp-end__title {
+      font-size: 1.625rem;
+    }
+  }
+
+  /* The title and intro rise in on arrival, as on the project pages */
+  @media (prefers-reduced-motion: no-preference) {
+    .bp-top > * {
+      animation: bp-rise 900ms var(--ease-out-soft) both;
+    }
+    .bp-top__title {
+      animation-delay: 120ms;
+    }
+    .bp-top__meta {
+      animation-delay: 240ms;
+    }
+    .bp-top__intro {
+      animation-delay: 340ms;
+    }
+  }
+  @keyframes bp-rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+      filter: blur(6px);
+    }
+  }
+</style>

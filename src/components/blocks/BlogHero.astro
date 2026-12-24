@@ -1,0 +1,141 @@
+---
+// Blog hero (frame blog-1440): a microphone in a red spotlight between dark curtains (the frame's darkening is
+// already in the photo), 621 tall at 1440, running up behind the header (light header); "Pull up a chair,
+// darling." with "darling" in italic, and an uppercase line. Motion as on the services hero: the words rise in
+// on arrival; while scrolling the text lags a little and the photo more. `title` and `sub` change on the
+// category and later pages, which keep the same look.
+import Picture from '../ui/Picture.astro';
+import stage from '../../assets/images/blog-hero.jpg';
+
+interface Props {
+  /** The h1 when it isn't the blog's own ("All about design" on its tab's page) */
+  title?: string;
+  sub?: string;
+}
+const { title, sub = 'Spicy opinions on branding, websites and building a studio my way.' } = Astro.props;
+---
+
+<section class="bl-hero" aria-labelledby="bl-hero-title">
+  <Picture src={stage} alt="" sizes="100vw" priority pictureClass="bl-hero__photo" class="bl-hero__img" />
+  <div class="bl-hero__text">
+    <h1 id="bl-hero-title" class="bl-hero__title">
+      {title ?? <Fragment>Pull up a chair, <em>darling</em>.</Fragment>}
+    </h1>
+    <p class="bl-hero__sub">{sub}</p>
+  </div>
+</section>
+
+<style>
+  .bl-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(621 * var(--u));
+    min-height: 420px;
+    /* runs up behind the header (its bar: 44 + 50 + 26 at 1440) */
+    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--color-paper);
+    text-align: center;
+  }
+  .bl-hero :global(.bl-hero__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+  }
+  .bl-hero :global(.bl-hero__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+  /* The heading's first line at 262 (cap top) in the frame, the uppercase line 64 under it */
+  .bl-hero__text {
+    width: min(100% - 48px, calc(900 * var(--u)));
+    padding-top: calc(96 * var(--u));
+  }
+  .bl-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-lg);
+    line-height: var(--text-display-lg--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .bl-hero__title em {
+    font-style: italic;
+  }
+  .bl-hero__sub {
+    width: min(100%, calc(560 * var(--u)), 36em);
+    margin: calc(56 * var(--u)) auto 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 74.99rem) {
+    .bl-hero__sub {
+      width: min(100%, 30em);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .bl-hero {
+      height: 520px;
+      margin-top: -76px; /* the phone header bar: 14 + 50 + 12 */
+    }
+    .bl-hero__text {
+      padding-top: 40px;
+    }
+    .bl-hero__title {
+      font-size: var(--text-h1);
+    }
+    .bl-hero__sub {
+      margin-top: 24px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bl-hero__title,
+    .bl-hero__sub {
+      animation: bl-rise 1000ms var(--ease-out-soft) both;
+    }
+    .bl-hero__sub {
+      animation-delay: 300ms;
+    }
+    @supports (animation-timeline: scroll()) {
+      .bl-hero__text {
+        animation: bl-text-lag linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 700px;
+      }
+      .bl-hero :global(.bl-hero__photo) {
+        animation: bl-stage-lag linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 800px;
+      }
+    }
+  }
+  @keyframes bl-rise {
+    from {
+      opacity: 0;
+      translate: 0 32px;
+      filter: blur(6px);
+    }
+  }
+  @keyframes bl-text-lag {
+    to {
+      translate: 0 90px;
+    }
+  }
+  @keyframes bl-stage-lag {
+    to {
+      translate: 0 140px;
+    }
+  }
+</style>

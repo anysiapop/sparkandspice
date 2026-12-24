@@ -12,6 +12,8 @@ interface Props {
   ogImage: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
+  article?: { published: Date; modified?: Date; section?: string; tags?: string[] };
+  ogImageAlt?: string;
   /** "light" when the page opens on a dark photo behind the header (services) */
   headerTone?: 'dark' | 'light';
 }

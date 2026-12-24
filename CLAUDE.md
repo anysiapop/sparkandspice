@@ -1,6 +1,6 @@
 # Spark & Spice website: standing rules
 
-Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440; Portfolio, the project pages, Services and My story built from their 1440 frames (`portfolio-1440.png`, `project-detail-1440.png`, `services-1440.png`, `about-1440.png`, no Figma CSS: sizes measured from the frames); projects and the services' experiences are edited in Pages CMS; the other pages wait for their designs.**
+Marketing website for the Spark & Spice studio, built from the Figma designs to match them almost pixel for pixel. Stack: **Astro + Tailwind CSS, hosted on Cloudflare**. Status: **building. Landing page done at 1440; Portfolio, the project pages, Services and My story built from their 1440 frames (`portfolio-1440.png`, `project-detail-1440.png`, `services-1440.png`, `about-1440.png`, no Figma CSS: sizes measured from the frames); the Blog built from `blog-1440.png` (sizes measured from the frame; the post page has no frame yet); projects, the services' experiences and blog posts are edited in Pages CMS; the other pages wait for their designs.**
 
 ## Stack
 
@@ -36,8 +36,10 @@ sparkandspice/
     lib/                     site.ts (name, URL, socials, contact), seo.ts (titles, JSON-LD)
     assets/projects/         project images, uploaded through Pages CMS
     assets/services/         the services' folder photos, uploaded through Pages CMS
+    assets/blog/             blog covers and photos, uploaded through Pages CMS
     content/projects/        one .yml per project (Pages CMS writes these); schema in src/content.config.ts
     content/services/        one .yml per experience on the services page (Pages CMS writes these)
+    content/blog/            one .yml per blog post (Pages CMS writes these); helpers in src/lib/blog.ts
     pages/                   index.astro, one file per page, portfolio/[slug].astro (one page per project), 404.astro, privacy.astro, api/contact.ts
     styles/global.css        Tailwind import, @theme tokens, @font-face, base styles
   scripts/compare.mjs        (not built yet: comparisons run in the built-in browser at a 1455px viewport, so the page body is 1440)
@@ -55,7 +57,7 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
 |---|---|---|
 | Colour | `--color-spice` #A22127, `--color-paper` #FBF8EF, `--color-ink` #0B0402, `--color-wine` #450405, `--color-sage` #698D7E, `--color-sage-deep` #5A796C, `--color-blush` #F88294, `--color-white` #FFFFFF | Named after the brand, not the use. Every text/background pair used is checked: 4.5:1 for body text, 3:1 for large text, icons, borders of fields and the focus ring. Ratios in `design/tokens.md`. Never spice text on wine (2.19:1): the footer "MENU" is blush. Text on sage uses `sage-deep`. |
 | Fonts | `--font-display` Instrument Serif (-0.02em), `--font-body` Momo Trust Sans (-0.02em, also the tagline banner), `--font-script` Monsieur La Doulaise, `--font-button` Libertinus Serif (-0.03em) | Every element works out its own letter spacing from its own size (`* { letter-spacing: var(--ls, -0.02em) }` in `global.css`); anything set in Libertinus also sets `--ls: var(--tracking-button)`. Never rely on an inherited spacing: it shrinks on larger text. Checked on every page (owner's rule). All SIL Open Font License. Self-hosted woff2, `font-display: swap`, the main weights preloaded, a size-adjusted fallback to stop layout shift. |
-| Text styles | `--text-<name>` with its `--line-height` and `--letter-spacing`: 29 styles from `display-2xl` (112.7px, portfolio hero) to `small` (14px), listed in `design/tokens.md` | One per size and font used in the Figma CSS, sizes kept to two decimals. Large sizes scale between the phone and desktop frames with `clamp()`. |
+| Text styles | `--text-<name>` with its `--line-height` and `--letter-spacing`: 30 styles from `display-2xl` (112.7px, portfolio hero) to `small` (14px), listed in `design/tokens.md` | One per size and font used in the Figma CSS, sizes kept to two decimals. Large sizes scale between the phone and desktop frames with `clamp()`. |
 | Spacing | Figma has no grid unit: spacing is per section, written in `design/tokens.md` (Sections table) and `design/css/landing.md` | Section padding and gaps as given by Figma's CSS. |
 | Layout | `--container-max` 1262px, `--gutter` 89px, `--container-narrow` 1050px; breakpoints at the Figma frame widths | Only the 1440 frame so far. |
 | Shape | `--radius-lg` 24px, `--radius-md` 16px, `--radius-sm` 8px, `--radius-arch` (testimonial cards), `--border-card` 1.77px | No CSS shadows: shadows are baked into the images. |
@@ -118,6 +120,14 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
   - `AboutFacts`: the walk photo in its white frame over the blazer portrait and the tinsel shot (they fan out from under it as it scrolls in), "Hear it from me" (`--text-display`), uppercase lead, six facts with bullets. Tablet: photos and text side by side; phones: stacked.
   - `AboutClose`: "Pour a glass, darling. You're next. / Your story, your style, and a brand that / *finally* sells the way it should." (spice italic), the owner's `Signature` (the frame shows a placeholder), "I WANT TO SEE YOUR WORK" (spice, to Portfolio) and "SIGN ME UP! LET'S DO THIS" (ink, to Contact), contact line.
   - `Newsletter` (shared, "Weekly"), heart divider. Share image: the blazer portrait. The frame's spice "Get Started" header button is not used.
+- Blog (`/blog`, all list pages from `src/pages/blog/[...path].astro`; posts in `src/content/blog`, edited in Pages CMS: title, date, last updated, topic, up to four tags, excerpt, search description, cover with its description (required), draft, and the post itself as text, photo (description required, caption) and quote blocks). Top to bottom:
+  - `BlogHero`: the microphone-on-stage photo (the frame's darkening is in the file), 621 tall at 1440, running up behind the header (light header), "Pull up a chair, *darling*." (`--text-display-lg`, 101px, measured), uppercase line. Motion as on the services hero.
+  - `TaglineBanner` with `tone="ink"`: full-width black strip, six phrases split by "·" (from the frame).
+  - `BlogList`: tabs All / All about design / Personal stories as links to real pages (`/blog/category/design`, `aria-current`); a topic's page and tab exist only once it has a post, so nothing empty is built or put in the sitemap. One white box with an ink border, rows of a 360 square cover, title (48px), excerpt (prose), tags as bordered boxes, "N min read · date" (reading time from the words, 220 a minute). Each row is one link. 6 posts a page, page numbers as links (`/blog/page/2`). With no posts (the live site until the first is published) a short note in my words. Tablet: smaller cover; phones: cover above the text.
+  - `Newsletter` (shared, "Weekly"), heart divider.
+  - Post pages (`/blog/<file name>`, no frame yet, my interpretation in the project pages' style): topic (links to its page), title, date and reading time, the excerpt as intro, cover (never wider than its file), the blocks (text 680 wide in prose; the editor's h1s become h2s), tags, "← Back to the blog", previous and next posts, newsletter, heart.
+  - Drafts show only while developing; the three sample posts (my words, the frame's covers at 360×360) are drafts for the owner to replace.
+  - Search: own title and description per page (a post's search description, or its excerpt, cut at about 155 characters), share image from the cover (or the hero) with `og:image:alt`, `og:type` article with `article:*` dates, topic and tags (`BaseHead`'s `article` prop), JSON-LD `BlogPosting` per post and `Blog` on the lists, `BreadcrumbList` everywhere. Every image needs a description in the CMS.
 - Heading reveal: the global class `reveal-heading` (in `global.css`) makes a section heading rise softly into focus as it scrolls in; used on Services, Method, Testimonials, "Where to, next?" and the newsletter.
 - `ui/` additions: `ButtonOutline` (thin border, on dark or photo), `ButtonSolid` in ink/wine/spice, `Eyebrow`, `Polaroid` (tilted photo with white border), `Signature`, `BackToTop` (fixed bottom right, fades in after a screen of scrolling, a real link to the header `#top`).
 

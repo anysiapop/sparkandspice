@@ -1,0 +1,127 @@
+---
+// The blog's list pages (frame blog-1440), all from one file:
+//   /blog                              all posts, page 1
+//   /blog/page/2                       all posts, later pages
+//   /blog/category/design              one topic (All about design, Personal stories), page 1
+//   /blog/category/design/page/2       one topic, later pages
+// Each has its own title, description and h1, and lists its posts as structured data. A topic gets its page
+// (and its tab) only once it has a post, so no empty page is ever built or listed in the sitemap.
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/blocks/BlogHero.astro';
+import TaglineBanner from '../../components/blocks/TaglineBanner.astro';
+import BlogList from '../../components/blocks/BlogList.astro';
+import Newsletter from '../../components/blocks/Newsletter.astro';
+import HeartDivider from '../../components/blocks/HeartDivider.astro';
+import stage from '../../assets/images/blog-hero.jpg';
+import { categories, categoryLabel, getPosts, isoDate, perPage, type Category, type Post } from '../../lib/blog';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getPosts();
+  const lists: { category?: Category; posts: Post[] }[] = [
+    { posts: all },
+    ...categories
+      .map((c) => ({ category: c.id, posts: all.filter((p) => p.data.category === c.id) }))
+      .filter((l) => l.posts.length > 0),
+  ];
+  const topics = lists.flatMap((l) => (l.category ? [l.category] : []));
+  return lists.flatMap(({ category, posts }) => {
+    const pages = Math.max(1, Math.ceil(posts.length / perPage));
+    return Array.from({ length: pages }, (_, i) => {
+      const page = i + 1;
+      const parts = [category && `category/${category}`, page > 1 && `page/${page}`].filter(Boolean);
+      return {
+        params: { path: parts.length ? parts.join('/') : undefined },
+        props: { category, topics, page, pages, posts: posts.slice(i * perPage, page * perPage) },
+      };
+    });
+  });
+}
+
+interface Props {
+  category?: Category;
+  /** The topics that have posts, so have a page and a tab */
+  topics: Category[];
+  page: number;
+  pages: number;
+  posts: Post[];
+}
+const { category, topics, page, pages, posts } = Astro.props;
+
+const intro: Record<Category, string> = {
+  design:
+    'Branding and website advice for independent businesses: how to look like yourself online, and sell like it.',
+  personal:
+    'Stories from the Spark & Spice studio: the long way into design, the work behind the work, and a little glitter.',
+};
+const pageNote = page > 1 ? ` Page ${page} of ${pages}.` : '';
+const title = category
+  ? `${categoryLabel(category)}${page > 1 ? `, page ${page}` : ''} | Spark & Spice blog`
+  : page > 1
+    ? `Blog, page ${page} | Spark & Spice`
+    : 'Blog | Spicy opinions on branding and websites | Spark & Spice';
+const description = category
+  ? `${intro[category]}${pageNote}`
+  : `Spicy opinions on branding, websites and building a studio my way, from the Spark & Spice studio.${pageNote}`;
+
+const og = await getImage({ src: stage, width: 1200, height: 630, fit: 'cover', position: 'bottom', format: 'jpg' });
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const here = new URL(Astro.url.pathname, site.url).href;
+const crumbs = [
+  { name: 'Home', item: site.url },
+  { name: 'Blog', item: `${site.url}/blog` },
+  ...(category ? [{ name: categoryLabel(category), item: `${site.url}/blog/category/${category}` }] : []),
+];
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+  },
+];
+if (posts.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'The Spark & Spice blog',
+    url: here,
+    description,
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      url: `${site.url}/blog/${p.id}`,
+      datePublished: isoDate(p.data.date),
+      ...(p.data.updated && { dateModified: isoDate(p.data.updated) }),
+    })),
+  });
+}
+
+const phrases = [
+  'Spicy opinions',
+  'Never generic',
+  'Signature, not standard',
+  'Stories from the studio',
+  'Design with a point of view',
+  'Pour a glass, darling',
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={og.src}
+  ogImageAlt="A microphone in a red spotlight between dark stage curtains"
+  jsonLd={jsonLd}
+  headerTone="light"
+>
+  <BlogHero title={category ? categoryLabel(category) : undefined} sub={category ? intro[category] : undefined} />
+  <TaglineBanner tone="ink" phrases={phrases} label="What you'll find here" />
+  <BlogList posts={posts} category={category} topics={topics} page={page} pages={pages} />
+  {showNewsletter && <Newsletter before="Weekly" gap="calc(222 * var(--u))" />}
+  <HeartDivider />
+</BaseLayout>

@@ -1,7 +1,8 @@
-# Pages CMS (https://pagescms.org): lets the owner edit portfolio projects and the services from the browser.
+# Pages CMS (https://pagescms.org): lets the owner edit portfolio projects, the services and the blog from the
+# browser.
 # Each save is a commit to this repository; the site rebuilds from it.
-# Images are uploaded to src/assets/projects (projects) and src/assets/services (services) and optimised by
-# Astro at build time.
+# Images are uploaded to src/assets/projects, src/assets/services and src/assets/blog and optimised by Astro
+# at build time.
 media:
   - name: projects
     label: Project images
@@ -16,7 +17,126 @@ media:
     categories: [image]
     rename: safe
 
+  - name: blog
+    label: Blog images
+    input: src/assets/blog
+    output: ../../assets/blog
+    categories: [image]
+    rename: safe
+
 content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.yml'
+    format: yaml
+    description: >-
+      Blog posts, newest first. The post's address comes from the title when it's first saved, and stays the same
+      if the title changes later. Turn on Draft to keep a post off the live site.
+    view:
+      primary: title
+      fields: [title, date, category, draft]
+      sort: [date, title]
+      search: [title, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: The post's heading. Keep it under about 60 characters so search engines show it whole.
+      - name: date
+        label: Published
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Last updated (optional)
+        type: date
+        description: Fill in when you change a published post in a meaningful way. Search engines like to know.
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Category
+        type: select
+        required: true
+        description: Which tab the post appears under on the blog page.
+        options:
+          values:
+            - { value: design, label: All about design }
+            - { value: personal, label: Personal stories }
+      - name: tags
+        label: Tags
+        type: string
+        list: { max: 4 }
+        description: Up to four short tags, shown on the post (e.g. Branding, Websites).
+      - name: excerpt
+        label: Excerpt
+        type: text
+        required: true
+        description: Two or three sentences on the blog page, under the title.
+      - name: description
+        label: Search description (optional)
+        type: text
+        description: What Google shows under the title, about 155 characters. Leave empty to use the start of the excerpt.
+      - name: cover
+        label: Cover photo
+        type: object
+        required: true
+        description: Square works best (shown square on the blog page and full on the post).
+        fields:
+          - { name: src, label: Image, type: image, required: true, options: { media: blog } }
+          - name: alt
+            label: Description for screen readers and search engines
+            type: string
+            required: true
+            description: Say what's in the photo, e.g. "Two hands clinking coupe glasses".
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Drafts show while developing, never on the live site.
+      - name: sections
+        label: Post
+        type: block
+        list: true
+        blockKey: _block
+        description: The post itself, in this order. Add text, photos and quotes as you like.
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - name: body
+                label: Text
+                type: rich-text
+                required: true
+                description: Use Heading 2 for subheadings (the post's title is the only Heading 1). Add photos with a Photo block.
+                options:
+                  format: html
+                  media: false
+          - name: photo
+            label: Photo
+            fields:
+              - name: image
+                label: Photo
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, required: true, options: { media: blog } }
+                  - name: alt
+                    label: Description for screen readers and search engines
+                    type: string
+                    required: true
+              - { name: caption, label: Caption (optional), type: string }
+          - name: quote
+            label: Quote
+            fields:
+              - { name: quote, label: Quote, type: text, required: true }
+              - { name: who, label: Who said it (optional), type: string }
+
   - name: projects
     label: Projects
     type: collection

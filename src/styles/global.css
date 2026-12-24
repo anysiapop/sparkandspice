@@ -96,6 +96,8 @@
      Body sizes stay fixed. */
   --text-display-2xl: clamp(3.5rem, 7.826vw, 7.0438rem);    /* 112.7px, portfolio hero (measured from the frame) */
   --text-display-2xl--line-height: 1.1;
+  --text-display-lg: clamp(3.25rem, 7.023vw, 6.3204rem);    /* 101.13px, blog hero (measured from the frame) */
+  --text-display-lg--line-height: 1.1;
   --text-display-xl: clamp(3.25rem, 6.536vw, 5.8825rem);    /* 94.12px */
   --text-display-xl--line-height: 1.0943;
   --text-display: clamp(3rem, 6.09vw, 5.4809rem);           /* 87.69px */
