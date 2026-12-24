@@ -44,13 +44,15 @@ const jsonLd = [
 
 <style>
   .pf-note {
-    width: min(560px, 100% - 32px);
+    width: min(700px, 100% - 32px); /* three even lines in capitals */
     margin: calc(74 * var(--u)) auto calc(131 * var(--u));
     font-family: var(--font-body);
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
     letter-spacing: var(--tracking-tight);
     text-align: center;
+    text-transform: uppercase; /* owner's request */
+    text-wrap: balance;
   }
   @media (max-width: 47.99rem) {
     .pf-note {
