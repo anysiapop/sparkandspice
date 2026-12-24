@@ -83,7 +83,7 @@ import coffee from '../../assets/images/about-coffee.jpg';
 <style>
   .ab-hero {
     /* How far the headline sinks while the photos rise: nearly the space they leave, so no gap opens above the story */
-    --ab-lag: calc(320 * var(--u));
+    --ab-lag: calc(375 * var(--u));
     /* The stretch of scroll it happens over: the headline shows alone first (owner's request) */
     --ab-from: 180px;
     --ab-to: 730px;
@@ -129,13 +129,13 @@ import coffee from '../../assets/images/about-coffee.jpg';
   }
 
   /* Three photos placed as in the owner's screenshot (1440 px): portrait 237 × 317 at (209, 520), book 246 square at
-     (587, 658), coffee 242 square at (967, 581); the stage starts at the portrait's top, 7 px over the headline's
-     last line box */
+     (587, 658), coffee 242 square at (967, 581), all moved 55 lower at rest (owner's request) so they sit clear of
+     the headline before they rise */
   .ab-hero__photos {
     position: relative;
     z-index: 2;
     height: calc(384 * var(--u));
-    margin-top: calc(-7 * var(--u));
+    margin-top: calc(48 * var(--u));
   }
   :global(.ab-hero__photo) {
     position: absolute;
@@ -263,7 +263,7 @@ import coffee from '../../assets/images/about-coffee.jpg';
   /* Under 1200px: everything centred, the columns share the width */
   @media (max-width: 74.99rem) {
     .ab-hero {
-      --ab-lag: 280px;
+      --ab-lag: 304px;
       --ab-from: 120px;
       --ab-to: 560px;
       padding-top: 120px;
@@ -272,7 +272,7 @@ import coffee from '../../assets/images/about-coffee.jpg';
     .ab-hero__photos {
       height: auto;
       aspect-ratio: 100 / 40;
-      margin-top: 40px;
+      margin-top: 64px;
     }
     :global(.ab-hero__photo--portrait) {
       left: 7%;
@@ -303,7 +303,7 @@ import coffee from '../../assets/images/about-coffee.jpg';
   /* Phones: one column */
   @media (max-width: 47.99rem) {
     .ab-hero {
-      --ab-lag: 210px;
+      --ab-lag: 230px;
       --ab-from: 40px;
       --ab-to: 420px;
       padding-top: 72px;
@@ -313,7 +313,7 @@ import coffee from '../../assets/images/about-coffee.jpg';
     }
     .ab-hero__photos {
       aspect-ratio: 100 / 62;
-      margin-top: 32px;
+      margin-top: 52px;
     }
     :global(.ab-hero__photo--portrait) {
       left: 2%;
