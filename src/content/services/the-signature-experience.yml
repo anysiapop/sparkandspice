@@ -16,3 +16,66 @@ items:
 image:
   src: ../../assets/services/signature.jpg
   alt: Hands with gold rings holding a navy clutch and a coupe glass, over a sequinned skirt
+heading:
+  top: A brand and website that feel
+  card: like you and sell like it
+scope: Brand + website
+summary: >-
+  Your brand essentials and a custom website, designed together from your story. For businesses ready to look
+  as good online as they are in real life, and to sell like it.
+heroImage:
+  src: ../../assets/services/signature-laptop.jpg
+  alt: A laptop open on an unmade bed beside peonies, a candle and headphones
+statement: >-
+  One story, one strategy and one *signature* look, so your brand and website finally *speak* the same
+  language and sell.
+pains:
+  - You’ve outgrown the logo you made when you started.
+  - Your business has grown, but your website still looks like the early days.
+  - Your Instagram says one thing and your website another.
+  - You charge for quality, but your brand doesn’t show it.
+included:
+  - Discovery & kickoff session and brand questionnaire
+  - 'Logo suite: main logo, secondary logo and brand mark'
+  - Colour palette and typography
+  - Custom website, up to 9 pages (extra pages quoted separately)
+  - Beautiful on mobile and set up to be found on Google
+  - Your own client portal
+  - 4 key sessions plus scheduled check-ins
+  - Launch day together, plus short post-launch support
+weeks:
+  - when: Week 1
+    title: The Spark
+    text: Our discovery session and your questionnaire, then the strategy and the first direction for your brand.
+  - when: Week 2
+    title: The Recipe
+    text: Your logo suite, colours and type, refined together, then the design of your home page.
+  - when: Week 3
+    title: The Spice
+    text: The rest of the website, built and tested on every screen, and launch day together.
+forYou:
+  - Your business has grown past its first logo
+  - You need a brand and a website that match
+  - You charge for quality and want to look like it
+  - You can give feedback within a day or two
+notForYou:
+  - You love your brand and only need a website
+  - You need strategy, guidelines and a social kit too
+  - You want ten logos to choose from
+  - You need everything by next week
+project: igralishte
+faqs:
+  - q: How many logo directions will I see?
+    a: >-
+      One clear direction, built from our strategy and refined with you until it’s right. One strong idea serves
+      you better than ten weak ones.
+  - q: How many pages can the website have?
+    a: >-
+      Up to 9. Extra pages are quoted separately, before anything starts.
+  - q: What is the client portal?
+    a: >-
+      One place for our files, feedback, dates and next steps, so nothing gets lost in your inbox.
+  - q: What if I need it faster?
+    a: >-
+      Tell me your date on our call. If I can make it work without cutting corners, I will, and if I can’t, I’ll
+      say so.

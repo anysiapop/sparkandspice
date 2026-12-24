@@ -9,11 +9,20 @@ import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import photos from '../../assets/images/contact-faq-photos.png';
 
+interface Props {
+  // The experience pages (frame signature-1440) pass their own questions, the spice background and their
+  // own button; the contact page uses the defaults below.
+  items?: { q: string; a: string[] }[];
+  tone?: 'wine' | 'spice';
+  cta?: { href: string; label: string };
+}
+const { items, tone = 'wine', cta = { href: '#inquiry', label: 'Fill out the form & get started' } } = Astro.props;
+
 const offers = (await getCollection('services')).map((s) => s.data).sort((a, b) => a.order - b.order);
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const join = (parts: string[]) => `${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' and ' : ''}${parts.at(-1)}`;
 
-const faqs = [
+const faqs = items ?? [
   {
     q: 'How much does a project cost?',
     a: [
@@ -55,7 +64,7 @@ const faqs = [
 ];
 ---
 
-<section class="faq" aria-labelledby="faq-title">
+<section class:list={['faq', `faq--${tone}`]} aria-labelledby="faq-title">
   <div class="faq__inner">
     <h2 id="faq-title" class="faq__title reveal-heading">What’s on your mind?<br /> I can <em>answer</em> it.</h2>
     <div class="faq__body">
@@ -80,7 +89,7 @@ const faqs = [
       </div>
     </div>
     <div class="faq__cta">
-      <Button href="#inquiry" variant="spice" size="lg" uppercase>Fill out the form &amp; get started</Button>
+      <Button href={cta.href} variant={tone === 'spice' ? 'ink' : 'spice'} size="lg" uppercase>{cta.label}</Button>
     </div>
   </div>
 </section>
@@ -90,6 +99,9 @@ const faqs = [
     padding: calc(175 * var(--u)) var(--gutter) 0;
     background: var(--color-wine);
     color: var(--color-paper);
+  }
+  .faq--spice {
+    background: var(--color-spice);
   }
   .faq__inner {
     width: min(1104px, 100%);

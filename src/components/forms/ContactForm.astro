@@ -8,7 +8,7 @@ import Button from '../ui/Button.astro';
 import { timing, sources, notSure, limits, honeypot } from '../../lib/contact';
 
 interface Props {
-  experiences: { name: string; price: number; time: string }[];
+  experiences: { id: string; name: string; price: number; time: string }[];
 }
 const { experiences } = Astro.props;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -53,13 +53,13 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         <div class="choices">
           {experiences.map((e, i) => (
             <label class="choice">
-              <input type="radio" name="experience" value={e.name} required={i === 0} data-missing="Please choose an experience, or “Not sure yet”." />
+              <input type="radio" name="experience" value={e.name} required={i === 0} data-missing="Please choose an experience, or “Not sure yet”." data-pick={e.id} />
               <span class="choice__name">{e.name}</span>
               <span class="choice__meta">From {usd(e.price)} · {e.time}</span>
             </label>
           ))}
           <label class="choice">
-            <input type="radio" name="experience" value={notSure} />
+            <input type="radio" name="experience" value={notSure} data-pick="not-sure" />
             <span class="choice__name">Not sure yet</span>
             <span class="choice__meta">Help me choose on our call</span>
           </label>
@@ -123,6 +123,13 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
+  // Arriving from an experience's page (/contact?experience=<its file name>): that experience is already chosen
+  const pick = new URLSearchParams(location.search).get('experience');
+  if (pick) {
+    const radio = [...document.querySelectorAll<HTMLInputElement>('input[name="experience"]')].find((r) => r.dataset.pick === pick);
+    if (radio) radio.checked = true;
+  }
+
   const form = document.querySelector<HTMLFormElement>('[data-inquiry-form]');
   const status = document.querySelector<HTMLElement>('[data-inquiry-status]');
   const done = document.querySelector<HTMLElement>('[data-inquiry-done]');

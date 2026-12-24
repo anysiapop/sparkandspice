@@ -63,6 +63,21 @@ const services = defineCollection({
       text: z.string(),
       items: z.array(z.string()).min(1).max(6), // what's included
       image: z.object({ src: image(), alt: z.string().default('') }),
+      // The experience's own page (/services/<file name>, frame signature-1440). Everything below is optional:
+      // a part left empty is left out of the page (or falls back as noted).
+      heading: z.object({ top: z.string(), card: z.string() }).optional(), // the hero heading's two lines (fallback: the title)
+      scope: z.string().optional(), // after the price and time: "Brand + website"
+      summary: z.string().optional(), // the hero's uppercase paragraph (fallback: the text)
+      heroImage: z.object({ src: image(), alt: z.string().default('') }).optional(), // fallback: the photo
+      statement: z.string().optional(), // words in *asterisks* are italic, the first one red
+      pains: z.array(z.string()).max(4).default([]), // "Sound familiar?"
+      included: z.array(z.string()).max(10).default([]), // the full list (fallback: the items)
+      weeks: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })).max(5).default([]),
+      forYou: z.array(z.string()).max(5).default([]),
+      notForYou: z.array(z.string()).max(5).default([]),
+      project: reference('projects').optional(), // a project made with this experience
+      testimonial: z.object({ quote: z.string(), name: z.string(), role: z.string().default('') }).optional(),
+      faqs: z.array(z.object({ q: z.string(), a: z.string() })).max(8).default([]),
     }),
 });
 

@@ -388,6 +388,93 @@ content:
               media: services
           - { name: alt, label: Description for screen readers, type: string, required: true }
 
+      # The experience's own page (/services/<file name>). Every part below is optional: one left empty is
+      # left out of the page.
+      - name: heading
+        label: Page heading
+        type: object
+        description: The big heading at the top of the experience's page, in two lines.
+        fields:
+          - { name: top, label: First line (over the cream), type: string, required: true }
+          - { name: card, label: Second line (on the coloured card), type: string, required: true }
+      - name: scope
+        label: What it covers
+        type: string
+        description: Shown after the price and time, e.g. Brand + website.
+      - name: summary
+        label: Summary
+        type: text
+        description: The paragraph on the card at the top (shown in capitals), and the page's search description.
+      - name: heroImage
+        label: Photo on the card (optional)
+        type: object
+        description: Landscape, about 3:2 (shown 466×316). Without one, the folder photo is used.
+        fields:
+          - name: src
+            label: Image
+            type: image
+            options:
+              media: services
+          - { name: alt, label: Description for screen readers, type: string }
+      - name: statement
+        label: Statement
+        type: text
+        description: The large sentence under the card. Put a word between *asterisks* to make it italic; the first one is red.
+      - name: pains
+        label: Sound familiar?
+        type: string
+        list: { max: 4 }
+        description: Up to four problems your client recognises, in their words.
+      - name: included
+        label: What's included (full list)
+        type: string
+        list: { max: 10 }
+        description: The full list on the page. Without it, the folder's short items are used.
+      - name: weeks
+        label: Week by week
+        type: object
+        list: { max: 5 }
+        fields:
+          - { name: when, label: When, type: string, required: true, description: e.g. Week 1 or Weeks 2–3 }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: What happens, type: text, required: true }
+      - name: forYou
+        label: Who it's for
+        type: string
+        list: { max: 5 }
+      - name: notForYou
+        label: Who it's not for
+        type: string
+        list: { max: 5 }
+      - name: project
+        label: A project made with it
+        type: select
+        description: >-
+          Shown on the page with a link to it. (If a project is added or renamed in Projects, its file name goes
+          here too.)
+        options:
+          values:
+            - { value: crescent-studio, label: Crescent Studio }
+            - { value: fleur-folle, label: Fleur Folle }
+            - { value: igralishte, label: Igralishte }
+            - { value: vinstreet, label: Vinstreet }
+      - name: testimonial
+        label: Client review (optional)
+        type: object
+        description: Only a real client's words. Left empty, no review is shown.
+        fields:
+          - { name: quote, label: Their words, type: text }
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Business or role, type: string }
+      - name: faqs
+        label: Questions
+        type: object
+        list: { max: 8 }
+        description: This experience's own questions. Two more are always added after them (after booking, clients abroad).
+        fields:
+          - { name: q, label: Question, type: string, required: true }
+          - { name: a, label: Answer, type: text, required: true }
+
   - name: links
     label: Links page
     type: file

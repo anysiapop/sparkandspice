@@ -16,3 +16,57 @@ items:
 image:
   src: ../../assets/services/website.jpg
   alt: The owner of Spark & Spice smiling in sunglasses in a garden
+heading:
+  top: A website that finally
+  card: does your brand justice
+scope: Website
+summary: >-
+  A custom website built around the brand you already love. For businesses whose look is ready, but whose
+  website still feels like the early days.
+statement: >-
+  You already have the *look*. Now it gets a website that *sells* it, one page at a time.
+pains:
+  - Your brand looks great on Instagram, until people click through to your website.
+  - You apologise for your website before you send the link.
+  - Visitors look around, then leave without booking or buying.
+  - Changing one line on your own website feels risky.
+included:
+  - Discovery call and a plan for every page
+  - Custom design made from your existing brand
+  - Guidance on the words, page by page
+  - Beautiful on mobile and set up to be found on Google
+  - Contact and booking that reach you
+  - A walkthrough, so you can update it yourself
+  - Two weeks’ support after launch
+weeks:
+  - when: Week 1
+    title: Plan and design
+    text: Our discovery call, the plan for every page and the design of your home page, refined with your feedback.
+  - when: Week 2
+    title: Build and launch
+    text: The other pages, built and tested on every screen. A walkthrough, then we launch together.
+forYou:
+  - You have a logo, colours and fonts you’re happy with
+  - Your website is the weak link, or you don’t have one yet
+  - You want a website you can update yourself
+  - You’re ready to share your story, photos and words
+notForYou:
+  - Your brand itself no longer feels like you
+  - You need a large online shop or a custom app
+  - You want a template, as cheap as possible
+  - You’d rather not take part in the process
+faqs:
+  - q: Can I keep my logo and colours?
+    a: >-
+      Yes, that’s what this experience is for. I design the website around the brand you already have. If
+      something in it is holding you back, I’ll tell you honestly.
+  - q: Who writes the words?
+    a: >-
+      You bring your story and the facts, and I guide you page by page, so every page says what it needs to and
+      ends with a clear next step.
+  - q: Can I update the website myself?
+    a: >-
+      Yes. Before launch I walk you through it, so you can change text, photos and prices on your own.
+  - q: What if I need more pages later?
+    a: >-
+      Just ask. New pages are designed in the same style and quoted before I start.

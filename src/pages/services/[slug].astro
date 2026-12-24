@@ -1,0 +1,1131 @@
+---
+// One page per experience (frame signature-1440, the owner's draft, combined with what turns a visitor into a
+// booking; owner agreed). Everything comes from the experience's file in src/content/services (Pages CMS), so
+// the three pages share one template; a part left empty in the CMS is left out.
+// Top to bottom: the hero (eyebrow, the heading's first line over the cream, its second on a spice card with
+// the photo, price, time, scope, summary and two buttons), the statement with the owner's signature, "Sound
+// familiar?" over the curtain, "What's included" (marquee band, the owner's photo, the list), week by week,
+// the method card, who it's for and who it isn't (the frame's two petal cards), a project made with it and a
+// client's words (only when there is one: never invented), the FAQ on spice, "Still deciding?" on the red
+// glitter with the three experiences side by side, the newsletter and the heart.
+// "Book a discovery call" opens the contact form with this experience already chosen.
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/ui/Picture.astro';
+import Button from '../../components/ui/Button.astro';
+import Signature from '../../components/ui/Signature.astro';
+import MethodCard from '../../components/blocks/MethodCard.astro';
+import ContactFaq from '../../components/blocks/ContactFaq.astro';
+import Newsletter from '../../components/blocks/Newsletter.astro';
+import HeartDivider from '../../components/blocks/HeartDivider.astro';
+import { Image } from 'astro:assets';
+import grain from '../../assets/images/method-paper.jpg';
+import curtain from '../../assets/images/svc-curtain.jpg';
+import owner from '../../assets/images/svc-owner.jpg';
+import portrait from '../../assets/images/portfolio-portrait.jpg';
+import glitter from '../../assets/images/about-glitter.jpg';
+import heart from '../../assets/images/heart.png';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((service) => ({ params: { slug: service.id }, props: { service, all } }));
+}
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  all: CollectionEntry<'services'>[];
+}
+const { service, all } = Astro.props;
+const d = service.data;
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const book = `/contact?experience=${service.id}#inquiry`;
+const heading = d.heading ?? { top: d.name, card: d.title };
+const hero = d.heroImage ?? d.image;
+const included = d.included.length ? d.included : d.items;
+const project = d.project ? await getEntry(d.project) : undefined;
+if (d.project && !project) throw new Error(`${d.name} names a project that doesn't exist: ${d.project.id}`);
+
+// The statement: words in *asterisks* are italic, the first of them red
+const statement = (d.statement ?? '').split(/(\*[^*]+\*)/).filter(Boolean);
+let firstEm = true;
+const parts = statement.map((s) => {
+  if (!s.startsWith('*')) return { text: s };
+  const red = firstEm;
+  firstEm = false;
+  return { text: s.slice(1, -1), em: true, red };
+});
+
+// The FAQ: the experience's own questions, then two every visitor asks
+const faqs = [
+  ...d.faqs.map((f) => ({ q: f.q, a: [f.a] })),
+  {
+    q: 'What happens after I book a call?',
+    a: [
+      'I read every inquiry myself and reply within 24 hours. On our call we talk about your business, your customers and where you want to go. Afterwards you get a written proposal with the exact price, so you know it before anything starts.',
+    ],
+  },
+  {
+    q: 'Do you work with clients abroad?',
+    a: ['Yes. Everything happens online: our calls on video, your feedback in shared files. I plan our calls around your time zone.'],
+  },
+];
+
+const grainImg = await getImage({ src: grain, format: 'webp', width: 1200, quality: 70 });
+const glitterImg = await getImage({ src: glitter, format: 'webp', width: 1440, quality: 72 });
+// The fleur pattern behind the hero (frame): a four-petal flower on a 162 × 320 tile, every other column half
+// a tile lower, joined by faint lines; drawn as a mask so its colour comes from the tokens
+const flower = (x: number, y: number) =>
+  [0, 90, 180, 270].map((r) => `<ellipse cx='${x}' cy='${y - 12}' rx='5' ry='9' transform='rotate(${r} ${x} ${y})'/>`).join('') +
+  [45, 135, 225, 315].map((r) => `<ellipse cx='${x}' cy='${y - 9}' rx='2.2' ry='4.5' transform='rotate(${r} ${x} ${y})'/>`).join('') +
+  `<circle cx='${x}' cy='${y}' r='2'/>`;
+const tile = `<svg xmlns='http://www.w3.org/2000/svg' width='162' height='320' viewBox='0 0 162 320'><g opacity='.3'><rect x='40' width='1' height='320'/><rect x='121' width='1' height='320'/></g><circle cx='40' cy='220' r='2'/><circle cx='121' cy='60' r='2'/>${flower(40, 60)}${flower(121, 220)}</svg>`;
+const pattern = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+
+// Search: own title and description, the photo as share image
+const cut = (s: string) => (s.length <= 158 ? s : `${s.slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}…`);
+const description = cut((d.summary ?? d.text).replace(/\s+/g, ' ').trim());
+const og = await getImage({ src: hero.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const url = `${site.url}/services/${service.id}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
+      { '@type': 'ListItem', position: 3, name: d.name, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: d.name,
+    description,
+    url,
+    serviceType: d.scope ?? 'Brand and website design',
+    provider: { '@type': 'Organization', name: site.name, url: site.url },
+    offers: {
+      '@type': 'Offer',
+      price: d.price,
+      priceCurrency: 'USD',
+      url,
+      description: `From ${usd(d.price)}, ${d.time}`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') } })),
+  },
+];
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+const marquee = Array.from({ length: 4 });
+---
+
+<BaseLayout title={`${d.name}, from ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
+  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}`}>
+    <section class="xp-hero" aria-labelledby="xp-title">
+      <p class="xp-hero__eyebrow">{d.name}</p>
+      <h1 id="xp-title" class="xp-hero__title">
+        <span class="xp-hero__line">{heading.top}</span>
+        <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
+      </h1>
+      <div class="xp-hero__card">
+        <Picture src={hero.src} alt={hero.alt} sizes="(min-width: 48rem) 461px, calc(100vw - 72px)" priority pictureClass="xp-hero__photo" />
+        <p class="xp-hero__meta">
+          {usd(d.price)} <span aria-hidden="true">|</span> {d.time}{d.scope && <> <span aria-hidden="true">|</span> {d.scope}</>}
+        </p>
+        <p class="xp-hero__summary">{d.summary ?? d.text}</p>
+        <div class="xp-hero__actions">
+          <Button href="#included" variant={d.colour === 'blush' ? 'outline-wine' : 'outline-paper'}>SEE WHAT’S INCLUDED</Button>
+          <Button href={book} variant={d.colour === 'blush' ? 'wine' : 'ink'}>BOOK A DISCOVERY CALL</Button>
+        </div>
+      </div>
+    </section>
+
+    {
+      parts.length > 0 && (
+        <section class="xp-statement" aria-label="In short">
+          <p class="xp-statement__text reveal-heading">
+            {parts.map((p) => (p.em ? <em class:list={[p.red && 'xp-red']}>{p.text}</em> : p.text))}
+          </p>
+          <Signature class="xp-statement__signature" />
+        </section>
+      )
+    }
+
+    {
+      d.pains.length > 0 && (
+        <section class="xp-pains" aria-labelledby="xp-pains-title">
+          <div class="xp-pains__box">
+            <h2 id="xp-pains-title" class="xp-pains__title reveal-heading">
+              Sound <em>familiar</em>?
+            </h2>
+            <ul class="xp-pains__list">
+              {d.pains.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </div>
+          <Picture src={curtain} alt="" sizes="100vw" pictureClass="xp-pains__photo" />
+        </section>
+      )
+    }
+
+    <section class="xp-inc" id="included" aria-labelledby="xp-inc-title">
+      <div class="xp-inc__band" aria-hidden="true">
+        <div class="xp-inc__track">
+          {
+            [0, 1].map(() => (
+              <span class="xp-inc__run">
+                {marquee.map(() => (
+                  <span class="xp-inc__phrase">What’s included · </span>
+                ))}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <div class="xp-inc__body">
+        <Picture src={owner} alt="Tijana, the designer behind Spark & Spice, sitting by a window in a black top" sizes="(min-width: 48rem) 50vw, 100vw" pictureClass="xp-inc__photo" />
+        <div class="xp-inc__panel">
+          <h2 id="xp-inc-title" class="xp-inc__title reveal-heading">What’s included:</h2>
+          <ul class="xp-inc__list">
+            {included.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p class="xp-inc__price">From {usd(d.price)} · {d.time}</p>
+        </div>
+      </div>
+    </section>
+
+    {
+      d.weeks.length > 0 && (
+        <section class="xp-weeks" aria-labelledby="xp-weeks-title">
+          <h2 id="xp-weeks-title" class="xp-weeks__title reveal-heading">
+            Week by <em>week</em>
+          </h2>
+          <p class="xp-weeks__lead">From our first call to launch day, so you always know what happens next.</p>
+          <ol class="xp-weeks__list" style={`--n: ${d.weeks.length}`}>
+            {d.weeks.map((w) => (
+              <li class="xp-weeks__item reveal-rise">
+                <p class="xp-weeks__when">{w.when}</p>
+                <h3 class="xp-weeks__name">{w.title}</h3>
+                <p class="xp-weeks__text">{w.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <MethodCard
+      bare
+      text={`Every ${d.name} follows three steps. The Spark uncovers your story, the Recipe shapes your direction, and the Spice brings it to life.`}
+      cta="SEE HOW THE METHOD WORKS"
+    />
+
+    {
+      (d.forYou.length > 0 || d.notForYou.length > 0) && (
+        <section class="xp-fit" aria-label="Is it for you?">
+          <div class="xp-fit__half xp-fit__half--photo">
+            <Picture src={portrait} alt="" sizes="(min-width: 75rem) 50vw, 100vw" pictureClass="xp-fit__photo" />
+            {d.forYou.length > 0 && (
+              <div class="xp-fit__card">
+                <h2 class="xp-fit__title reveal-heading">
+                  Who it’s <em>for</em>
+                </h2>
+                <ul class="xp-fit__list">
+                  {d.forYou.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <div class="xp-fit__half">
+            {d.notForYou.length > 0 && (
+              <div class="xp-fit__card">
+                <h2 class="xp-fit__title reveal-heading">
+                  Who it’s <em>not</em> for
+                </h2>
+                <ul class="xp-fit__list">
+                  {d.notForYou.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      (project || d.testimonial) && (
+        <section class="xp-proof" aria-labelledby="xp-proof-title">
+          <h2 id="xp-proof-title" class="sr-only">
+            Made with {d.name}
+          </h2>
+          {project && (
+            <a class="xp-proof__project" href={`/portfolio/${project.id}`}>
+              <Picture src={project.data.cover.src} alt={project.data.cover.alt} sizes="(min-width: 48rem) 536px, calc(100vw - 32px)" pictureClass="xp-proof__photo" />
+              <span class="xp-proof__text">
+                <span class="xp-proof__eyebrow">Made with {d.name}</span>
+                <span class="xp-proof__name">{project.data.name}</span>
+                <span class="xp-proof__summary">{project.data.summary}</span>
+                <span class="xp-proof__link">
+                  See the project <span aria-hidden="true">→</span>
+                </span>
+              </span>
+            </a>
+          )}
+          {d.testimonial && (
+            <figure class="xp-proof__quote reveal-rise">
+              <Image src={heart} alt="" width={29} height={38} class="xp-proof__heart" />
+              <figcaption class="xp-proof__who">
+                <span class="xp-proof__person">{d.testimonial.name}</span>
+                {d.testimonial.role && <span class="xp-proof__role">{d.testimonial.role}</span>}
+              </figcaption>
+              <blockquote class="xp-proof__words">
+                <p>{d.testimonial.quote}</p>
+              </blockquote>
+            </figure>
+          )}
+        </section>
+      )
+    }
+
+    <ContactFaq items={faqs} tone="spice" cta={{ href: book, label: 'Book a discovery call' }} />
+
+    <section class="xp-decide" aria-labelledby="xp-decide-title" style={`--glitter:url(${glitterImg.src})`}>
+      <p class="xp-decide__eyebrow">Still deciding?</p>
+      <h2 id="xp-decide-title" class="xp-decide__title reveal-heading">Not sure which experience fits? Let’s find out.</h2>
+      <p class="xp-decide__text">
+        Maybe you already have a brand you love, or you want the whole menu. Book a free discovery call and I’ll help you
+        choose the experience that fits your business, your timeline and your budget.
+      </p>
+      <ul class="xp-decide__list">
+        {
+          all.map((s) => (
+            <li>
+              <a class="xp-decide__option" href={`/services/${s.id}`} aria-current={s.id === service.id ? 'page' : undefined}>
+                <span class="xp-decide__name">{s.data.name}</span>
+                <span class="xp-decide__meta">
+                  From {usd(s.data.price)} · {s.data.time}
+                </span>
+                {s.data.scope && <span class="xp-decide__scope">{s.data.scope}</span>}
+                {s.id === service.id && <span class="xp-decide__here">You’re here</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href="/contact?experience=not-sure#inquiry" variant="outline-paper">HELP ME CHOOSE</Button>
+    </section>
+
+    {showNewsletter && <Newsletter before="Weekly" />}
+    <HeartDivider />
+  </div>
+</BaseLayout>
+
+<style>
+  .xp {
+    --xp-card: var(--color-spice);
+    --xp-on-card: var(--color-paper);
+  }
+  /* The card takes the experience's folder colour; on blush the text is wine (white on blush is 2.3:1) */
+  .xp--blush {
+    --xp-card: var(--color-blush);
+    --xp-on-card: var(--color-wine);
+  }
+  .xp--wine {
+    --xp-card: var(--color-wine);
+  }
+
+  /* ---------- Hero (frame: eyebrow caps at 328, heading lines 91 apart, the card 1146 × 828 at 483) ---------- */
+  .xp-hero {
+    position: relative;
+    isolation: isolate;
+    /* runs up behind the header (its bar: 70 + 50 at 1440), so the pattern starts at the top */
+    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    padding: calc(70 * var(--u) + 50px + 202 * var(--u)) var(--gutter) 0;
+    text-align: center;
+  }
+  .xp-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 calc(-120 * var(--u));
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-blush) 11%, transparent);
+    mask: var(--fleur) top center / calc(162 * var(--u)) calc(320 * var(--u)) repeat;
+    -webkit-mask: var(--fleur) top center / calc(162 * var(--u)) calc(320 * var(--u)) repeat;
+    pointer-events: none;
+  }
+  .xp-hero__eyebrow {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .xp-hero__title {
+    position: relative;
+    z-index: 1;
+    margin: calc(46 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-sm);
+    line-height: 1.116;
+  }
+  .xp-hero__line {
+    display: block;
+  }
+  .xp-hero__line--card {
+    color: var(--xp-on-card);
+  }
+  .xp-hero__card {
+    position: relative;
+    isolation: isolate;
+    width: min(calc(1145 * var(--u)), 100%);
+    margin: calc(-89 * var(--u)) auto 0;
+    padding: calc(128 * var(--u)) 24px calc(82 * var(--u));
+    border-radius: var(--radius-lg);
+    background: var(--xp-card);
+    color: var(--xp-on-card);
+  }
+  .xp-hero__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--grain) center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .xp--blush .xp-hero__card::before {
+    opacity: 0.3;
+  }
+  .xp-hero :global(.xp-hero__photo) {
+    display: block;
+    width: min(calc(466 * var(--u)), 100%);
+    margin-inline: auto;
+    outline: 3px dashed var(--color-ink);
+    outline-offset: 0;
+  }
+  .xp-hero :global(.xp-hero__photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 466 / 316;
+    object-fit: cover;
+  }
+  .xp-hero__meta {
+    margin: calc(36 * var(--u)) 0 0;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .xp-hero__summary {
+    width: min(730px, 100%);
+    margin: calc(35 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .xp-hero__actions {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: calc(63 * var(--u));
+  }
+  .xp-hero__actions :global(.btn) {
+    width: calc(391 * var(--u));
+    min-width: max-content;
+  }
+  /* On arrival the heading's lines rise in, then the card settles under them */
+  @media (prefers-reduced-motion: no-preference) {
+    .xp-hero__eyebrow,
+    .xp-hero__line {
+      animation: xp-rise 900ms var(--ease-out-soft) both;
+    }
+    .xp-hero__line {
+      animation-delay: 120ms;
+    }
+    .xp-hero__line--card {
+      animation-delay: 320ms;
+    }
+    .xp-hero__card {
+      animation: xp-card-in 1000ms var(--ease-out-soft) 200ms both;
+    }
+  }
+  @keyframes xp-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(6px);
+    }
+  }
+  @keyframes xp-card-in {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+
+  /* ---------- Statement (frame: 153 under the card, lines 76 apart, the signature 130 wide) ---------- */
+  .xp-statement {
+    padding: calc(110 * var(--u)) var(--gutter) calc(154 * var(--u));
+    text-align: center;
+  }
+  .xp-statement__text {
+    width: min(calc(1045 * var(--u)), 100%);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-size: var(--text-h1-sm);
+    line-height: 1.19;
+  }
+  .xp-statement__text em {
+    font-style: italic;
+  }
+  .xp-statement__text .xp-red {
+    color: var(--color-spice);
+  }
+  .xp-statement :global(.xp-statement__signature) {
+    display: block;
+    width: calc(112 * var(--u));
+    min-width: 84px;
+    margin: calc(56 * var(--u)) auto 0;
+  }
+
+  /* ---------- Sound familiar? (frame: the curtain 1440 × 996; the petal box over its top, where the photo
+     is patched, so it must cover 25.4–74.6% across and 13–32.5% down) ---------- */
+  .xp-pains {
+    position: relative;
+    isolation: isolate;
+  }
+  .xp-pains :global(.xp-pains__photo) {
+    display: block;
+  }
+  .xp-pains :global(.xp-pains__photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 996;
+    object-fit: cover;
+  }
+  .xp-pains__box {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    padding: calc(28 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
+    background: var(--color-petal);
+    color: var(--color-ink);
+    text-align: center;
+  }
+  .xp-pains__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-nav-lg);
+    line-height: 1.1;
+    color: var(--color-wine);
+  }
+  .xp-pains__title em {
+    font-style: italic;
+  }
+  .xp-pains__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 32px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-ui);
+    line-height: 1.4;
+  }
+  @media (min-width: 75rem) {
+    .xp-pains__box {
+      position: absolute;
+      top: 9%;
+      left: 25%;
+      width: 50%;
+      min-height: 24%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+  /* Narrower: the box sits above the photo and over its top third, still hiding the patch */
+  @media (max-width: 74.99rem) {
+    .xp-pains {
+      padding-top: 72px;
+    }
+    .xp-pains__box {
+      width: min(720px, 60%);
+      margin: 0 auto;
+    }
+    .xp-pains :global(.xp-pains__photo) {
+      margin-top: -22.5vw; /* 32.5% of the photo's height */
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .xp-pains {
+      padding-top: 40px;
+    }
+    .xp-pains__box {
+      width: calc(100% - 32px);
+      padding: 28px 20px;
+    }
+    .xp-pains__list {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .xp-pains :global(.xp-pains__photo) {
+      margin-top: -40.6vw; /* the photo is 4:5 here */
+    }
+    .xp-pains :global(.xp-pains__photo img) {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  /* ---------- What's included (frame: a spice band 170 tall, caps 129; the owner's photo 720 × 954 beside
+     a white panel, its heading 136 under the band) ---------- */
+  .xp-inc__band {
+    overflow: hidden;
+    white-space: nowrap;
+    height: calc(170 * var(--u));
+    background: var(--color-spice);
+    color: var(--color-paper);
+  }
+  .xp-inc__track {
+    display: inline-flex;
+  }
+  .xp-inc__run {
+    flex: none;
+  }
+  .xp-inc__phrase {
+    font-family: var(--font-display);
+    font-size: calc(184 * var(--u));
+    line-height: calc(186 * var(--u));
+    text-transform: uppercase;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .xp-inc__track {
+      animation: xp-marquee 48s linear infinite;
+    }
+  }
+  .xp-inc__band:hover .xp-inc__track {
+    animation-play-state: paused;
+  }
+  @keyframes xp-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .xp-inc__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--color-white);
+  }
+  .xp-inc :global(.xp-inc__photo img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 720 / 954;
+    object-fit: cover;
+  }
+  .xp-inc__panel {
+    padding: calc(130 * var(--u)) calc(76 * var(--u)) calc(80 * var(--u));
+  }
+  .xp-inc__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: 1.1;
+  }
+  .xp-inc__list {
+    width: min(calc(470 * var(--u)), 100%);
+    margin: calc(52 * var(--u)) 0 0 calc(10 * var(--u));
+    padding: 0 0 0 20px;
+    list-style: disc;
+    font-size: var(--text-lead);
+    line-height: 1.9;
+    text-transform: uppercase;
+  }
+  .xp-inc__price {
+    margin: calc(40 * var(--u)) 0 0 calc(10 * var(--u));
+    font-family: var(--font-display);
+    font-size: var(--text-nav-lg);
+    line-height: 1.1;
+    color: var(--color-spice);
+  }
+  @media (max-width: 74.99rem) {
+    .xp-inc__panel {
+      padding: 56px 40px 56px;
+    }
+    .xp-inc__list {
+      line-height: 1.5;
+    }
+    .xp-inc__list li + li {
+      margin-top: 10px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .xp-inc__band {
+      height: 96px;
+    }
+    .xp-inc__phrase {
+      font-size: 104px;
+      line-height: 104px;
+    }
+    .xp-inc__body {
+      grid-template-columns: 1fr;
+    }
+    .xp-inc :global(.xp-inc__photo img) {
+      aspect-ratio: 4 / 5;
+    }
+    .xp-inc__panel {
+      padding: 48px 20px 56px;
+    }
+    .xp-inc__list {
+      margin: 28px 0 0;
+      font-size: var(--text-ui);
+    }
+    .xp-inc__price {
+      margin: 32px 0 0;
+    }
+  }
+
+  /* ---------- Week by week (not in the frame: my design, in the page's type) ---------- */
+  .xp-weeks {
+    padding: calc(150 * var(--u)) var(--gutter) calc(60 * var(--u));
+    text-align: center;
+  }
+  .xp-weeks__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: 1.1;
+  }
+  .xp-weeks__title em {
+    font-style: italic;
+    color: var(--color-spice);
+  }
+  .xp-weeks__lead {
+    margin: 20px auto 0;
+    font-size: var(--text-lead);
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .xp-weeks__list {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: calc(40 * var(--u));
+    width: min(var(--container-max), 100%);
+    margin: calc(72 * var(--u)) auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .xp-weeks__item {
+    padding-top: 24px;
+    border-top: 1px solid var(--color-spice);
+  }
+  .xp-weeks__when {
+    margin: 0;
+    font-size: var(--text-ui);
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--color-spice);
+  }
+  .xp-weeks__name {
+    margin: 10px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-nav-lg);
+    line-height: 1.1;
+  }
+  .xp-weeks__text {
+    margin: 14px 0 0;
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+  @media (max-width: 74.99rem) {
+    .xp-weeks__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 32px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .xp-weeks {
+      padding: 88px 20px 24px;
+    }
+    .xp-weeks__lead {
+      font-size: var(--text-ui);
+    }
+    .xp-weeks__list {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+  }
+
+  /* ---------- Who it's for / not for (frame: two halves 720 × 954, each with a petal card 552 × 652 and a
+     thin ink border in its middle; the left on a photo of the owner, the right on white) ---------- */
+  .xp-fit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: calc(206 * var(--u));
+  }
+  .xp-fit__half {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: calc(954 * var(--u));
+    padding: 48px 16px;
+    background: var(--color-white);
+  }
+  .xp-fit :global(.xp-fit__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .xp-fit :global(.xp-fit__photo img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .xp-fit__card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(calc(552 * var(--u)), 100%);
+    min-height: calc(652 * var(--u));
+    padding: 48px calc(48 * var(--u));
+    border: 1px solid var(--color-ink);
+    background: var(--color-petal);
+    color: var(--color-ink);
+    text-align: center;
+  }
+  .xp-fit__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h3);
+    line-height: 1.1;
+    color: var(--color-wine);
+  }
+  .xp-fit__title em {
+    font-style: italic;
+  }
+  .xp-fit__list {
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-prose);
+    line-height: 1.35;
+  }
+  .xp-fit__list li + li::before {
+    content: '✦';
+    display: block;
+    margin: 14px 0;
+    font-size: 0.75rem;
+    color: var(--color-spice);
+  }
+  @media (max-width: 74.99rem) {
+    .xp-fit {
+      grid-template-columns: 1fr;
+      margin-top: 96px;
+    }
+    .xp-fit__half {
+      min-height: 0;
+      padding: 72px 16px;
+    }
+    .xp-fit__card {
+      width: min(560px, 100%);
+      min-height: 0;
+      padding: 48px 32px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .xp-fit {
+      margin-top: 72px;
+    }
+    .xp-fit__half {
+      padding: 56px 16px;
+    }
+    .xp-fit__card {
+      padding: 40px 20px;
+    }
+  }
+
+  /* ---------- Proof: a project made with it, and a client's words when there are some ---------- */
+  .xp-proof {
+    display: grid;
+    gap: calc(100 * var(--u));
+    justify-items: center;
+    padding: calc(100 * var(--u)) var(--gutter) calc(99 * var(--u));
+  }
+  .xp-proof__project {
+    display: grid;
+    grid-template-columns: calc(536 * var(--u)) minmax(0, 1fr);
+    gap: calc(64 * var(--u));
+    align-items: center;
+    width: min(var(--container-narrow), 100%);
+    color: inherit;
+    text-decoration: none;
+  }
+  .xp-proof :global(.xp-proof__photo) {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-ink);
+  }
+  .xp-proof :global(.xp-proof__photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: scale 600ms var(--ease-out-soft);
+  }
+  .xp-proof__project:hover :global(.xp-proof__photo img) {
+    scale: 1.04;
+  }
+  .xp-proof__project:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 6px;
+  }
+  .xp-proof__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .xp-proof__eyebrow {
+    font-size: var(--text-ui);
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--color-spice);
+  }
+  .xp-proof__name {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 1.05;
+  }
+  .xp-proof__summary {
+    margin-top: 16px;
+    font-size: var(--text-prose);
+    line-height: 1.35;
+  }
+  .xp-proof__link {
+    margin-top: 28px;
+    font-family: var(--font-button);
+    --ls: var(--tracking-button);
+    font-size: var(--text-button-sm);
+    text-transform: uppercase;
+    border-bottom: 1px solid currentColor;
+  }
+  .xp-proof__quote {
+    box-sizing: border-box;
+    width: min(calc(696 * var(--u)), 100%);
+    margin: 0;
+    padding: 56px calc(72 * var(--u)) 48px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
+    text-align: center;
+  }
+  .xp-proof :global(.xp-proof__heart) {
+    display: block;
+    margin: 0 auto;
+  }
+  .xp-proof__who {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 24px;
+  }
+  .xp-proof__person {
+    font-weight: 700;
+  }
+  .xp-proof__words {
+    margin: 24px 0 0;
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+  .xp-proof__words p {
+    margin: 0;
+  }
+  @media (max-width: 47.99rem) {
+    .xp-proof {
+      gap: 56px;
+      padding: 72px 16px;
+    }
+    .xp-proof__project {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .xp-proof__quote {
+      padding: 40px 20px;
+    }
+  }
+
+  /* ---------- Still deciding? (frame: the red glitter band 690 tall) and the three side by side ---------- */
+  .xp-decide {
+    padding: calc(108 * var(--u)) var(--gutter) calc(110 * var(--u));
+    background: var(--color-wine) var(--glitter) center / cover;
+    color: var(--color-paper);
+    text-align: center;
+  }
+  .xp-decide__eyebrow {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .xp-decide__title {
+    margin: calc(40 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: 1.1;
+  }
+  .xp-decide__text {
+    width: min(570px, 100%);
+    margin: calc(36 * var(--u)) auto 0;
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+  .xp-decide__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: min(var(--container-narrow), 100%);
+    margin: calc(56 * var(--u)) auto calc(48 * var(--u));
+    padding: 0;
+    list-style: none;
+  }
+  .xp-decide__option {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px 20px;
+    border: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 250ms var(--ease-out-soft);
+  }
+  .xp-decide__option:hover,
+  .xp-decide__option[aria-current='page'] {
+    background: color-mix(in srgb, var(--color-paper) 12%, transparent);
+  }
+  .xp-decide__option:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+  .xp-decide__name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .xp-decide__meta,
+  .xp-decide__scope {
+    font-size: var(--text-ui);
+    line-height: 1.3;
+  }
+  .xp-decide__scope {
+    text-transform: uppercase;
+  }
+  .xp-decide__here {
+    margin-top: 6px;
+    font-family: var(--font-script);
+    --ls: 0;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-blush);
+  }
+  @media (max-width: 47.99rem) {
+    .xp-decide {
+      padding: 80px 20px;
+    }
+    .xp-decide__list {
+      grid-template-columns: 1fr;
+      margin: 40px auto 36px;
+    }
+  }
+
+  /* ---------- Hero, tablet and phones ---------- */
+  @media (max-width: 74.99rem) {
+    .xp-hero__actions :global(.btn) {
+      width: auto;
+    }
+    .xp-hero :global(.xp-hero__photo) {
+      width: min(466px, 100%);
+    }
+    .xp-inc__list {
+      width: auto;
+    }
+    .xp-proof__quote {
+      width: min(696px, 100%);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .xp-hero {
+      margin-top: -76px; /* the phone header bar: 14 + 50 + 12 */
+      padding: 136px 16px 0;
+    }
+    .xp-hero__eyebrow {
+      font-size: var(--text-ui);
+    }
+    .xp-hero__title {
+      margin-top: 20px;
+      font-size: min(2.125rem, 8.6vw);
+      line-height: 40px;
+    }
+    /* the heading's second line (one line of 40) sits inside the card's top */
+    .xp-hero__card {
+      margin-top: -50px;
+      padding: 74px 20px 40px;
+    }
+    .xp-hero__meta {
+      margin-top: 28px;
+      font-size: var(--text-ui);
+    }
+    .xp-hero__summary {
+      margin-top: 16px;
+      font-size: var(--text-ui);
+    }
+    .xp-hero__actions {
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .xp-hero__actions :global(.btn) {
+      width: 100%;
+      min-width: 0;
+      font-size: var(--text-button-sm);
+      white-space: normal;
+    }
+    .xp-statement {
+      padding: 88px 20px;
+    }
+    .xp-statement__text {
+      font-size: 2.125rem;
+    }
+  }
+</style>

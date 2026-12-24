@@ -61,9 +61,14 @@ const folders = entries.map((e, i) => {
             <ul class="folder__items">
               {f.items.map((item) => <li>{item}</li>)}
             </ul>
-            <Button href="/contact" variant={f.colour === 'blush' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
-              START YOUR PROJECT<span class="sr-only">: {f.tab}</span>
-            </Button>
+            <div class="folder__actions">
+              <Button href={`/contact?experience=${f.id}#inquiry`} variant={f.colour === 'blush' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
+                START YOUR PROJECT<span class="sr-only">: {f.tab}</span>
+              </Button>
+              <a class="folder__more" href={`/services/${f.id}`}>
+                See what’s included<span class="sr-only"> in {f.tab}</span> <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
           <Picture src={f.image} alt={f.alt} sizes="(min-width: 48rem) 335px, calc(100vw - 80px)" pictureClass="folder__photo" class="folder__img" />
         </div>
@@ -284,8 +289,27 @@ const folders = entries.map((e, i) => {
   .folder--spice .folder__items li::before {
     color: var(--color-paper);
   }
-  .folder :global(.folder__cta) {
+  /* "Start your project" and, beside it, the experience's own page */
+  .folder__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
     margin-top: calc(40 * var(--u) + 8px);
+  }
+  .folder__more {
+    font-family: var(--font-button);
+    --ls: var(--tracking-button);
+    font-size: var(--text-button-sm);
+    line-height: 1.2;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .folder__more:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
   .folder :global(.folder__photo) {
     flex: none;
@@ -391,9 +415,11 @@ const folders = entries.map((e, i) => {
       gap: 14px;
       margin-top: 32px;
     }
+    .folder__actions {
+      margin-top: 40px;
+    }
     .folder :global(.folder__cta) {
       width: 100%;
-      margin-top: 40px;
     }
     .folder :global(.folder__photo) {
       width: 100%;

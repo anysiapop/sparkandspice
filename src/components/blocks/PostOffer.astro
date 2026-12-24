@@ -1,7 +1,7 @@
 ---
 // The card that closes a blog post: the experience the post leads to (chosen per post in Pages CMS), in that
 // experience's folder colour, with its photo, price and time, three of its items, a discovery call button and
-// a link to it on the services page. With no experience chosen: the three together, from the lowest price.
+// a link to its own page. With no experience chosen: the three together, from the lowest price.
 // No frame: my design, from the service folders (owner asked for a next step after each post).
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import Picture from '../ui/Picture.astro';
@@ -64,8 +64,8 @@ const outline = colour === 'blush' ? 'outline-wine' : 'outline-paper';
       )
     }
     <div class="po__actions">
-      <Button href="/contact" variant={solid}>Book a discovery call</Button>
-      <Button href={one ? `/services#folder-${one.id}` : '/services'} variant={outline}>
+      <Button href={one ? `/contact?experience=${one.id}#inquiry` : '/contact'} variant={solid}>Book a discovery call</Button>
+      <Button href={one ? `/services/${one.id}` : '/services'} variant={outline}>
         {one ? 'See what’s included' : 'See the experiences'}
       </Button>
     </div>
