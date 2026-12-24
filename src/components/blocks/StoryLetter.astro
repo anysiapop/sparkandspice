@@ -174,7 +174,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     overflow: hidden;
     background: var(--color-white);
   }
-  /* A plain red card behind the photo, turned so it peeks out at two corners, its edges perforated like a stamp
+  /* A plain burgundy (wine) card behind the photo, turned so it peeks out at two corners, its edges perforated like a stamp
      (owner's requests, as the newsletter's postcard) */
   .story__polaroid::before {
     content: '';
@@ -182,7 +182,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     inset: 0;
     z-index: -1;
     --hole: 7px;
-    background: var(--color-spice);
+    background: var(--color-wine);
     rotate: -6deg;
     translate: -8px 6px;
     /* stamp-perforated edges, as the newsletter postcard (owner's request: like a letter) */
