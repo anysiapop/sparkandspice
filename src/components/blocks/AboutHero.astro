@@ -100,20 +100,21 @@ import glitter from '../../assets/images/about-glitter-gold.jpg';
     padding-top: calc(182 * var(--u));
   }
 
-  /* The glitter: the owner's photo at 20% (owner's request), full width, faded out at every edge into the
-     cream; the headline keeps over 15:1 */
+  /* The glitter: the owner's photo at 20% (owner's request) in one even sheet over the whole top of the
+     page, running up behind the header (anything above the page's top is simply not shown) and down to the
+     end of the story, where it softens into the cream; the text keeps over 15:1 */
   .ab-hero__glitter {
     position: absolute;
     z-index: -1;
-    top: 0;
+    top: -300px;
+    bottom: 0;
     left: 50%;
     width: 100vw;
-    height: calc(820 * var(--u));
     translate: -50% 0;
     opacity: 0.2;
     pointer-events: none;
-    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
-    mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 320px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 320px), transparent);
   }
   .ab-hero__glitter :global(picture),
   .ab-hero__glitter :global(img) {
@@ -313,9 +314,6 @@ import glitter from '../../assets/images/about-glitter-gold.jpg';
       --ab-to: 560px;
       padding-top: 120px;
     }
-    .ab-hero__glitter {
-      height: 78vw;
-    }
     /* Same scatter, in proportion to the width */
     .ab-hero__photos {
       height: auto;
@@ -355,11 +353,6 @@ import glitter from '../../assets/images/about-glitter-gold.jpg';
       --ab-from: 40px;
       --ab-to: 420px;
       padding-top: 72px;
-    }
-    .ab-hero__glitter {
-      height: 165vw;
-      -webkit-mask-image: radial-gradient(ellipse 75% 50% at 50% 50%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 75% 50% at 50% 50%, #000 30%, transparent 100%);
     }
     /* a thinner frame on the small phone photos */
     .ab-hero__photos :global(img) {
