@@ -72,6 +72,7 @@ Line heights in Figma are written as `124%` or `109.78%`; kept as ratios. Odd si
 | `--text-display` | Instrument Serif | 87.69px | 96px | 400 | "hear it from them", "Where to, next?", "Hear it from me" |
 | `--text-display-sm` | Instrument Serif | 81.56px (measured from the about frame) | 1.0947 | 400 | My story "I took the long way, so you don't have to." |
 | `--text-h1` | Instrument Serif | 69.28px | 76px | 400 | Hero heading, "Years of tasting…", "A world of taste & spice" |
+| `--text-h1-sm` | Instrument Serif | 63.9px | 70px | 400 | Links page: "Take a look around", "Hi! I'm Tijana" (measured from the frame) |
 | `--text-h2` | Instrument Serif | 61.36px | 1.24 | 400 | "The Spark & Spice method", "A little spice in your inbox." |
 | `--text-h3` | Instrument Serif | 52.69px | 1.24 | 400 | Project name on image ("FLEUR & FOLLE") |
 | `--text-nav-lg` | Instrument Serif | 48.03px | 1.24 | 400 | Footer menu links |

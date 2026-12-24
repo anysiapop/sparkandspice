@@ -113,6 +113,8 @@
   --text-title--line-height: 1.24;
   --text-h1: clamp(2.5rem, 4.811vw, 4.3297rem);             /* 69.28px */
   --text-h1--line-height: 1.0971;
+  --text-h1-sm: clamp(2.5rem, 4.4375vw, 3.9938rem);         /* 63.9px, links page headings (measured from the frame) */
+  --text-h1-sm--line-height: 1.1;
   --text-h2: clamp(2.375rem, 4.261vw, 3.8351rem);           /* 61.36px */
   --text-h2--line-height: 1.24;
   --text-h3: clamp(2.125rem, 3.659vw, 3.2933rem);           /* 52.69px */

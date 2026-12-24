@@ -1,0 +1,121 @@
+---
+// Links list (frame links-1440): "Take a look around", the uppercase line, the outline link buttons 806 wide and
+// the spice one last, and a line for anything else. The frame's spice "Join my newsletter" shows only while the
+// newsletter does (no provider yet); on the live site the inquiry form takes the spice. The frame's email line
+// named a personal address: it points to the contact page until the studio address exists.
+import Button from '../ui/Button.astro';
+import { site } from '../../lib/site';
+
+interface Props {
+  showNewsletter?: boolean;
+}
+const { showNewsletter = false } = Astro.props;
+
+const links = [
+  { label: 'The Spark&Spice website', href: '/' },
+  { label: 'Brand & web design services', href: '/services' },
+  { label: 'My work portfolio', href: '/portfolio' },
+  { label: 'Inquiry form', href: '/contact#inquiry' },
+  ...(showNewsletter ? [{ label: 'Join my newsletter', href: '#newsletter-title', emoji: '💌' }] : []),
+];
+---
+
+<section class="lk-list" aria-labelledby="lk-list-title">
+  <h2 id="lk-list-title" class="lk-list__title reveal-heading">Take a look around</h2>
+  <p class="lk-list__lead">Signature, not standard. Brands and websites built from your story.</p>
+  <ul class="lk-list__links" role="list">
+    {
+      links.map((l, i) => (
+        <li>
+          <Button
+            href={l.href}
+            variant={i === links.length - 1 ? 'spice' : 'outline-ink'}
+            uppercase
+            class="lk-list__btn"
+          >
+            {l.label}
+            {'emoji' in l && <span aria-hidden="true">{l.emoji}</span>}
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="lk-list__note">
+    Don’t see what you’re looking for?{' '}
+    {
+      site.email ? (
+        <Fragment>
+          Shoot me an email at <a href={`mailto:${site.email}`}>{site.email}</a>
+        </Fragment>
+      ) : (
+        <a href="/contact">Send me a message</a>
+      )
+    }
+  </p>
+</section>
+
+<style>
+  .lk-list {
+    padding: calc(100 * var(--u)) 24px calc(150 * var(--u));
+    text-align: center;
+  }
+  .lk-list__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1-sm);
+    line-height: var(--text-h1-sm--line-height);
+  }
+  .lk-list__lead {
+    width: min(100%, calc(540 * var(--u)), 31em);
+    margin: calc(36 * var(--u)) auto 0;
+    font-size: var(--text-body);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .lk-list__links {
+    display: grid;
+    gap: calc(24 * var(--u));
+    width: min(100%, calc(806 * var(--u)), 806px);
+    margin: calc(56 * var(--u)) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lk-list__links :global(.lk-list__btn) {
+    display: flex;
+    gap: 0.4em;
+    width: 100%;
+  }
+  .lk-list__note {
+    margin: calc(58 * var(--u)) auto 0;
+    width: min(100%, 26em);
+    font-size: var(--text-body);
+    line-height: 1.2;
+  }
+  .lk-list__note a {
+    color: var(--color-spice);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .lk-list {
+      padding: 56px 20px 64px;
+    }
+    .lk-list__lead {
+      margin-top: 20px;
+    }
+    .lk-list__links {
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .lk-list__links :global(.lk-list__btn) {
+      padding: 14px 16px;
+      min-height: 52px;
+      font-size: var(--text-button-sm);
+    }
+    .lk-list__note {
+      margin-top: 32px;
+    }
+  }
+</style>

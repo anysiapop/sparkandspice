@@ -1,0 +1,196 @@
+---
+// Links hero (frame links-1440): a rounded photo card (the film shot with its red light leak, darkening already in
+// the file) inset 39 from the sides and 25 from the top, running up behind the header (light header); the script
+// "Spark & Spice" and an uppercase line in the middle. Under it the black "Follow me on" bar with the socials.
+// Motion as on the other heroes: the words rise in on arrival.
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import photo from '../../assets/images/links-hero.jpg';
+import { socials } from '../../lib/site';
+
+const instagram = socials.find((s) => s.icon === 'instagram')!;
+---
+
+<section class="lk-hero" aria-labelledby="lk-title">
+  <Picture
+    src={photo}
+    alt=""
+    sizes="(min-width: 1440px) 1362px, calc(100vw - 24px)"
+    priority
+    pictureClass="lk-hero__photo"
+    class="lk-hero__img"
+  />
+  <div class="lk-hero__text">
+    <h1 id="lk-title" class="lk-hero__title">Spark &amp; Spice</h1>
+    <p class="lk-hero__sub">Bookings for 2027 open!</p>
+  </div>
+</section>
+
+<div class="lk-follow">
+  <p class="lk-follow__label">Follow me on</p>
+  <div class="lk-follow__end">
+    <ul class="lk-follow__list" role="list">
+      {
+        socials.map((s) => (
+          <li>
+            <a class="lk-follow__icon" href={s.href} aria-label={s.label}>
+              <Icon name={s.icon} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="lk-follow__handle" href={instagram.href} aria-label="sparkandspice.studio on Instagram">sparkandspice.studio</a>
+  </div>
+</div>
+
+<style>
+  .lk-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(703 * var(--u));
+    min-height: 420px;
+    /* 25 under the screen's top, running up behind the header (its bar: 70 + 50 at 1440) */
+    margin: calc(25 * var(--u) - (70 * var(--u) + 50px)) calc(39 * var(--u)) 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--color-paper);
+    text-align: center;
+  }
+  .lk-hero :global(.lk-hero__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+  }
+  .lk-hero :global(.lk-hero__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lk-hero__text {
+    padding: calc(20 * var(--u)) 24px 0;
+  }
+  .lk-hero__title {
+    margin: 0;
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: var(--text-script-xl);
+    line-height: 1.2;
+  }
+  .lk-hero__sub {
+    margin: calc(40 * var(--u)) 0 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  /* The black bar: 24 under the photo, 67 tall, fully rounded */
+  .lk-follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    min-height: calc(67 * var(--u));
+    margin: calc(24 * var(--u)) calc(39 * var(--u)) 0;
+    padding: 12px calc(25 * var(--u)) 12px calc(26 * var(--u));
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .lk-follow__label {
+    margin: 0;
+  }
+  .lk-follow__end {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .lk-follow__list {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lk-follow__icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    color: inherit;
+  }
+  .lk-follow__icon :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .lk-follow__handle {
+    color: inherit;
+    text-decoration: none;
+  }
+  .lk-follow__handle:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .lk-follow a:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Arrival: the words rise into focus */
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-hero__title,
+    .lk-hero__sub {
+      animation: lk-rise 1100ms var(--ease-out-soft) both;
+    }
+    .lk-hero__title {
+      animation-delay: 150ms;
+    }
+    .lk-hero__sub {
+      animation-delay: 450ms;
+    }
+  }
+  @keyframes lk-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.35em;
+      filter: blur(8px);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .lk-hero {
+      height: 70svh;
+      min-height: 440px;
+      margin: calc(12px - 76px) 12px 0;
+    }
+    .lk-hero__text {
+      padding-top: 76px;
+    }
+    .lk-hero__title {
+      font-size: clamp(2.75rem, 14vw, 3.75rem);
+    }
+    .lk-follow {
+      justify-content: center;
+      margin: 12px 12px 0;
+      padding: 14px 20px;
+      border-radius: var(--radius-lg);
+      font-size: var(--text-ui);
+      text-align: center;
+    }
+    .lk-follow__end {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>

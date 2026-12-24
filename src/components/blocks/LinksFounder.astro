@@ -1,0 +1,177 @@
+---
+// "Meet the founder" (frame links-1440): the spice card on the pink damask, eyebrow, "Hi! I'm Tijana", the
+// owner's three paragraphs (the frame's words), the owner's signature and the tilted polaroid. The damask is the
+// frame's: the pattern at 45% over blush, baked into links-damask.jpg.
+// In motion (owner's request): as the card comes in, the whole screen turns to the damask, and it fades back to
+// the cream as the card scrolls away (a scroll-linked background crossfade: a fixed layer behind the page whose
+// opacity follows the section's view timeline). The section must not form a stacking context, so the layer sits
+// behind every section of the page (`.lk-page` isolates it). Without support: the damask band of the frame.
+import { getImage } from 'astro:assets';
+import Picture from '../ui/Picture.astro';
+import Signature from '../ui/Signature.astro';
+import founder from '../../assets/images/links-founder.png';
+import pattern from '../../assets/images/links-damask.jpg';
+import { site } from '../../lib/site';
+
+const damask = await getImage({ src: pattern, width: 1440, format: 'webp', quality: 80 });
+---
+
+<section class="lk-founder" aria-labelledby="lk-founder-title" style={`--lk-pattern: url(${damask.src})`}>
+  <div class="lk-founder__bg" aria-hidden="true"></div>
+  <div class="lk-founder__card">
+    <div class="lk-founder__text">
+      <p class="lk-founder__eyebrow">Meet the founder</p>
+      <h2 id="lk-founder-title" class="lk-founder__title reveal-heading">Hi! I’m {site.owner.name}</h2>
+      <p>
+        I’m the designer behind Spark&amp;Spice. My love for design started in fifth grade with a glittery Piczo
+        website, took a detour through French literature, and came back for good.
+      </p>
+      <p>
+        After years as a product designer, I now build signature brands and websites for independent businesses with
+        character, from my desk by Lake Ohrid.
+      </p>
+      <p>You bring the flavour, I bring the recipe. Let’s make yours impossible to scroll past.</p>
+      <Signature class="lk-founder__sign" />
+    </div>
+    <Picture
+      src={founder}
+      alt={`${site.owner.name}, the designer behind Spark & Spice, smiling in sunglasses and a tweed coat on a garden path`}
+      sizes="(min-width: 1440px) 455px, (min-width: 768px) 32vw, 80vw"
+      pictureClass="lk-founder__photo"
+      class="lk-founder__img"
+    />
+  </div>
+</section>
+
+<style>
+  .lk-founder {
+    padding: calc(80 * var(--u)) calc(44 * var(--u)) calc(82 * var(--u));
+    background: var(--lk-pattern) center / cover;
+  }
+  .lk-founder__bg {
+    display: none;
+  }
+  .lk-founder__card {
+    position: relative;
+    min-height: calc(713 * var(--u));
+    padding: calc(100 * var(--u)) calc(134 * var(--u)) calc(60 * var(--u)) calc(136 * var(--u));
+    border-radius: var(--radius-lg);
+    background: var(--color-spice);
+    color: var(--color-white);
+  }
+  .lk-founder__text {
+    width: min(100%, calc(412 * var(--u)), 26em);
+    font-size: var(--text-body);
+    line-height: 1.222;
+  }
+  .lk-founder__text p {
+    margin: 0;
+  }
+  .lk-founder__text p + p {
+    margin-top: 1.222em;
+  }
+  .lk-founder__eyebrow {
+    font-size: var(--text-lead);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .lk-founder__title {
+    margin: calc(26 * var(--u)) 0 calc(24 * var(--u));
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1-sm);
+    line-height: var(--text-h1-sm--line-height);
+  }
+  .lk-founder__text :global(.lk-founder__sign) {
+    display: block;
+    width: calc(60 * var(--u));
+    min-width: 48px;
+    height: auto;
+    margin-top: calc(20 * var(--u));
+    color: var(--color-white);
+  }
+  .lk-founder :global(.lk-founder__photo) {
+    position: absolute;
+    top: calc(53 * var(--u));
+    right: calc(134 * var(--u));
+    display: block;
+    width: calc(455 * var(--u));
+  }
+  .lk-founder :global(.lk-founder__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The whole screen turns to the damask while the card passes */
+  @supports (animation-timeline: view()) {
+    .lk-founder {
+      background: none;
+      view-timeline: --lk-founder block;
+    }
+    .lk-founder__bg {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--lk-pattern) center / cover;
+      opacity: 0;
+      pointer-events: none;
+      animation: lk-damask linear both;
+      animation-timeline: --lk-founder;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+  @keyframes lk-damask {
+    0%,
+    6% {
+      opacity: 0;
+    }
+    30%,
+    62% {
+      opacity: 1;
+    }
+    86%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Tablet: text and photo side by side, the photo in the flow */
+  @media (max-width: 74.99rem) {
+    .lk-founder__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 38%);
+      align-items: center;
+      gap: 40px;
+      min-height: 0;
+      padding: 56px 48px;
+    }
+    .lk-founder__text {
+      width: auto;
+    }
+    .lk-founder__title {
+      margin: 16px 0 20px;
+    }
+    .lk-founder :global(.lk-founder__photo) {
+      position: static;
+      width: 100%;
+    }
+  }
+  /* Phones: photo above the text */
+  @media (max-width: 47.99rem) {
+    .lk-founder {
+      padding: 40px 12px;
+    }
+    .lk-founder__card {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 32px 24px 40px;
+    }
+    .lk-founder :global(.lk-founder__photo) {
+      order: -1;
+      width: min(88%, 340px);
+      justify-self: center;
+    }
+  }
+</style>
