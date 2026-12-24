@@ -191,8 +191,10 @@
   --gutter: max(20px, calc(89 * var(--u)));
   --header-height: calc(50px + 2 * 22px);
   /* The header bar's height from tablet up: 24 above (owner's request: the frame's 44 sat too low), 50, 26 below.
-     Heroes that run up behind the header pull up by it. */
-  --header-h: calc(50 * var(--u) + 50px);
+     Heroes that run up behind the header pull up by it. A page may set its own --header-top (How it works keeps
+     the frame's 44). */
+  --header-top: calc(24 * var(--u));
+  --header-h: calc(var(--header-top) + 26 * var(--u) + 50px);
   --focus-ring: 2px solid currentColor;
   --overlay-hero: rgb(0 0 0 / 0.2);
   --overlay-hero-phone: rgb(0 0 0 / 0.45); /* owner's request: darker on phones only */

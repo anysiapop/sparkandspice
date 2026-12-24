@@ -140,7 +140,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     /* Above a hero that starts under the header (portfolio) */
     position: relative;
     z-index: 20;
-    padding-top: calc(24 * var(--u)); /* higher than the frame's 44 (owner's request); see --header-h */
+    padding-top: var(--header-top); /* 24, higher than the frame's 44 (owner's request); see global.css */
     padding-bottom: calc(26 * var(--u));
   }
   /* Floating: fixed to the top on a cream bar, slid out of view while scrolling down */
@@ -254,7 +254,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     height: 100%;
     max-height: none;
     margin: 0;
-    padding: calc(24 * var(--u)) var(--gutter) 48px;
+    padding: var(--header-top) var(--gutter) 48px;
     border: 0;
     background: var(--color-wine);
     color: var(--color-paper);
