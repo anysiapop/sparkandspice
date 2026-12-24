@@ -51,8 +51,10 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     position: relative;
     display: grid;
     place-items: center;
-    height: calc(703 * var(--u));
-    min-height: 420px;
+    /* 703 at 1440, but never so tall that the "Follow me on" bar falls below the first screen (owner's request):
+       the screen less the card's 25 above, the bar's 24 + 67 and 24 under it */
+    height: min(calc(703 * var(--u)), calc(100svh - 25 * var(--u) - 24 * var(--u) - 67 * var(--u) - 24px));
+    min-height: 380px;
     /* 25 under the screen's top, running up behind the header (its bar: 70 + 50 at 1440) */
     margin: calc(25 * var(--u) - (70 * var(--u) + 50px)) calc(39 * var(--u)) 0;
     border-radius: var(--radius-lg);
