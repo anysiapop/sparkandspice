@@ -322,48 +322,50 @@ const steps = [
       }
     }
   }
+  /* a gentle crossfade (owner's request): the next step starts coming in while the last one dissolves,
+     with little movement and a soft blur */
   @keyframes hw-turn-1 {
     0%,
-    24% {
+    22% {
       opacity: 1;
       translate: 0 0;
       filter: blur(0);
     }
-    34%,
+    35%,
     100% {
       opacity: 0;
-      translate: 0 -64px;
-      filter: blur(6px);
+      translate: 0 -24px;
+      filter: blur(3px);
     }
   }
   @keyframes hw-turn-2 {
     0%,
-    28% {
+    29% {
       opacity: 0;
-      translate: 0 80px;
-      filter: blur(6px);
+      translate: 0 32px;
+      filter: blur(3px);
     }
-    38%,
-    58% {
+    42%,
+    56% {
       opacity: 1;
       translate: 0 0;
       filter: blur(0);
     }
-    68%,
+    69%,
     100% {
       opacity: 0;
-      translate: 0 -64px;
-      filter: blur(6px);
+      translate: 0 -24px;
+      filter: blur(3px);
     }
   }
   @keyframes hw-turn-3 {
     0%,
-    62% {
+    63% {
       opacity: 0;
-      translate: 0 80px;
-      filter: blur(6px);
+      translate: 0 32px;
+      filter: blur(3px);
     }
-    72%,
+    76%,
     100% {
       opacity: 1;
       translate: 0 0;
@@ -372,20 +374,20 @@ const steps = [
   }
   @keyframes hw-tilt-2 {
     0%,
-    28% {
-      rotate: -6deg;
+    29% {
+      rotate: -4deg;
     }
-    40%,
+    44%,
     100% {
       rotate: 0deg;
     }
   }
   @keyframes hw-tilt-3 {
     0%,
-    62% {
-      rotate: 6deg;
+    63% {
+      rotate: 4deg;
     }
-    74%,
+    78%,
     100% {
       rotate: 0deg;
     }
