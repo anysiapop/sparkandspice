@@ -24,11 +24,11 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       <Icon name="menu" />
     </button>
 
-    <a class="logo" href="/" aria-label="Spark & Spice, home" aria-current={current === '/' ? 'page' : undefined}
-      ><span class="logo__full">Spark &amp; Spice</span><span class="logo__short">S&amp;S</span></a
-    >
+    <a class="logo" href="/" aria-label="Spark & Spice, home" aria-current={current === '/' ? 'page' : undefined}>Spark &amp; Spice</a>
 
-    <Button href="/contact" size="sm" variant="ink" class="header-cta">Start your project</Button>
+    <Button href="/contact" size="sm" variant="ink" class="header-cta" aria-label="Start your project"
+      >Start<span class="header-cta__more">&nbsp;your project</span></Button
+    >
   </div>
   </div>
 </header>
@@ -203,10 +203,6 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
   .logo--light {
     color: var(--color-paper);
   }
-  /* Phones: "S&S" in the bar, the bar being full (owner's request); the open menu keeps the full name */
-  .logo__short {
-    display: none;
-  }
   .site-header--light:not(.is-floating) .site-header__bar,
   .site-header--light:not(.is-floating) .logo {
     color: var(--color-paper);
@@ -231,15 +227,12 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     .logo {
       font-size: 1.625rem;
     }
-    .logo__full {
+    /* Phones: the button says only "Start", so the full name fits (owner's request) */
+    .header-cta__more {
       display: none;
     }
-    .logo__short {
-      display: inline;
-      font-size: 1.875rem;
-    }
     .site-header :global(.header-cta) {
-      padding: 10px 10px;
+      padding: 10px 16px;
       min-height: 44px;
       font-size: 0.9375rem;
     }
