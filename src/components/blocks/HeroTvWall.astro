@@ -83,11 +83,15 @@ const looks = {
     photoW: 1262,
     photoH: 569,
     focus: [0.48, 0.5],
+    // the snow tinted to the glass's own cool blue (measured on the photo), so it doesn't fight it (owner's request)
+    snowTint: [0.74, 0.92, 1],
     // feather: the picture's edges fade softly into the glass's blue glow (owner's request), a share of its width
     screens: [{ quad: [[474, 150], [743, 150], [740, 403], [480, 403]], r: 28, feather: 0.09 }],
   },
 };
 const { photo, photoW, photoH, focus, screens } = looks[look];
+// red, green, blue share of the snow's grey (plain grey unless the look sets a tint)
+const snowTint = 'snowTint' in looks[look] ? looks[look].snowTint : [1, 1, 1.03];
 ---
 
 <div
@@ -96,6 +100,7 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
   data-shows={JSON.stringify(shows)}
   data-screens={JSON.stringify(screens)}
   data-photo-w={photoW}
+  data-snow-tint={JSON.stringify(snowTint)}
   style={`--tv-ar: ${photoW / photoH}; --tv-fx: ${focus[0]}; --tv-fy: ${focus[1]}`}
 >
   <div class="tv__stage">
@@ -128,6 +133,7 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
     const urls: string[] = JSON.parse(root.dataset.shows!);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const PHOTO_W = Number(root.dataset.photoW);
+    const [tr, tg, tb]: number[] = JSON.parse(root.dataset.snowTint!);
 
     // Snow: a small field of random grey dots, made afresh every frame and stretched over each screen
     const snow = document.createElement('canvas');
@@ -139,9 +145,9 @@ const { photo, photoW, photoH, focus, screens } = looks[look];
       const d = snowData.data;
       for (let i = 0; i < d.length; i += 4) {
         const v = Math.random() < 0.5 ? Math.random() * 90 : 120 + Math.random() * 135;
-        d[i] = v;
-        d[i + 1] = v;
-        d[i + 2] = v + 8;
+        d[i] = v * tr;
+        d[i + 1] = v * tg;
+        d[i + 2] = Math.min(255, v * tb);
         d[i + 3] = 255;
       }
       sctx.putImageData(snowData, 0, 0);
