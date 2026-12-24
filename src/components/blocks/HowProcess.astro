@@ -1,0 +1,322 @@
+---
+// "The process: from "Hello" to "Launch!"" (frame howitworks-1440): heading, uppercase paragraph (the frame's
+// words), then the four stages as cards in sage, spice, wine and ink, each with a header band.
+// Scrolling (owner's request, as the services folders): stacking cards. Each card scrolls up from below and
+// sticks a header's height lower than the one before, covering it so the earlier headers stay in view, as in
+// the frame; the covered ones dim a touch; once the fourth has landed the stack holds a moment and leaves.
+// Only where a card fits the screen (the tallest sets every card's height); otherwise one under the other.
+// The frame's cards hold placeholder labels: the stages, their key sessions and texts are my words, built on
+// the frame's "four stages, four key sessions and scheduled check-ins in between" (owner to confirm).
+// Sage cards use sage-deep, so their text passes 4.5:1.
+const stages = [
+  {
+    name: 'The Hello',
+    colour: 'sage',
+    session: 'Key session: the discovery call',
+    title: 'We get to know each other.',
+    text: 'A relaxed call about your business, where you want it to go and what isn’t working yet. If we’re a good fit, you get a proposal, a timeline and a date to begin.',
+    items: ['Discovery call', 'Proposal and timeline', 'Your client portal opens', 'A short questionnaire to start'],
+  },
+  {
+    name: 'The Bridge',
+    colour: 'spice',
+    session: 'Key session: the strategy presentation',
+    title: 'From your story to a plan.',
+    text: 'Everything we discovered becomes your strategy: how you’re positioned, what you say and the path from first scroll to booking. You see it all before a single colour is chosen.',
+    items: ['Positioning and key messages', 'Customer journey', 'Website map and page plan', 'A check-in and written summary'],
+  },
+  {
+    name: 'The Reveal',
+    colour: 'wine',
+    session: 'Key session: the design presentation',
+    title: 'Your brand, on the table.',
+    text: 'Your logo, colours, type and website design, presented together so you see how it all works as one. We refine it with your feedback until it feels unmistakably like you.',
+    items: ['Brand identity', 'Website design', 'Refinements with your feedback', 'Brand guidelines'],
+  },
+  {
+    name: 'The Launch',
+    colour: 'ink',
+    session: 'Key session: the handover',
+    title: 'Ready, set, sell.',
+    text: 'Your website is built, tested on every screen and set up to be found on Google. We launch it together, and you leave knowing exactly how to run it.',
+    items: ['Build and testing on every screen', 'Search set-up', 'Launch day', 'Handover and walkthrough'],
+  },
+];
+---
+
+<section class="hw-process" aria-labelledby="hw-process-title">
+  <h2 id="hw-process-title" class="hw-process__title reveal-heading">The process: from “Hello” to “Launch!”</h2>
+  <p class="hw-process__lead reveal-rise">
+    From the first hello to launch day, you always know what’s happening and what comes next. Four stages, four key
+    sessions and scheduled check-ins in between, so your project moves fast without ever feeling rushed.
+  </p>
+  <ol class="hw-cards" data-hw-cards>
+    {
+      stages.map((s, i) => (
+        <li class:list={['hw-card', `hw-card--${s.colour}`]} style={`--i: ${i}`} data-hw-card>
+          <h3 class="hw-card__head">
+            {i + 1}. {s.name} //<span class="hw-card__session"> {s.session}</span>
+          </h3>
+          <div class="hw-card__body">
+            <div class="hw-card__main">
+              <p class="hw-card__title">{s.title}</p>
+              <p class="hw-card__text">{s.text}</p>
+            </div>
+            <ul class="hw-card__items">
+              {s.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="hw-cards__hold" aria-hidden="true"></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hw-cards]').forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-hw-card]')];
+    const hold = root.nextElementSibling as HTMLElement | null;
+    const layout = () => {
+      root.classList.remove('is-stacked');
+      hold?.classList.remove('is-stacked');
+      root.style.removeProperty('--card-h');
+      // every card as tall as the tallest, so each covers the last exactly
+      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      const step = cards[0].querySelector<HTMLElement>('.hw-card__head')!.offsetHeight;
+      const stack = tallest + step * (cards.length - 1);
+      if (stack + 32 > innerHeight) return;
+      root.style.setProperty('--card-h', tallest + 'px');
+      root.style.setProperty('--step', step + 'px');
+      root.style.setProperty('--stack-top', Math.max(16, Math.round((innerHeight - stack) / 2)) + 'px');
+      root.classList.add('is-stacked');
+      hold?.classList.add('is-stacked');
+    };
+
+    // A covered card dims a touch as the next one slides over it
+    let ticking = false;
+    const dim = () => {
+      ticking = false;
+      if (!root.classList.contains('is-stacked')) {
+        cards.forEach((c) => c.style.removeProperty('filter'));
+        return;
+      }
+      cards.forEach((c, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        const a = c.getBoundingClientRect();
+        const covered = Math.min(1, Math.max(0, (a.bottom - next.getBoundingClientRect().top) / a.height));
+        c.style.filter = covered > 0 ? `brightness(${1 - 0.2 * covered})` : '';
+      });
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(dim);
+        }
+      },
+      { passive: true },
+    );
+    let timer = 0;
+    addEventListener('resize', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(layout, 150);
+    });
+    document.fonts.ready.then(layout);
+    layout();
+  });
+</script>
+
+<style>
+  .hw-process {
+    padding: calc(134 * var(--u)) 0 0;
+    text-align: center;
+  }
+  .hw-process__title {
+    width: min(100% - 48px, 1000px);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+  .hw-process__lead {
+    width: min(100% - 48px, 720px);
+    margin: calc(70 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  /* Cards 971 wide, a 75-high header band each (frame) */
+  .hw-cards {
+    width: min(calc(971 * var(--u)), 100% - 32px);
+    margin: calc(80 * var(--u)) auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  /* 546 tall at 1440, as the frame's front card (the script then makes every card as tall as the tallest) */
+  .hw-card {
+    min-height: var(--card-h, calc(546 * var(--u)));
+    border-radius: var(--radius-sm);
+    color: var(--color-paper);
+  }
+  .hw-card + .hw-card {
+    margin-top: 16px;
+  }
+  .hw-card--sage {
+    background: var(--color-sage-deep);
+  }
+  .hw-card--spice {
+    background: var(--color-spice);
+  }
+  .hw-card--wine {
+    background: var(--color-wine);
+  }
+  .hw-card--ink {
+    background: var(--color-ink);
+  }
+  .hw-card__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    min-height: max(56px, calc(75 * var(--u)));
+    margin: 0;
+    padding: 6px calc(32 * var(--u)) 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--text-label);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .hw-card__session {
+    font-size: var(--text-ui);
+    opacity: 0.8;
+  }
+  .hw-card__body {
+    display: flex;
+    gap: calc(64 * var(--u));
+    justify-content: space-between;
+    padding: calc(56 * var(--u)) calc(64 * var(--u)) calc(64 * var(--u)) calc(32 * var(--u));
+  }
+  .hw-card__main {
+    width: calc(470 * var(--u));
+    min-width: min(100%, 320px);
+  }
+  .hw-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: 1.05;
+  }
+  .hw-card__text {
+    margin: calc(28 * var(--u)) 0 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .hw-card__items {
+    flex: none;
+    width: calc(300 * var(--u));
+    min-width: 220px;
+    margin: calc(12 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-body);
+    line-height: 1.3;
+  }
+  .hw-card__items li {
+    position: relative;
+    padding: 0 0 14px 26px;
+    border-bottom: 1px solid rgb(251 248 239 / 0.3);
+  }
+  .hw-card__items li + li {
+    margin-top: 14px;
+  }
+  .hw-card__items li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-size: 0.8em;
+    color: var(--color-blush);
+  }
+  .hw-card--spice .hw-card__items li::before {
+    color: var(--color-paper);
+  }
+
+  /* Stacking (set by the script): each card sticks one header lower than the last; the space between
+     them is the scroll it takes for the next one to rise; the stack holds a moment, then leaves */
+  .hw-cards.is-stacked .hw-card {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--i) * var(--step));
+    margin-bottom: calc((3 - var(--i)) * var(--step));
+  }
+  .hw-cards.is-stacked .hw-card + .hw-card {
+    margin-top: 40vh;
+  }
+  .hw-cards__hold.is-stacked {
+    height: 30vh;
+  }
+
+  @media (max-width: 74.99rem) {
+    .hw-card__body {
+      padding: 40px 40px 48px 32px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .hw-process {
+      padding-top: 96px;
+    }
+    .hw-process__lead {
+      margin-top: 32px;
+      font-size: 1rem;
+    }
+    .hw-cards {
+      width: calc(100% - 24px);
+      margin-top: 48px;
+    }
+    .hw-card__head {
+      padding: 4px 20px 0;
+      font-size: 1.0625rem;
+    }
+    .hw-card__session {
+      display: none;
+    }
+    .hw-card__body {
+      flex-direction: column;
+      gap: 24px;
+      padding: 24px 20px 32px;
+    }
+    .hw-card__main,
+    .hw-card__items {
+      width: auto;
+      min-width: 0;
+    }
+    .hw-card__title {
+      font-size: 2.125rem;
+    }
+    .hw-card__text {
+      margin-top: 16px;
+      font-size: 1.0625rem;
+    }
+    .hw-card__items {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+    .hw-card__items li {
+      padding-bottom: 10px;
+    }
+    .hw-card__items li + li {
+      margin-top: 10px;
+    }
+    .hw-cards.is-stacked .hw-card + .hw-card {
+      margin-top: 16vh;
+    }
+    .hw-cards__hold.is-stacked {
+      height: 8vh;
+    }
+  }
+</style>

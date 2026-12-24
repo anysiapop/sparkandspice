@@ -1,0 +1,102 @@
+---
+// How it works (frame howitworks-1440): the method hero with the wax seal, a statement with photos in its lines,
+// the three steps on wine (the screen turns wine while they pass, owner's request), the four stages as
+// stacking cards, "What you get" with its marquee, a closing statement, the paper "Ready to be next?" card
+// (as on Services, owner's request), the newsletter (development only) and the heart divider.
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HowHero from '../components/blocks/HowHero.astro';
+import HowIntro from '../components/blocks/HowIntro.astro';
+import HowSteps from '../components/blocks/HowSteps.astro';
+import HowProcess from '../components/blocks/HowProcess.astro';
+import HowGet from '../components/blocks/HowGet.astro';
+import IntroStatement from '../components/blocks/IntroStatement.astro';
+import ReadyNext from '../components/blocks/ReadyNext.astro';
+import Newsletter from '../components/blocks/Newsletter.astro';
+import HeartDivider from '../components/blocks/HeartDivider.astro';
+import hero from '../assets/images/hiw-hero.jpg';
+import { site } from '../lib/site';
+
+const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'How it works', item: `${site.url}/how-it-works` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="How it works | The Spark & Spice method, from hello to launch"
+  description="Three steps, one story: the Spark, the Recipe and the Spice. See how a brand and website come together, the four stages from hello to launch, and what you get."
+  ogImage={og.src}
+  ogImageAlt="Spark & Spice: light glittering on dark green water"
+  jsonLd={jsonLd}
+  headerTone="light"
+>
+  <div class="hw-page">
+    <HowHero />
+    <HowIntro />
+    <HowSteps />
+    <HowProcess />
+    <HowGet />
+    <div class="hw-close">
+      <IntroStatement
+        cutouts={false}
+        heading={{
+          before: 'Every step has a reason, every detail has a job, and every brand leaves the studio',
+          script: 'ready',
+          after: 'to be remembered.',
+        }}
+        scriptWidth={185}
+        scriptSage
+        text="Spark&Spice is everything I learned in five years of design, poured into one method. You skip the guesswork, the endless font debates and the DIY patching, and go straight to a brand that feels like you and sells like it."
+      />
+    </div>
+    <div class="hw-ready">
+      <ReadyNext
+        variant="paper"
+        text={[
+          'You’ve seen how it works. Now picture your own story getting',
+          'the same treatment: a brand people remember and a website',
+          'that turns curious scrollers into clients. Bookings for 2027',
+          'are open, so let’s find your spot.',
+        ]}
+      />
+    </div>
+    {showNewsletter && <Newsletter before="Weekly" gap="calc(43 * var(--u))" />}
+    <HeartDivider />
+  </div>
+</BaseLayout>
+
+<style>
+  /* The wine layer (HowSteps) sits in this page's own stacking context, behind every section */
+  .hw-page {
+    isolation: isolate;
+  }
+  .hw-close {
+    margin-top: calc(200 * var(--u));
+  }
+  .hw-ready {
+    margin-top: calc(320 * var(--u));
+  }
+  @media (max-width: 47.99rem) {
+    .hw-close {
+      margin-top: 104px;
+    }
+    .hw-close :global(.intro__text) {
+      margin-top: 28px;
+    }
+    .hw-ready {
+      margin-top: 120px;
+    }
+  }
+</style>

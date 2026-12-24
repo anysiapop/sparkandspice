@@ -166,6 +166,7 @@
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
+  --radius-xl: 40px; /* How it works hero card (measured from the frame) */
 
   --breakpoint-md: 48rem;   /* 768 */
   --breakpoint-lg: 64rem;   /* 1024 */

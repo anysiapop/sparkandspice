@@ -140,6 +140,7 @@ Note: in Figma the footer starts 2px from the left edge (left: 2px, width 1438px
 | Token | Value | Where used |
 |---|---|---|
 | `--radius-lg` | 24px | Hero card, method card, newsletter panel |
+| `--radius-xl` | 40px | How it works hero card (measured from the exported photo) |
 | `--radius-md` | 16px | Tagline banner |
 | `--radius-sm` | 8px | Social icon tiles |
 | `--radius-arch` | 180.04px (half the card width: a full quarter circle) | Top outer corner of the left and right testimonial cards |

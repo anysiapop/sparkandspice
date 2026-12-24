@@ -1,0 +1,237 @@
+---
+// "What you get" (frame howitworks-1440): a sage card 27 from the sides, "WHAT YOU GET ·" running across its
+// top as a marquee (owner's request; "GET" in italic, as in the frame), an uppercase paragraph and six things
+// every project comes with, each a photo in a 10px white frame, a bold label and a line (the frame's words;
+// the photos are 1x crops from the frame). The card is sage-deep with the method card's paper texture
+// multiplied over it, so the cream text passes 4.5:1.
+// Motion: the marquee runs (CSS only; it stands still under reduced motion, and the heading is read once);
+// the six rise in one after another as they scroll in, their frames settling from a slight tilt.
+import { getImage } from 'astro:assets';
+import Picture from '../ui/Picture.astro';
+import grain from '../../assets/images/method-paper.jpg';
+import p1 from '../../assets/images/hiw-get-1.jpg';
+import p2 from '../../assets/images/hiw-get-2.jpg';
+import p3 from '../../assets/images/hiw-get-3.jpg';
+import p4 from '../../assets/images/hiw-get-4.jpg';
+import p5 from '../../assets/images/hiw-get-5.jpg';
+import p6 from '../../assets/images/hiw-get-6.jpg';
+
+const grainImg = await getImage({ src: grain, format: 'webp', width: 1400, quality: 70 });
+
+const items = [
+  { img: p1, alt: 'A woman working late at a desk under a wall of notes and photos', label: 'Client portal', text: 'One home for your files, timeline, feedback and next steps. No more digging through emails.' },
+  { img: p2, alt: 'A table crowded with flowers, a lamp and leather bags', label: 'Discovery session', text: 'A deep dive into your story, goals and customers, so every decision after it has a reason.' },
+  { img: p3, alt: 'A typewriter with a sheet of paper that reads Review', label: 'Presentations & reviews', text: 'Four key sessions plus written summaries, so you can review everything in your own time.' },
+  { img: p4, alt: 'A woman sorting through clothes in a shop', label: 'Brand strategy', text: 'Your positioning, key messages and customer journey, mapped from the first scroll to the booking.' },
+  { img: p5, alt: 'A colourful mood board of clothes and accessories', label: 'Visual identity', text: 'Logo, colour palette, typography and guidelines that feel like you and sell like it.' },
+  { img: p6, alt: 'A hand holding a phone with a website open on it', label: 'Custom website', text: 'Designed and built just for you, beautiful on every screen and set up to be found.' },
+];
+const run = Array.from({ length: 4 });
+---
+
+<section class="hw-get" aria-labelledby="hw-get-title" style={`--grain:url(${grainImg.src})`}>
+  <h2 id="hw-get-title" class="sr-only">What you get</h2>
+  <div class="hw-get__marquee" aria-hidden="true">
+    <div class="hw-get__track">
+      {
+        [0, 1].map(() => (
+          <span class="hw-get__run">
+            {run.map(() => (
+              <span class="hw-get__phrase">
+                What you <em>get</em> ·{' '}
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+  <p class="hw-get__lead">
+    Everything you need to launch with confidence, and nothing you don’t. The exact deliverables depend on the
+    experience you choose, but every project comes with these six things, plus a few surprises along the way.
+  </p>
+  <ul class="hw-get__list">
+    {
+      items.map((it, i) => (
+        <li class="hw-get__item" style={`--col: ${i % 3}`}>
+          <Picture src={it.img} alt={it.alt} sizes="(min-width: 48rem) 213px, 40vw" pictureClass="hw-get__photo" />
+          <h3 class="hw-get__label">{it.label}</h3>
+          <p class="hw-get__text">{it.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .hw-get {
+    position: relative;
+    isolation: isolate;
+    margin: calc(265 * var(--u)) calc(27 * var(--u)) 0;
+    padding: calc(13 * var(--u)) 0 calc(170 * var(--u));
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-sage-deep);
+    color: var(--color-paper);
+  }
+  .hw-get::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grain) center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  /* WHAT YOU GET · running right to left, in the wordmark size (the frame's caps are 191 tall) */
+  .hw-get__marquee {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .hw-get__track {
+    display: inline-flex;
+  }
+  .hw-get__run {
+    flex: none;
+  }
+  .hw-get__phrase {
+    font-family: var(--font-display);
+    font-size: var(--text-wordmark);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .hw-get__phrase em {
+    font-style: italic;
+  }
+  .hw-get__lead {
+    width: min(100% - 48px, 712px);
+    margin: calc(120 * var(--u)) auto 0;
+    font-size: var(--text-lead);
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  /* Three columns 233 wide at 317, 604 and 891, rows 228 apart under the frames (frame) */
+  .hw-get__list {
+    display: grid;
+    grid-template-columns: repeat(3, calc(233 * var(--u)));
+    column-gap: calc(54 * var(--u));
+    row-gap: calc(64 * var(--u));
+    justify-content: center;
+    margin: calc(160 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hw-get__item :global(.hw-get__photo) {
+    display: block;
+    border: 10px solid var(--color-paper);
+  }
+  .hw-get__item :global(.hw-get__photo img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+  }
+  .hw-get__label {
+    margin: calc(14 * var(--u)) 0 0;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-body);
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  .hw-get__text {
+    margin: calc(12 * var(--u)) 0 0;
+    font-size: var(--text-body);
+    line-height: 1.3;
+  }
+
+  @media (max-width: 74.99rem) {
+    .hw-get__list {
+      grid-template-columns: repeat(3, minmax(0, 233px));
+      column-gap: 32px;
+      padding-inline: 40px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .hw-get {
+      margin: 112px 12px 0;
+      padding: 8px 0 72px;
+    }
+    .hw-get__phrase {
+      font-size: 6rem;
+    }
+    .hw-get__lead {
+      margin-top: 40px;
+      font-size: 1rem;
+    }
+    .hw-get__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 16px;
+      margin-top: 56px;
+      padding-inline: 20px;
+    }
+    .hw-get__item :global(.hw-get__photo) {
+      border-width: 6px;
+    }
+    .hw-get__label {
+      margin-top: 12px;
+      font-size: 0.9375rem;
+    }
+    .hw-get__text {
+      margin-top: 8px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hw-get__track {
+      animation: hw-marquee 28s linear infinite;
+    }
+    @supports (animation-timeline: view()) {
+      .hw-get__item {
+        animation: hw-item-in linear both;
+        animation-timeline: view();
+        animation-range: entry calc(10% + var(--col) * 12%) cover calc(32% + var(--col) * 6%);
+      }
+      .hw-get__item :global(.hw-get__photo) {
+        animation: hw-frame-settle linear both;
+        animation-timeline: view();
+        animation-range: entry calc(10% + var(--col) * 12%) cover calc(36% + var(--col) * 6%);
+      }
+      .hw-get__lead {
+        animation: hw-item-in linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+      }
+    }
+  }
+  .hw-get__marquee:hover .hw-get__track {
+    animation-play-state: paused;
+  }
+  @keyframes hw-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes hw-item-in {
+    from {
+      opacity: 0;
+      translate: 0 56px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes hw-frame-settle {
+    from {
+      rotate: calc(-4deg + var(--col) * 4deg);
+    }
+    to {
+      rotate: 0deg;
+    }
+  }
+</style>

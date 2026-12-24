@@ -1,0 +1,291 @@
+---
+// How it works hero (frame howitworks-1440): the green water photo in a rounded card 45 from the sides and
+// 25 from the top, running up behind the header (light header), "the / Spark & Spice / method" over it, and
+// the landing page's S&S wax seal (owner's request: the method card's stamp) half over the card's bottom edge.
+// Motion (owner's requests): the landing hero's intro (the photo fills the screen, then shrinks into the card)
+// while "the" drops in, the script name writes itself on and "method" rises, then the seal is pressed on.
+// While scrolling the words spread apart: "the" drifts up and left, "method" down and right, the name grows a
+// touch; the seal turns a little and the text lags the page. Scrolling up plays it back.
+import Picture from '../ui/Picture.astro';
+import photo from '../../assets/images/hiw-hero.jpg';
+import seal from '../../assets/images/wax-seal-monogram.png';
+---
+
+<section class="hw-hero" aria-labelledby="hw-title" data-hw-hero>
+  <div class="hw-hero__frame">
+    <div class="hw-hero__media" data-hw-media>
+      <Picture src={photo} alt="" sizes="100vw" priority class="hw-hero__img" />
+    </div>
+    <div class="hw-hero__card">
+      <h1 id="hw-title" class="hw-hero__title" data-hw-text>
+        <span class="hw-hero__the">the</span>{' '}
+        <span class="hw-hero__name"><span>Spark &amp; Spice</span></span>{' '}
+        <span class="hw-hero__method">method</span>
+      </h1>
+    </div>
+    <div class="hw-hero__seal">
+      <Picture src={seal} alt="" sizes="166px" />
+    </div>
+  </div>
+</section>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector<HTMLElement>('[data-hw-hero]');
+  const media = document.querySelector<HTMLElement>('[data-hw-media]');
+
+  // The landing hero's intro: only when the page opens at the top
+  if (hero && media && !reduce && window.scrollY < 10) {
+    const rect = media.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    const radius = getComputedStyle(media).borderRadius;
+    const from = {
+      top: `${-rect.top}px`,
+      left: `${-rect.left}px`,
+      width: `${vw}px`,
+      height: `${Math.max(vh, rect.bottom)}px`,
+      borderRadius: '0px',
+    };
+    const to = { top: '0px', left: '0px', width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: radius };
+    hero.classList.add('is-intro');
+    const anim = media.animate([from, from, to], {
+      duration: 1900,
+      easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+      fill: 'backwards',
+    });
+    anim.finished.finally(() => hero.classList.remove('is-intro'));
+  }
+</script>
+
+<style>
+  .hw-hero {
+    /* runs up behind the header, as in the frame */
+    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    padding: calc(25 * var(--u)) calc(45 * var(--u)) 0;
+  }
+  .hw-hero__frame {
+    position: relative;
+    height: max(460px, calc(655 * var(--u)));
+  }
+  .hw-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--color-ink);
+  }
+  .hw-hero__media :global(picture),
+  .hw-hero__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hw-hero__card {
+    position: relative;
+    z-index: 6;
+    height: 100%;
+    overflow: clip;
+    border-radius: var(--radius-xl);
+    color: var(--color-paper);
+  }
+  /* The three parts placed as in the frame: "the" at 247 in the card, "method" ending 248 from its right */
+  .hw-hero__title {
+    position: absolute;
+    left: calc(247 * var(--u));
+    top: calc(197 * var(--u));
+    width: calc(855 * var(--u));
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1-sm);
+    line-height: 1;
+  }
+  .hw-hero__the,
+  .hw-hero__method,
+  .hw-hero__name {
+    display: block;
+  }
+  .hw-hero__name > span {
+    display: inline-block;
+    margin: calc(-6 * var(--u)) 0 0 calc(-2 * var(--u));
+    font-family: var(--font-script);
+    font-size: calc(143 * var(--u));
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .hw-hero__method {
+    margin-top: calc(17 * var(--u));
+    text-align: right;
+  }
+  /* The seal over the card's bottom edge (frame: 166 wide, its top 96 above the edge) */
+  .hw-hero__seal {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    bottom: calc(-85 * var(--u));
+    width: calc(166 * var(--u));
+    min-width: 96px;
+    translate: -50% 0;
+  }
+  .hw-hero__seal :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 74.99rem) {
+    .hw-hero__title {
+      left: 50%;
+      top: 50%;
+      width: min(86%, 700px);
+      transform: translate(-50%, -55%);
+    }
+    .hw-hero__name > span {
+      font-size: clamp(4rem, 12vw, 8rem);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .hw-hero {
+      margin-top: -76px;
+      padding: 12px 12px 0;
+    }
+    .hw-hero__frame {
+      height: max(480px, 74svh);
+    }
+    .hw-hero__title {
+      width: calc(100% - 40px);
+      font-size: 2.75rem;
+    }
+    .hw-hero__name > span {
+      font-size: clamp(2.75rem, 14.5vw, 4.75rem);
+    }
+    .hw-hero__method {
+      margin-top: -4px;
+    }
+    .hw-hero__seal {
+      bottom: -52px;
+      width: 104px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Arrival: "the" drops in, the name writes itself on from left to right, "method" rises; then the seal
+       is pressed on. Played on every visit, intro or not. */
+    .hw-hero.is-intro .hw-hero__card {
+      overflow: visible;
+    }
+    .hw-hero__the {
+      animation: hw-drop 1000ms var(--ease-out-soft) 250ms both;
+    }
+    .hw-hero__name > span {
+      animation: hw-write 1500ms cubic-bezier(0.45, 0, 0.25, 1) 550ms both;
+    }
+    .hw-hero__method {
+      animation: hw-rise 1000ms var(--ease-out-soft) 1300ms both;
+    }
+    .hw-hero__seal {
+      animation: hw-stamp 700ms cubic-bezier(0.3, 1.4, 0.5, 1) 1900ms both;
+    }
+
+    /* Scroll: the words spread apart, the seal turns, the text lags the page a little */
+    @supports (animation-timeline: scroll()) {
+      .hw-hero__title {
+        animation: hw-lag linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 80svh;
+      }
+      .hw-hero__the {
+        animation:
+          hw-drop 1000ms var(--ease-out-soft) 250ms both,
+          hw-the-out linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0px 70svh;
+      }
+      .hw-hero__method {
+        animation:
+          hw-rise 1000ms var(--ease-out-soft) 1300ms both,
+          hw-method-out linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0px 70svh;
+      }
+      .hw-hero__name {
+        animation: hw-name-out linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 70svh;
+      }
+      .hw-hero__seal :global(picture) {
+        display: block;
+        animation: hw-seal-turn linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 80svh;
+      }
+    }
+  }
+  @keyframes hw-drop {
+    from {
+      opacity: 0;
+      translate: 0 -0.6em;
+      filter: blur(8px);
+    }
+  }
+  @keyframes hw-rise {
+    from {
+      opacity: 0;
+      translate: 0 0.6em;
+      filter: blur(8px);
+    }
+  }
+  @keyframes hw-write {
+    from {
+      clip-path: inset(-20% 100% -40% -5%);
+    }
+    to {
+      clip-path: inset(-20% -5% -40% -5%);
+    }
+  }
+  @keyframes hw-stamp {
+    from {
+      opacity: 0;
+      scale: 1.7;
+      rotate: -14deg;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+  @keyframes hw-the-out {
+    to {
+      transform: translate(-6vw, -0.8em);
+      opacity: 0.2;
+    }
+  }
+  @keyframes hw-method-out {
+    to {
+      transform: translate(6vw, 0.8em);
+      opacity: 0.2;
+    }
+  }
+  @keyframes hw-name-out {
+    to {
+      transform: scale(1.08);
+      filter: blur(3px);
+      opacity: 0.55;
+    }
+  }
+  @keyframes hw-lag {
+    to {
+      translate: 0 calc(110 * var(--u));
+    }
+  }
+  @keyframes hw-seal-turn {
+    to {
+      rotate: 32deg;
+    }
+  }
+</style>

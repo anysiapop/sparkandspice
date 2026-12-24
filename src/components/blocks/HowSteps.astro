@@ -1,0 +1,274 @@
+---
+// The three steps (frame howitworks-1440): The Spark, The Recipe, The Spice on wine, each a number, a script
+// title, a paragraph and "What you get", beside the photo collage (the frame shows the same collage three
+// times; per-step photos are still to come). Text and collage swap sides on the middle step.
+// The words are the frame's.
+// Motion (owner's request, as on the links page): the whole screen turns wine as the steps come in and back
+// to cream as they leave: a fixed layer behind the page (the page wrapper isolates it; this section must not
+// form a stacking context) whose opacity follows the section's view timeline. Without support the section
+// is simply wine. The collage swings into place and the titles rise in as each step scrolls in.
+import Picture from '../ui/Picture.astro';
+import collage from '../../assets/images/hiw-collage.png';
+
+const steps = [
+  {
+    n: '1/3',
+    title: 'The Spark',
+    text: 'Every project starts with a conversation about you: your story, your values, your goals and the people you want to reach. I dig into your business, your competitors and your customers, and into the moments where they fall in love with you or quietly drift away. This is where we find the spark that makes your business impossible to copy.',
+    get: 'What you get: a clear picture of who you are, and exactly who you’re for.',
+  },
+  {
+    n: '2/3',
+    title: 'The Recipe',
+    text: 'Now I write your recipe. I turn everything we discovered into a strategy: how you’re positioned, what makes you different, and the key messages your customers need to hear. Then I map the journey from first scroll to booking, so every page has a job and every button knows where it’s going. No guessing, just a tested recipe made for you.',
+    get: 'What you get: your positioning, your message and a website plan built to sell.',
+  },
+  {
+    n: '3/3',
+    title: 'The Spice',
+    text: 'This is where it all comes to life. Your logo, colour palette, typography and brand guidelines, then a custom website designed and built around them. Every page works beautifully on mobile, is set up to be found on Google and sounds like you. The result is a brand that looks as good as what you sell.',
+    get: 'What you get: a signature brand and website, ready to launch and ready to sell.',
+  },
+];
+---
+
+<section class="hw-steps" aria-labelledby="hw-steps-title">
+  <div class="hw-steps__bg" aria-hidden="true"></div>
+  <h2 id="hw-steps-title" class="sr-only">The method in three steps</h2>
+  <ol class="hw-steps__list">
+    {
+      steps.map((s, i) => (
+        <li class:list={['hw-step', { 'hw-step--flip': i % 2 === 1 }]}>
+          <div class="hw-step__text">
+            <p class="hw-step__n" aria-hidden="true">{s.n}</p>
+            <h3 class="hw-step__title">
+              <span class="sr-only">Step {i + 1} of 3: </span>
+              {s.title}
+            </h3>
+            <p class="hw-step__p">{s.text}</p>
+            <p class="hw-step__p hw-step__get">{s.get}</p>
+          </div>
+          <Picture
+            src={collage}
+            alt={i === 0 ? 'Photos in white frames: a woman in a glittering star headpiece and sunglasses, a woman holding up a small gold mirror, and a card that reads FAQ' : ''}
+            sizes="(min-width: 48rem) 411px, 80vw"
+            pictureClass="hw-step__collage"
+          />
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .hw-steps {
+    position: relative;
+    padding: calc(119 * var(--u)) 0 calc(289 * var(--u));
+    margin-top: calc(116 * var(--u));
+    background: var(--color-wine);
+    color: var(--color-paper);
+  }
+  .hw-steps__bg {
+    display: none;
+  }
+  .hw-steps__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Text at 208 (502 wide), collage at 858 (411 wide); flipped: collage at 187, text at 746 */
+  .hw-step {
+    display: flex;
+    align-items: center;
+    gap: calc(148 * var(--u));
+    padding-left: calc(208 * var(--u));
+  }
+  .hw-step + .hw-step {
+    margin-top: calc(418 * var(--u));
+  }
+  .hw-step--flip {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: calc(151 * var(--u));
+    padding-left: calc(187 * var(--u));
+  }
+  .hw-step__text {
+    width: calc(502 * var(--u));
+    flex: none;
+  }
+  .hw-step__n {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: 1;
+  }
+  .hw-step__title {
+    margin: calc(34 * var(--u)) 0 0 calc(-2 * var(--u));
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: calc(92 * var(--u));
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .hw-step__p {
+    margin: calc(34 * var(--u)) 0 0;
+    font-size: var(--text-body);
+    line-height: 1.2;
+  }
+  .hw-step__get {
+    margin-top: calc(36 * var(--u));
+  }
+  .hw-step :global(.hw-step__collage) {
+    display: block;
+    flex: none;
+    width: calc(411 * var(--u));
+  }
+  .hw-step :global(.hw-step__collage img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Tablet: a little narrower, the same two columns */
+  @media (max-width: 74.99rem) {
+    .hw-step,
+    .hw-step--flip {
+      gap: 48px;
+      padding-inline: 48px;
+      justify-content: center;
+    }
+    .hw-step__text {
+      width: min(460px, 52%);
+    }
+    .hw-step :global(.hw-step__collage) {
+      width: min(340px, 40%);
+    }
+    .hw-step__title {
+      font-size: 5rem;
+    }
+  }
+  /* Phones: one column, the collage above the text */
+  @media (max-width: 47.99rem) {
+    .hw-steps {
+      padding: 88px 0 96px;
+      margin-top: 72px;
+    }
+    .hw-step,
+    .hw-step--flip {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 32px;
+      padding-inline: 24px;
+    }
+    .hw-step + .hw-step {
+      margin-top: 112px;
+    }
+    .hw-step__text {
+      width: auto;
+    }
+    .hw-step :global(.hw-step__collage) {
+      width: min(78%, 320px);
+      margin-inline: auto;
+    }
+    .hw-step__n {
+      font-size: 3.5rem;
+    }
+    .hw-step__title {
+      margin-top: 16px;
+      font-size: 4rem;
+    }
+    .hw-step__p {
+      margin-top: 20px;
+      font-size: 1.0625rem;
+      line-height: 1.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* The screen turns wine while the steps pass; the section itself stays see-through */
+      .hw-steps {
+        background: none;
+        view-timeline: --hw-steps block;
+      }
+      .hw-steps__bg {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: var(--color-wine);
+        opacity: 0;
+        pointer-events: none;
+        animation: hw-wine linear both;
+        animation-timeline: --hw-steps;
+        animation-range: cover 0% cover 100%;
+      }
+      .hw-step :global(.hw-step__collage) {
+        animation: hw-swing linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+      .hw-step--flip :global(.hw-step__collage) {
+        animation-name: hw-swing-flip;
+      }
+      .hw-step__n,
+      .hw-step__title {
+        animation: hw-step-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 35%;
+      }
+    }
+  }
+  /* In once the cream paragraph above has mostly left (the section's top past the middle of the screen),
+     out once the last step has mostly left */
+  @keyframes hw-wine {
+    0%,
+    15% {
+      opacity: 0;
+    }
+    23%,
+    82% {
+      opacity: 1;
+    }
+    90%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes hw-swing {
+    from {
+      opacity: 0;
+      translate: 0 80px;
+      rotate: 6deg;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+  @keyframes hw-swing-flip {
+    from {
+      opacity: 0;
+      translate: 0 80px;
+      rotate: -6deg;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+  @keyframes hw-step-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+  }
+</style>
