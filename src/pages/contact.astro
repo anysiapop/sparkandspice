@@ -1,0 +1,64 @@
+---
+// Contact (frames "Contact opener" and contact-1440): the cream card that opens on scroll, the inquiry form
+// (the owner's own questions, not the frame's sample form), the FAQ on wine with the "Fill out the form"
+// button, the paper newsletter (development only) and a white heart before the footer (owner's request).
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactHero from '../components/blocks/ContactHero.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import ContactFaq from '../components/blocks/ContactFaq.astro';
+import Newsletter from '../components/blocks/Newsletter.astro';
+import HeartDivider from '../components/blocks/HeartDivider.astro';
+import portrait from '../assets/images/about-blazer.jpg';
+import { site } from '../lib/site';
+
+const og = await getImage({ src: portrait, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+// No newsletter provider yet: the section shows while developing, never on the live site.
+const showNewsletter = import.meta.env.DEV;
+
+const experiences = (await getCollection('services'))
+  .map((s) => s.data)
+  .sort((a, b) => a.order - b.order)
+  .map(({ name, price, time }) => ({ name, price, time }));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: `${site.url}/contact` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact Spark & Spice',
+    url: `${site.url}/contact`,
+  },
+];
+---
+
+<BaseLayout
+  title="Contact | Start your brand or website with Spark & Spice"
+  description="Tell me about your business and where you want it to go. I read every inquiry myself and reply within 24 hours, with honest next steps and a time to talk."
+  ogImage={og.src}
+  ogImageAlt="Tijana, the designer behind Spark & Spice, in a black blazer"
+  jsonLd={jsonLd}
+>
+  <ContactHero />
+  <ContactForm experiences={experiences} />
+  <div class="ct-wine">
+    <ContactFaq />
+    {showNewsletter && <Newsletter before="Weekly" tone="paper" gap="calc(132 * var(--u))" />}
+    <HeartDivider tone="white" />
+  </div>
+</BaseLayout>
+
+<style>
+  .ct-wine {
+    background: var(--color-wine);
+  }
+</style>

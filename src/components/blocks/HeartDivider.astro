@@ -1,10 +1,14 @@
 ---
-// Small heart before the footer (Figma image 312).
+// Small heart before the footer (Figma image 312). `tone="white"`: on the wine (contact, owner's request).
 import { Image } from 'astro:assets';
 import heart from '../../assets/images/heart.png';
+interface Props {
+  tone?: 'ink' | 'white';
+}
+const { tone = 'ink' } = Astro.props;
 ---
 
-<div class="heart-divider">
+<div class:list={['heart-divider', { 'heart-divider--white': tone === 'white' }]}>
   <Image src={heart} alt="" width={29} height={38} />
 </div>
 
@@ -20,6 +24,12 @@ import heart from '../../assets/images/heart.png';
   .heart-divider :global(img) {
     width: 29px;
     height: auto;
+  }
+  .heart-divider--white {
+    background: var(--color-wine);
+  }
+  .heart-divider--white :global(img) {
+    filter: brightness(0) invert(1);
   }
 
   /* Scroll touch (stands still under reduced motion) */

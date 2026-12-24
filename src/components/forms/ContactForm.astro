@@ -1,0 +1,465 @@
+---
+// The inquiry form (in place of the frame's sample form, which came from another designer: owner's request).
+// Six questions about the business, the experience it leans towards, timing and how it found the studio.
+// Works without JavaScript (the browser checks the fields, the endpoint answers with a page); with it, the
+// answers are checked here first, sent in the background, and the errors or the thank-you note announced.
+// Sent to /api/contact, which checks everything again and emails the owner.
+import Button from '../ui/Button.astro';
+import { timing, sources, notSure, limits, honeypot } from '../../lib/contact';
+
+interface Props {
+  experiences: { name: string; price: number; time: string }[];
+}
+const { experiences } = Astro.props;
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+// Cloudflare Turnstile (spam check): only once its keys exist (see CLAUDE.md)
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<section class="ct-form" id="inquiry" aria-labelledby="ct-form-title">
+  <div class="ct-form__panel" data-inquiry>
+    <div class="ct-form__head">
+      <h2 id="ct-form-title" class="ct-form__title reveal-heading">Tell me about your <em>project</em>.</h2>
+      <p class="ct-form__intro">A few short questions, about five minutes. The ones marked <span aria-hidden="true">*</span><span class="sr-only">with a star</span> are needed.</p>
+    </div>
+
+    <form class="ct-form__form" action="/api/contact" method="post" data-inquiry-form>
+      <div class="ct-form__grid">
+        <div class="field">
+          <label for="ct-name">Your name <span class="field__star" aria-hidden="true">*</span></label>
+          <input id="ct-name" name="name" type="text" autocomplete="name" required maxlength={limits.name} aria-describedby="ct-name-error" data-missing="Please tell me your name." />
+          <p class="field__error" id="ct-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-email">Email <span class="field__star" aria-hidden="true">*</span></label>
+          <input id="ct-email" name="email" type="email" autocomplete="email" required maxlength={limits.email} aria-describedby="ct-email-error" data-missing="Please add your email address, so I can reply." data-invalid="This email address doesn’t look right. Please check it." />
+          <p class="field__error" id="ct-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-business">Your business’s name <span class="field__star" aria-hidden="true">*</span></label>
+          <input id="ct-business" name="business" type="text" autocomplete="organization" required maxlength={limits.business} aria-describedby="ct-business-error" data-missing="Please tell me your business’s name." />
+          <p class="field__error" id="ct-business-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-link">Where can I see it today?</label>
+          <input id="ct-link" name="link" type="text" autocomplete="url" maxlength={limits.link} placeholder="Your website or @instagram" aria-describedby="ct-link-error" />
+          <p class="field__error" id="ct-link-error"></p>
+        </div>
+      </div>
+
+      <fieldset class="field field--choices" aria-describedby="ct-experience-error">
+        <legend>Which experience are you drawn to? <span class="field__star" aria-hidden="true">*</span></legend>
+        <div class="choices">
+          {experiences.map((e, i) => (
+            <label class="choice">
+              <input type="radio" name="experience" value={e.name} required={i === 0} data-missing="Please choose an experience, or “Not sure yet”." />
+              <span class="choice__name">{e.name}</span>
+              <span class="choice__meta">From {usd(e.price)} · {e.time}</span>
+            </label>
+          ))}
+          <label class="choice">
+            <input type="radio" name="experience" value={notSure} />
+            <span class="choice__name">Not sure yet</span>
+            <span class="choice__meta">Help me choose on our call</span>
+          </label>
+        </div>
+        <p class="field__error" id="ct-experience-error"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="ct-message">Tell me about your business, and what you’d love to change <span class="field__star" aria-hidden="true">*</span></label>
+        <p class="field__hint" id="ct-message-hint">What you sell, who you sell to, and what isn’t working yet. A few sentences are plenty.</p>
+        <textarea id="ct-message" name="message" rows="6" required maxlength={limits.message} aria-describedby="ct-message-hint ct-message-error" data-missing="Please tell me a little about your business."></textarea>
+        <p class="field__error" id="ct-message-error"></p>
+      </div>
+
+      <div class="ct-form__grid">
+        <div class="field">
+          <label for="ct-timing">When would you love to launch?</label>
+          <select id="ct-timing" name="timing">
+            <option value="">Choose one</option>
+            {timing.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="ct-source">How did you find me?</label>
+          <select id="ct-source" name="source">
+            <option value="">Choose one</option>
+            {sources.map((s) => <option>{s}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <!-- Left empty by people (hidden from them and from screen readers); bots fill it in -->
+      <div class="ct-form__trap" aria-hidden="true">
+        <label for="ct-trap">Leave this empty</label>
+        <input id="ct-trap" name={honeypot} type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      {turnstileKey && <div class="cf-turnstile ct-form__check" data-sitekey={turnstileKey} data-theme="light"></div>}
+
+      <div class="ct-form__send">
+        <Button type="submit" variant="spice" size="lg" uppercase class="ct-form__submit">Send my inquiry</Button>
+        <p class="ct-form__note">
+          I use your answers only to reply to you. More in the <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </div>
+      <p class="ct-form__status" role="status" aria-live="polite" data-inquiry-status></p>
+    </form>
+
+    <div class="ct-form__done" tabindex="-1" hidden data-inquiry-done>
+      <h3 class="ct-form__done-title">Thank you! It’s on its way to me.</h3>
+      <p>
+        I’ll read it myself and reply within 24 hours, usually sooner. If my answer doesn’t show up, have a peek in
+        your spam folder.
+      </p>
+      <p>Until then: <a href="/portfolio">the portfolio</a> and <a href="/blog">the blog</a> are open.</p>
+    </div>
+  </div>
+</section>
+
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-inquiry-form]');
+  const status = document.querySelector<HTMLElement>('[data-inquiry-status]');
+  const done = document.querySelector<HTMLElement>('[data-inquiry-done]');
+  if (form && status && done) {
+    // The checks below take over from the browser's own bubbles
+    form.noValidate = true;
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+
+    const errorBox = (name: string) =>
+      form.querySelector<HTMLElement>(`#ct-${name}-error`) ?? null;
+    const fieldsOf = (name: string) =>
+      Array.from(form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`));
+
+    const setError = (name: string, message: string) => {
+      const box = errorBox(name);
+      if (box) box.textContent = message;
+      fieldsOf(name).forEach((f) => f.toggleAttribute('aria-invalid', Boolean(message)));
+      const holder = fieldsOf(name)[0]?.closest('.field');
+      holder?.classList.toggle('field--error', Boolean(message));
+    };
+    const clearErrors = () => {
+      ['name', 'email', 'business', 'link', 'experience', 'message'].forEach((n) => setError(n, ''));
+    };
+
+    // One check per field, in the browser, with the same words as the server
+    const check = () => {
+      const errors: Record<string, string> = {};
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((f) => {
+        if (errors[f.name]) return;
+        if (f.validity.valueMissing || (f.type !== 'radio' && !f.value.trim()))
+          errors[f.name] = f.dataset.missing ?? 'Please fill this in.';
+        else if (f.validity.typeMismatch) errors[f.name] = f.dataset.invalid ?? 'Please check this.';
+      });
+      return errors;
+    };
+
+    const showErrors = (errors: Record<string, string>) => {
+      clearErrors();
+      const names = Object.keys(errors);
+      names.forEach((n) => setError(n, errors[n]));
+      status.textContent =
+        names.length === 1 ? 'One answer needs a look before sending.' : `${names.length} answers need a look before sending.`;
+      const first = form.querySelector<HTMLElement>('[aria-invalid]');
+      first?.focus();
+    };
+
+    // An answer that is fixed loses its message as you type
+    form.addEventListener('input', (e) => {
+      const f = e.target as HTMLInputElement;
+      if (f.name && f.hasAttribute('aria-invalid') && !check()[f.name]) setError(f.name, '');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errors = check();
+      if (Object.keys(errors).length) return showErrors(errors);
+      clearErrors();
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const answer = await res.json().catch(() => ({}));
+        if (res.ok && answer.ok) {
+          form.hidden = true;
+          form.closest('[data-inquiry]')?.querySelector<HTMLElement>('.ct-form__intro')?.setAttribute('hidden', '');
+          done.hidden = false;
+          status.textContent = '';
+          done.focus();
+          return;
+        }
+        if (answer.errors && Object.keys(answer.errors).length) return showErrors(answer.errors);
+        status.textContent =
+          answer.message ?? 'Sorry, your inquiry didn’t send. Please try again in a few minutes.';
+      } catch {
+        status.textContent = 'Sorry, your inquiry didn’t send. Please check your connection and try again.';
+      } finally {
+        submit.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>
+
+<style>
+  .ct-form {
+    padding: calc(121 * var(--u)) var(--gutter) calc(150 * var(--u));
+    background: var(--color-paper);
+  }
+  .ct-form__panel {
+    width: min(862px, 100%);
+    margin-inline: auto;
+    padding: calc(64 * var(--u)) calc(72 * var(--u)) calc(56 * var(--u));
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  .ct-form__head {
+    text-align: center;
+  }
+  .ct-form__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-nav-lg);
+    line-height: var(--text-nav-lg--line-height);
+  }
+  .ct-form__title em {
+    font-style: italic;
+    color: var(--color-spice);
+  }
+  .ct-form__intro {
+    margin: 12px 0 0;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .ct-form__form {
+    display: grid;
+    gap: 28px;
+    margin-top: calc(48 * var(--u) + 8px);
+  }
+  .ct-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .field > label,
+  .field legend {
+    padding: 0;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .field legend {
+    margin-bottom: 8px;
+  }
+  .field__star {
+    color: var(--color-spice);
+  }
+  .field__hint {
+    margin: -2px 0 2px;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    opacity: 0.8;
+  }
+  .field input[type='text'],
+  .field input[type='email'],
+  .field select,
+  .field textarea {
+    /* clear of the floating header when focus jumps to a field */
+    scroll-margin-top: 120px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .field textarea {
+    min-height: 168px;
+    resize: vertical;
+  }
+  .field select {
+    appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230B0402' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: var(--cursor-pointer);
+  }
+  .field ::placeholder {
+    color: var(--color-ink);
+    opacity: 0.55;
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--color-spice);
+    outline-offset: 2px;
+  }
+  .field__error {
+    margin: 0;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    color: var(--color-spice);
+  }
+  .field__error:empty {
+    display: none;
+  }
+  .field--error input,
+  .field--error textarea {
+    border-color: var(--color-spice);
+    box-shadow: inset 0 0 0 1px var(--color-spice);
+  }
+
+  /* The experiences as cards to pick from */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .choice {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: baseline;
+    padding: 16px 18px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+    cursor: var(--cursor-pointer);
+    transition: background-color var(--duration-fade) var(--ease-out-soft);
+  }
+  .choice input {
+    scroll-margin-top: 120px;
+    grid-row: span 2;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    translate: 0 3px;
+    accent-color: var(--color-spice);
+    cursor: inherit;
+  }
+  .choice:hover {
+    background: var(--color-petal);
+  }
+  .choice:has(input:checked) {
+    background: var(--color-petal);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+  .choice:has(input:focus-visible) {
+    outline: 2px solid var(--color-spice);
+    outline-offset: 2px;
+  }
+  .field--error .choice {
+    border-color: var(--color-spice);
+  }
+  .choice__name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .choice__meta {
+    grid-column: 2;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+  }
+
+  /* Off screen for people, there for bots */
+  .ct-form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .ct-form__send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 8px;
+  }
+  .ct-form__note {
+    flex: 1 1 240px;
+    margin: 0;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+  }
+  .ct-form__note a,
+  .ct-form__done a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ct-form__status {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-spice);
+  }
+  .ct-form__status:empty {
+    display: none;
+  }
+
+  .ct-form__done {
+    margin-top: 40px;
+    text-align: center;
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+  .ct-form__done:focus {
+    outline: none;
+  }
+  .ct-form__done-title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-nav-lg);
+    line-height: var(--text-nav-lg--line-height);
+    color: var(--color-spice);
+  }
+  .ct-form__done p {
+    max-width: 560px;
+    margin: 0 auto 12px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .ct-form {
+      padding: 64px 16px 88px;
+    }
+    .ct-form__panel {
+      padding: 36px 20px 32px;
+    }
+    .ct-form__grid,
+    .choices {
+      grid-template-columns: 1fr;
+    }
+    .ct-form__send :global(.ct-form__submit) {
+      width: 100%;
+    }
+  }
+</style>

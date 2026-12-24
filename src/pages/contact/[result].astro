@@ -1,0 +1,71 @@
+---
+// Where the contact form leads in a browser without JavaScript (with it, the answer shows on the contact
+// page itself). Not for search engines, and left out of the sitemap (astro.config.mjs).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import HeartDivider from '../../components/blocks/HeartDivider.astro';
+import { site } from '../../lib/site';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { result: 'thank-you' },
+      props: {
+        title: 'Thank you! It’s on its way to me.',
+        text: 'I’ll read your inquiry myself and reply within 24 hours, usually sooner. If my answer doesn’t show up, have a peek in your spam folder.',
+        ok: true,
+      },
+    },
+    {
+      params: { result: 'not-sent' },
+      props: {
+        title: 'Sorry, your inquiry didn’t send.',
+        text: site.email
+          ? `Something went wrong on my side. Please go back and try again in a few minutes, or write to me at ${site.email}.`
+          : 'Something went wrong on my side, or an answer was missing. Please go back and try again in a few minutes.',
+        ok: false,
+      },
+    },
+  ];
+}
+const { title, text, ok } = Astro.props;
+---
+
+<BaseLayout title={`${ok ? 'Thank you' : 'Not sent'} | Spark & Spice`} description={text} ogImage="/og/home.jpg" noindex>
+  <section class="result">
+    <h1 class="result__title">{title}</h1>
+    <p class="result__text">{text}</p>
+    <div class="result__actions">
+      {ok ? (
+        <Button href="/portfolio" variant="ink" uppercase>See the portfolio</Button>
+      ) : (
+        <Button href="/contact#inquiry" variant="spice" uppercase>Back to the form</Button>
+      )}
+    </div>
+  </section>
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  .result {
+    width: min(760px, 100% - 2 * var(--gutter));
+    margin: calc(160 * var(--u) + 40px) auto 0;
+    text-align: center;
+  }
+  .result__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    color: var(--color-spice);
+  }
+  .result__text {
+    margin: 24px 0 0;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .result__actions {
+    margin-top: 40px;
+  }
+</style>

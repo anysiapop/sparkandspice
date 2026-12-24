@@ -1,0 +1,232 @@
+---
+// Contact opener (frames "Contact opener" and contact-1440): a cream card on wine with "Get ready for your
+// *best* looks ever." In motion it opens small, the header cream over the wine, and grows as the page scrolls
+// until it fills the screen as the paper card of the contact frame (28 from the sides, 29 from the top); the
+// description rises in once it has opened (owner's request). The card keeps its centre, so the heading stays
+// put while the card grows round it. Without motion: the final card, the header dark inside it.
+import { Image } from 'astro:assets';
+import grain from '../../assets/images/method-paper.jpg';
+---
+
+<section class="ct-hero" aria-labelledby="ct-title">
+  <div class="ct-hero__pin">
+    <div class="ct-hero__card">
+      <div class="ct-hero__grain-wrap" aria-hidden="true">
+        <Image class="ct-hero__grain" src={grain} alt="" widths={[720, 1440, 2160]} sizes="100vw" loading="eager" />
+      </div>
+      <div class="ct-hero__text">
+        <h1 id="ct-title" class="ct-hero__title">
+          Get ready for your <span class="ct-hero__line"><span class="ct-hero__script">best</span> looks ever.</span>
+        </h1>
+        <p class="ct-hero__lead">
+          Tell me about your business, your story and where you want it to go.<br class="ct-hero__br" /> I read every inquiry myself and reply
+          within 24 hours, with honest next steps and a time for our discovery call.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct-hero {
+    /* runs up behind the header (its bar: 44 + 50 + 26 at 1440) */
+    margin-top: calc(-1 * (70 * var(--u) + 50px));
+    padding: calc(29 * var(--u)) calc(28 * var(--u)) calc(94 * var(--u));
+    background: var(--color-wine);
+  }
+  .ct-hero__card {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: max(calc(764 * var(--u)), 540px);
+    /* room for the header inside the card */
+    padding: calc(70 * var(--u) + 50px) 24px 48px;
+    border: var(--border-card) solid var(--color-spice);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  /* The method card's paper, multiplied over the cream */
+  /* softened: the frame's crumpled paper is gentler (its texture file is still needed) */
+  .ct-hero__grain-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    z-index: -1;
+    mix-blend-mode: multiply;
+  }
+  .ct-hero :global(.ct-hero__grain) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ct-hero__text {
+    position: relative;
+    text-align: center;
+    /* the frame's text sits on the card's centre line, 4px higher */
+    translate: 0 calc(-4 * var(--u));
+  }
+  .ct-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-xl);
+    line-height: var(--text-display-xl--line-height);
+    color: var(--color-spice);
+  }
+  .ct-hero__line {
+    display: block;
+  }
+  .ct-hero__script {
+    display: inline-block;
+    margin-right: calc(28 * var(--u));
+    font-family: var(--font-script);
+    font-size: 1.34em; /* "best" 120 wide in the frame */
+    line-height: 0;
+    --ls: 0;
+  }
+  .ct-hero__lead {
+    width: min(730px, 100%);
+    margin: calc(54 * var(--u)) auto 0;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+    color: var(--color-wine);
+  }
+
+  /* Tablet and phones: the text wraps on its own */
+  @media (max-width: 74.99rem) {
+    .ct-hero__br {
+      display: none;
+    }
+  }
+  /* Tablet: the frame's sizes would leave the heading cramped */
+  @media (max-width: 74.99rem) {
+    .ct-hero__lead {
+      width: min(600px, 100%);
+      margin-top: 32px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .ct-hero {
+      margin-top: -76px; /* the phone header bar: 14 + 50 + 12 */
+      padding: 12px 12px 40px;
+    }
+    .ct-hero__card {
+      min-height: 560px;
+      padding: 96px 20px 40px;
+    }
+    .ct-hero__title {
+      font-size: clamp(2.5rem, 11.5vw, 3.25rem);
+    }
+    .ct-hero__script {
+      margin-right: 16px;
+    }
+    .ct-hero__lead {
+      margin-top: 28px;
+      font-size: var(--text-body);
+      line-height: 1.4;
+    }
+  }
+
+  /* Motion: the small card opens to fill the screen as the page scrolls (a pinned zoom) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (timeline-scope: --a) {
+      :global(body:has(.ct-hero)) {
+        timeline-scope: --ct-hero;
+      }
+      /* The header sits over the wine while the card is small: cream until the card has opened (by then
+         the page has scrolled it away; the floating bar keeps its own dark tone) */
+      :global(body:has(.ct-hero) .site-header:not(.is-floating) .site-header__bar),
+      :global(body:has(.ct-hero) .site-header:not(.is-floating) .logo) {
+        color: var(--color-paper);
+      }
+      .ct-hero {
+        height: 185svh;
+        padding: 0;
+        view-timeline: --ct-hero block;
+      }
+      .ct-hero__pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+      }
+      .ct-hero__card {
+        position: absolute;
+        /* opened: the paper card of the frame (29 from the top, 28 from the sides, 764 tall at 900) */
+        inset: calc(29 * var(--u)) calc(28 * var(--u)) calc(107 * var(--u));
+        min-height: 0;
+        padding: 0 24px;
+        animation: ct-open cubic-bezier(0.45, 0, 0.25, 1) both;
+        animation-timeline: --ct-hero;
+        animation-range: contain 0% contain 72%;
+      }
+      .ct-hero__lead {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: min(730px, 100vw - 2 * var(--gutter));
+        translate: -50% 0;
+        animation: ct-lead linear both;
+        animation-timeline: --ct-hero;
+        animation-range: contain 58% contain 82%;
+      }
+      @keyframes ct-open {
+        /* the opener: 832 × 460, its centre 39 above the screen's (frame "Contact opener") */
+        from {
+          inset: calc(50% - 269 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 191 * var(--u));
+          border-color: var(--color-paper);
+        }
+        12% {
+          inset: calc(50% - 269 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 191 * var(--u));
+        }
+      }
+      @keyframes ct-lead {
+        from {
+          opacity: 0;
+          translate: -50% 32px;
+        }
+      }
+
+      @media (max-width: 74.99rem) {
+        @keyframes ct-open {
+          from {
+            inset: calc(50% - 200px) 32px calc(50% - 160px);
+            border-color: var(--color-paper);
+          }
+          12% {
+            inset: calc(50% - 200px) 32px calc(50% - 160px);
+          }
+        }
+      }
+      @media (max-width: 47.99rem) {
+        .ct-hero {
+          height: 165svh;
+        }
+        .ct-hero__card {
+          inset: 12px 12px 40px;
+          padding: 0 20px;
+        }
+        .ct-hero__text {
+          translate: 0 -40px;
+        }
+        @keyframes ct-open {
+          from {
+            inset: calc(50% - 170px) 20px calc(50% - 130px);
+            border-color: var(--color-paper);
+          }
+          12% {
+            inset: calc(50% - 170px) 20px calc(50% - 130px);
+          }
+        }
+        @keyframes ct-lead {
+          from {
+            opacity: 0;
+            translate: -50% 24px;
+          }
+        }
+      }
+    }
+  }
+</style>

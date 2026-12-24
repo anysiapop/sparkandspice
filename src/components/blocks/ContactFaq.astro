@@ -1,0 +1,235 @@
+---
+// "What's on your mind? I can answer it." (frame contact-1440): wine section, the star portrait and the FAQ
+// card (cut from the frame) on the left, numbered questions on the right that open one by one (native
+// details/summary, so they work with the keyboard and without JavaScript), the first one open. Then the
+// spice "Fill out the form & get started" button, back up to the form. The frame's "We can" is "I can", as
+// everywhere on the site. The answers are mine (owner to confirm); prices and times come from the services.
+import { getCollection } from 'astro:content';
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import photos from '../../assets/images/contact-faq-photos.png';
+
+const offers = (await getCollection('services')).map((s) => s.data).sort((a, b) => a.order - b.order);
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const join = (parts: string[]) => `${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' and ' : ''}${parts.at(-1)}`;
+
+const faqs = [
+  {
+    q: 'How much does a project cost?',
+    a: [
+      `${join(offers.map((o) => `${o.name} starts at ${usd(o.price)}`))}.`,
+      'After our discovery call you get a written proposal with the exact price, so you know it before anything starts.',
+    ],
+  },
+  {
+    q: 'How long does a project take?',
+    a: [
+      `${join(offers.map((o) => `${o.name}: ${o.time}`))}.`,
+      'The time starts once we’ve agreed on the plan and I have what I need from you, so nothing waits on the calendar.',
+    ],
+  },
+  {
+    q: 'What happens after I send the form?',
+    a: [
+      'I read every inquiry myself and reply within 24 hours with honest next steps. If we’re a good fit, we pick a time for our discovery call: we talk about your business, your customers and where you want to go, and I tell you which experience I’d choose in your place.',
+    ],
+  },
+  {
+    q: 'What do I need to prepare?',
+    a: [
+      'Nothing formal. It helps to have a few words about what you sell and who buys it, a handful of brands you love (and a few you don’t), and your logo and photos if you have them. We’ll sort out the rest together.',
+    ],
+  },
+  {
+    q: 'Do you work with clients abroad?',
+    a: [
+      'Yes. Everything happens online: our calls on video, your feedback in shared files. I plan our calls around your time zone.',
+    ],
+  },
+  {
+    q: 'What if I already have a brand?',
+    a: [
+      'Then we build on what already works. If you love your logo and colours, The Website Experience gives them the website they deserve. If they no longer feel like you, we refresh them first, and I’ll tell you honestly which one you need.',
+    ],
+  },
+];
+---
+
+<section class="faq" aria-labelledby="faq-title">
+  <div class="faq__inner">
+    <h2 id="faq-title" class="faq__title reveal-heading">What’s on your mind?<br /> I can <em>answer</em> it.</h2>
+    <div class="faq__body">
+      <div class="faq__photos">
+        <Picture src={photos} alt="" widths={[376, 752]} sizes="(min-width: 48rem) 376px, 70vw" />
+      </div>
+      <div class="faq__list">
+        {faqs.map((f, i) => (
+          <details class="faq__item" open={i === 0}>
+            <summary class="faq__q">
+              <span class="faq__num">{i + 1}.</span>
+              <span class="faq__q-text">{f.q}</span>
+              <svg class="faq__arrow" width="12" height="15" viewBox="0 0 12 15" aria-hidden="true">
+                <path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </summary>
+            <div class="faq__a">
+              {f.a.map((p) => <p>{p}</p>)}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="faq__cta">
+      <Button href="#inquiry" variant="spice" size="lg" uppercase>Fill out the form &amp; get started</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: calc(175 * var(--u)) var(--gutter) 0;
+    background: var(--color-wine);
+    color: var(--color-paper);
+  }
+  .faq__inner {
+    width: min(1104px, 100%);
+    margin-inline: auto;
+  }
+  .faq__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: 1.155; /* 80px lines at 1440 (measured) */
+    color: var(--color-white);
+  }
+  .faq__title em {
+    font-style: italic;
+  }
+  .faq__body {
+    display: grid;
+    grid-template-columns: calc(376 * var(--u)) minmax(0, calc(656 * var(--u)));
+    justify-content: space-between;
+    align-items: start;
+    margin-top: calc(28 * var(--u));
+  }
+  .faq__photos {
+    margin-left: calc(-8 * var(--u));
+    margin-top: calc(15 * var(--u));
+  }
+  .faq__photos :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .faq__item {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-paper) 40%, transparent);
+  }
+  .faq__item:last-child {
+    border-bottom: 0;
+  }
+  .faq__q {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 8px;
+    padding: 24px 2px 24px 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: 600;
+    list-style: none;
+    cursor: var(--cursor-pointer);
+  }
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .faq__q:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 2px;
+  }
+  .faq__arrow {
+    align-self: center;
+    margin-left: 16px;
+    transition: rotate var(--duration-fade) var(--ease-out-soft);
+  }
+  .faq__item[open] .faq__arrow {
+    rotate: 180deg;
+  }
+  .faq__a {
+    padding: 0 0 32px;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .faq__a p {
+    margin: 0;
+  }
+  .faq__a p + p {
+    margin-top: 10px;
+  }
+  /* The answer slides open where the browser can animate details */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .faq__item {
+        interpolate-size: allow-keywords;
+      }
+      .faq__item::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+          height var(--duration-fade) var(--ease-out-soft),
+          content-visibility var(--duration-fade) allow-discrete;
+      }
+      .faq__item[open]::details-content {
+        height: auto;
+      }
+    }
+  }
+
+  .faq__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: calc(66 * var(--u));
+  }
+  /* The frame's button: 58 tall */
+  .faq__cta :global(.btn) {
+    min-height: 0;
+    padding-block: 11px;
+  }
+
+  @media (max-width: 74.99rem) {
+    .faq__body {
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .faq {
+      padding: 96px 20px 0;
+    }
+    .faq__body {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .faq__photos {
+      width: min(300px, 80%);
+      margin: 0 auto;
+    }
+    .faq__q {
+      padding: 20px 0;
+      font-size: var(--text-body);
+    }
+    .faq__a {
+      font-size: var(--text-body);
+      line-height: 1.45;
+    }
+    .faq__cta {
+      margin-top: 56px;
+    }
+    .faq__cta :global(.btn) {
+      width: 100%;
+      white-space: normal;
+    }
+  }
+</style>

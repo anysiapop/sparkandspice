@@ -3,14 +3,23 @@
 // No newsletter provider yet: shown in development only, hidden on the live site (see index.astro).
 // TODO: paper texture (download (11).jpg) and the provider's form action.
 // `before`: the words before "spice" ("Weekly" on the portfolio frame). `gap`: space above the panel.
+// `tone="paper"` (frame contact-1440, on the wine): the method card's paper over cream, ink text.
+import { Image } from 'astro:assets';
+import grain from '../../assets/images/method-paper.jpg';
 interface Props {
   before?: string;
   gap?: string;
+  tone?: 'ink' | 'paper';
 }
-const { before = 'A little', gap } = Astro.props;
+const { before = 'A little', gap, tone = 'ink' } = Astro.props;
 ---
 
-<section class="newsletter" aria-labelledby="newsletter-title" style={gap ? `--newsletter-gap: ${gap}` : undefined}>
+<section class:list={['newsletter', { 'newsletter--paper': tone === 'paper' }]} aria-labelledby="newsletter-title" style={gap ? `--newsletter-gap: ${gap}` : undefined}>
+  {tone === 'paper' && (
+    <div class="newsletter__grain-wrap" aria-hidden="true">
+      <Image class="newsletter__grain" src={grain} alt="" widths={[1050, 2100]} sizes="1050px" />
+    </div>
+  )}
   <h2 id="newsletter-title" class="newsletter__title reveal-heading">{before} <em>spice</em> in your inbox.</h2>
   <p class="newsletter__text">
     One email a week: a spicy detail worth stealing, a brand I can’t stop thinking about, and one small fix that makes
@@ -33,6 +42,47 @@ const { before = 'A little', gap } = Astro.props;
     background: var(--color-ink);
     color: var(--color-paper);
     text-align: center;
+  }
+  /* Paper version: the method card's paper multiplied over cream */
+  .newsletter--paper {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  /* softened: the frame's crumpled paper is gentler (its texture file is still needed) */
+  .newsletter__grain-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    z-index: -1;
+    mix-blend-mode: multiply;
+  }
+  .newsletter :global(.newsletter__grain) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .newsletter--paper .newsletter__title {
+    color: var(--color-ink);
+  }
+  .newsletter--paper .newsletter__form input {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .newsletter--paper .newsletter__form input::placeholder {
+    color: var(--color-ink);
+  }
+  .newsletter--paper .newsletter__form input:focus-visible {
+    outline-color: var(--color-ink);
+  }
+  .newsletter--paper .newsletter__form button {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .newsletter--paper .newsletter__form button:hover {
+    background: var(--color-wine);
   }
   .newsletter__title {
     margin: 0;

@@ -13,6 +13,7 @@ export default defineConfig({
   build: { format: 'file' },
   // Images are optimised at build time (sharp); no Cloudflare Images binding needed.
   adapter: cloudflare({ imageService: 'compile' }),
-  integrations: [sitemap()],
+  // The contact form's result pages are not for search engines
+  integrations: [sitemap({ filter: (page) => !/\/contact\/(thank-you|not-sent)$/.test(page) })],
   vite: { plugins: [tailwindcss()] },
 });
