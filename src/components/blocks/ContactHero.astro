@@ -201,14 +201,15 @@ import grain from '../../assets/images/method-paper.jpg';
         animation-range: contain 62% contain 86%;
       }
       @keyframes ct-open {
-        /* the opener: 832 × 460, its centre 39 above the screen's (frame "Contact opener") */
+        /* the opener: 832 × 460 (frame "Contact opener"), centred in the space below the navigation (owner's
+           request: the frame's sat too high, 39 above the screen's centre) */
         from {
-          inset: calc(50% - 269 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 191 * var(--u));
+          inset: calc(50% + 35 * var(--u) + 25px - 230 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 35 * var(--u) - 25px - 230 * var(--u));
           border-color: var(--color-paper);
           padding-top: 0;
         }
         12% {
-          inset: calc(50% - 269 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 191 * var(--u));
+          inset: calc(50% + 35 * var(--u) + 25px - 230 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 35 * var(--u) - 25px - 230 * var(--u));
           padding-top: 0;
         }
       }
@@ -227,12 +228,12 @@ import grain from '../../assets/images/method-paper.jpg';
       @media (max-width: 74.99rem) {
         @keyframes ct-open {
           from {
-            inset: calc(50% - 200px) 32px calc(50% - 160px);
+            inset: calc(50% + 35 * var(--u) + 25px - 180px) 32px calc(50% - 35 * var(--u) - 25px - 180px);
             border-color: var(--color-paper);
             padding-top: 0;
           }
           12% {
-            inset: calc(50% - 200px) 32px calc(50% - 160px);
+            inset: calc(50% + 35 * var(--u) + 25px - 180px) 32px calc(50% - 35 * var(--u) - 25px - 180px);
             padding-top: 0;
           }
         }
@@ -260,7 +261,7 @@ import grain from '../../assets/images/method-paper.jpg';
         }
         @keyframes ct-open {
           from {
-            inset: calc(50% - 170px) 20px calc(50% - 130px);
+            inset: calc(50% + 38px - 150px) 20px calc(50% - 38px - 150px);
             border-color: var(--color-paper);
             border-top-width: var(--border-card);
             border-radius: var(--radius-lg);
@@ -268,7 +269,7 @@ import grain from '../../assets/images/method-paper.jpg';
             padding-bottom: 0;
           }
           12% {
-            inset: calc(50% - 170px) 20px calc(50% - 130px);
+            inset: calc(50% + 38px - 150px) 20px calc(50% - 38px - 150px);
             border-top-width: var(--border-card);
             border-radius: var(--radius-lg);
             padding-top: 0;
