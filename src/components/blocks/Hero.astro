@@ -2,16 +2,16 @@
 // Hero card (Figma Frame 34714) with the owner's animation 1:
 // intro on load (photo fills the screen, text rises in, photo shrinks into the card)
 // and a very subtle parallax on the text while scrolling (it lags about 12% behind the page).
-import Picture from '../ui/Picture.astro';
-// A free Pexels photo (N. Voitkevich): gold confetti in a pink glass, close up, darkened to 66% so the small
-// line reads. The frame's photo had no licence (owner). The other free choices tried: the coupe from above
-// (hero-confetti-coupe.jpg) and pink disco balls by Pavel Kuznetsov (hero-disco-balls.jpg).
-import hero from '../../assets/images/hero-confetti-close.jpg';
+// The photo: a wall of vintage TVs that switch on, catch snow and show pictures in turn (owner's idea, on trial).
+// Before it: free Pexels photos (gold confetti in a pink glass, hero-confetti-close.jpg; the coupe from above,
+// hero-confetti-coupe.jpg; pink disco balls, hero-disco-balls.jpg), now the pictures on the TVs. The frame's
+// photo had no licence (owner).
+import HeroTvWall from './HeroTvWall.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__media" data-hero-media>
-    <Picture src={hero} alt="" sizes="100vw" priority class="hero__img" />
+    <HeroTvWall />
   </div>
   <div class="hero__card">
     <div class="hero__text" data-hero-text>

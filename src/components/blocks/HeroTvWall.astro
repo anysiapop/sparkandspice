@@ -1,0 +1,321 @@
+---
+// The landing hero's photo as a wall of vintage TVs (owner's idea): every screen switches on at once, a thin
+// bright line opening up as on an old set, catches snow, then shows a picture with a vintage look (warm faded
+// colour, moving grain, scanlines, dark corners, a slight flicker), snow again, the next picture, and so on.
+// Drawn on one canvas laid over the photo's twelve screens (their outlines measured on the photo, in its own
+// 965 × 750 pixels); the photo itself covers the card like any hero photo.
+// Without motion (prefers-reduced-motion): the screens show the first picture, still. Off screen or in a
+// hidden tab the loop stops.
+import { getImage } from 'astro:assets';
+import Picture from '../ui/Picture.astro';
+import wall from '../../assets/images/hero-tv-wall.jpg';
+// What the screens show, in turn (free Pexels photos for now; the owner's own work can replace them)
+import show1 from '../../assets/images/hero-confetti-close.jpg';
+import show2 from '../../assets/images/hero-disco-balls.jpg';
+import show3 from '../../assets/images/hero-confetti-coupe.jpg';
+
+const shows = await Promise.all(
+  [show1, show2, show3].map(async (src) => (await getImage({ src, width: 480, height: 360, fit: 'cover', format: 'webp', quality: 72 })).src),
+);
+// Each screen: left, top, right, bottom, corner radius (photo pixels)
+const screens = [
+  [103, 28, 238, 145, 14],
+  [389, 21, 527, 134, 14],
+  [660, 31, 813, 150, 14],
+  [96, 212, 241, 331, 14],
+  [379, 193, 584, 324, 3],
+  [665, 219, 817, 341, 14],
+  [103, 403, 227, 499, 12],
+  [386, 404, 511, 500, 12],
+  [649, 403, 791, 503, 12],
+  [102, 578, 243, 685, 14],
+  [385, 582, 514, 682, 12],
+  [656, 571, 855, 673, 2],
+];
+---
+
+<div class="tv" data-tv data-shows={JSON.stringify(shows)} data-screens={JSON.stringify(screens)}>
+  <div class="tv__stage">
+    <Picture src={wall} alt="" sizes="100vw" priority class="tv__wall" />
+    <canvas class="tv__canvas" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<script>
+  type Screen = [number, number, number, number, number];
+  const PHOTO_W = 965;
+
+  document.querySelectorAll<HTMLElement>('[data-tv]').forEach((root) => {
+    const canvas = root.querySelector<HTMLCanvasElement>('.tv__canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const screens: Screen[] = JSON.parse(root.dataset.screens!);
+    const urls: string[] = JSON.parse(root.dataset.shows!);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Snow: a small field of random grey dots, made afresh every frame and stretched over each screen
+    const snow = document.createElement('canvas');
+    snow.width = 160;
+    snow.height = 120;
+    const sctx = snow.getContext('2d')!;
+    const snowData = sctx.createImageData(snow.width, snow.height);
+    const freshSnow = () => {
+      const d = snowData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = Math.random() < 0.5 ? Math.random() * 90 : 120 + Math.random() * 135;
+        d[i] = v;
+        d[i + 1] = v;
+        d[i + 2] = v + 8;
+        d[i + 3] = 255;
+      }
+      sctx.putImageData(snowData, 0, 0);
+    };
+
+    // Scanlines: a 1 × 3 tile, one dark row in three
+    const lines = document.createElement('canvas');
+    lines.width = 1;
+    lines.height = 3;
+    const lctx = lines.getContext('2d')!;
+    lctx.fillStyle = 'rgba(0,0,0,0.28)';
+    lctx.fillRect(0, 2, 1, 1);
+
+    // The pictures, given their vintage colour once (warm, faded, a little more contrast)
+    const shows: HTMLCanvasElement[] = [];
+    const ready = Promise.all(
+      urls.map(
+        (url, i) =>
+          new Promise<void>((resolve) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => {
+              const c = document.createElement('canvas');
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              const x = c.getContext('2d')!;
+              x.filter = 'sepia(0.35) saturate(1.25) contrast(1.12) brightness(0.92)';
+              x.drawImage(img, 0, 0);
+              shows[i] = c;
+              resolve();
+            };
+            img.onerror = () => resolve();
+            img.src = url;
+          }),
+      ),
+    );
+
+    // Size the canvas to the photo as drawn (it covers the card), sharp on fine screens
+    let k = 1;
+    let dpr = 1;
+    const resize = () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      k = (w / PHOTO_W) * dpr;
+      draw(performance.now());
+    };
+
+    const path = (s: Screen) => {
+      const [l, t, r, b, rad] = s;
+      ctx.beginPath();
+      ctx.roundRect(l * k, t * k, (r - l) * k, (b - t) * k, rad * k);
+    };
+
+    // The programme: off, switching on, snow, then pictures with snow between, round and round
+    type Phase = { kind: 'off' | 'on' | 'snow' | 'show'; ms: number; show?: number };
+    const first: Phase[] = [
+      { kind: 'off', ms: 900 },
+      { kind: 'on', ms: 420 },
+      { kind: 'snow', ms: 800 },
+    ];
+    const loop: Phase[] = urls.flatMap((_, i): Phase[] => [
+      { kind: 'show', ms: 3200, show: i },
+      { kind: 'snow', ms: 600 },
+    ]);
+    let phases = first;
+    let index = 0;
+    let started = performance.now();
+    // each screen switches on a moment apart, so the wall feels real
+    const lag = screens.map(() => Math.random() * 160);
+
+    const drawSnow = (s: Screen, alpha = 1) => {
+      const [l, t, r, b] = s;
+      ctx.globalAlpha = alpha;
+      ctx.imageSmoothingEnabled = false;
+      const sx = Math.random() * 60;
+      const sy = Math.random() * 40;
+      ctx.drawImage(snow, sx, sy, 100, 80, l * k, t * k, (r - l) * k, (b - t) * k);
+      ctx.imageSmoothingEnabled = true;
+      ctx.globalAlpha = 1;
+    };
+
+    const drawShow = (s: Screen, pic: HTMLCanvasElement, age: number, now: number) => {
+      const [l, t, r, b] = s;
+      const w = (r - l) * k;
+      const h = (b - t) * k;
+      // cover: crop the picture to the screen's shape
+      const ratio = w / h;
+      let sw = pic.width;
+      let sh = sw / ratio;
+      if (sh > pic.height) {
+        sh = pic.height;
+        sw = sh * ratio;
+      }
+      // the picture rolls into place as the set finds the signal
+      const settle = Math.max(0, 1 - age / 260);
+      const jitter = settle * (Math.random() - 0.5) * 14 * k;
+      const roll = settle * h * 0.35;
+      ctx.drawImage(pic, (pic.width - sw) / 2, (pic.height - sh) / 2, sw, sh, l * k + jitter, t * k - roll, w, h);
+      if (roll) ctx.drawImage(pic, (pic.width - sw) / 2, (pic.height - sh) / 2, sw, sh, l * k + jitter, t * k - roll + h, w, h);
+      // moving grain
+      ctx.globalCompositeOperation = 'overlay';
+      drawSnow(s, 0.22 + settle * 0.5);
+      ctx.globalCompositeOperation = 'source-over';
+      // scanlines
+      ctx.fillStyle = ctx.createPattern(lines, 'repeat')!;
+      ctx.fillRect(l * k, t * k, w, h);
+      // a soft bright band drifting down, as on an old set
+      const band = ((now / 2600) % 1) * (h + 60 * k) - 30 * k;
+      const g = ctx.createLinearGradient(0, t * k + band - 30 * k, 0, t * k + band + 30 * k);
+      g.addColorStop(0, 'rgba(255,240,220,0)');
+      g.addColorStop(0.5, 'rgba(255,240,220,0.07)');
+      g.addColorStop(1, 'rgba(255,240,220,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(l * k, t * k, w, h);
+      // dark corners
+      const cx = l * k + w / 2;
+      const cy = t * k + h / 2;
+      const v = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.25, cx, cy, Math.max(w, h) * 0.72);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, 'rgba(0,0,0,0.55)');
+      ctx.fillStyle = v;
+      ctx.fillRect(l * k, t * k, w, h);
+      // flicker
+      ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.07})`;
+      ctx.fillRect(l * k, t * k, w, h);
+    };
+
+    function draw(now: number) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (still) {
+        const pic = shows[0];
+        if (!pic) return;
+        screens.forEach((s) => {
+          ctx.save();
+          path(s);
+          ctx.clip();
+          drawShow(s, pic, 1000, 0);
+          ctx.restore();
+        });
+        return;
+      }
+      const phase = phases[index];
+      const age = now - started;
+      freshSnow();
+      screens.forEach((s, n) => {
+        const [l, t, r, b] = s;
+        ctx.save();
+        path(s);
+        ctx.clip();
+        if (phase.kind === 'off') {
+          // switched off: the glass dark, a faint reflection of the room still showing
+          ctx.fillStyle = 'rgba(12,8,6,0.82)';
+          ctx.fill();
+        } else if (phase.kind === 'on') {
+          // switching on: a bright line in the middle opens to the full screen
+          const p = Math.min(1, Math.max(0, (age - lag[n]) / (phase.ms - 160)));
+          ctx.fillStyle = 'rgba(12,8,6,0.9)';
+          ctx.fill();
+          const w = (r - l) * k;
+          const h = (b - t) * k;
+          const lineH = Math.max(1.5 * dpr, h * p * p);
+          const lineW = w * Math.min(1, 0.15 + p * 2);
+          const cx = l * k + w / 2;
+          const cy = t * k + h / 2;
+          if (p > 0) {
+            if (p > 0.45) drawSnow(s, p);
+            ctx.fillStyle = `rgba(235,245,255,${1 - p * 0.85})`;
+            ctx.fillRect(cx - lineW / 2, cy - lineH / 2, lineW, lineH);
+          }
+        } else if (phase.kind === 'snow') {
+          drawSnow(s);
+        } else {
+          const pic = shows[phase.show!];
+          if (pic) drawShow(s, pic, age, now);
+          else drawSnow(s);
+        }
+        ctx.restore();
+      });
+    }
+
+    // Run at about 24 frames a second, only while the wall is on screen and the tab is visible
+    let raf = 0;
+    let last = 0;
+    let visible = false;
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (now - last < 1000 / 24) return;
+      last = now;
+      while (now - started > phases[index].ms) {
+        started += phases[index].ms;
+        index += 1;
+        if (index >= phases.length) {
+          phases = loop;
+          index = 0;
+        }
+      }
+      draw(now);
+    };
+    const run = () => {
+      if (raf || still || !visible || document.hidden) return;
+      started = performance.now() - (started ? 0 : 0);
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    ready.then(() => {
+      new ResizeObserver(resize).observe(canvas);
+      resize();
+      if (still) return;
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          started = performance.now() - 0;
+          run();
+        } else stop();
+      }).observe(root);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+    });
+  });
+</script>
+
+<style>
+  /* The photo covers the card; the stage keeps the photo's own shape, so the screens stay put on it */
+  .tv {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    overflow: hidden;
+  }
+  .tv__stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100cqw, 100cqh * 965 / 750);
+    aspect-ratio: 965 / 750;
+    translate: -50% -50%;
+  }
+  .tv__stage :global(picture),
+  .tv__stage :global(img),
+  .tv__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
