@@ -151,10 +151,12 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
       /* No empty red band (owner's request): the heading block sits 96px under the red's top edge and scrolls
          in with it; once it reaches the middle of the screen it pins there (top = 50svh minus half its
          height, --head-half). The bottom padding makes the pin let go when the section's end reaches the
-         bottom of the screen, as before. */
+         bottom of the screen, as before. The images start 60% of a screen under the section's top, so they
+         arrive about as the heading pins, with no long wait on the bare red (owner's request); the section is
+         shorter by the same amount, so where everything is when the pin lets go is unchanged. */
       .taste {
         --head-half: 100px;
-        height: calc(106svh + 695 * var(--u));
+        height: calc(66svh + 695 * var(--u));
         padding: 96px 0 calc(50svh - var(--head-half));
         overflow: clip;
       }
@@ -169,7 +171,7 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
         animation-range: entry calc(30% + var(--i) * 10%) entry calc(50% + var(--i) * 10%);
       }
       .taste__images li {
-        top: calc(100svh + var(--my) * var(--u));
+        top: calc(60svh + var(--my) * var(--u));
         animation: rise linear both;
         animation-timeline: --taste;
         animation-range: contain 0% contain 100%;
