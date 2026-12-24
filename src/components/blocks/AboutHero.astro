@@ -1,0 +1,249 @@
+---
+// My story, top (frame about-1440): the statement with "very" in italics and a small spice heart, the book photo,
+// and the story in two columns. The owner's words, as in the frame.
+// As the page scrolls, the photo rises straight up, faster than the page, and the headline lags a little, so it
+// seems to slide down behind it (owner's request). Under reduced motion both stand still.
+import Picture from '../ui/Picture.astro';
+import book from '../../assets/images/about-book.jpg';
+---
+
+<section class="ab-hero" aria-labelledby="ab-hero-title">
+  <h1 id="ab-hero-title" class="ab-hero__title">
+    <span class="ab-hero__line">Every brand has a story worth telling.</span>{' '}
+    <span class="ab-hero__line">Mine starts with glitter, French novels</span>{' '}
+    <span class="ab-hero__line"
+      >and a <em>very</em> stubborn <span class="ab-hero__heart"
+        ><svg viewBox="0 0 48 44" aria-hidden="true" focusable="false"
+          ><path
+            d="M24 40.5C21 37.6 4 26.4 4 14.6 4 8.3 8.8 3.5 14.6 3.5c4.1 0 7.4 2.3 9.4 5.7 2-3.4 5.3-5.7 9.4-5.7C39.2 3.5 44 8.3 44 14.6 44 26.4 27 37.6 24 40.5Z"
+          ></path></svg
+        ><span class="sr-only">love</span></span
+      > for design.</span
+    >
+  </h1>
+
+  <div class="ab-hero__stack">
+    <Picture
+      src={book}
+      alt="An open French novel held up in the sun, the reader's shadow falling across its pages"
+      sizes="246px"
+      pictureClass="ab-hero__book"
+      priority
+    />
+  </div>
+
+  <div class="ab-story">
+    <div class="ab-story__col">
+      <p>
+        It started in fifth grade with Piczo. I custom-built my very first website there, covered in glitter, sparkles
+        and every funky graphic I could find, with Evanescence, System of a Down and Avril Lavigne on repeat. It was my
+        emo phase, and that little site was my whole world. I didn’t know it yet, but I had already found my thing.
+      </p>
+      <p>
+        Then came Photoshop. No course, no teacher, just instinct and endless hours of clicking around until things
+        looked right. I made signatures, avatars and posters, teaching myself one layer at a time. Looking back, design
+        was never a hobby I picked up. It was simply the way I saw everything around me, long before I had a name for
+        it.
+      </p>
+    </div>
+    <div class="ab-story__col">
+      <p>
+        In high school I fell in love with literature and languages, so I studied French language and literature. Books
+        became my world, and they still are. But after university and a few jobs here and there, I realised that loving
+        books isn’t a profession. So I went back to design, properly this time, and finished top of my class, winning
+        four of my five academy projects.
+      </p>
+      <p>
+        For the next few years I worked as a product designer and lived the corporate 9-to-5. I learned how to make
+        websites that work, not just look pretty, and I made plenty of mistakes along the way. Eventually I realised
+        that I love design, but I want to do it my way, with passion and personality. That’s how Spark&amp;Spice was
+        born.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ab-hero {
+    width: min(1440px, 100%);
+    margin-inline: auto;
+    padding-top: calc(182 * var(--u));
+  }
+
+  .ab-hero__title {
+    margin: 0;
+    padding-inline: var(--gutter);
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ab-hero__title em {
+    font-style: italic;
+  }
+  /* One line per frame line at 1200px and up; below that the words wrap freely */
+  @media (min-width: 75rem) {
+    .ab-hero__line {
+      display: block;
+    }
+  }
+  .ab-hero__heart {
+    display: inline-block;
+    width: 0.66em;
+    vertical-align: -0.04em;
+    color: var(--color-spice);
+  }
+  .ab-hero__heart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  /* The book, 246 square at (547, 660) */
+  .ab-hero__stack {
+    position: relative;
+    z-index: 2;
+    width: calc(246 * var(--u));
+    min-width: 180px;
+    aspect-ratio: 1;
+    margin: calc(130 * var(--u)) 0 0 calc(547 * var(--u));
+  }
+  .ab-hero__stack :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :global(.ab-hero__book) {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The story: two columns of 430 at x 270 and 776, 20px text on 27px lines */
+  .ab-story {
+    display: grid;
+    grid-template-columns: calc(430 * var(--u)) calc(424 * var(--u));
+    column-gap: calc(76 * var(--u));
+    margin: calc(109 * var(--u)) 0 0 calc(270 * var(--u));
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .ab-story p {
+    margin: 0;
+  }
+  .ab-story p + p {
+    margin-top: calc(46 * var(--u));
+  }
+
+  /* Motion (stands still under reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    .ab-hero__line {
+      animation: ab-rise 1000ms var(--ease-out-soft) both;
+    }
+    .ab-hero__line:nth-child(2) {
+      animation-delay: 140ms;
+    }
+    .ab-hero__line:nth-child(3) {
+      animation-delay: 280ms;
+    }
+    /* One heartbeat once the words have landed */
+    .ab-hero__heart svg {
+      animation: ab-beat 900ms ease-in-out 1300ms both;
+    }
+
+    /* From the top of the page the photo rises straight up, faster than the page, over the headline, which lags a
+       little; it stays off the story below */
+    @supports (animation-timeline: scroll()) {
+      .ab-hero__title,
+      :global(.ab-hero__book) {
+        animation: linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 900px;
+      }
+      .ab-hero__title {
+        animation-name: ab-title-lag;
+      }
+      :global(.ab-hero__book) {
+        animation-name: ab-rise-book;
+      }
+    }
+  }
+  @keyframes ab-rise {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+      filter: blur(6px);
+    }
+  }
+  @keyframes ab-beat {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(1.22);
+    }
+    55% {
+      transform: scale(0.96);
+    }
+  }
+  @keyframes ab-title-lag {
+    to {
+      translate: 0 calc(150 * var(--u));
+    }
+  }
+  @keyframes ab-rise-book {
+    to {
+      translate: 0 -190%;
+    }
+  }
+
+  /* Under 1200px: everything centred, the columns share the width */
+  @media (max-width: 74.99rem) {
+    .ab-hero {
+      padding-top: 120px;
+    }
+    .ab-hero__stack {
+      margin: 96px auto 0;
+    }
+    .ab-story {
+      width: min(920px, 100% - 2 * var(--gutter));
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
+      margin: 96px auto 0;
+    }
+    .ab-story p + p {
+      margin-top: 1.6em;
+    }
+  }
+
+  /* Phones: one column */
+  @media (max-width: 47.99rem) {
+    .ab-hero {
+      padding-top: 72px;
+    }
+    .ab-hero__title {
+      padding-inline: 24px;
+    }
+    .ab-hero__stack {
+      width: min(52vw, 220px);
+      min-width: 0;
+      margin-top: 64px;
+    }
+    .ab-story {
+      width: calc(100% - 48px);
+      grid-template-columns: 1fr;
+      row-gap: 1.6em;
+      margin-top: 112px;
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+  }
+</style>

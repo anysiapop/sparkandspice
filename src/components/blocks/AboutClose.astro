@@ -1,0 +1,121 @@
+---
+// My story, the close (frame about-1440, from y 3231): "Pour a glass, darling. You're next." with "finally" in
+// spice italics, the owner's signature (writes itself on as it scrolls in), two choices and the contact line.
+// The buttons are the landing's "Where to, next?" choices, same sizes as the frame.
+import Button from '../ui/Button.astro';
+import Signature from '../ui/Signature.astro';
+---
+
+<section class="ab-close" aria-labelledby="ab-close-title">
+  <h2 id="ab-close-title" class="ab-close__title reveal-heading">
+    <span class="ab-close__line">Pour a glass, darling. You’re next.</span>{' '}
+    <span class="ab-close__line">Your story, your style, and a brand that</span>{' '}
+    <span class="ab-close__line"><em>finally</em> sells the way it should.</span>
+  </h2>
+
+  <Signature class="ab-close__signature" />
+
+  <ul class="ab-close__choices">
+    <li><Button href="/portfolio" variant="spice" size="lg">I WANT TO SEE YOUR WORK</Button></li>
+    <li><Button href="/contact" variant="ink" size="lg">SIGN ME UP! LET’S DO THIS</Button></li>
+  </ul>
+
+  <p class="ab-close__contact">
+    <a href="/contact">Have some questions? Do not hesitate to reach out and contact me.</a><br />
+    I reply within 24 hours.
+  </p>
+</section>
+
+<style>
+  .ab-close {
+    width: min(1440px, 100%);
+    margin: calc(178 * var(--u)) auto 0;
+    padding-inline: var(--gutter);
+    text-align: center;
+  }
+  .ab-close__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ab-close__title em {
+    font-style: italic;
+    color: var(--color-spice);
+  }
+  @media (min-width: 75rem) {
+    .ab-close__line {
+      display: block;
+    }
+  }
+  .ab-close :global(.ab-close__signature) {
+    width: calc(76 * var(--u));
+    min-width: 60px;
+    margin: calc(50 * var(--u)) auto 0;
+    color: var(--color-ink);
+  }
+
+  .ab-close__choices {
+    display: flex;
+    justify-content: center;
+    gap: calc(32 * var(--u));
+    margin: calc(121 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ab-close__choices :global(.btn) {
+    transition:
+      background-color 250ms var(--ease-out-soft),
+      color 250ms var(--ease-out-soft),
+      translate 250ms var(--ease-out-soft);
+  }
+  .ab-close__choices :global(.btn:hover) {
+    translate: 0 -4px;
+  }
+
+  .ab-close__contact {
+    width: min(575px, 100%);
+    margin: calc(60 * var(--u)) auto 0;
+    font-size: var(--text-body-alt);
+    line-height: var(--text-body-alt--line-height);
+    color: var(--color-wine);
+  }
+  .ab-close__contact a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 74.99rem) {
+    .ab-close {
+      margin-top: 128px;
+    }
+    .ab-close :global(.ab-close__signature) {
+      margin-top: 32px;
+    }
+    .ab-close__choices {
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 64px;
+    }
+    .ab-close__contact {
+      margin-top: 48px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .ab-close {
+      margin-top: 112px;
+      padding-inline: 24px;
+    }
+    .ab-close__choices {
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ab-close__choices :global(.btn) {
+      width: 100%;
+      white-space: normal;
+    }
+  }
+</style>

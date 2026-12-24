@@ -1,0 +1,117 @@
+---
+// "Why Spark&Spice": the red glitter band (frame about-1440, 1440 × 689 at y 1607). The owner's words.
+// The glitter is cut from the frame (1x, the text patched out): to be replaced with the original export at 2x.
+// Its photo lags the scroll a little, like the landing's fabric.
+import Picture from '../ui/Picture.astro';
+import Button from '../ui/Button.astro';
+import glitter from '../../assets/images/about-glitter.jpg';
+---
+
+<section class="ab-why" aria-labelledby="ab-why-title">
+  <div class="ab-why__bg-wrap">
+    <Picture src={glitter} alt="" sizes="100vw" class="ab-why__bg" />
+  </div>
+  <div class="ab-why__inner">
+    <p class="ab-why__eyebrow">WHY SPARK&amp;SPICE</p>
+    <h2 id="ab-why-title" class="ab-why__title reveal-heading">I took the long way, so you don’t have to.</h2>
+    <p class="ab-why__text">
+      Years of trial and error trained my eye for what sells and what only looks pretty. You don’t need to spend those
+      years. You get a tested recipe and a brand that’s unmistakably yours, minus the guesswork.
+    </p>
+    <Button href="/services" variant="outline-paper" class="ab-why__cta">TAKE THE SHORTCUT</Button>
+  </div>
+</section>
+
+<style>
+  .ab-why {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: calc(87 * var(--u));
+    min-height: calc(689 * var(--u));
+    background: var(--color-wine);
+    color: var(--color-paper);
+    text-align: center;
+  }
+  .ab-why__bg-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .ab-why :global(.ab-why__bg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ab-why__inner {
+    padding: calc(107 * var(--u)) var(--gutter) calc(117 * var(--u));
+  }
+  .ab-why__eyebrow {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .ab-why__title {
+    margin: calc(64 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ab-why__text {
+    width: min(560px, 100%);
+    margin: calc(60 * var(--u)) auto 0;
+    font-size: var(--text-body-alt);
+    line-height: 1.4;
+  }
+  .ab-why :global(.ab-why__cta) {
+    margin-top: calc(64 * var(--u));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ab-why {
+        view-timeline: --ab-why block;
+      }
+      .ab-why__bg-wrap {
+        inset: calc(-90 * var(--u)) 0;
+        animation: ab-bg-lag linear both;
+        animation-timeline: --ab-why;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes ab-bg-lag {
+    from {
+      translate: 0 calc(-70 * var(--u));
+    }
+    to {
+      translate: 0 calc(70 * var(--u));
+    }
+  }
+
+  @media (max-width: 74.99rem) {
+    .ab-why {
+      margin-top: 112px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .ab-why__inner {
+      padding: 80px 24px 88px;
+    }
+    .ab-why__title {
+      margin-top: 28px;
+      font-size: var(--text-h1);
+      line-height: var(--text-h1--line-height);
+    }
+    .ab-why__text {
+      margin-top: 28px;
+      font-size: 1.0625rem;
+    }
+    .ab-why :global(.ab-why__cta) {
+      margin-top: 40px;
+    }
+  }
+</style>

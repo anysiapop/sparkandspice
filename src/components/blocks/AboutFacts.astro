@@ -1,0 +1,219 @@
+---
+// "Hear it from me" (frame about-1440, from y 2420): three photos stacked on the left, the walk on the garden path
+// in front in its white frame, the blazer portrait and the tinsel shot behind; heading, uppercase line and six
+// facts on the right. The owner's words.
+// As it scrolls in, the two photos behind fan out a little from under the front one (stands still under reduced motion).
+import Picture from '../ui/Picture.astro';
+import walk from '../../assets/images/about-walk.png';
+import blazer from '../../assets/images/about-blazer.jpg';
+import tinsel from '../../assets/images/about-tinsel.png';
+---
+
+<section class="ab-facts" aria-labelledby="ab-facts-title">
+  <div class="ab-facts__photos">
+    <Picture src={tinsel} alt="" sizes="(max-width: 767px) 70vw, 518px" pictureClass="ab-facts__tinsel" />
+    <Picture src={blazer} alt="" sizes="(max-width: 767px) 62vw, 449px" pictureClass="ab-facts__blazer" />
+    <Picture
+      src={walk}
+      alt="The designer behind Spark & Spice in a long camel coat, walking down a sunny garden path"
+      sizes="(max-width: 767px) 64vw, 470px"
+      pictureClass="ab-facts__walk"
+    />
+  </div>
+
+  <div class="ab-facts__text">
+    <h2 id="ab-facts-title" class="ab-facts__title reveal-heading">Hear it from me</h2>
+    <p class="ab-facts__lead">A few things you should know before we work together:</p>
+    <ul class="ab-facts__list">
+      <li>I live by Lake Ohrid and work with businesses all over the world.</li>
+      <li>I studied French language and literature, so the Parisian touch is earned.</li>
+      <li>I adore books, travel and fashion, in no particular order.</li>
+      <li>I’m a lefty. I do everything with my left hand.</li>
+      <li>My birth chart is almost all Capricorn, with some Taurus. Very earth, very grounded, very serious about details.</li>
+      <li>I’m a former product designer, so your website will work as well as it looks.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ab-facts {
+    position: relative;
+    width: min(1440px, 100%);
+    height: calc(622 * var(--u));
+    margin: calc(124 * var(--u)) auto 0;
+  }
+
+  .ab-facts__photos {
+    position: absolute;
+    inset: 0;
+  }
+  .ab-facts__photos :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  :global(.ab-facts__tinsel),
+  :global(.ab-facts__blazer),
+  :global(.ab-facts__walk) {
+    position: absolute;
+  }
+  :global(.ab-facts__tinsel) {
+    left: calc(103 * var(--u));
+    top: calc(4 * var(--u));
+    width: calc(518 * var(--u));
+  }
+  :global(.ab-facts__blazer) {
+    left: calc(169 * var(--u));
+    top: calc(5 * var(--u));
+    width: calc(449 * var(--u));
+  }
+  :global(.ab-facts__walk) {
+    z-index: 1;
+    left: calc(158 * var(--u));
+    top: 0;
+    width: calc(470 * var(--u));
+  }
+
+  .ab-facts__text {
+    position: absolute;
+    left: calc(703 * var(--u));
+    top: calc(16 * var(--u));
+    width: calc(470 * var(--u));
+  }
+  .ab-facts__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ab-facts__lead {
+    width: calc(440 * var(--u));
+    margin: calc(47 * var(--u)) 0 0 calc(17 * var(--u));
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+    text-transform: uppercase;
+  }
+  .ab-facts__list {
+    width: calc(447 * var(--u));
+    margin: calc(27 * var(--u)) 0 0 calc(17 * var(--u));
+    padding-left: calc(30 * var(--u));
+    list-style: disc;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ab-facts {
+        view-timeline: --ab-facts block;
+      }
+      :global(.ab-facts__tinsel),
+      :global(.ab-facts__blazer),
+      :global(.ab-facts__walk) {
+        animation: linear both;
+        animation-timeline: --ab-facts;
+        animation-range: entry 10% cover 50%;
+      }
+      :global(.ab-facts__tinsel) {
+        animation-name: ab-fan-tinsel;
+      }
+      :global(.ab-facts__blazer) {
+        animation-name: ab-fan-blazer;
+      }
+      :global(.ab-facts__walk) {
+        animation-name: ab-fan-walk;
+      }
+    }
+  }
+  /* They start gathered under the front photo, then settle where the frame has them */
+  @keyframes ab-fan-tinsel {
+    from {
+      translate: calc(60 * var(--u)) 0;
+      rotate: 4deg;
+    }
+  }
+  @keyframes ab-fan-blazer {
+    from {
+      translate: calc(-12 * var(--u)) 0;
+      rotate: -3deg;
+    }
+  }
+  @keyframes ab-fan-walk {
+    from {
+      translate: 0 calc(36 * var(--u));
+      rotate: -2deg;
+    }
+  }
+
+  /* Under 1200px: photos and text side by side in a grid */
+  @media (max-width: 74.99rem) {
+    .ab-facts {
+      width: min(1040px, 100% - 2 * var(--gutter));
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
+      align-items: center;
+      margin-top: 112px;
+    }
+    .ab-facts__photos {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 518 / 622;
+    }
+    :global(.ab-facts__tinsel) {
+      left: 0;
+      top: 0.6%;
+      width: 90%;
+    }
+    :global(.ab-facts__blazer) {
+      left: 11.5%;
+      top: 0.8%;
+      width: 78%;
+    }
+    :global(.ab-facts__walk) {
+      left: 9.6%;
+      width: 81.6%;
+    }
+    .ab-facts__text {
+      position: static;
+      width: auto;
+    }
+    .ab-facts__lead,
+    .ab-facts__list {
+      width: auto;
+      margin-left: 0;
+    }
+    .ab-facts__lead {
+      margin-top: 28px;
+    }
+    .ab-facts__list {
+      margin-top: 20px;
+      padding-left: 1.2em;
+    }
+  }
+
+  /* Phones: photos first, then the text */
+  @media (max-width: 47.99rem) {
+    .ab-facts {
+      width: calc(100% - 48px);
+      grid-template-columns: 1fr;
+      row-gap: 56px;
+      margin-top: 96px;
+    }
+    .ab-facts__photos {
+      width: 86%;
+      justify-self: center;
+    }
+    .ab-facts__lead,
+    .ab-facts__list {
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+    .ab-facts__list li + li {
+      margin-top: 8px;
+    }
+  }
+</style>
