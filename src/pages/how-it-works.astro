@@ -51,7 +51,7 @@ const jsonLd = [
          (owner's request; my words, owner to confirm). Phones keep their spacing. -->
     <p class="hw-bridge reveal-rise">
       No guesswork, no loose ends. When the last stage wraps, you walk away with <em>everything</em> you need to
-      show up like you mean it.
+      <span class="hw-bridge__script">show up</span> like you mean it.
     </p>
     <HowGet />
     <div class="hw-close">
@@ -90,7 +90,7 @@ const jsonLd = [
   }
   .hw-bridge {
     width: min(100% - 48px, 820px);
-    margin: calc(40 * var(--u)) auto 0;
+    margin: calc(24 * var(--u)) auto 0;
     font-family: var(--font-display);
     font-size: var(--text-h3);
     line-height: var(--text-h3--line-height);
@@ -100,6 +100,15 @@ const jsonLd = [
   }
   .hw-bridge em {
     font-style: italic;
+  }
+  /* "show up" in the red script (owner's request) */
+  .hw-bridge__script {
+    --ls: 0;
+    padding-inline: 0.16em 0.06em;
+    font-family: var(--font-script);
+    font-size: 1.5em;
+    line-height: 0;
+    color: var(--color-spice);
   }
   @media (min-width: 48rem) {
     .hw-page :global(.hw-get) {

@@ -204,16 +204,18 @@ const steps = [
         inset: 0;
         z-index: -1;
         background: var(--color-wine);
-        opacity: 0;
         pointer-events: none;
-        /* fades in as the steps arrive; on the way out its bottom edge follows the section's, so the last
-           step leaves on wine and the next section starts on cream right under it */
+        /* its top edge rises with the section's as the steps arrive and its bottom edge follows the section's
+           as they leave, so the paragraph above stays on cream, the first step can follow it closely and is on
+           wine from the start, and the next section starts on cream right under the last step */
         animation:
-          hw-wine linear both,
+          hw-wine-in linear both,
           hw-wine-out linear both;
+        /* two edges, two animations: each moves its own registered property, so neither overrides the other */
+        clip-path: inset(var(--hw-wine-top) 0 var(--hw-wine-bottom) 0);
         animation-timeline: --hw-steps, --hw-steps;
         animation-range:
-          cover 0% cover 100%,
+          entry 0% entry 100%,
           exit 0% exit 100%;
       }
       /* The first step arrives as the stage scrolls in */
@@ -246,6 +248,15 @@ const steps = [
         align-items: center;
         height: 100svh;
       }
+      /* the steps sit near the top of the stage, not its middle, so the first follows the paragraph
+         closely (owner's request) */
+      .hw-steps {
+        margin-top: calc(72 * var(--u));
+      }
+      .hw-steps__list {
+        align-items: start;
+        padding-top: calc(120 * var(--u));
+      }
       .hw-step,
       .hw-step + .hw-step {
         grid-area: 1 / 1;
@@ -265,22 +276,17 @@ const steps = [
         animation-range: cover 4% cover 20%;
       }
       /* phones: a smaller collage, and the step kept clear of the header, so it fits the held screen; the
-         steps sit at the top of the stage, not its middle, so the first one follows the paragraph closely
-         (owner's request), and its words wait for the wine so they never show cream on cream */
+         steps sit at the top of the stage (owner's request) */
       @media (max-width: 47.99rem) {
         .hw-steps {
           height: 250svh;
-          margin-top: 16px;
+          margin-top: 40px;
         }
         .hw-steps__list {
           align-items: start;
           padding-top: 72px;
         }
-        .hw-step:first-child .hw-step__text {
-          animation: hw-text-wine linear both;
-          animation-timeline: --hw-steps;
-          animation-range: cover 0% cover 100%;
-        }
+
         .hw-step {
           gap: 20px;
         }
@@ -314,16 +320,6 @@ const steps = [
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
       }
-    }
-  }
-  @keyframes hw-text-wine {
-    0%,
-    15% {
-      opacity: 0;
-    }
-    22%,
-    100% {
-      opacity: 1;
     }
   }
   @keyframes hw-turn-1 {
@@ -394,23 +390,30 @@ const steps = [
       rotate: 0deg;
     }
   }
-  /* In once the cream paragraph above has mostly left (the section's top past the middle of the screen) */
-  @keyframes hw-wine {
-    0%,
-    15% {
-      opacity: 0;
+  @property --hw-wine-top {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+  @property --hw-wine-bottom {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+  @keyframes hw-wine-in {
+    from {
+      --hw-wine-top: 100%;
     }
-    23%,
-    100% {
-      opacity: 1;
+    to {
+      --hw-wine-top: 0%;
     }
   }
   @keyframes hw-wine-out {
     from {
-      clip-path: inset(0 0 0 0);
+      --hw-wine-bottom: 0%;
     }
     to {
-      clip-path: inset(0 0 100% 0);
+      --hw-wine-bottom: 100%;
     }
   }
   @keyframes hw-swing {
