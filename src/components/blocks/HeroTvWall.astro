@@ -7,6 +7,7 @@
 // - 'single': one orange TV on a sideboard (the owner's photo), one picture at a time.
 // - 'red': the same with a red TV and a martini (the owner's photo); its glass is tilted, and the pictures lean
 //   with it.
+// - 'black': one black TV in a dark room (the owner's image), one picture at a time.
 // A screen switches on as on an old set (a thin bright line opening up), catches snow, then shows a picture
 // with a vintage look (warm faded colour, moving grain, scanlines, dark corners, a slight flicker), snow
 // again, the next picture, and so on.
@@ -19,9 +20,10 @@ import Picture from '../ui/Picture.astro';
 import wall from '../../assets/images/hero-tv-wall-dark.jpg';
 import orange from '../../assets/images/hero-tv-orange.jpg';
 import red from '../../assets/images/hero-tv-red.jpg';
+import black from '../../assets/images/hero-tv-black.jpg';
 
 interface Props {
-  look?: 'wall' | 'single' | 'red';
+  look?: 'wall' | 'single' | 'red' | 'black';
 }
 const { look = 'wall' } = Astro.props;
 // What the screens show: the owner's photos (design/assets/hero-images/me2, 4, 6, cropped round the face to the
@@ -73,6 +75,15 @@ const looks = {
     photoH: 1502,
     focus: [0.7, 0.83],
     screens: [{ quad: [[551, 999], [850, 1019], [848, 1247], [551, 1249]], r: 20 }],
+  },
+  // a black TV in a dark room, the owner's image made at the card's own size (1262 × 569, its pixels are the
+  // units); the glass is a little narrower at the bottom, with big rounded corners
+  black: {
+    photo: black,
+    photoW: 1262,
+    photoH: 569,
+    focus: [0.48, 0.5],
+    screens: [{ quad: [[474, 150], [743, 150], [740, 403], [480, 403]], r: 28 }],
   },
 };
 const { photo, photoW, photoH, focus, screens } = looks[look];
