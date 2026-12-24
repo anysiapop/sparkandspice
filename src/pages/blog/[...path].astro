@@ -122,6 +122,6 @@ const phrases = [
   <BlogHero title={category ? categoryLabel(category) : undefined} sub={category ? intro[category] : undefined} />
   <TaglineBanner tone="ink" phrases={phrases} label="What you'll find here" />
   <BlogList posts={posts} category={category} topics={topics} page={page} pages={pages} />
-  {showNewsletter && <Newsletter before="Weekly" gap="calc(222 * var(--u))" />}
+  {showNewsletter && <Newsletter gap="calc(222 * var(--u))" />}
   <HeartDivider />
 </BaseLayout>

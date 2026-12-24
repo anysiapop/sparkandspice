@@ -1,19 +1,19 @@
 ---
-// "Weekly spice in your inbox." as a postcard (owner's request and reference): a cream card with stamp-perforated
+// "A little spice in your inbox." as a postcard (owner's request and reference): a cream card with stamp-perforated
 // edges, the method card's paper multiplied over it, a plain black card peeking out from behind. The left half
 // carries the heading and the words, a thin rule splits it, the right half has the S&S seal as a stamp under a
-// round postmark and the email field written on dashed address lines.
+// round postmark and the email field written on dashed address lines, "xoxo" handwritten in red under it, at the right end.
+// Never promise how often it comes (owner's request: no "weekly").
 // No newsletter provider yet: shown in development only, hidden on the live site (see index.astro).
 // TODO: the provider's form action.
-// `before`: the words before "spice" ("Weekly" on most pages). `gap`: space above the card.
+// `gap`: space above the card.
 import { Image } from 'astro:assets';
 import grain from '../../assets/images/method-paper.jpg';
 import seal from '../../assets/images/wax-seal-monogram.png';
 interface Props {
-  before?: string;
   gap?: string;
 }
-const { before = 'A little', gap } = Astro.props;
+const { gap } = Astro.props;
 ---
 
 <section class="newsletter" aria-labelledby="newsletter-title" style={gap ? `--newsletter-gap: ${gap}` : undefined}>
@@ -24,11 +24,11 @@ const { before = 'A little', gap } = Astro.props;
     </div>
 
     <div class="newsletter__message">
-      <p class="newsletter__kicker">Posted weekly</p>
-      <h2 id="newsletter-title" class="newsletter__title reveal-heading">{before} <em>spice</em> in your inbox.</h2>
+      <p class="newsletter__kicker">Fresh from the studio</p>
+      <h2 id="newsletter-title" class="newsletter__title reveal-heading">A little <em>spice</em> in your inbox.</h2>
       <p class="newsletter__text">
-        One email a week: a spicy detail worth stealing, a brand I can’t stop thinking about, and one small fix that
-        makes your website work harder. Never generic, and you can leave whenever you like.
+        Every so often, a note from the studio: a spicy detail worth stealing, a brand I can’t stop thinking about,
+        and one small fix that makes your website work harder. Never generic, and you can leave whenever you like.
       </p>
     </div>
 
@@ -41,14 +41,14 @@ const { before = 'A little', gap } = Astro.props;
           </defs>
           <circle cx="60" cy="60" r="54" />
           <circle cx="60" cy="60" r="35" />
-          <text><textPath href="#newsletter-ring">SPARK &amp; SPICE · POSTED WEEKLY ·</textPath></text>
+          <text><textPath href="#newsletter-ring">SPARK &amp; SPICE · SENT WITH LOVE ·</textPath></text>
         </svg>
       </div>
 
       <form class="newsletter__form" action="#" method="post">
         <label class="newsletter__label" for="newsletter-email">Send it to</label>
         <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="your email address" required />
-        <span class="newsletter__line" aria-hidden="true"></span>
+        <span class="newsletter__line newsletter__line--script" aria-hidden="true"><span>xoxo</span></span>
         <span class="newsletter__line" aria-hidden="true"></span>
         <button type="submit">SUBSCRIBE</button>
       </form>
@@ -213,6 +213,21 @@ const { before = 'A little', gap } = Astro.props;
   .newsletter__line {
     height: 34px;
     border-bottom: 1px dashed var(--color-ink);
+  }
+  /* a word handwritten in red on the first address line under the field (decoration) */
+  .newsletter__line--script {
+    position: relative;
+  }
+  .newsletter__line--script span {
+    position: absolute;
+    right: 4%;
+    bottom: -2px;
+    font-family: var(--font-script);
+    font-size: 3.25rem;
+    line-height: 1;
+    color: var(--color-spice);
+    rotate: -4deg;
+    white-space: nowrap;
   }
   .newsletter__form button {
     align-self: flex-start;
