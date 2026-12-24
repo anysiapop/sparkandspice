@@ -30,6 +30,22 @@ import grain from '../../assets/images/method-paper.jpg';
   </div>
 </section>
 
+<script>
+  // The text's full height (heading and description), for the phone card that fits round it
+  const hero = document.querySelector<HTMLElement>('.ct-hero');
+  const title = hero?.querySelector<HTMLElement>('.ct-hero__title');
+  const lead = hero?.querySelector<HTMLElement>('.ct-hero__lead');
+  if (hero && title && lead) {
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(lead).marginTop) || 0;
+      hero.style.setProperty('--ct-text-h', `${Math.ceil(title.offsetHeight + gap + lead.offsetHeight)}px`);
+    };
+    new ResizeObserver(measure).observe(title);
+    new ResizeObserver(measure).observe(lead);
+    document.fonts?.ready.then(measure);
+  }
+</script>
+
 <style>
   .ct-hero {
     /* runs up behind the header (its bar: 44 + 50 + 26 at 1440) */
@@ -164,7 +180,9 @@ import grain from '../../assets/images/method-paper.jpg';
         /* opened: the paper card of the frame (29 from the top, 28 from the sides, 764 tall at 900) */
         inset: calc(29 * var(--u)) calc(28 * var(--u)) calc(107 * var(--u));
         min-height: 0;
-        padding: 0 24px;
+        /* opened: the text centres in the part below the navigation (owner's request); the header bar is
+           70 + 50 tall and the card starts 29 down */
+        padding: calc(41 * var(--u) + 50px) 24px 0;
         animation: ct-open cubic-bezier(0.45, 0, 0.25, 1) both;
         animation-timeline: --ct-hero;
         animation-range: contain 0% contain 72%;
@@ -187,9 +205,11 @@ import grain from '../../assets/images/method-paper.jpg';
         from {
           inset: calc(50% - 269 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 191 * var(--u));
           border-color: var(--color-paper);
+          padding-top: 0;
         }
         12% {
           inset: calc(50% - 269 * var(--u)) calc(50% - 416 * var(--u)) calc(50% - 191 * var(--u));
+          padding-top: 0;
         }
       }
       @keyframes ct-row {
@@ -209,27 +229,50 @@ import grain from '../../assets/images/method-paper.jpg';
           from {
             inset: calc(50% - 200px) 32px calc(50% - 160px);
             border-color: var(--color-paper);
+            padding-top: 0;
           }
           12% {
             inset: calc(50% - 200px) 32px calc(50% - 160px);
+            padding-top: 0;
           }
         }
       }
+      /* Phones (as on the portfolio, owner's request): the card doesn't fill the screen. It stops 16 from the
+         sides, reaching the top of the screen and fitting closely round the text, centred below the navigation
+         (76 tall); a short pin, and the form follows right under the card. --ct-text-h is the text's height,
+         measured by the script above (an estimate without it). */
       @media (max-width: 47.99rem) {
         .ct-hero {
-          height: 165svh;
+          --ct-text-h: 330px;
+          --ct-card-h: calc(var(--ct-text-h) + 76px + 80px);
+          height: 140svh;
+          margin-bottom: calc(var(--ct-card-h) + 16px - 100svh);
+        }
+        .ct-hero__pin {
+          pointer-events: none;
         }
         .ct-hero__card {
-          inset: 12px 12px 40px;
-          padding: 0 20px;
+          inset: 0 16px calc(100% - var(--ct-card-h));
+          padding: calc(76px + 40px) 20px 40px;
+          border-top-width: 0;
+          border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+          pointer-events: auto;
         }
         @keyframes ct-open {
           from {
             inset: calc(50% - 170px) 20px calc(50% - 130px);
             border-color: var(--color-paper);
+            border-top-width: var(--border-card);
+            border-radius: var(--radius-lg);
+            padding-top: 0;
+            padding-bottom: 0;
           }
           12% {
             inset: calc(50% - 170px) 20px calc(50% - 130px);
+            border-top-width: var(--border-card);
+            border-radius: var(--radius-lg);
+            padding-top: 0;
+            padding-bottom: 0;
           }
         }
       }
