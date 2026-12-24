@@ -117,6 +117,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <p>Until then: <a href="/portfolio">the portfolio</a> and <a href="/blog">the blog</a> are open.</p>
     </div>
   </div>
+  <div class="ct-form__hold" aria-hidden="true"></div>
 </section>
 
 {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
@@ -219,11 +220,15 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   .ct-form__bg {
     display: none;
   }
+  .ct-form__hold {
+    display: none;
+  }
   /* The whole screen turns cream while the form is in view and back to wine as it leaves (owner's request,
      as on the links page): a fixed layer behind the page (the page wrapper isolates it on wine; this
      section must not form a stacking context). Two edges, two animations, each on its own registered
-     property: in as the form's top rises to the middle of the screen, out as its bottom rises from the
-     bottom of the screen, while the FAQ's own wine comes up under it. */
+     property: in as the form rises up the screen, out as its bottom rises from the bottom of the screen,
+     while the FAQ's own wine comes up under it. The form waits near the top of the screen until the cream
+     has filled it, then scrolls on (owner's request): the panel is sticky (26svh from the top) over a spacer 36svh tall. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .ct-form {
@@ -243,8 +248,16 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           ct-paper-out linear both;
         animation-timeline: --ct-form, --ct-form;
         animation-range:
-          entry 10% entry 50%,
+          entry 40% entry 100%,
           exit 0% exit 40%;
+      }
+      .ct-form__panel {
+        position: sticky;
+        top: 26svh;
+      }
+      .ct-form__hold {
+        display: block;
+        height: 36svh;
       }
     }
   }
