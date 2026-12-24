@@ -15,7 +15,7 @@ interface Props {
   article?: { published: Date; modified?: Date; section?: string; tags?: string[] };
   ogImageAlt?: string;
   /** "light" when the page opens on a dark photo behind the header (services) */
-  headerTone?: 'dark' | 'light';
+  headerTone?: 'dark' | 'light' | 'light-wide';
 }
 
 const { headerTone, ...props } = Astro.props;

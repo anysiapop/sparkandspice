@@ -8,15 +8,16 @@ import Icon from '../ui/Icon.astro';
 import { nav, socials } from '../../lib/site';
 
 // `tone="light"`: cream menu and logo while the header sits over a dark photo at the top of the page
-// (services); the floating bar is cream, so it always uses the dark tone.
+// (services); the floating bar is cream, so it always uses the dark tone. `tone="light-wide"`: the same from
+// tablet up only, for a page whose phone layout starts its photo below the header (How it works).
 interface Props {
-  tone?: 'dark' | 'light';
+  tone?: 'dark' | 'light' | 'light-wide';
 }
 const { tone = 'dark' } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class:list={['site-header', { 'site-header--light': tone === 'light' }]} id="top" tabindex="-1" data-header>
+<header class:list={['site-header', { 'site-header--light': tone === 'light', 'site-header--light-wide': tone === 'light-wide' }]} id="top" tabindex="-1" data-header>
   <div class="site-header__bar">
   <div class="site-header__row">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
@@ -206,6 +207,12 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
   .site-header--light:not(.is-floating) .site-header__bar,
   .site-header--light:not(.is-floating) .logo {
     color: var(--color-paper);
+  }
+  @media (min-width: 48rem) {
+    .site-header--light-wide:not(.is-floating) .site-header__bar,
+    .site-header--light-wide:not(.is-floating) .logo {
+      color: var(--color-paper);
+    }
   }
 
   /* In capitals at every width (owner's request) */
