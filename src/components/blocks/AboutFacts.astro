@@ -109,21 +109,20 @@ import tinsel from '../../assets/images/about-tinsel.png';
       .ab-facts {
         view-timeline: --ab-facts block;
       }
-      :global(.ab-facts__tinsel),
-      :global(.ab-facts__blazer),
-      :global(.ab-facts__walk) {
-        animation: linear both;
+      :global(.ab-facts__tinsel) {
+        animation: ab-fan-tinsel linear both;
         animation-timeline: --ab-facts;
         animation-range: entry 10% cover 50%;
       }
-      :global(.ab-facts__tinsel) {
-        animation-name: ab-fan-tinsel;
-      }
       :global(.ab-facts__blazer) {
-        animation-name: ab-fan-blazer;
+        animation: ab-fan-blazer linear both;
+        animation-timeline: --ab-facts;
+        animation-range: entry 10% cover 50%;
       }
       :global(.ab-facts__walk) {
-        animation-name: ab-fan-walk;
+        animation: ab-fan-walk linear both;
+        animation-timeline: --ab-facts;
+        animation-range: entry 10% cover 50%;
       }
     }
   }

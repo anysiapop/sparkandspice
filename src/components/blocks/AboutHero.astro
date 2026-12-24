@@ -82,6 +82,11 @@ import coffee from '../../assets/images/about-coffee.jpg';
 
 <style>
   .ab-hero {
+    /* How far the headline sinks while the photos rise: nearly the space they leave, so no gap opens above the story */
+    --ab-lag: calc(320 * var(--u));
+    /* The stretch of scroll it happens over: the headline shows alone first (owner's request) */
+    --ab-from: 180px;
+    --ab-to: 730px;
     width: min(1440px, 100%);
     margin-inline: auto;
     padding-top: calc(182 * var(--u));
@@ -189,26 +194,29 @@ import coffee from '../../assets/images/about-coffee.jpg';
       animation: ab-beat 900ms ease-in-out 1300ms both;
     }
 
-    /* From the top of the page the photos rise straight up, faster than the page and each at its own speed, over
-       the headline, which lags a little; they stay off the story below */
+    /* After a short scroll with the headline alone (owner's request), the photos rise straight up, faster than the
+       page and each at its own speed, over the headline, which sinks behind them into the space they leave, so the
+       story follows close; they stay off the story */
     @supports (animation-timeline: scroll()) {
-      .ab-hero__title,
-      :global(.ab-hero__photo) {
-        animation: linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0px 900px;
-      }
       .ab-hero__title {
-        animation-name: ab-title-lag;
+        animation: ab-title-lag linear both;
+        animation-timeline: scroll(root);
+        animation-range: var(--ab-from) var(--ab-to);
       }
       :global(.ab-hero__photo--portrait) {
-        animation-name: ab-rise-portrait;
+        animation: ab-rise-portrait linear both;
+        animation-timeline: scroll(root);
+        animation-range: var(--ab-from) var(--ab-to);
       }
       :global(.ab-hero__photo--book) {
-        animation-name: ab-rise-book;
+        animation: ab-rise-book linear both;
+        animation-timeline: scroll(root);
+        animation-range: var(--ab-from) var(--ab-to);
       }
       :global(.ab-hero__photo--coffee) {
-        animation-name: ab-rise-coffee;
+        animation: ab-rise-coffee linear both;
+        animation-timeline: scroll(root);
+        animation-range: var(--ab-from) var(--ab-to);
       }
     }
   }
@@ -233,28 +241,31 @@ import coffee from '../../assets/images/about-coffee.jpg';
   }
   @keyframes ab-title-lag {
     to {
-      translate: 0 calc(150 * var(--u));
+      translate: 0 var(--ab-lag);
     }
   }
   @keyframes ab-rise-portrait {
     to {
-      translate: 0 -165%;
+      translate: 0 -80%;
     }
   }
   @keyframes ab-rise-book {
     to {
-      translate: 0 -190%;
+      translate: 0 -66%;
     }
   }
   @keyframes ab-rise-coffee {
     to {
-      translate: 0 -150%;
+      translate: 0 -50%;
     }
   }
 
   /* Under 1200px: everything centred, the columns share the width */
   @media (max-width: 74.99rem) {
     .ab-hero {
+      --ab-lag: 280px;
+      --ab-from: 120px;
+      --ab-to: 560px;
       padding-top: 120px;
     }
     /* Same scatter, in proportion to the width */
@@ -292,6 +303,9 @@ import coffee from '../../assets/images/about-coffee.jpg';
   /* Phones: one column */
   @media (max-width: 47.99rem) {
     .ab-hero {
+      --ab-lag: 210px;
+      --ab-from: 40px;
+      --ab-to: 420px;
       padding-top: 72px;
     }
     .ab-hero__title {
