@@ -82,6 +82,10 @@ if (links.length && !links.some((b) => b.red)) links[links.length - 1].red = tru
     padding: 0;
     list-style: none;
   }
+  /* Cream inside the outline buttons, so they stay cream when the damask fills the screen (owner's request) */
+  .lk-list__links :global(.btn--outline-ink:not(:hover)) {
+    background: var(--color-paper);
+  }
   .lk-list__links :global(.lk-list__btn) {
     display: flex;
     gap: 0.4em;
@@ -104,9 +108,11 @@ if (links.length && !links.some((b) => b.red)) links[links.length - 1].red = tru
       padding: 56px 20px 64px;
     }
     .lk-list__lead {
+      width: 100%;
       margin-top: 20px;
     }
     .lk-list__links {
+      width: 100%;
       gap: 12px;
       margin-top: 32px;
     }

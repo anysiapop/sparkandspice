@@ -224,17 +224,15 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     .lk-hero__title {
       font-size: clamp(2.75rem, 14vw, 3.75rem);
     }
+    /* One row: the label and the icons; the handle stays on larger screens (owner's request) */
     .lk-follow {
-      justify-content: center;
+      flex-wrap: nowrap;
       margin: 12px 12px 0;
-      padding: 14px 20px;
-      border-radius: var(--radius-lg);
+      padding: 8px 12px 8px 20px;
       font-size: var(--text-ui);
-      text-align: center;
     }
-    .lk-follow__end {
-      flex-wrap: wrap;
-      justify-content: center;
+    .lk-follow__handle {
+      display: none;
     }
   }
 </style>
