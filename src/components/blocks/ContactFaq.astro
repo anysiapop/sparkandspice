@@ -190,7 +190,13 @@ const faqs = [
     display: flex;
     justify-content: center;
     margin-top: calc(66 * var(--u));
+  }  /* on the wine, the spice button's usual wine hover would vanish: black instead (owner's request) */
+  @media (hover: hover) {
+    .faq__cta :global(.btn--spice:hover) {
+      background: var(--color-ink);
+    }
   }
+
   /* The frame's button: 58 tall */
   .faq__cta :global(.btn) {
     min-height: 0;

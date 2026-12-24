@@ -49,15 +49,24 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <ContactHero />
-  <ContactForm experiences={experiences} />
-  <div class="ct-wine">
-    <ContactFaq />
-    {showNewsletter && <Newsletter before="Weekly" tone="paper" gap="calc(132 * var(--u))" />}
-    <HeartDivider tone="white" />
+  <div class="ct-page">
+    <ContactForm experiences={experiences} />
+    <div class="ct-wine">
+      <ContactFaq />
+      {showNewsletter && <Newsletter before="Weekly" tone="paper" gap="calc(132 * var(--u))" />}
+      <HeartDivider tone="white" />
+    </div>
   </div>
 </BaseLayout>
 
 <style>
+  /* The form's cream screen layer sits in this wrapper's own stacking context, over its wine */
+  .ct-page {
+    isolation: isolate;
+    background: var(--color-wine);
+    /* keeps the fixed cream layer off the hero above */
+    clip-path: inset(0);
+  }
   .ct-wine {
     background: var(--color-wine);
   }

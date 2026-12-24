@@ -17,6 +17,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <section class="ct-form" id="inquiry" aria-labelledby="ct-form-title">
+  <div class="ct-form__bg" aria-hidden="true"></div>
   <div class="ct-form__panel" data-inquiry>
     <div class="ct-form__head">
       <h2 id="ct-form-title" class="ct-form__title reveal-heading">Tell me about your <em>project</em>.</h2>
@@ -214,6 +215,64 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   .ct-form {
     padding: calc(24 * var(--u)) var(--gutter) calc(40 * var(--u));
     background: var(--color-wine);
+  }
+  .ct-form__bg {
+    display: none;
+  }
+  /* The whole screen turns cream while the form is in view and back to wine as it leaves (owner's request,
+     as on the links page): a fixed layer behind the page (the page wrapper isolates it on wine; this
+     section must not form a stacking context). Two edges, two animations, each on its own registered
+     property: in as the form's top rises to the middle of the screen, out as its bottom rises from the
+     bottom of the screen, while the FAQ's own wine comes up under it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ct-form {
+        background: none;
+        view-timeline: --ct-form block;
+      }
+      .ct-form__bg {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: var(--color-paper);
+        pointer-events: none;
+        opacity: calc(var(--ct-in) * (1 - var(--ct-out)));
+        animation:
+          ct-paper-in linear both,
+          ct-paper-out linear both;
+        animation-timeline: --ct-form, --ct-form;
+        animation-range:
+          entry 10% entry 50%,
+          exit 0% exit 40%;
+      }
+    }
+  }
+  @property --ct-in {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --ct-out {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+  @keyframes ct-paper-in {
+    from {
+      --ct-in: 0;
+    }
+    to {
+      --ct-in: 1;
+    }
+  }
+  @keyframes ct-paper-out {
+    from {
+      --ct-out: 0;
+    }
+    to {
+      --ct-out: 1;
+    }
   }
   .ct-form__panel {
     width: min(862px, 100%);
