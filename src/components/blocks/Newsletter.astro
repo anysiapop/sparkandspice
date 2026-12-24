@@ -312,6 +312,17 @@ const { gap } = Astro.props;
     .newsletter__sign {
       margin-top: 28px;
     }
+    /* smaller small print and body so the card doesn't crowd (owner's request, phones only) */
+    .newsletter__kicker,
+    .newsletter__sign {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      --ls: 0.14em;
+    }
+    .newsletter__text {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
   }
 
   /* As it scrolls in, the black card turns out from behind the postcard and the words rise in.
