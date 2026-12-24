@@ -163,6 +163,10 @@ const steps = [
       gap: 32px;
       padding-inline: 24px;
     }
+    /* The Recipe: words first, collage under them (owner's request) */
+    .hw-step--flip {
+      flex-direction: column;
+    }
     .hw-step + .hw-step {
       margin-top: 112px;
     }
@@ -202,9 +206,15 @@ const steps = [
         background: var(--color-wine);
         opacity: 0;
         pointer-events: none;
-        animation: hw-wine linear both;
-        animation-timeline: --hw-steps;
-        animation-range: cover 0% cover 100%;
+        /* fades in as the steps arrive; on the way out its bottom edge follows the section's, so the last
+           step leaves on wine and the next section starts on cream right under it */
+        animation:
+          hw-wine linear both,
+          hw-wine-out linear both;
+        animation-timeline: --hw-steps, --hw-steps;
+        animation-range:
+          cover 0% cover 100%,
+          exit 0% exit 100%;
       }
       /* The first step arrives as the stage scrolls in */
       .hw-step:first-child :global(.hw-step__collage) {
@@ -241,10 +251,35 @@ const steps = [
         grid-area: 1 / 1;
         margin-top: 0;
       }
-      /* phones: a smaller collage, and the step kept clear of the header, so it fits the held screen */
+      /* the stage is sticky, so a view() timeline would freeze part way: the first step's arrival follows
+         the section instead */
+      .hw-step:first-child :global(.hw-step__collage) {
+        animation: hw-swing linear both;
+        animation-timeline: --hw-steps;
+        animation-range: cover 2% cover 20%;
+      }
+      .hw-step:first-child .hw-step__n,
+      .hw-step:first-child .hw-step__title {
+        animation: hw-step-in linear both;
+        animation-timeline: --hw-steps;
+        animation-range: cover 4% cover 20%;
+      }
+      /* phones: a smaller collage, and the step kept clear of the header, so it fits the held screen; the
+         steps sit at the top of the stage, not its middle, so the first one follows the paragraph closely
+         (owner's request), and its words wait for the wine so they never show cream on cream */
       @media (max-width: 47.99rem) {
+        .hw-steps {
+          height: 250svh;
+          margin-top: 16px;
+        }
         .hw-steps__list {
-          padding-top: 56px;
+          align-items: start;
+          padding-top: 72px;
+        }
+        .hw-step:first-child .hw-step__text {
+          animation: hw-text-wine linear both;
+          animation-timeline: --hw-steps;
+          animation-range: cover 0% cover 100%;
         }
         .hw-step {
           gap: 20px;
@@ -279,6 +314,16 @@ const steps = [
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
       }
+    }
+  }
+  @keyframes hw-text-wine {
+    0%,
+    15% {
+      opacity: 0;
+    }
+    22%,
+    100% {
+      opacity: 1;
     }
   }
   @keyframes hw-turn-1 {
@@ -349,20 +394,23 @@ const steps = [
       rotate: 0deg;
     }
   }
-  /* In once the cream paragraph above has mostly left (the section's top past the middle of the screen),
-     out once the last step has mostly left */
+  /* In once the cream paragraph above has mostly left (the section's top past the middle of the screen) */
   @keyframes hw-wine {
     0%,
     15% {
       opacity: 0;
     }
     23%,
-    76% {
+    100% {
       opacity: 1;
     }
-    86%,
-    100% {
-      opacity: 0;
+  }
+  @keyframes hw-wine-out {
+    from {
+      clip-path: inset(0 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 100% 0);
     }
   }
   @keyframes hw-swing {
