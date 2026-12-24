@@ -3,9 +3,10 @@
 // the file) inset 39 from the sides and 25 from the top, running up behind the header (light header); the script
 // "Spark & Spice" and an uppercase line in the middle. Under it the black "Follow me on" bar with the socials.
 // Motion as on the other heroes: the words rise in on arrival. While scrolling (owner's requests), the first
-// screen (photo card and "Follow me on" bar) holds still while the photo card shrinks, the name drifting left and
-// the line right, uncovering a wine card of the same size behind it ("Psst… the good stuff is right below.");
-// the photo fades away, the wine card's words rise in, then the page carries on. Scrolling up plays it backwards.
+// screen (photo card and "Follow me on" bar) holds still while the photo card shrinks inward from its top edge,
+// the name drifting left and the line right, uncovering a wine card of the same size behind it; once the photo is
+// at its smallest, a short line rises into the wine strip freed under it. Then the page carries on. Scrolling up
+// plays it backwards.
 // Without motion (or support): the frame's photo card alone.
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
@@ -33,8 +34,7 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
   </div>
 </div>
 <div class="lk-under">
-  <p class="lk-under__big">Psst… the <em>good</em> stuff is right below.</p>
-  <p class="lk-under__sub">Keep scrolling, darling</p>
+  <p class="lk-under__note"><span>Psst… the <em>good</em> stuff is right below. Keep scrolling, darling.</span></p>
 </div>
 </div>
 
@@ -62,6 +62,9 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
   /* 25 under the screen's top, running up behind the header (its bar: 70 + 50 at 1440) */
   .lk-top {
     --lk-pin: 70svh;
+    /* the photo card's smallest size: the strip it frees under it holds the note */
+    --lk-small: 0.8;
+    --lk-drift: -32vw;
     --lk-gap: calc(25 * var(--u));
     margin-top: calc(-1 * (70 * var(--u) + 50px));
     padding-top: var(--lk-gap);
@@ -208,16 +211,14 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
         position: absolute;
         inset: 0;
         z-index: -1;
-        display: grid;
-        place-content: center;
-        gap: calc(32 * var(--u));
-        padding: 24px;
+        display: block;
         border-radius: var(--radius-lg);
         background: var(--color-wine);
         color: var(--color-paper);
         text-align: center;
       }
       .lk-hero {
+        transform-origin: 50% 0;
         animation: lk-close linear both;
         animation-timeline: scroll(root);
         animation-range: 0px var(--lk-pin);
@@ -234,59 +235,52 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
       .lk-hero__sub {
         transform: translateX(calc(-1 * var(--lk-part, 0px)));
       }
-      .lk-under__big,
-      .lk-under__sub {
+      .lk-under__note {
         animation: lk-under-in linear both;
         animation-timeline: scroll(root);
         animation-range: 0px var(--lk-pin);
       }
     }
   }
-  .lk-under__big {
-    width: min(100%, calc(820 * var(--u)), 13em);
-    margin: 0 auto;
-    font-family: var(--font-display);
-    font-size: var(--text-display);
-    line-height: 1;
+  .lk-under__note {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    place-items: center;
+    height: calc((1 - var(--lk-small)) * 100%);
+    margin: 0;
+    padding: 0 24px;
+    font-size: var(--text-body);
+    line-height: 1.3;
     text-wrap: balance;
   }
-  .lk-under__big em {
+  .lk-under__note em {
+    font-family: var(--font-display);
+    font-size: 1.25em;
     font-style: italic;
     color: var(--color-blush);
   }
-  .lk-under__sub {
-    margin: 0;
-    font-size: var(--text-body);
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
   @keyframes lk-close {
-    55% {
-      scale: 0.72;
-      opacity: 1;
-      border-radius: calc(var(--radius-lg) * 2);
-    }
-    88%,
+    75%,
     100% {
-      scale: 0.5;
-      opacity: 0;
-      border-radius: calc(var(--radius-lg) * 3);
+      scale: var(--lk-small);
+      border-radius: calc(var(--radius-lg) * 2);
     }
   }
   @keyframes lk-part {
-    55%,
+    75%,
     100% {
-      --lk-part: -32vw;
+      --lk-part: var(--lk-drift);
     }
   }
   @keyframes lk-under-in {
     0%,
-    62% {
+    70% {
       opacity: 0;
-      translate: 0 0.4em;
-      filter: blur(8px);
+      translate: 0 0.6em;
+      filter: blur(6px);
     }
-    92%,
+    95%,
     100% {
       opacity: 1;
       translate: 0 0;
@@ -309,6 +303,7 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
   @media (max-width: 47.99rem) {
     .lk-top {
       --lk-pin: 50svh;
+      --lk-drift: -14vw;
       --lk-gap: 12px;
       margin-top: -76px;
     }
@@ -319,8 +314,8 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
       height: 70svh;
       min-height: 440px;
     }
-    .lk-under__big {
-      font-size: clamp(2.5rem, 12vw, 3.25rem);
+    .lk-under__note {
+      font-size: var(--text-ui);
     }
     .lk-hero__text {
       padding-top: 76px;
