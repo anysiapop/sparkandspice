@@ -208,8 +208,10 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     color: var(--color-paper);
   }
 
+  /* In capitals at every width (owner's request) */
   :global(.header-cta) {
     justify-self: end;
+    text-transform: uppercase;
   }
 
   @media (max-width: 47.99rem) {
@@ -232,7 +234,6 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       display: none;
     }
     .site-header :global(.header-cta) {
-      text-transform: uppercase;
       padding: 10px 16px;
       min-height: 44px;
       font-size: 0.9375rem;
