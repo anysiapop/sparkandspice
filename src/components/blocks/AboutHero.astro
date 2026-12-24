@@ -1,10 +1,13 @@
 ---
-// My story, top (frame about-1440): the statement with "very" in italics and a small spice heart, the book photo,
-// and the story in two columns. The owner's words, as in the frame.
-// As the page scrolls, the photo rises straight up, faster than the page, and the headline lags a little, so it
-// seems to slide down behind it (owner's request). Under reduced motion both stand still.
+// My story, top (frame about-1440): the statement with "very" in italics and a small spice heart, three photos in a
+// row (the book where the frame has it, at x 547; the portrait and the coffee either side at their own heights, the
+// owner's request) and the story in two columns. The owner's words, as in the frame.
+// As the page scrolls, the photos rise straight up, faster than the page and each at its own speed, and the headline
+// lags a little, so it seems to slide down behind them (owner's request). Under reduced motion all stand still.
 import Picture from '../ui/Picture.astro';
 import book from '../../assets/images/about-book.jpg';
+import portrait from '../../assets/images/about-portrait.jpg';
+import coffee from '../../assets/images/about-coffee.jpg';
 ---
 
 <section class="ab-hero" aria-labelledby="ab-hero-title">
@@ -22,12 +25,26 @@ import book from '../../assets/images/about-book.jpg';
     >
   </h1>
 
-  <div class="ab-hero__stack">
+  <div class="ab-hero__photos">
+    <Picture
+      src={portrait}
+      alt="The designer behind Spark & Spice smiling in a long coat among old stone walls"
+      sizes="(max-width: 767px) 27vw, 237px"
+      pictureClass="ab-hero__photo ab-hero__photo--portrait"
+      priority
+    />
     <Picture
       src={book}
       alt="An open French novel held up in the sun, the reader's shadow falling across its pages"
-      sizes="246px"
-      pictureClass="ab-hero__book"
+      sizes="(max-width: 767px) 30vw, 246px"
+      pictureClass="ab-hero__photo ab-hero__photo--book"
+      priority
+    />
+    <Picture
+      src={coffee}
+      alt="The designer with a cup of coffee by a sunny window"
+      sizes="(max-width: 767px) 27vw, 242px"
+      pictureClass="ab-hero__photo ab-hero__photo--coffee"
       priority
     />
   </div>
@@ -106,24 +123,35 @@ import book from '../../assets/images/about-book.jpg';
     stroke-linejoin: round;
   }
 
-  /* The book, 246 square at (547, 660) */
-  .ab-hero__stack {
+  /* Three photos in a row, 60 apart: the portrait (237 × 317) 40 higher, the book (246 square) at (547, 660) as in
+     the frame, the coffee (242 square) 40 lower */
+  .ab-hero__photos {
     position: relative;
     z-index: 2;
-    width: calc(246 * var(--u));
-    min-width: 180px;
-    aspect-ratio: 1;
-    margin: calc(130 * var(--u)) 0 0 calc(547 * var(--u));
+    display: flex;
+    align-items: flex-start;
+    gap: calc(60 * var(--u));
+    margin: calc(130 * var(--u)) 0 0 calc(250 * var(--u));
   }
-  .ab-hero__stack :global(img) {
+  :global(.ab-hero__photo) {
+    display: block;
+    flex: none;
+  }
+  .ab-hero__photos :global(img) {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
   }
-  :global(.ab-hero__book) {
-    position: absolute;
-    inset: 0;
+  :global(.ab-hero__photo--portrait) {
+    width: calc(237 * var(--u));
+    margin-top: calc(-40 * var(--u));
+  }
+  :global(.ab-hero__photo--book) {
+    width: calc(246 * var(--u));
+  }
+  :global(.ab-hero__photo--coffee) {
+    width: calc(242 * var(--u));
+    margin-top: calc(40 * var(--u));
   }
 
   /* The story: two columns of 430 at x 270 and 776, 20px text on 27px lines */
@@ -131,7 +159,7 @@ import book from '../../assets/images/about-book.jpg';
     display: grid;
     grid-template-columns: calc(430 * var(--u)) calc(424 * var(--u));
     column-gap: calc(76 * var(--u));
-    margin: calc(109 * var(--u)) 0 0 calc(270 * var(--u));
+    margin: calc(73 * var(--u)) 0 0 calc(270 * var(--u));
     font-size: var(--text-prose);
     line-height: var(--text-prose--line-height);
   }
@@ -158,11 +186,11 @@ import book from '../../assets/images/about-book.jpg';
       animation: ab-beat 900ms ease-in-out 1300ms both;
     }
 
-    /* From the top of the page the photo rises straight up, faster than the page, over the headline, which lags a
-       little; it stays off the story below */
+    /* From the top of the page the photos rise straight up, faster than the page and each at its own speed, over
+       the headline, which lags a little; they stay off the story below */
     @supports (animation-timeline: scroll()) {
       .ab-hero__title,
-      :global(.ab-hero__book) {
+      :global(.ab-hero__photo) {
         animation: linear both;
         animation-timeline: scroll(root);
         animation-range: 0px 900px;
@@ -170,8 +198,14 @@ import book from '../../assets/images/about-book.jpg';
       .ab-hero__title {
         animation-name: ab-title-lag;
       }
-      :global(.ab-hero__book) {
+      :global(.ab-hero__photo--portrait) {
+        animation-name: ab-rise-portrait;
+      }
+      :global(.ab-hero__photo--book) {
         animation-name: ab-rise-book;
+      }
+      :global(.ab-hero__photo--coffee) {
+        animation-name: ab-rise-coffee;
       }
     }
   }
@@ -199,9 +233,19 @@ import book from '../../assets/images/about-book.jpg';
       translate: 0 calc(150 * var(--u));
     }
   }
+  @keyframes ab-rise-portrait {
+    to {
+      translate: 0 -165%;
+    }
+  }
   @keyframes ab-rise-book {
     to {
       translate: 0 -190%;
+    }
+  }
+  @keyframes ab-rise-coffee {
+    to {
+      translate: 0 -150%;
     }
   }
 
@@ -210,8 +254,21 @@ import book from '../../assets/images/about-book.jpg';
     .ab-hero {
       padding-top: 120px;
     }
-    .ab-hero__stack {
+    .ab-hero__photos {
+      justify-content: center;
+      gap: 4vw;
       margin: 96px auto 0;
+    }
+    :global(.ab-hero__photo--portrait) {
+      width: 23vw;
+      margin-top: -3vw;
+    }
+    :global(.ab-hero__photo--book) {
+      width: 24vw;
+    }
+    :global(.ab-hero__photo--coffee) {
+      width: 23.5vw;
+      margin-top: 3vw;
     }
     .ab-story {
       width: min(920px, 100% - 2 * var(--gutter));
@@ -232,10 +289,18 @@ import book from '../../assets/images/about-book.jpg';
     .ab-hero__title {
       padding-inline: 24px;
     }
-    .ab-hero__stack {
-      width: min(52vw, 220px);
-      min-width: 0;
-      margin-top: 64px;
+    .ab-hero__photos {
+      gap: 3vw;
+      margin-top: 72px;
+    }
+    :global(.ab-hero__photo--portrait) {
+      width: 27vw;
+    }
+    :global(.ab-hero__photo--book) {
+      width: 30vw;
+    }
+    :global(.ab-hero__photo--coffee) {
+      width: 28vw;
     }
     .ab-story {
       width: calc(100% - 48px);
