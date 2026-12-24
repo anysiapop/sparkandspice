@@ -100,6 +100,8 @@
   --text-display-xl--line-height: 1.0943;
   --text-display: clamp(3rem, 6.09vw, 5.4809rem);           /* 87.69px */
   --text-display--line-height: 1.0947;
+  --text-display-sm: clamp(2.75rem, 5.664vw, 5.0975rem);    /* 81.56px, My story "I took the long way" (measured) */
+  --text-display-sm--line-height: 1.0947;
   --text-title: clamp(2.5rem, 4.958vw, 4.4625rem);          /* 71.4px, portfolio project names (measured) */
   --text-title--line-height: 1.24;
   --text-h1: clamp(2.5rem, 4.811vw, 4.3297rem);             /* 69.28px */
@@ -201,6 +203,13 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 24px;
+  }
+  /* Each element works out its letter spacing from its own size: -2% (Instrument Serif, Momo Trust Sans), -3%
+     inside anything set in Libertinus Serif, which sets --ls. An inherited length would shrink on larger text. */
+  *,
+  ::before,
+  ::after {
+    letter-spacing: var(--ls, var(--tracking-tight));
   }
   body {
     min-height: 100vh;
