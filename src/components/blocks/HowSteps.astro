@@ -204,18 +204,17 @@ const steps = [
         inset: 0;
         z-index: -1;
         background: var(--color-wine);
+        opacity: 0;
         pointer-events: none;
-        /* its top edge rises with the section's as the steps arrive and its bottom edge follows the section's
-           as they leave, so the paragraph above stays on cream, the first step can follow it closely and is on
-           wine from the start, and the next section starts on cream right under the last step */
+        /* the whole screen turns wine as the steps arrive (a fade, owner's request); on the way out its bottom
+           edge follows the section's, so the last step leaves on wine and the next section starts on cream
+           right under it */
         animation:
-          hw-wine-in linear both,
+          hw-wine linear both,
           hw-wine-out linear both;
-        /* two edges, two animations: each moves its own registered property, so neither overrides the other */
-        clip-path: inset(var(--hw-wine-top) 0 var(--hw-wine-bottom) 0);
         animation-timeline: --hw-steps, --hw-steps;
         animation-range:
-          entry 0% entry 100%,
+          cover 0% cover 100%,
           exit 0% exit 100%;
       }
       /* The first step arrives as the stage scrolls in */
@@ -285,6 +284,12 @@ const steps = [
         .hw-steps__list {
           align-items: start;
           padding-top: 72px;
+        }
+        /* the first step's words wait for the wine, so they never show cream on cream */
+        .hw-step:first-child .hw-step__text {
+          animation: hw-text-wine linear both;
+          animation-timeline: --hw-steps;
+          animation-range: cover 0% cover 100%;
         }
 
         .hw-step {
@@ -392,30 +397,33 @@ const steps = [
       rotate: 0deg;
     }
   }
-  @property --hw-wine-top {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 0%;
-  }
-  @property --hw-wine-bottom {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 0%;
-  }
-  @keyframes hw-wine-in {
-    from {
-      --hw-wine-top: 100%;
+  @keyframes hw-text-wine {
+    0%,
+    15% {
+      opacity: 0;
     }
-    to {
-      --hw-wine-top: 0%;
+    22%,
+    100% {
+      opacity: 1;
+    }
+  }
+  /* In once the cream paragraph above has mostly left (the section's top past the middle of the screen) */
+  @keyframes hw-wine {
+    0%,
+    15% {
+      opacity: 0;
+    }
+    23%,
+    100% {
+      opacity: 1;
     }
   }
   @keyframes hw-wine-out {
     from {
-      --hw-wine-bottom: 0%;
+      clip-path: inset(0 0 0 0);
     }
     to {
-      --hw-wine-bottom: 100%;
+      clip-path: inset(0 0 100% 0);
     }
   }
   @keyframes hw-swing {

@@ -46,6 +46,13 @@ const jsonLd = [
   </div>
 </BaseLayout>
 
+<style is:global>
+  /* This page keeps the header where the frame has it, 44 from the top (owner's request) */
+  :root {
+    --header-top: calc(44 * var(--u));
+  }
+</style>
+
 <style>
   /* The damask layer (LinksFounder) sits in this page's own stacking context, behind every section */
   .lk-page {
