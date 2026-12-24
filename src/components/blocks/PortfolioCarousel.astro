@@ -7,6 +7,8 @@
 // row stay pinned while the page scrolls, and the row slides right to left until the last project is in view;
 // then the page carries on. Elsewhere (reduced motion, short screens, older browsers) the row is a normal
 // sideways swipe/scroll.
+// The whole project is clickable (owner's request): a plain link covers it, kept out of the tab order and
+// hidden from screen readers, since "View full project" is the same link for them.
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import { getCollection } from 'astro:content';
@@ -38,6 +40,7 @@ const projects = (await getCollection('projects'))
       {
         projects.map((p) => (
           <li class="project">
+            <a class="project__hit" href={p.href} tabindex="-1" aria-hidden="true" />
             <div class="project__image">
               <Picture src={p.image} alt={p.alt} sizes="(max-width: 767px) 85vw, 554px" />
               <p class="project__name" aria-hidden="true">{p.name}</p>
@@ -189,10 +192,25 @@ const projects = (await getCollection('projects'))
     text-transform: uppercase;
     text-align: left;
   }
+  /* Covers the whole project, above the image; the card sits above it but lets clicks through to it,
+     except on its button */
+  .project__hit {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .project__card {
+    pointer-events: none;
+  }
+  .project__card :global(a) {
+    position: relative;
+    z-index: 4;
+    pointer-events: auto;
+  }
   .project__card {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 4;
     background: var(--color-paper);
     color: var(--color-wine);
     padding: calc(40 * var(--u)) calc(70 * var(--u));

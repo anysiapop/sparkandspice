@@ -11,7 +11,9 @@
 // both screen edges; the right column starts 10 lower. px / py / pw in % of the screen width (cqw).
 // Straight but scattered (owner's request): each image its own width and place, a few running past the
 // screen edges, at least 4 apart. Heights from the images' proportions; the collage ends at 226.
+// The champagne glitter from My story lies over the red at 13% (owner's request).
 import Picture from '../ui/Picture.astro';
+import glitter from '../../assets/images/about-glitter-gold.jpg';
 import p1 from '../../assets/images/project-1.png';
 import p2 from '../../assets/images/project-2.png';
 import p3 from '../../assets/images/project-3.png';
@@ -32,6 +34,9 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
 ---
 
 <section class="taste" aria-labelledby="taste-title">
+  <div class="taste__glitter" aria-hidden="true">
+    <Picture src={glitter} alt="" sizes="100vw" />
+  </div>
   <div class="taste__head">
     <h2 id="taste-title" class="taste__title">
       {
@@ -68,6 +73,23 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     background: var(--color-spice);
     color: var(--color-paper);
     view-timeline: --taste block;
+  }
+
+  /* Glitter in one even sheet over the whole red, behind the heading and the images */
+  .taste__glitter {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.13;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .taste__glitter :global(picture),
+  .taste__glitter :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .taste__head {

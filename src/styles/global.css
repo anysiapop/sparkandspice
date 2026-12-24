@@ -197,6 +197,20 @@
    Base
    ------------------------------------------------------------------ */
 @layer base {
+  /* Over anything clickable the pointer is a small black heart with a white edge (owner's request), the hand
+     as a fallback. Components that set their own cursor use var(--cursor-pointer). */
+  :root {
+    --cursor-pointer: url('/cursors/heart.svg') 13 12, pointer;
+  }
+  a[href],
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  label[for],
+  select,
+  input:is([type='checkbox'], [type='radio'], [type='submit'], [type='button']) {
+    cursor: var(--cursor-pointer);
+  }
   html {
     background: var(--color-paper);
     color: var(--color-ink);
