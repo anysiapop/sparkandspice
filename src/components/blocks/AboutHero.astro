@@ -8,9 +8,14 @@ import Picture from '../ui/Picture.astro';
 import book from '../../assets/images/about-book.jpg';
 import portrait from '../../assets/images/about-portrait.jpg';
 import coffee from '../../assets/images/about-coffee.jpg';
+import glitter from '../../assets/images/about-glitter.jpg';
 ---
 
 <section class="ab-hero" aria-labelledby="ab-hero-title">
+  <!-- A soft glow of red glitter behind the headline (owner's request), fading away as the page scrolls -->
+  <div class="ab-hero__glitter" aria-hidden="true">
+    <Picture src={glitter} alt="" sizes="100vw" priority />
+  </div>
   <h1 id="ab-hero-title" class="ab-hero__title">
     <span class="ab-hero__line">Every brand has a story worth telling.</span>{' '}
     <span class="ab-hero__line">Mine starts with glitter, French novels</span>{' '}
@@ -87,9 +92,36 @@ import coffee from '../../assets/images/about-coffee.jpg';
     /* The stretch of scroll it happens over: the headline shows alone first (owner's request) */
     --ab-from: 180px;
     --ab-to: 730px;
+    position: relative;
+    isolation: isolate;
     width: min(1440px, 100%);
     margin-inline: auto;
     padding-top: calc(182 * var(--u));
+  }
+
+  /* The glitter: full width, faded out at every edge into the cream, light enough that the headline keeps
+     at least 5.8:1 over it (45% strength) */
+  .ab-hero__glitter {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: calc(820 * var(--u));
+    translate: -50% 0;
+    opacity: 0.45;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
+  }
+  .ab-hero__glitter :global(picture),
+  .ab-hero__glitter :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* brighter, redder sparkle, so it reads as glitter rather than grey on the cream */
+    filter: saturate(1.6) contrast(1.25) brightness(1.1);
   }
 
   .ab-hero__title {
@@ -141,10 +173,13 @@ import coffee from '../../assets/images/about-coffee.jpg';
     position: absolute;
     display: block;
   }
+  /* A white frame round each photo, like the letter's polaroid (owner's request) */
   .ab-hero__photos :global(img) {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     height: auto;
+    border: var(--photo-frame) solid var(--color-white);
   }
   :global(.ab-hero__photo--portrait) {
     left: calc(209 * var(--u));
@@ -198,6 +233,12 @@ import coffee from '../../assets/images/about-coffee.jpg';
        page and each at its own speed, over the headline, which sinks behind them into the space they leave, so the
        story follows close; they stay off the story */
     @supports (animation-timeline: scroll()) {
+      /* the glitter fades away over the same stretch */
+      .ab-hero__glitter {
+        animation: ab-glitter-fade linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--ab-to);
+      }
       .ab-hero__title {
         animation: ab-title-lag linear both;
         animation-timeline: scroll(root);
@@ -239,6 +280,11 @@ import coffee from '../../assets/images/about-coffee.jpg';
       transform: scale(0.96);
     }
   }
+  @keyframes ab-glitter-fade {
+    to {
+      opacity: 0;
+    }
+  }
   @keyframes ab-title-lag {
     to {
       translate: 0 var(--ab-lag);
@@ -267,6 +313,9 @@ import coffee from '../../assets/images/about-coffee.jpg';
       --ab-from: 120px;
       --ab-to: 560px;
       padding-top: 120px;
+    }
+    .ab-hero__glitter {
+      height: 78vw;
     }
     /* Same scatter, in proportion to the width */
     .ab-hero__photos {
@@ -307,6 +356,15 @@ import coffee from '../../assets/images/about-coffee.jpg';
       --ab-from: 40px;
       --ab-to: 420px;
       padding-top: 72px;
+    }
+    .ab-hero__glitter {
+      height: 165vw;
+      -webkit-mask-image: radial-gradient(ellipse 75% 50% at 50% 50%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 50% at 50% 50%, #000 30%, transparent 100%);
+    }
+    /* a thinner frame on the small phone photos */
+    .ab-hero__photos :global(img) {
+      border-width: 6px;
     }
     .ab-hero__title {
       padding-inline: 24px;
