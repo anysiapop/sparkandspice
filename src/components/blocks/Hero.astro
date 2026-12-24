@@ -3,7 +3,9 @@
 // intro on load (photo fills the screen, text rises in, photo shrinks into the card)
 // and a very subtle parallax on the text while scrolling (it lags about 12% behind the page).
 import Picture from '../ui/Picture.astro';
-import hero from '../../assets/images/hero.jpg';
+// A free Pexels photo (Pavel Kuznetsov), darkened to 72% so the small line reads over its reflections: the
+// frame's photo had no licence (owner)
+import hero from '../../assets/images/hero-disco-balls.jpg';
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
@@ -104,11 +106,9 @@ import hero from '../../assets/images/hero.jpg';
     height: 100%;
     object-fit: cover;
   }
-  /* As in Figma: the bottom of the photo, zoomed 1.1x, so the disco ball sits on the top edge of the card */
+  /* The disco balls fill the card; the band through the middle of the photo shows */
   .hero__media :global(img) {
-    object-position: 47% 100%;
-    scale: 1.1;
-    transform-origin: 47% 100%;
+    object-position: 50% 45%;
   }
   .hero__card {
     position: relative;
