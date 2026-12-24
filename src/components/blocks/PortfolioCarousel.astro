@@ -312,6 +312,17 @@ const projects = (await getCollection('projects'))
       }
     }
   }
+  /* Tablet and desktop, pinned: on shorter screens the projects shrink (keeping their shape) so a band of wine
+     at least 80px tall always shows under them and over the heading (owner's request: never on the screen's
+     bottom edge) */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (min-width: 48rem) {
+    @supports (animation-timeline: view()) {
+      .portfolio {
+        --ph: min(calc(537 * var(--u)), calc(100svh - 221 * var(--u) - 160px));
+        --pw: calc(var(--ph) * 554 / 537);
+      }
+    }
+  }
   @keyframes slide-row {
     to {
       translate: min(0px, 100cqw - var(--n) * var(--pw) - (var(--n) - 1) * var(--gap) - 2 * var(--pad)) 0;
