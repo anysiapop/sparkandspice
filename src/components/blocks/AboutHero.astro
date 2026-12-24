@@ -8,8 +8,8 @@ import Picture from '../ui/Picture.astro';
 import book from '../../assets/images/about-book.jpg';
 import portrait from '../../assets/images/about-portrait.jpg';
 import coffee from '../../assets/images/about-coffee.jpg';
-// Fine gold sparkles on a clear ground, lifted from the glitter photo's glints, so the cream stays cream
-import glitter from '../../assets/images/about-sparkle.png';
+// The owner's champagne glitter photo, at 20% over the cream
+import glitter from '../../assets/images/about-glitter-gold.jpg';
 ---
 
 <section class="ab-hero" aria-labelledby="ab-hero-title">
@@ -100,8 +100,8 @@ import glitter from '../../assets/images/about-sparkle.png';
     padding-top: calc(182 * var(--u));
   }
 
-  /* The glitter: full width, faded out at every edge; the cream shows between the sparkles, so the headline
-     keeps its contrast */
+  /* The glitter: the owner's photo at 20% (owner's request), full width, faded out at every edge into the
+     cream; the headline keeps over 15:1 */
   .ab-hero__glitter {
     position: absolute;
     z-index: -1;
@@ -110,6 +110,7 @@ import glitter from '../../assets/images/about-sparkle.png';
     width: 100vw;
     height: calc(820 * var(--u));
     translate: -50% 0;
+    opacity: 0.2;
     pointer-events: none;
     -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
     mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 30%, transparent 100%);
