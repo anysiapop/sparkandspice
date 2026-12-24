@@ -44,11 +44,13 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
   </a>
 
   <figure class="story__polaroid">
-    <Picture
-      src={portrait}
-      alt="Portrait of the designer behind Spark & Spice, smiling in a herringbone coat under green leaves"
-      sizes="(max-width: 767px) 90vw, 496px"
-    />
+    <div class="story__frame">
+      <Picture
+        src={portrait}
+        alt="Portrait of the designer behind Spark & Spice, smiling in a herringbone coat under green leaves"
+        sizes="(max-width: 767px) 90vw, 496px"
+      />
+    </div>
   </figure>
 
   <!-- An uppercase line after the envelope (owner's request; my words, owner to confirm) -->
@@ -162,12 +164,27 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     top: calc(57 * var(--u));
     width: calc(516 * var(--u));
     margin: 0;
-    border: var(--photo-frame) solid var(--color-white);
-    border-radius: var(--radius-md); /* the photo inside curves with it (16 - 10 = 6px) */
-    overflow: hidden;
     rotate: 3.12deg;
     z-index: 3;
+  }
+  /* the white frame; the photo inside curves with it (16 - 10 = 6px) */
+  .story__frame {
+    border: var(--photo-frame) solid var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
     background: var(--color-white);
+  }
+  /* A plain red card behind the photo, turned so it peeks out at two corners (owner's request, as the newsletter's
+     black card) */
+  .story__polaroid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    background: var(--color-spice);
+    rotate: -6deg;
+    translate: -8px 6px;
   }
 
   /* Scroll touches: the polaroid settles into its tilt, the envelope rises a little */
