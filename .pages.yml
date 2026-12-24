@@ -1,5 +1,5 @@
-# Pages CMS (https://pagescms.org): lets the owner edit portfolio projects, the services and the blog from the
-# browser.
+# Pages CMS (https://pagescms.org): lets the owner edit portfolio projects, the services, the blog and the links
+# page's buttons from the browser.
 # Each save is a commit to this repository; the site rebuilds from it.
 # Images are uploaded to src/assets/projects, src/assets/services and src/assets/blog and optimised by Astro
 # at build time.
@@ -387,3 +387,38 @@ content:
             options:
               media: services
           - { name: alt, label: Description for screen readers, type: string, required: true }
+
+  - name: links
+    label: Links page
+    type: file
+    path: src/content/links/links.yml
+    format: yaml
+    description: >-
+      The buttons on the links page (/links), top to bottom: drag to reorder, add or remove. A link is a page of
+      the site (/services), a place on a page (/contact#inquiry), #newsletter for the newsletter, or a full
+      address (https://…).
+    fields:
+      - name: buttons
+        label: Buttons
+        type: object
+        list: { min: 1 }
+        required: true
+        fields:
+          - name: label
+            label: Words on the button
+            type: string
+            required: true
+            description: Shown in capitals. An emoji is fine (Join my newsletter 💌).
+          - name: link
+            label: Link
+            type: string
+            required: true
+            description: Starts with /, #, https:// or mailto:
+            pattern:
+              regex: '^(/|#|https://|mailto:)'
+              message: Start the link with /, #, https:// or mailto:
+          - name: red
+            label: Red button
+            type: boolean
+            default: false
+            description: The red one stands out. Usually just one. A #newsletter button hides until the newsletter is on the site; then the last button turns red if none other is.

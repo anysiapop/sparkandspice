@@ -107,4 +107,22 @@ const blog = defineCollection({
   },
 });
 
-export const collections = { projects, services, blog };
+// The links page's buttons (/links), one file edited in Pages CMS: each button's words, where it goes and whether
+// it's the red one. A link is a page of the site (/services), a place on a page (/contact#inquiry), "#newsletter"
+// (hidden while the newsletter isn't on the site) or a full address (https://…).
+const links = defineCollection({
+  loader: glob({ pattern: 'links.yml', base: './src/content/links' }),
+  schema: z.object({
+    buttons: z
+      .array(
+        z.object({
+          label: z.string().min(1),
+          link: z.string().regex(/^(\/|#|https:\/\/|mailto:)/, 'Start the link with /, #, https:// or mailto:'),
+          red: z.boolean().default(false),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = { projects, services, blog, links };

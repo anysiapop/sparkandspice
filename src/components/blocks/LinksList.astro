@@ -1,8 +1,10 @@
 ---
-// Links list (frame links-1440): "Take a look around", the uppercase line, the outline link buttons 806 wide and
-// the spice one last, and a line for anything else. The frame's spice "Join my newsletter" shows only while the
-// newsletter does (no provider yet); on the live site the inquiry form takes the spice. The frame's email line
-// named a personal address: it points to the contact page until the studio address exists.
+// Links list (frame links-1440): "Take a look around", the uppercase line, the link buttons 806 wide (outline,
+// the one marked red in spice) and a line for anything else. The buttons come from src/content/links/links.yml,
+// edited in Pages CMS. A "#newsletter" button shows only while the newsletter does (no provider yet); if it was
+// the red one, the last button takes the red. The frame's email line named a personal address: it points to the
+// contact page until the studio address exists.
+import { getEntry } from 'astro:content';
 import Button from '../ui/Button.astro';
 import { site } from '../../lib/site';
 
@@ -11,13 +13,13 @@ interface Props {
 }
 const { showNewsletter = false } = Astro.props;
 
-const links = [
-  { label: 'The Spark&Spice website', href: '/' },
-  { label: 'Brand & web design services', href: '/services' },
-  { label: 'My work portfolio', href: '/portfolio' },
-  { label: 'Inquiry form', href: '/contact#inquiry' },
-  ...(showNewsletter ? [{ label: 'Join my newsletter', href: '#newsletter-title', emoji: '💌' }] : []),
-];
+const entry = await getEntry('links', 'links');
+const all = entry?.data.buttons ?? [];
+const links = all
+  .filter((b) => showNewsletter || b.link !== '#newsletter')
+  .map((b) => ({ ...b, href: b.link === '#newsletter' ? '#newsletter-title' : b.link }));
+// Nothing red left (the newsletter was): the last button takes it
+if (links.length && !links.some((b) => b.red)) links[links.length - 1].red = true;
 ---
 
 <section class="lk-list" aria-labelledby="lk-list-title">
@@ -25,16 +27,15 @@ const links = [
   <p class="lk-list__lead">Signature, not standard. Brands and websites built from your story.</p>
   <ul class="lk-list__links" role="list">
     {
-      links.map((l, i) => (
+      links.map((l) => (
         <li>
           <Button
             href={l.href}
-            variant={i === links.length - 1 ? 'spice' : 'outline-ink'}
+            variant={l.red ? 'spice' : 'outline-ink'}
             uppercase
             class="lk-list__btn"
           >
             {l.label}
-            {'emoji' in l && <span aria-hidden="true">{l.emoji}</span>}
           </Button>
         </li>
       ))

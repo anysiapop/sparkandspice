@@ -1,0 +1,13 @@
+# The buttons on the links page (/links), top to bottom. Edited in Pages CMS.
+buttons:
+  - label: The Spark&Spice website
+    link: /
+  - label: Brand & web design services
+    link: /services
+  - label: My work portfolio
+    link: /portfolio
+  - label: Inquiry form
+    link: /contact#inquiry
+  - label: Join my newsletter 💌
+    link: '#newsletter'
+    red: true
