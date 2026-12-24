@@ -2,7 +2,7 @@
 // "A little spice in your inbox." as a postcard (owner's request and reference): a cream card with stamp-perforated
 // edges, the method card's paper multiplied over it, a plain black card peeking out from behind. The left half
 // carries the heading and the words, a thin rule splits it, the right half has the S&S seal as a stamp under a
-// round postmark and the email field written on dashed address lines, "xoxo" handwritten in red under it, at the right end.
+// round postmark and the email field written on dashed address lines, "see you soon" handwritten in red under it, at the right end.
 // Never promise how often it comes (owner's request: no "weekly").
 // No newsletter provider yet: shown in development only, hidden on the live site (see index.astro).
 // TODO: the provider's form action.
@@ -48,7 +48,7 @@ const { gap } = Astro.props;
       <form class="newsletter__form" action="#" method="post">
         <label class="newsletter__label" for="newsletter-email">Send it to</label>
         <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="your email address" required />
-        <span class="newsletter__line newsletter__line--script" aria-hidden="true"><span>xoxo</span></span>
+        <span class="newsletter__line newsletter__line--script" aria-hidden="true"><span>see you soon</span></span>
         <span class="newsletter__line" aria-hidden="true"></span>
         <button type="submit">SUBSCRIBE</button>
       </form>
