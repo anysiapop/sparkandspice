@@ -1,8 +1,8 @@
 ---
 // Testimonials: three white cards, the outer two arched (Figma Rectangles 148–150).
 // The owner's real recommendations (owner's request), quoted word for word; "…" marks a cut and [ ] an editorial
-// change (owner's requests: no "50", no "the team"). The letters' contact
-// details are never shown. Igralishte, the client, sits in the middle.
+// change (owner's requests: no "50", no "the team"). Contact details are
+// never shown. Igralishte, the client, sits in the middle.
 import { Image } from 'astro:assets';
 import heart from '../../assets/images/heart.png';
 
@@ -22,17 +22,18 @@ const items = [
     shape: 'square',
   },
   {
-    name: 'Jana Todorovska',
-    role: 'Head of Co-innovation & Hiring, Brainster',
+    // from Thomas's email (he offered it for the portfolio; no title given, so his website stands in)
+    name: 'Thomas O’Hare',
+    role: 'Client, keelcap.com',
     quote:
-      'Tijana showed the utmost dedication and commitment to all academy classes and real projects. She was one of the best students from the academy and aside from commitment showed great technical skills development and a willingness to continuously improve and learn more.',
+      'I’ve had a chance to work with Tijana on multiple occasions and she does a great job creating a visually appealing website that delivers the message on point. Tijana is great at working with limited client ‘inspirations’ for design and filling in the white space.',
     shape: 'arch-right',
   },
 ];
 ---
 
 <section class="testimonials" aria-labelledby="testimonials-title">
-  <p class="testimonials__eyebrow">TESTIMONIALS</p>
+  <p class="testimonials__eyebrow">CLIENT TESTIMONIALS</p>
   <h2 id="testimonials-title" class="testimonials__title reveal-heading">hear it from <em>them</em></h2>
 
   <ul class="testimonials__list">
