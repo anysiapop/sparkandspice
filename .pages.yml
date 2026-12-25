@@ -428,11 +428,18 @@ content:
         label: Statement
         type: text
         description: The large sentence under the card. Put a word between *asterisks* to make it italic; the first one is red.
+      - name: painsIntro
+        label: Sound familiar? (intro)
+        type: text
+        description: Two or three sentences under "Sound familiar?" that introduce the cards.
       - name: pains
-        label: Sound familiar?
-        type: string
-        list: { max: 4 }
-        description: Up to four problems your client recognises, in their words.
+        label: Sound familiar? (cards)
+        type: object
+        list: { max: 6 }
+        description: Up to six problems your client recognises, each on its own card (six fill the box best).
+        fields:
+          - { name: title, label: Title (bold), type: string }
+          - { name: text, label: Text, type: text }
       - name: included
         label: What's included (full list)
         type: string

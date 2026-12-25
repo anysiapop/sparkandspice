@@ -190,9 +190,13 @@ const marquee = Array.from({ length: 4 });
             <h2 id="xp-pains-title" class="xp-pains__title reveal-heading">
               Sound <em>familiar</em>?
             </h2>
+            {d.painsIntro && <p class="xp-pains__intro">{d.painsIntro}</p>}
             <ul class="xp-pains__list">
-              {d.pains.map((p) => (
-                <li>{p}</li>
+              {d.pains.map((p, i) => (
+                <li class="xp-pains__item" style={`--i: ${i}`}>
+                  <h3 class="xp-pains__name">{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
               ))}
             </ul>
           </div>
@@ -640,27 +644,38 @@ const marquee = Array.from({ length: 4 });
     margin: calc(56 * var(--u)) auto 0;
   }
 
-  /* ---------- Sound familiar? (frame: the curtain 1440 × 996; the petal box over its top, where the photo
-     is patched, so it must cover 25.4–74.6% across and 13–32.5% down) ---------- */
+  /* ---------- Sound familiar? (frame: the curtain 1440 × 996; the petal box over it, where the photo is
+     patched, so it must cover 25.4–74.6% across and 13–32.5% down. The hands reach from 32% to 84% down,
+     28–69% across (the sleeve below them is patched out with the folds from the photo's top), so the box is a
+     tall panel over them, the curtain showing above and below it, each pain on its own white card in a thin
+     ink frame; owner's requests) ---------- */
   .xp-pains {
     position: relative;
     isolation: isolate;
+    padding: calc(88 * var(--u)) 0;
   }
+  /* the curtain fills the section behind the panel, anchored at its foot (the clean folds) and centred, so the
+     hands stay behind the panel */
   .xp-pains :global(.xp-pains__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     display: block;
   }
   .xp-pains :global(.xp-pains__photo img) {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 1440 / 996;
+    height: 100%;
     object-fit: cover;
+    object-position: 50% 100%;
   }
   .xp-pains__box {
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    padding: calc(28 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
+    width: 58%;
+    margin: 0 auto;
+    padding: calc(64 * var(--u)) calc(56 * var(--u));
     background: var(--color-petal);
     color: var(--color-ink);
     text-align: center;
@@ -669,65 +684,96 @@ const marquee = Array.from({ length: 4 });
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: var(--text-nav-lg);
+    font-size: var(--text-h1-sm);
     line-height: 1.1;
     color: var(--color-wine);
   }
   .xp-pains__title em {
     font-style: italic;
   }
+  .xp-pains__intro {
+    max-width: 600px;
+    margin: calc(20 * var(--u)) auto 0;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
   .xp-pains__list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px 32px;
-    margin: 20px 0 0;
+    gap: calc(20 * var(--u));
+    margin: calc(40 * var(--u)) 0 0;
     padding: 0;
     list-style: none;
     font-size: var(--text-ui);
-    line-height: 1.4;
+    line-height: 1.45;
+    text-align: left;
   }
-  @media (min-width: 75rem) {
-    .xp-pains__box {
-      position: absolute;
-      top: 9%;
-      left: 25%;
-      width: 50%;
-      min-height: 24%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+  .xp-pains__item {
+    box-sizing: border-box;
+    padding: calc(26 * var(--u)) calc(28 * var(--u));
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
   }
-  /* Narrower: the box sits above the photo and over its top third, still hiding the patch */
+  .xp-pains__name {
+    margin: 0 0 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--text-prose);
+    line-height: 1.25;
+    color: var(--color-wine);
+  }
+  .xp-pains__item p {
+    margin: 0;
+  }
+  /* Narrower: a wider panel */
   @media (max-width: 74.99rem) {
     .xp-pains {
-      padding-top: 72px;
+      padding: 72px 0;
     }
     .xp-pains__box {
-      width: min(720px, 60%);
-      margin: 0 auto;
+      width: min(760px, calc(100% - 64px));
+      padding: 48px 32px;
     }
-    .xp-pains :global(.xp-pains__photo) {
-      margin-top: -22.5vw; /* 32.5% of the photo's height */
+    .xp-pains__list {
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .xp-pains__item {
+      padding: 20px 22px;
     }
   }
   @media (max-width: 47.99rem) {
     .xp-pains {
-      padding-top: 40px;
+      padding: 40px 0;
     }
     .xp-pains__box {
       width: calc(100% - 32px);
-      padding: 28px 20px;
+      padding: 32px 16px;
     }
     .xp-pains__list {
       grid-template-columns: 1fr;
       gap: 12px;
+      margin-top: 22px;
     }
-    .xp-pains :global(.xp-pains__photo) {
-      margin-top: -40.6vw; /* the photo is 4:5 here */
+    .xp-pains__title {
+      font-size: var(--text-nav-lg);
     }
+    .xp-pains__intro {
+      font-size: var(--text-ui);
+      line-height: 1.5;
+    }
+    .xp-pains__item {
+      padding: 18px 16px;
+    }
+    .xp-pains__name {
+      font-size: 1.125rem;
+    }
+    /* the narrow view would catch the hands beside the panel: the curtain is drawn larger from its left edge,
+       so only folds show */
     .xp-pains :global(.xp-pains__photo img) {
-      aspect-ratio: 4 / 5;
+      object-position: 0% 50%;
+      transform: scale(1.6);
+      transform-origin: 0 50%;
     }
   }
 
@@ -1305,7 +1351,8 @@ const marquee = Array.from({ length: 4 });
   /* stacked one under the other on phones, so no stagger there */
   @media (max-width: 47.99rem) {
     .xp-weeks__item,
-    .xp-decide__item {
+    .xp-decide__item,
+    .xp-pains__item {
       --step: 0%;
     }
   }
@@ -1321,17 +1368,16 @@ const marquee = Array.from({ length: 4 });
         animation-timeline: view();
         animation-range: entry 10% cover 35%;
       }
-      .xp-pains__list li,
+      .xp-pains__item {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry calc(10% + var(--i) * var(--step, 4%)) cover calc(25% + var(--i) * var(--step, 4%));
+      }
       .xp-inc__list li,
       .xp-fit__list li {
         animation: xp-line-in linear both;
         animation-timeline: view();
         animation-range: entry 40% cover 30%;
-      }
-      .xp-inc :global(.xp-inc__photo) {
-        animation: xp-unveil linear both;
-        animation-timeline: view();
-        animation-range: entry 5% cover 45%;
       }
       .xp-inc__price {
         animation: rise-in linear both;
@@ -1376,14 +1422,6 @@ const marquee = Array.from({ length: 4 });
     }
     to {
       scale: 1;
-    }
-  }
-  @keyframes xp-unveil {
-    from {
-      clip-path: inset(100% 0 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
     }
   }
   @keyframes xp-line-in {

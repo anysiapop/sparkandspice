@@ -72,7 +72,11 @@ const services = defineCollection({
       heroImage: z.object({ src: image(), alt: z.string().default('') }).optional(), // fallback: the photo
       laptop: z.boolean().default(false), // a page scrolls on the laptop's screen (only with the laptop photos)
       statement: z.string().optional(), // words in *asterisks* are italic, the first one red
-      pains: z.array(z.string()).max(4).default([]), // "Sound familiar?"
+      painsIntro: z.string().optional(), // the paragraph under "Sound familiar?"
+      pains: z
+        .array(z.object({ title: z.string(), text: z.string() }))
+        .max(6)
+        .default([]), // "Sound familiar?": a bold title and a sentence or two each
       included: z.array(z.string()).max(10).default([]), // the full list (fallback: the items)
       weeks: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })).max(5).default([]),
       forYou: z.array(z.string()).max(5).default([]),

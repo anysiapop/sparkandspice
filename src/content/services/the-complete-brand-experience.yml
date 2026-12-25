@@ -26,11 +26,20 @@ summary: >-
 statement: >-
   Every *detail*, from your voice to your website, comes from the same story, so your brand *feels* whole
   from day one.
+painsIntro: 'Starting fresh, or starting over, comes with a lot of questions. These are the ones I hear most from founders before we build a brand together. If a few of them sound like you, the Complete Brand Experience takes care of all of it, from the first idea to launch day.'
 pains:
-  - You’re launching something new and want to get it right the first time.
-  - Your brand grew piece by piece, and it shows.
-  - You’re not sure how to put what you do into words.
-  - Every post and flyer starts from a blank page.
+  - title: 'Something new to launch'
+    text: 'You’re launching something new and want to get it right the first time, without rebuilding it all in a year.'
+  - title: 'A brand made in pieces'
+    text: 'Your brand grew piece by piece, a logo here and a template there, and now it shows. Nothing feels like one story.'
+  - title: 'Hard to put into words'
+    text: 'You know what you do, but you’re not sure how to say it so the right people listen and remember.'
+  - title: 'A blank page, every time'
+    text: 'Every post and flyer starts from scratch, because there’s no system to lean on. It takes hours, and it never quite looks the same.'
+  - title: 'Unsure who it’s for'
+    text: 'You’re not sure who your brand is really for, so it tries to speak to everyone and ends up reaching no one.'
+  - title: 'Too many people to hire'
+    text: 'Hiring a designer, a copywriter and a web developer separately feels like too much: more briefs, more invoices, more chances for it all to drift apart.'
 included:
   - Discovery & kickoff session and brand questionnaire
   - 'Brand strategy: your audience, positioning and voice'

@@ -30,11 +30,20 @@ heroImage:
 statement: >-
   One story, one strategy and one *signature* look, so your brand and website finally *speak* the same
   language and sell.
+painsIntro: 'Your business has grown, but your brand is still dressed for the early days. These are the signs I see most often when a brand is ready for its next chapter. If a few of them sound familiar, the Signature Experience was made for you.'
 pains:
-  - You’ve outgrown the logo you made when you started.
-  - Your business has grown, but your website still looks like the early days.
-  - Your Instagram says one thing and your website another.
-  - You charge for quality, but your brand doesn’t show it.
+  - title: 'You’ve outgrown your logo'
+    text: 'The logo you made when you started got you this far. Now it feels too small for the business you’ve built.'
+  - title: 'Your website is stuck in the past'
+    text: 'Your business has grown, but your website still looks like the early days, and new clients judge you by it.'
+  - title: 'Nothing matches'
+    text: 'Your Instagram says one thing, your website another, and your flyers something else again. People can’t tell they’re all you.'
+  - title: 'Quality that doesn’t show'
+    text: 'You charge for quality, but your brand doesn’t show it. So clients compare you on price instead of on what you’re worth.'
+  - title: 'You hold back your link'
+    text: 'You hesitate to send your website to the clients you really want, because it doesn’t look like the business they’d be hiring.'
+  - title: 'Ready to raise your prices'
+    text: 'You know it’s time to charge more, but your brand isn’t ready to carry the new price. It needs to look the part first.'
 included:
   - Discovery & kickoff session and brand questionnaire
   - 'Logo suite: main logo, secondary logo and brand mark'

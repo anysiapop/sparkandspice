@@ -29,11 +29,20 @@ summary: >-
   website still feels like the early days.
 statement: >-
   You already have the *brand*. Now it gets a website that *sells* it, one page at a time.
+painsIntro: 'You’ve built a brand you’re proud of, but your website hasn’t caught up yet. These are the things I hear most from business owners before we work together. If a few of them sound like you, you’re in the right place.'
 pains:
-  - Your brand looks great on Instagram, until people click through to your website.
-  - You apologise for your website before you send the link.
-  - Visitors look around, then leave without booking or buying.
-  - Changing one line on your own website feels risky.
+  - title: 'Instagram promises more'
+    text: 'Your brand looks great on Instagram, until people click through to your website and the magic stops. The feeling they followed you for is nowhere to be found.'
+  - title: 'You apologise first'
+    text: 'You add “it’s a bit old” before you send the link. Your website should be the thing you’re proudest to share, not the one you explain away.'
+  - title: 'Visitors don’t stay'
+    text: 'People look around, then leave without booking or buying. Nothing tells them what to do next, or why you’re the one to choose.'
+  - title: 'Every edit feels risky'
+    text: 'Changing one line on your own website feels like it could break something. So it stays out of date, and so does the way people see you.'
+  - title: 'It looks like a template'
+    text: 'Your website started as a template, and it still looks like everyone else’s. Nothing in it says this business is yours.'
+  - title: 'The same questions, again'
+    text: 'Clients still message you to ask what you offer and what it costs. Your website should answer that before they have to ask.'
 included:
   - Discovery call and a plan for every page
   - Custom design made from your existing brand
