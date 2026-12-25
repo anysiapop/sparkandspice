@@ -1234,10 +1234,13 @@ const marquee = Array.from({ length: 4 });
     padding: 0;
     list-style: none;
   }
+  /* the cards share the row's height; the words sit in the middle of each, so the cards without "You're here"
+     keep no empty room for it (owner's request) */
   .xp-decide__option {
     position: relative;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 6px;
     height: 100%;
     box-sizing: border-box;
