@@ -1,6 +1,6 @@
 // Cloudflare Worker settings, read by @astrojs/cloudflare (v15) at build time and by `cf deploy`.
-// The adapter adds the entrypoint and its own bindings (ASSETS, and SESSION, a KV namespace Cloudflare
-// creates on the first deploy). Secret values are set in the Cloudflare dashboard, never here.
+// The adapter adds the entrypoint and ASSETS; SESSION (a KV namespace) is pinned below.
+// Secret values are set in the Cloudflare dashboard, never here.
 import { bindings, defineConfig } from 'cf/config';
 
 export default defineConfig({
@@ -13,6 +13,9 @@ export default defineConfig({
     // INQUIRIES may send only from the site's own address; INQUIRY_TO, the owner's inbox, is a secret set in
     // the Cloudflare dashboard (Worker > Settings > Variables and Secrets) and never written in this public repo
     env: {
+      // Astro's session storage, created by Cloudflare on the first deploy; its id is pinned here so the
+      // deploy matches Cloudflare's copy of the settings (an id is useless outside the owner's account)
+      SESSION: bindings.kv({ id: 'c7282b9586de46c485dafbfac71fa258' }),
       INQUIRIES: bindings.sendEmail({ allowedSenderAddresses: ['website@sparkandspicestudio.com'] }),
       INQUIRY_FROM: bindings.text('website@sparkandspicestudio.com'),
       INQUIRY_TO: bindings.secret(),
