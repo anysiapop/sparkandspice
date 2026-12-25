@@ -4,8 +4,8 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Final domain still to be decided; used for canonical URLs and the sitemap.
-const SITE = 'https://sparkandspice.studio';
+// The studio's domain (owner's); used for canonical URLs and the sitemap. Also in src/lib/site.ts.
+const SITE = 'https://sparkandspicestudio.com';
 
 export default defineConfig({
   site: SITE,

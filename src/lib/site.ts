@@ -2,8 +2,8 @@
 
 export const site = {
   name: 'Spark & Spice',
-  // TODO: final domain (also in astro.config.mjs)
-  url: 'https://sparkandspice.studio',
+  // the studio's domain (also in astro.config.mjs)
+  url: 'https://sparkandspicestudio.com',
   locale: 'en',
   description:
     'Signature brands and websites for independent businesses with character. Built from your story, made to sell the way your customers buy today.',

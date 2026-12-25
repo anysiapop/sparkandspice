@@ -244,5 +244,5 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 - Later: newsletter provider (none for now), the studio email address, the TikTok and Pinterest profile links, more testimonials (three real ones are in)
 - Where the code lives: a GitHub repository to push to
 - English only, or English and Macedonian
-- The domain, and whether it is already on Cloudflare
+- The domain: sparkandspicestudio.com (owner's, bought outside Cloudflare; set in `astro.config.mjs` and `src/lib/site.ts`). Still to do by the owner: add it to Cloudflare (nameservers at the registrar), connect the GitHub repository to a Cloudflare Worker, attach the domain (and www, redirected to the bare domain with a Cloudflare redirect rule)
 - Where contact form messages should go: built for Cloudflare Email Routing (free). To switch it on once the domain is on Cloudflare: turn on Email Routing, verify the owner's inbox as a destination, add the send-email binding `INQUIRIES` and the settings `INQUIRY_TO` / `INQUIRY_FROM` in the Worker (never in the repo), a rate-limiting rule on `/api/contact`, and Turnstile keys if spam gets through
