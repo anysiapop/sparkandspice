@@ -202,6 +202,10 @@ const faqs = items ?? [
     display: flex;
     justify-content: center;
     margin-top: calc(66 * var(--u));
+  }
+  /* on the experience pages the next section follows straight on: some spice under the button (owner's request) */
+  .faq--spice {
+    padding-bottom: max(64px, calc(110 * var(--u)));
   }  /* on the wine, the spice button's usual wine hover would vanish: black instead (owner's request) */
   @media (hover: hover) {
     .faq__cta :global(.btn--spice:hover) {

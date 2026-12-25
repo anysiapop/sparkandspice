@@ -26,6 +26,7 @@ import grain from '../../assets/images/method-paper.jpg';
 import curtain from '../../assets/images/svc-curtain.jpg';
 import owner from '../../assets/images/svc-owner.jpg';
 import portrait from '../../assets/images/portfolio-portrait.jpg';
+import fitOwner from '../../assets/images/svc-fit-owner.jpg';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import { site } from '../../lib/site';
@@ -277,9 +278,10 @@ const marquee = Array.from({ length: 4 });
               </div>
             )}
           </div>
-          <div class="xp-fit__half">
+          <div class="xp-fit__half xp-fit__half--photo">
+            <Picture src={fitOwner} alt="" sizes="(min-width: 75rem) 50vw, 100vw" pictureClass="xp-fit__photo" />
             {d.notForYou.length > 0 && (
-              <div class="xp-fit__card">
+              <div class="xp-fit__card xp-fit__card--not">
                 <h2 class="xp-fit__title reveal-heading">
                   Who it’s <em>not</em> for
                 </h2>
@@ -923,9 +925,12 @@ const marquee = Array.from({ length: 4 });
     list-style: none;
     text-align: left;
   }
+  /* each week on its own white card in a thin ink frame, as the "Sound familiar?" cards (owner's request) */
   .xp-weeks__item {
-    padding-top: 24px;
-    border-top: 1px solid var(--color-spice);
+    box-sizing: border-box;
+    padding: calc(36 * var(--u)) calc(32 * var(--u)) calc(40 * var(--u));
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
   }
   .xp-weeks__when {
     margin: 0;
@@ -949,7 +954,10 @@ const marquee = Array.from({ length: 4 });
   @media (max-width: 74.99rem) {
     .xp-weeks__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 32px;
+      gap: 24px;
+    }
+    .xp-weeks__item {
+      padding: 28px 24px 32px;
     }
   }
   @media (max-width: 47.99rem) {
@@ -961,8 +969,11 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-weeks__list {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 16px;
       margin-top: 40px;
+    }
+    .xp-weeks__item {
+      padding: 24px 20px 28px;
     }
   }
 
@@ -1030,6 +1041,23 @@ const marquee = Array.from({ length: 4 });
     margin: 14px 0;
     font-size: 0.75rem;
     color: var(--color-spice);
+  }
+  /* Who it's not for: on its own photo of the owner, a black card with cream words and blush crosses between
+     the lines, so it reads as the opposite of the petal card (owner's request) */
+  .xp-fit__card--not {
+    border-color: var(--color-paper);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .xp-fit__card--not .xp-fit__title {
+    color: var(--color-paper);
+  }
+  .xp-fit__card--not .xp-fit__title em {
+    color: var(--color-blush);
+  }
+  .xp-fit__card--not .xp-fit__list li + li::before {
+    content: '✕';
+    color: var(--color-blush);
   }
   @media (max-width: 74.99rem) {
     .xp-fit {
@@ -1171,7 +1199,10 @@ const marquee = Array.from({ length: 4 });
   /* ---------- Still deciding? (frame: the red glitter band 690 tall) and the three side by side ---------- */
   .xp-decide {
     padding: calc(108 * var(--u)) var(--gutter) calc(110 * var(--u));
-    background: var(--color-wine) var(--glitter) center / cover;
+    /* the glitter under a dark layer so the cream words read (owner's request) */
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-ink) 58%, transparent), color-mix(in srgb, var(--color-ink) 58%, transparent)),
+      var(--color-wine) var(--glitter) center / cover;
     color: var(--color-paper);
     text-align: center;
   }
@@ -1204,6 +1235,7 @@ const marquee = Array.from({ length: 4 });
     list-style: none;
   }
   .xp-decide__option {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -1237,8 +1269,13 @@ const marquee = Array.from({ length: 4 });
     text-transform: uppercase;
   }
 /* the experience's tag (the CMS's "Tag": "Recommended"), a small pill (owner's request: steer people to it) */
+  /* "Most popular" sits centred on the card's top edge (owner's request) */
   .xp-decide__badge {
-    align-self: flex-start;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% -50%;
+    white-space: nowrap;
     padding: 4px 12px 3px;
     border-radius: 999px;
     background: var(--color-paper);
