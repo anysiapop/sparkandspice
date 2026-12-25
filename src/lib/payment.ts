@@ -1,6 +1,6 @@
 // How each experience is paid, from its "instalments" field in Pages CMS (owner's decisions: Website and
 // Signature in two, half to book and half before launch; Complete Brand in three, 40/30/30, the last before
-// launch; 5% off for paying in full before the start, mentioned only in the questions, never beside a price).
+// launch; 5% off for paying in full before the start: a small note under the price box and in the questions).
 const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
 const word = (n: number) => words[n] ?? String(n);
 
@@ -8,11 +8,14 @@ const word = (n: number) => words[n] ?? String(n);
 const split = (n: number) =>
   n === 2 ? 'half to book, half before launch' : n === 3 ? '40% to book, then 30% and 30%, the last before launch' : '';
 
-/** "Paid in 2 instalments: half to book, half before launch", for the price box */
+/** "Pay in full, or in 2 instalments: half to book, half before launch", for the price box */
 export const payShort = (n: number) =>
-  n > 1 ? `Paid in ${n} instalments${split(n) ? `: ${split(n)}` : ''}` : 'Paid in one payment';
+  n > 1 ? `Pay in full, or in ${n} instalments${split(n) ? `: ${split(n)}` : ''}` : 'Paid in one payment';
 
-/** The pay-in-full thank-you, for the questions only */
+/** The note under the price box */
+export const payInFullNote = 'Pay in full before we start and enjoy 5% off, as a little thank-you.';
+
+/** The pay-in-full thank-you, for the questions */
 export const payInFull = 'Prefer to pay in full? Enjoy 5% off as a little thank-you.';
 
 /** A sentence for the questions */

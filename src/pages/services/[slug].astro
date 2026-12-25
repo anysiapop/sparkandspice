@@ -29,7 +29,7 @@ import portrait from '../../assets/images/portfolio-portrait.jpg';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import { site } from '../../lib/site';
-import { payShort, payLong, payInFull } from '../../lib/payment';
+import { payShort, payLong, payInFull, payInFullNote } from '../../lib/payment';
 
 export async function getStaticPaths() {
   const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -235,6 +235,7 @@ const marquee = Array.from({ length: 4 });
             <p class="xp-inc__price">{usd(d.price)} · {d.time}</p>
             <p class="xp-inc__pay">{payShort(d.instalments)}</p>
           </div>
+          {d.instalments > 1 && <p class="xp-inc__thanks">{payInFullNote}</p>}
         </div>
       </div>
     </section>
@@ -906,6 +907,12 @@ const marquee = Array.from({ length: 4 });
       background: var(--color-ink);
     }
   }
+  /* the pay-in-full thank-you, small, under the box (owner's request) */
+  .xp-inc__thanks {
+    margin: 14px 0 0 calc(10 * var(--u));
+    font-size: var(--text-ui);
+    line-height: 1.4;
+  }
   .xp-inc__price {
     margin: 0;
     font-family: var(--font-display);
@@ -957,6 +964,9 @@ const marquee = Array.from({ length: 4 });
     .xp-inc__cost {
       margin: 32px 0 0;
       padding: 24px 20px;
+    }
+    .xp-inc__thanks {
+      margin-left: 0;
     }
     .xp-inc__pay {
       font-size: var(--text-ui);
@@ -1526,7 +1536,8 @@ const marquee = Array.from({ length: 4 });
         animation-timeline: view();
         animation-range: entry 40% cover 30%;
       }
-      .xp-inc__cost {
+      .xp-inc__cost,
+      .xp-inc__thanks {
         animation: rise-in linear both;
         animation-timeline: view();
         animation-range: entry 20% cover 35%;
