@@ -13,10 +13,13 @@ interface Props {
   // The experience pages (frame signature-1440) pass their own questions, the spice background and their
   // own button; the contact page uses the defaults below.
   items?: { q: string; a: string[] }[];
-  tone?: 'wine' | 'spice';
+  tone?: 'wine' | 'spice' | 'rose';
+  /** room under the button before the next section (the experience pages) */
+  spaced?: boolean;
   cta?: { href: string; label: string };
 }
-const { items, tone = 'wine', cta = { href: '#inquiry', label: 'Fill out the form & get started' } } = Astro.props;
+const { items, tone = 'wine', spaced = false, cta = { href: '#inquiry', label: 'Fill out the form & get started' } } = Astro.props;
+const ctaVariant = tone === 'spice' ? 'ink' : tone === 'rose' ? 'wine' : 'spice';
 
 const offers = (await getCollection('services')).map((s) => s.data).sort((a, b) => a.order - b.order);
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -64,7 +67,7 @@ const faqs = items ?? [
 ];
 ---
 
-<section class:list={['faq', `faq--${tone}`]} aria-labelledby="faq-title">
+<section class:list={['faq', `faq--${tone}`, spaced && 'faq--spaced']} aria-labelledby="faq-title">
   <div class="faq__inner">
     <h2 id="faq-title" class="faq__title reveal-heading">What’s on your mind?<br /> I can <em>answer</em> it.</h2>
     <div class="faq__body">
@@ -89,7 +92,7 @@ const faqs = items ?? [
       </div>
     </div>
     <div class="faq__cta">
-      <Button href={cta.href} variant={tone === 'spice' ? 'ink' : 'spice'} size="lg" uppercase>{cta.label}</Button>
+      <Button href={cta.href} variant={ctaVariant} size="lg" uppercase>{cta.label}</Button>
     </div>
   </div>
 </section>
@@ -102,6 +105,20 @@ const faqs = items ?? [
   }
   .faq--spice {
     background: var(--color-spice);
+  }
+  /* the Website Experience's own pink: wine words, ink rules (owner's request: each FAQ in its experience's colour) */
+  .faq--rose {
+    background: var(--color-rose);
+    color: var(--color-ink);
+  }
+  .faq--rose .faq__title {
+    color: var(--color-wine);
+  }
+  .faq--rose .faq__item {
+    border-bottom-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  .faq--rose .faq__q:focus-visible {
+    outline-color: var(--color-ink);
   }
   .faq__inner {
     width: min(1104px, 100%);
@@ -203,8 +220,8 @@ const faqs = items ?? [
     justify-content: center;
     margin-top: calc(66 * var(--u));
   }
-  /* on the experience pages the next section follows straight on: some spice under the button (owner's request) */
-  .faq--spice {
+  /* on the experience pages the next section follows straight on: some colour under the button (owner's request) */
+  .faq.faq--spaced {
     padding-bottom: max(64px, calc(110 * var(--u)));
   }  /* on the wine, the spice button's usual wine hover would vanish: black instead (owner's request) */
   @media (hover: hover) {

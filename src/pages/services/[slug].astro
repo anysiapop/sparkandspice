@@ -334,7 +334,7 @@ const marquee = Array.from({ length: 4 });
       )
     }
 
-    <ContactFaq items={faqs} tone="spice" cta={{ href: book, label: 'Book a discovery call' }} />
+    <ContactFaq items={faqs} tone={d.colour === 'blush' ? 'rose' : d.colour === 'wine' ? 'wine' : 'spice'} spaced cta={{ href: book, label: 'Book a discovery call' }} />
 
     <section class="xp-decide" aria-labelledby="xp-decide-title" style={`--glitter:url(${glitterImg.src})`}>
       <p class="xp-decide__eyebrow">Still deciding?</p>
@@ -806,6 +806,10 @@ const marquee = Array.from({ length: 4 });
   .xp--blush .xp-inc__band {
     background: var(--color-rose);
     color: var(--color-wine);
+  }
+  /* the Complete Brand Experience's band in its own wine (owner's request) */
+  .xp--wine .xp-inc__band {
+    background: var(--color-wine);
   }
   .xp-inc__track {
     display: inline-flex;
