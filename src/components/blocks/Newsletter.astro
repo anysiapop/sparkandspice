@@ -276,6 +276,10 @@ const { gap } = Astro.props;
 
   /* Phones: one column, the stamp at the top right, the rule laid flat */
   @media (max-width: 47.99rem) {
+    /* more room either side of the postcard on phones (owner's request) */
+    .newsletter {
+      width: calc(100% - 64px);
+    }
     .newsletter__back {
       rotate: -1.5deg; /* phones: a gentler tilt, cleaner (owner's request) */
       translate: 5px 5px;

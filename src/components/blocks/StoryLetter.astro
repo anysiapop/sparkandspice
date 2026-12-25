@@ -328,6 +328,8 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     /* A bigger envelope on phones (owner's request); the handwriting scales with it (cqw) */
     .story__envelope {
       width: min(70%, 340px);
+      /* tucked further over the photo's foot so the two read as one (owner's request) */
+      margin-top: -52%;
     }
     .story__note {
       font-size: 1rem;
