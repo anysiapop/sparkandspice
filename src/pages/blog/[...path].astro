@@ -15,7 +15,7 @@ import Newsletter from '../../components/blocks/Newsletter.astro';
 import HeartDivider from '../../components/blocks/HeartDivider.astro';
 import stage from '../../assets/images/blog-hero.jpg';
 import { categories, categoryLabel, getPosts, isoDate, perPage, type Category, type Post } from '../../lib/blog';
-import { site } from '../../lib/site';
+import { site, cleanPath } from '../../lib/site';
 
 export async function getStaticPaths() {
   const all = await getPosts();
@@ -70,7 +70,7 @@ const og = await getImage({ src: stage, width: 1200, height: 630, fit: 'cover', 
 // No newsletter provider yet: the section shows while developing, never on the live site.
 const showNewsletter = import.meta.env.DEV;
 
-const here = new URL(Astro.url.pathname, site.url).href;
+const here = new URL(cleanPath(Astro.url.pathname), site.url).href;
 const crumbs = [
   { name: 'Home', item: site.url },
   { name: 'Blog', item: `${site.url}/blog` },

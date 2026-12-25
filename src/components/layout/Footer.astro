@@ -1,10 +1,10 @@
 ---
 // Footer from the landing frame. Spacing in Figma pixels (var(--u) = 1px at 1440).
 import Icon from '../ui/Icon.astro';
-import { nav, socials, legal, site } from '../../lib/site';
+import { nav, socials, legal, site, cleanPath } from '../../lib/site';
 
 const year = new Date().getFullYear();
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = cleanPath(Astro.url.pathname);
 ---
 
 <footer class="site-footer">

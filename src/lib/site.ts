@@ -38,3 +38,8 @@ export const legal = [
   { label: 'Privacy Policy', href: '/privacy' },
   { label: 'Terms & Conditions', href: '/terms' },
 ] as const;
+
+/** A page's clean path: the build writes /contact.html and /index.html, but the site is visited at /contact and /
+    (used for the canonical address, share links, structured data and the menu's current page) */
+export const cleanPath = (pathname: string) =>
+  pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';

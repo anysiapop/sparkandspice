@@ -5,7 +5,7 @@
 // back in (on a see-through frosted bar, fixed to the top) when scrolling up. Near the top it sits in its place as designed.
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import { nav, socials } from '../../lib/site';
+import { nav, socials, cleanPath } from '../../lib/site';
 
 // `tone="light"`: cream menu and logo while the header sits over a dark photo at the top of the page
 // (services); the floating bar is cream, so it always uses the dark tone. `tone="light-wide"`: the same from
@@ -16,7 +16,7 @@ interface Props {
   cta?: 'ink' | 'spice';
 }
 const { tone = 'dark', cta = 'ink' } = Astro.props;
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = cleanPath(Astro.url.pathname);
 ---
 
 <header class:list={['site-header', { 'site-header--light': tone === 'light', 'site-header--light-wide': tone === 'light-wide' }]} id="top" tabindex="-1" data-header>

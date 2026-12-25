@@ -1,5 +1,5 @@
 ---
-import { site } from '../../lib/site';
+import { site, cleanPath } from '../../lib/site';
 
 interface Props {
   title: string;
@@ -19,7 +19,8 @@ if (!title || !description || !ogImage) {
   throw new Error(`Page ${Astro.url.pathname} is missing title, description or ogImage.`);
 }
 
-const canonical = new URL(Astro.url.pathname, site.url).href.replace(/\/$/, '') || site.url;
+const path = cleanPath(Astro.url.pathname);
+const canonical = new URL(path, site.url).href; // the home page ends in /, as in the sitemap
 const ogImageUrl = new URL(ogImage, site.url).href;
 ---
 
