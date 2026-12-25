@@ -1,19 +1,29 @@
-// How each experience is paid, from its "instalments" field in Pages CMS (owner's request: Website and
-// Signature in two, Complete Brand in three). Two means half at the start and half at launch (owner's words);
-// for more, the dates are set in the proposal, so the site doesn't invent a split.
+// How each experience is paid, from its "instalments" field in Pages CMS (owner's decisions: Website and
+// Signature in two, half to book and half before launch; Complete Brand in three, 40/30/30, the last before
+// launch; 5% off for paying in full before the start, mentioned only in the questions, never beside a price).
 const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
 const word = (n: number) => words[n] ?? String(n);
 
-/** "Paid in 2 instalments", for a line beside the price */
-export const payShort = (n: number) => (n > 1 ? `Paid in ${n} instalments` : 'Paid in one payment');
+/** The split, where there is one */
+const split = (n: number) =>
+  n === 2 ? 'half to book, half before launch' : n === 3 ? '40% to book, then 30% and 30%, the last before launch' : '';
+
+/** "Paid in 2 instalments: half to book, half before launch", for the price box */
+export const payShort = (n: number) =>
+  n > 1 ? `Paid in ${n} instalments${split(n) ? `: ${split(n)}` : ''}` : 'Paid in one payment';
+
+/** The pay-in-full thank-you, for the questions only */
+export const payInFull = 'Prefer to pay in full? Enjoy 5% off as a little thank-you.';
 
 /** A sentence for the questions */
 export const payLong = (n: number) =>
   n === 2
-    ? 'In two instalments: half when we start, and half at launch.'
-    : n > 2
-      ? `In ${word(n)} instalments, spread across the project, so you never pay it all at once. The dates are in your proposal.`
-      : 'In one payment when we start.';
+    ? 'In two instalments: half to book your start date, and half before launch.'
+    : n === 3
+      ? 'In three instalments: 40% to book your start date, then 30% and 30%, the last before launch.'
+      : n > 3
+        ? `In ${word(n)} instalments, the last before launch. The dates are in your proposal.`
+        : 'In one payment when we start.';
 
 /** "two for The Website Experience and The Signature Experience, three for …" */
 export const payByExperience = (offers: { name: string; instalments: number }[]) => {

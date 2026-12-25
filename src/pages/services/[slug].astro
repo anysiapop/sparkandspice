@@ -29,7 +29,7 @@ import portrait from '../../assets/images/portfolio-portrait.jpg';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import { site } from '../../lib/site';
-import { payShort, payLong } from '../../lib/payment';
+import { payShort, payLong, payInFull } from '../../lib/payment';
 
 export async function getStaticPaths() {
   const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -64,7 +64,7 @@ const parts = statement.map((s) => {
 // The FAQ: the experience's own questions, then two every visitor asks
 const faqs = [
   ...d.faqs.map((f) => ({ q: f.q, a: [f.a] })),
-  { q: 'How do I pay?', a: [`${payLong(d.instalments)} The price is fixed, so there are no surprises along the way.`] },
+  { q: 'How do I pay?', a: [`${payLong(d.instalments)} The price is fixed, so there are no surprises along the way.`, payInFull] },
   {
     q: 'What happens after I book a call?',
     a: [
@@ -233,7 +233,7 @@ const marquee = Array.from({ length: 4 });
           <div class="xp-inc__cost">
             {d.badge && <p class="xp-inc__badge">{d.badge}</p>}
             <p class="xp-inc__price">{usd(d.price)} · {d.time}</p>
-            <p class="xp-inc__pay">{payShort(d.instalments)}{d.instalments === 2 && ': half to start, half at launch'}</p>
+            <p class="xp-inc__pay">{payShort(d.instalments)}</p>
           </div>
         </div>
       </div>

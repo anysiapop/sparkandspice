@@ -358,7 +358,7 @@ content:
         label: Paid in (instalments)
         type: number
         required: true
-        description: How many payments the price is split into. 2 is shown as half at the start, half at launch.
+        description: How many payments the price is split into. 2 is shown as half to book, half before launch; 3 as 40%, 30% and 30%.
       - name: time
         label: How long it takes
         type: string
