@@ -150,6 +150,25 @@ const steps = [
       font-size: 5rem;
     }
   }
+  /* Portrait tablets: one column, the words first and the collage under them, so the held screen is
+     filled rather than leaving the lower half empty (owner's request) */
+  @media (min-width: 48rem) and (max-width: 74.99rem) and (orientation: portrait) {
+    .hw-step,
+    .hw-step--flip {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 48px;
+      padding-inline: 72px;
+    }
+    .hw-step__text {
+      width: auto;
+      max-width: 600px;
+    }
+    .hw-step :global(.hw-step__collage) {
+      width: min(440px, 64%);
+      margin-inline: auto;
+    }
+  }
   /* Phones: one column, the collage above the text */
   @media (max-width: 47.99rem) {
     .hw-steps {
