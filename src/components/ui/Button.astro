@@ -2,7 +2,7 @@
 // One look for links and actions: <a> when there's an href, <button> otherwise.
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'ink' | 'wine' | 'spice' | 'paper' | 'outline-paper' | 'outline-wine' | 'outline-ink';
+type Variant = 'ink' | 'wine' | 'spice' | 'paper' | 'rose' | 'outline-paper' | 'outline-wine' | 'outline-ink';
 type Size = 'sm' | 'md' | 'lg';
 
 type Props = {
@@ -82,7 +82,8 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--up
   .btn--ink,
   .btn--wine,
   .btn--spice,
-  .btn--paper {
+  .btn--paper,
+  .btn--rose {
     border-width: 0;
   }
 
@@ -101,6 +102,10 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--up
   .btn--paper {
     background: var(--color-paper);
     color: var(--color-ink);
+  }
+  .btn--rose {
+    background: var(--color-rose);
+    color: var(--color-wine);
   }
   .btn--outline-paper {
     border-color: var(--color-paper);
@@ -125,6 +130,9 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--up
     }
     .btn--paper:hover {
       background: var(--color-blush);
+    }
+    .btn--rose:hover {
+      background: var(--color-paper);
     }
     .btn--outline-paper:hover {
       background: var(--color-paper);

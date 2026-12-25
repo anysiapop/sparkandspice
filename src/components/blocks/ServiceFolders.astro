@@ -65,7 +65,7 @@ const folders = entries.map((e, i) => {
               {f.items.map((item) => <li>{item}</li>)}
             </ul>
             <div class="folder__actions">
-              <Button href={`/services/${f.id}`} variant={f.colour === 'blush' ? 'wine' : 'paper'} class="folder__cta">
+              <Button href={`/services/${f.id}`} variant={f.colour === 'blush' || f.colour === 'spice' ? 'wine' : 'rose'} class="folder__cta">
                 SEE WHAT’S INCLUDED<span class="sr-only"> in {f.tab}</span>
               </Button>
               <a class="folder__more" href={`/contact?experience=${f.id}#inquiry`}>
@@ -315,6 +315,12 @@ const folders = entries.map((e, i) => {
     align-items: center;
     gap: 12px 28px;
     margin-top: calc(40 * var(--u) + 8px);
+  }
+  /* on the red folder the wine button's usual red hover would vanish: black instead */
+  @media (hover: hover) {
+    .folder--spice :global(.folder__cta:hover) {
+      background: var(--color-ink);
+    }
   }
   .folder__more {
     font-family: var(--font-button);
