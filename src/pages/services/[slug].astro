@@ -369,6 +369,17 @@ const marquee = Array.from({ length: 4 });
     -webkit-mask: var(--fleur) top center / calc(162 * var(--u)) calc(320 * var(--u)) repeat;
     pointer-events: none;
   }
+  /* The Website Experience: soft pink candy stripes instead of the fleur (owner's request and image), drawn in
+     CSS so they stay crisp, faint, and fading out under the card */
+  .xp--blush .xp-hero::before {
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-blush) 20%, transparent) 0 20px,
+      color-mix(in srgb, var(--color-blush) 7%, transparent) 20px 40px
+    );
+    mask: linear-gradient(to bottom, #000 75%, transparent);
+    -webkit-mask: linear-gradient(to bottom, #000 75%, transparent);
+  }
   .xp-hero__eyebrow {
     margin: 0;
     font-size: var(--text-body);
@@ -389,6 +400,11 @@ const marquee = Array.from({ length: 4 });
   }
   .xp-hero__line--card {
     color: var(--xp-on-card);
+  }
+  /* on the pink card the heading's second line is spice, so it stands apart from the first (owner's request;
+     3.87:1, large text) */
+  .xp--blush .xp-hero__line--card {
+    color: var(--color-spice);
   }
   .xp-hero__card {
     position: relative;
