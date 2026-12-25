@@ -8,12 +8,13 @@ const word = (n: number) => words[n] ?? String(n);
 const split = (n: number) =>
   n === 2 ? 'half to book, half before launch' : n === 3 ? '40% to book, then 30% and 30%, the last before launch' : '';
 
-/** "Pay in full, or in 2 instalments: half to book, half before launch", for the price box */
+/** "Pay in 2 instalments: half to book, half before launch", for the price box (paying in full is the note
+    under it, so it isn't said twice; owner's request) */
 export const payShort = (n: number) =>
-  n > 1 ? `Pay in full, or in ${n} instalments${split(n) ? `: ${split(n)}` : ''}` : 'Paid in one payment';
+  n > 1 ? `Pay in ${n} instalments${split(n) ? `: ${split(n)}` : ''}` : 'Paid in one payment';
 
 /** The note under the price box */
-export const payInFullNote = 'Pay in full before we start and enjoy 5% off, as a little thank-you.';
+export const payInFullNote = 'Or pay in full before we start and enjoy 5% off, as a little thank-you.';
 
 /** The pay-in-full thank-you, for the questions */
 export const payInFull = 'Prefer to pay in full? Enjoy 5% off as a little thank-you.';
