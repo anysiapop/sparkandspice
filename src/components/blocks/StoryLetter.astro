@@ -315,12 +315,19 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     }
   }
 
-  /* Phones: photo and envelope centred under the letter (owner's request), the envelope over the photo's foot */
+  /* Phones: less space between the cocktail above and the letter (owner's request) */
   @media (max-width: 47.99rem) {
-    /* Less space between the cocktail above and the letter (owner's request) */
     .story {
       margin-top: 32px;
     }
+    .story__note {
+      font-size: 1rem;
+    }
+  }
+
+  /* Phones and narrow tablets (under 1024px, owner's request): one column, photo and envelope centred under the
+     letter, the envelope over the photo's foot */
+  @media (max-width: 63.99rem) {
     .story__polaroid,
     .story__envelope {
       justify-self: center;
@@ -331,13 +338,10 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       /* tucked further over the photo's foot so the two read as one (owner's request) */
       margin-top: -52%;
     }
-    .story__note {
-      font-size: 1rem;
-    }
   }
 
-  /* Tablet: letter on the left, polaroid and envelope on the right */
-  @media (min-width: 48rem) and (max-width: 74.99rem) {
+  /* Wider tablets (1024px up): letter on the left, polaroid and envelope on the right */
+  @media (min-width: 64rem) and (max-width: 74.99rem) {
     .story {
       width: min(1040px, 100% - 2 * var(--gutter));
       grid-template-columns: 1.1fr 1fr;

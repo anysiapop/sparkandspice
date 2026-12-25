@@ -381,6 +381,30 @@ const projects = (await getCollection('projects'))
       .portfolio__cta {
         margin-top: 28px;
       }
+      /* Touch tablets: the text card sits under each image, so the project is taller; the card gets a fixed
+         height (text kept to three lines) and the image shrinks where the screen is short, so heading, row,
+         line and button still fit one screen without overlapping */
+      @media (hover: none) {
+        .portfolio {
+          --card: 230px;
+          --pw: min(70cqw, calc((100svh - 650px) * 554 / 537));
+          --ph: calc(var(--pw) * 537 / 554);
+          --room: calc(100svh - 124px - var(--ph) - var(--card));
+          --g: 40px;
+          --top: max(24px, calc((var(--room) - var(--g)) * 0.15));
+        }
+        .project__card {
+          height: var(--card);
+          padding: 24px 32px;
+        }
+        .project__card p {
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          margin-bottom: 20px;
+        }
+      }
     }
   }
   @keyframes after-in {

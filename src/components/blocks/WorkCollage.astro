@@ -186,11 +186,18 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
      images wait just under the screen and start rising as the heading pins, then pass it at a steady pace. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (max-width: 74.99rem) and (orientation: portrait) {
     @supports (animation-timeline: view()) {
+      /* the heading pins a third of the way down, not in the middle, so less bare red shows above it while the
+         images come up (owner's request); the bottom padding still lets it go as the section's end meets the
+         screen's foot */
       .taste {
-        height: 135svh;
+        height: 125svh;
+        padding-bottom: calc(68svh - var(--head-half));
+      }
+      .taste__head {
+        top: calc(32svh - var(--head-half));
       }
       .taste__images li {
-        top: calc(58svh + var(--my) * var(--u));
+        top: calc(40svh + var(--my) * var(--u));
         animation: rise-tablet linear both;
         animation-timeline: --taste;
         animation-range: entry 55% contain 100%;
