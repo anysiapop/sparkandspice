@@ -17,6 +17,7 @@ Hex values given by the owner, confirmed by the Figma CSS and by sampling the fr
 | `--color-sage` | `#698D7E` | here and there | Accent |
 | `--color-sage-deep` | `#5A796C` | sage, a bit darker (owner's choice) | Method card, so its paragraph passes 4.5:1 |
 | `--color-blush` | `#F88294` | here and there | Pink zebra paper, footer "MENU" label |
+| `--color-rose` | `#FAA1AF` | (not in Figma) | The Website Experience's colour: blush lightened 25% towards white (owner's request) |
 | `--color-petal` | `#FAE3DF` | (not named) | The blog post's author card |
 | `--color-gold-deep`, `--color-gold`, `--color-gold-light` | `#9A7432`, `#C9A55C`, `#F2DEB0` | (not in Figma) | The contact opener's gold edge, under the carved frame image (owner's request); decoration only, never text |
 | `--color-white` | `#FFFFFF` | (not named) | Testimonial cards, photo borders, headings on photos |
@@ -37,6 +38,7 @@ Hex values given by the owner, confirmed by the Figma CSS and by sampling the fr
 | ink | blush | 8.34 | 4.5 | ✅ |
 | spice | wine | 2.19 | 4.5 | ❌ not used: footer "MENU" is blush (owner OK) |
 | blush | wine | 6.77 | 4.5 | ✅ footer "MENU" label |
+| rose | wine | 8.4 | 4.5 | ✅ the Website Experience's folder, card and band |
 | paper / white | sage | 3.46 / 3.68 | 4.5 | ❌ not used for body text |
 | paper | sage-deep `#5A796C` | 4.51 | 4.5 | ✅ method card text |
 | ink | sage | 5.53 | 4.5 | ✅ |
