@@ -460,10 +460,7 @@ const projects = (await getCollection('projects'))
      to rest on a whole project instead of half-way between two (proximity: only near those points). */
   @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (max-width: 47.99rem) {
     @supports (animation-timeline: view()) {
-      /* on short phones the image shrinks a little, so heading, image and card always fit the screen with room
-         above the heading (owner's request; at 667px tall they filled it edge to edge) */
       .portfolio {
-        --pw: min(85cqw, calc((100svh - 440px) * 554 / 537));
         padding-top: 0;
       }
       .portfolio__scroller {
