@@ -139,7 +139,7 @@ const marquee = Array.from({ length: 4 });
 <BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
   <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${d.colour === 'blush' ? scallopPaper : scallop}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
-      <p class="xp-hero__eyebrow">{d.name}</p>
+      <p class="xp-hero__eyebrow">{d.name}{d.badge && <span class="xp-hero__badge">{d.badge}</span>}</p>
       <h1 id="xp-title" class="xp-hero__title">
         <span class="xp-hero__line">{heading.top}</span>
         <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
@@ -169,7 +169,7 @@ const marquee = Array.from({ length: 4 });
         <p class="xp-hero__summary">{d.summary ?? d.text}</p>
         <div class="xp-hero__actions">
           <Button href="#included" variant={d.colour === 'blush' ? 'outline-wine' : 'outline-paper'}>SEE WHAT’S INCLUDED</Button>
-          <Button href={book} variant={d.colour === 'blush' ? 'wine' : 'ink'}>BOOK A DISCOVERY CALL</Button>
+          <Button href={book} variant={d.colour === 'blush' ? 'wine' : d.colour === 'wine' ? 'spice' : 'ink'}>BOOK A DISCOVERY CALL</Button>
         </div>
       </div>
     </section>
@@ -231,6 +231,7 @@ const marquee = Array.from({ length: 4 });
             ))}
           </ul>
           <div class="xp-inc__cost">
+            {d.badge && <p class="xp-inc__badge">{d.badge}</p>}
             <p class="xp-inc__price">{usd(d.price)} · {d.time}</p>
             <p class="xp-inc__pay">{payShort(d.instalments)}{d.instalments === 2 && ': half to start, half at launch'}</p>
           </div>
@@ -876,11 +877,45 @@ const marquee = Array.from({ length: 4 });
   /* the price and how it's paid in their own box, in the experience's colour with a thin ink frame, so they
      catch the eye (owner's request) */
   .xp-inc__cost {
+    position: relative;
     margin: calc(40 * var(--u)) 0 0 calc(10 * var(--u));
     padding: calc(28 * var(--u) + 4px) calc(32 * var(--u) + 4px);
     border: 1px solid var(--color-ink);
     background: var(--xp-card);
     color: var(--xp-on-card);
+  }
+  /* the experience's tag ("Most popular") on the box's top edge and beside its name in the hero (owner's request) */
+  .xp-inc__badge {
+    position: absolute;
+    top: 0;
+    left: calc(32 * var(--u) + 4px);
+    translate: 0 -50%;
+    margin: 0;
+    padding: 4px 12px 3px;
+    border: 1px solid var(--color-ink);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-spice);
+    font-size: var(--text-small);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  /* on the wine card the red button's usual wine hover would vanish: black instead */
+  @media (hover: hover) {
+    .xp--wine .xp-hero__actions :global(.btn--spice:hover) {
+      background: var(--color-ink);
+    }
+  }
+  .xp-hero__badge {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 4px 12px 3px;
+    border-radius: 999px;
+    background: var(--color-spice);
+    color: var(--color-paper);
+    font-size: var(--text-small);
+    line-height: 1.2;
+    vertical-align: 2px;
   }
   .xp-inc__price {
     margin: 0;
@@ -1405,6 +1440,11 @@ const marquee = Array.from({ length: 4 });
   }
   /* phones: a little smaller, so the laptop still shows, and room under it before the price */
   @media (max-width: 47.99rem) {
+    /* the tag on its own line under the name, centred, with room before the heading */
+    .xp-hero__badge {
+      display: table;
+      margin: 8px auto 14px;
+    }
     .xp-hero__duo--portrait {
       --over: 64px;
       margin-bottom: 26px;
