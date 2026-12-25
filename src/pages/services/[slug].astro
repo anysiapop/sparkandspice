@@ -139,7 +139,7 @@ const marquee = Array.from({ length: 4 });
 <BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
   <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${d.colour === 'blush' ? scallopPaper : scallop}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
-      <p class="xp-hero__eyebrow">{d.badge && <span class="xp-hero__badge">{d.badge}</span>}{d.name}</p>
+      <p class="xp-hero__eyebrow">{d.name}</p>
       <h1 id="xp-title" class="xp-hero__title">
         <span class="xp-hero__line">{heading.top}</span>
         <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
@@ -884,7 +884,7 @@ const marquee = Array.from({ length: 4 });
     background: var(--xp-card);
     color: var(--xp-on-card);
   }
-  /* the experience's tag ("Most popular") on the box's top edge and beside its name in the hero (owner's request) */
+  /* the experience's tag ("Most popular") on the box's top edge (owner's request) */
   .xp-inc__badge {
     position: absolute;
     top: 0;
@@ -905,17 +905,6 @@ const marquee = Array.from({ length: 4 });
     .xp--wine .xp-hero__actions :global(.btn--spice:hover) {
       background: var(--color-ink);
     }
-  }
-  /* above the name, centred (owner's request) */
-  .xp-hero__badge {
-    display: table;
-    margin: 0 auto 12px;
-    padding: 4px 12px 3px;
-    border-radius: 999px;
-    background: var(--color-spice);
-    color: var(--color-paper);
-    font-size: var(--text-small);
-    line-height: 1.2;
   }
   .xp-inc__price {
     margin: 0;
