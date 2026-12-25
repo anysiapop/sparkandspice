@@ -42,18 +42,19 @@ included:
   - Custom website, up to 9 pages (extra pages quoted separately)
   - Beautiful on mobile and set up to be found on Google
   - Your own client portal
-  - 4 key sessions plus scheduled check-ins
+  - 4 key 1:1 sessions, with progress updates in between
+  - Up to two rounds of revisions per design stage
   - Launch day together, plus short post-launch support
 weeks:
   - when: Before
     title: The Spark
-    text: Our discovery session and your questionnaire, then the strategy behind your brand.
+    text: Our discovery & kickoff session and your questionnaire, uncovering your story, values and audience.
   - when: Week 1
-    title: The Recipe
-    text: Your brand essentials, logo suite, colours and type, designed and refined together.
+    title: The Bridge and your brand
+    text: A clear direction from what we discovered, then your logo suite, colours and type, presented and refined together.
   - when: Week 2
     title: The Spice
-    text: Your website, designed and built from the new brand, tested on every screen, then launch day together.
+    text: Your website, designed and built from the new brand, tested on every screen, then our handover and launch day.
 forYou:
   - Your business has grown past its first logo
   - You need a brand and a website that match
@@ -61,7 +62,7 @@ forYou:
   - You can give feedback within a day or two
 notForYou:
   - You love your brand and only need a website
-  - You need strategy, guidelines and a social kit too
+  - You need a full strategy and brand guidelines too
   - You want ten logos to choose from
   - You need everything by next week
 project: igralishte

@@ -6,16 +6,17 @@
 // the frame; the covered ones dim a touch; once the fourth has landed the stack holds a moment and leaves.
 // Only where a card fits the screen (the tallest sets every card's height); otherwise one under the other.
 // The frame's cards hold placeholder labels: the stages, their key sessions and texts are my words, built on
-// the frame's "four stages, four key sessions and scheduled check-ins in between" (owner to confirm).
+// the frame's "four stages, four key sessions" and the owner's offer (discovery & kickoff, strategy, creative
+// presentation, final handover; a summary to review after each; up to two rounds of revisions).
 // Sage cards use sage-deep, so their text passes 4.5:1.
 const stages = [
   {
     name: 'The Hello',
     colour: 'sage',
-    session: 'Key session: the discovery call',
+    session: 'Key session: discovery & kickoff',
     title: 'We get to know each other.',
-    text: 'A relaxed call about your business, where you want it to go and what isn’t working yet. If we’re a good fit, you get a proposal, a timeline and a date to begin.',
-    items: ['Discovery call', 'Proposal and timeline', 'Your client portal opens', 'A short questionnaire to start'],
+    text: 'A relaxed call about your business, where you want it to go and what isn’t working yet. If we’re a good fit, you get a proposal with the full scope, price and timeline, then your client portal opens and we meet for our kickoff.',
+    items: ['Discovery call', 'Proposal, contract and start date', 'Your client portal and questionnaire', 'Discovery & kickoff session'],
   },
   {
     name: 'The Bridge',
@@ -23,20 +24,20 @@ const stages = [
     session: 'Key session: the strategy presentation',
     title: 'From your story to a plan.',
     text: 'Everything we discovered becomes your strategy: how you’re positioned, what you say and the path from first scroll to booking. You see it all before a single colour is chosen.',
-    items: ['Positioning and key messages', 'Customer journey', 'Website map and page plan', 'A check-in and written summary'],
+    items: ['Positioning and key messages', 'Customer journey', 'Website map and page plan', 'A written summary to review'],
   },
   {
     name: 'The Reveal',
     colour: 'wine',
-    session: 'Key session: the design presentation',
+    session: 'Key session: the creative presentation',
     title: 'Your brand, on the table.',
-    text: 'Your logo, colours, type and website design, presented together so you see how it all works as one. We refine it with your feedback until it feels unmistakably like you.',
-    items: ['Brand identity', 'Website design', 'Refinements with your feedback', 'Brand guidelines'],
+    text: 'Your logo, colours, type and website design, presented together so you see how it all works as one. You review it in your own time, leave comments right on the designs, and get up to two rounds of revisions.',
+    items: ['Brand identity', 'Website design', 'Up to two rounds of revisions', 'Brand guidelines'],
   },
   {
     name: 'The Launch',
     colour: 'ink',
-    session: 'Key session: the handover',
+    session: 'Key session: the final handover',
     title: 'Ready, set, sell.',
     text: 'Your website is built, tested on every screen and set up to be found on Google. We launch it together, and you leave knowing exactly how to run it.',
     items: ['Build and testing on every screen', 'Search set-up', 'Launch day', 'Handover and walkthrough'],
@@ -48,7 +49,7 @@ const stages = [
   <h2 id="hw-process-title" class="hw-process__title reveal-heading">The process: from “Hello” to “Launch!”</h2>
   <p class="hw-process__lead reveal-rise">
     From the first hello to launch day, you always know what’s happening and what comes next. Four stages, four key
-    sessions and scheduled check-ins in between, so your project moves fast without ever feeling rushed.
+    sessions and progress updates in between, so your project moves fast without ever feeling rushed.
   </p>
   <ol class="hw-cards" data-hw-cards>
     {

@@ -6,8 +6,8 @@ price: 4500
 time: 3 weeks
 title: The whole menu
 text: >-
-  For a new business or a full makeover: strategy, a complete identity, a website and the pieces that carry
-  them into the world, all made from one story.
+  For a new business or a full makeover: strategy, messaging, a complete identity and a website, all made
+  from one story.
 items:
   - A deep dive into your story, vision and audience
   - 'A strategy: your positioning, key messages and voice'
@@ -21,10 +21,10 @@ heading:
   card: from one story
 scope: Strategy + brand + website
 summary: >-
-  Strategy, a complete identity, a website and the pieces that carry them into the world. For new businesses
-  and full makeovers that want everything made together.
+  Strategy, messaging, a complete identity and a website. For new businesses and full makeovers that want
+  everything made together.
 statement: >-
-  Every *detail*, from your voice to your launch post, comes from the same story, so your brand *feels* whole
+  Every *detail*, from your voice to your website, comes from the same story, so your brand *feels* whole
   from day one.
 pains:
   - You’re launching something new and want to get it right the first time.
@@ -36,24 +36,25 @@ included:
   - 'Brand strategy: your audience, positioning and voice'
   - 'Full identity: logo suite, colours, typography and patterns'
   - Brand guidelines, so anyone can use your brand right
-  - Custom website, built to sell
-  - Beautiful on mobile and set up to be found on Google
-  - Social media kit with templates for posts and stories
+  - Custom website, built to sell, mobile-ready and set up to be found on Google
+  - 'Brand messaging: your story and key messages'
+  - 4 key 1:1 sessions, with progress updates in between
+  - Up to two rounds of revisions per design stage
   - Your own client portal
   - Launch day together, plus four weeks’ support
 weeks:
   - when: Before
-    title: Strategy
-    text: Our discovery session, your questionnaire and research, then your positioning and voice on paper.
+    title: The Spark
+    text: Our discovery & kickoff session, your questionnaire and research into your business, customers and competitors.
   - when: Week 1
-    title: Identity
-    text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines.
+    title: The Bridge
+    text: Your strategy, positioning, key messages and voice, presented to you and agreed together.
   - when: Week 2
-    title: Website
-    text: Every page designed and built from the new brand, and tested on every screen.
+    title: The Spice, your brand
+    text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines.
   - when: Week 3
-    title: Launch
-    text: Your social kit and launch day together, then four weeks of support while it all settles in.
+    title: The Spice, your website
+    text: Every page designed and built from the new brand, tested on every screen, then our handover and launch day.
 forYou:
   - You’re starting a business, or starting over
   - You want a strategy, not only a pretty logo
@@ -67,12 +68,12 @@ notForYou:
 faqs:
   - q: How is it different from The Signature Experience?
     a: >-
-      Strategy, guidelines and a social kit. We start by deciding who you’re for and how you sound, and you
+      Strategy, messaging and brand guidelines. We start by deciding who you’re for and how you sound, and you
       finish with everything you need to show up the same way everywhere.
-  - q: What’s in the social media kit?
+  - q: Can you also make Instagram templates?
     a: >-
-      Templates for posts and stories in your new style, ready to edit, so every post looks like you without
-      starting from a blank page.
+      Yes, as an add-on. Instagram setup and templates, presentations, email signatures, deeper SEO and website
+      care can all be added, quoted before I start.
   - q: Can we spread the work over more time?
     a: >-
       Yes. If your launch date is further away, we plan the stages around it.
