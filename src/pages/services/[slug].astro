@@ -213,8 +213,8 @@ const marquee = Array.from({ length: 4 });
           </h2>
           <p class="xp-weeks__lead">From our first call to launch day, so you always know what happens next.</p>
           <ol class="xp-weeks__list" style={`--n: ${d.weeks.length}`}>
-            {d.weeks.map((w) => (
-              <li class="xp-weeks__item reveal-rise">
+            {d.weeks.map((w, i) => (
+              <li class="xp-weeks__item" style={`--i: ${i}`}>
                 <p class="xp-weeks__when">{w.when}</p>
                 <h3 class="xp-weeks__name">{w.title}</h3>
                 <p class="xp-weeks__text">{w.text}</p>
@@ -313,8 +313,8 @@ const marquee = Array.from({ length: 4 });
       </p>
       <ul class="xp-decide__list">
         {
-          all.map((s) => (
-            <li>
+          all.map((s, i) => (
+            <li class="xp-decide__item" style={`--i: ${i}`}>
               <a class="xp-decide__option" href={`/services/${s.id}`} aria-current={s.id === service.id ? 'page' : undefined}>
                 {s.data.badge && <span class="xp-decide__badge">{s.data.badge}</span>}
                 <span class="xp-decide__name">{s.data.name}</span>
@@ -1160,6 +1160,108 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-statement__text {
       font-size: 2.125rem;
+    }
+  }
+  /* ---------- Scroll motion (owner's request: the experience pages should come alive as they scroll in) ----------
+     All scroll-driven and soft, in the site's own moves: photos open up or settle from a slight zoom, boxes and
+     cards rise, list lines slide in one after another, side-by-side items rise in turn. Nothing moves under
+     reduced motion or without support; each animation is one full shorthand in one rule. */
+  .xp-pains :global(.xp-pains__photo),
+  .xp-fit :global(.xp-fit__photo) {
+    overflow: hidden;
+  }
+  /* stacked one under the other on phones, so no stagger there */
+  @media (max-width: 47.99rem) {
+    .xp-weeks__item,
+    .xp-decide__item {
+      --step: 0%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .xp-pains :global(.xp-pains__photo img) {
+        animation: xp-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+      .xp-pains__box {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 35%;
+      }
+      .xp-pains__list li,
+      .xp-inc__list li,
+      .xp-fit__list li {
+        animation: xp-line-in linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 30%;
+      }
+      .xp-inc :global(.xp-inc__photo) {
+        animation: xp-unveil linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 45%;
+      }
+      .xp-inc__price {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 35%;
+      }
+      .xp-weeks__item {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry calc(5% + var(--i) * var(--step, 12%)) cover calc(28% + var(--i) * var(--step, 12%) / 2);
+      }
+      .xp-fit :global(.xp-fit__photo img) {
+        animation: xp-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 60%;
+      }
+      .xp-fit__card {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 35%;
+      }
+      .xp-proof :global(.xp-proof__photo img) {
+        animation: xp-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+      .xp-proof__text {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 15% cover 35%;
+      }
+      .xp-decide__item {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry calc(5% + var(--i) * var(--step, 12%)) cover calc(28% + var(--i) * var(--step, 12%) / 2);
+      }
+    }
+  }
+  @keyframes xp-settle {
+    from {
+      scale: 1.14;
+    }
+    to {
+      scale: 1;
+    }
+  }
+  @keyframes xp-unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes xp-line-in {
+    from {
+      opacity: 0;
+      translate: -24px 0;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
     }
   }
 </style>
