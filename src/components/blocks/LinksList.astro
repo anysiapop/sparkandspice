@@ -125,4 +125,47 @@ if (links.length && !links.some((b) => b.red)) links[links.length - 1].red = tru
       margin-top: 32px;
     }
   }
+
+  /* While the hero above holds the screen, this section waits right under its bar, blurred and faint, and
+     comes into focus as the hold ends; then it scrolls on with the page (owner's request: the page never looks
+     empty). It sits after the hero's spacer, so it is lifted by the hold's length and lowered as the page
+     scrolls: on screen it stays put. --lk-pin matches LinksHero. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .lk-list {
+        --lk-pin: 70svh;
+        animation: lk-list-wait linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--lk-pin);
+      }
+      /* the heading sharpens with the section, so its own reveal (which reads the unlifted position and
+         would keep it hidden) is off here */
+      .lk-list .lk-list__title {
+        animation: none;
+      }
+    }
+  }
+  @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .lk-list {
+        --lk-pin: 50svh;
+      }
+    }
+  }
+  @keyframes lk-list-wait {
+    from {
+      translate: 0 calc(-1 * var(--lk-pin));
+      filter: blur(6px);
+      opacity: 0.55;
+    }
+    70% {
+      filter: blur(1px);
+      opacity: 0.95;
+    }
+    to {
+      translate: 0 0;
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
 </style>

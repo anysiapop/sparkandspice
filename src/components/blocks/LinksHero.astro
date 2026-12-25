@@ -195,14 +195,22 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
      `translate` instead of replacing it. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
+      /* The held part is only as tall as the card and the bar; a spacer after it gives the hold its length
+         (a sticky element can't move into its parent's padding). "Take a look around" waits in that space,
+         right under the bar, blurred, and sharpens as the hold ends (LinksList; owner's request: no empty
+         page under the hero). */
       .lk-top {
-        height: calc(100svh + var(--lk-pin));
+        height: auto;
         padding-top: 0;
+      }
+      .lk-top::after {
+        content: '';
+        display: block;
+        height: var(--lk-pin);
       }
       .lk-top__pin {
         position: sticky;
         top: 0;
-        height: 100svh;
         padding-top: var(--lk-gap);
       }
       .lk-under {
@@ -289,24 +297,6 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     }
     .lk-follow__handle {
       display: none;
-    }
-  }
-  /* Phones: the held part is only as tall as the card and the bar, so no empty band follows it once the
-     page carries on (owner's request); a spacer after it gives the hold its length (a sticky element can't
-     move into its parent's padding) */
-  @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      .lk-top {
-        height: auto;
-      }
-      .lk-top::after {
-        content: '';
-        display: block;
-        height: var(--lk-pin);
-      }
-      .lk-top__pin {
-        height: auto;
-      }
     }
   }
 </style>
