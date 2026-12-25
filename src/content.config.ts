@@ -57,9 +57,10 @@ const services = defineCollection({
       short: z.string(), // the part of the name kept on small tabs ("Website")
       order: z.number(),
       colour: z.enum(['blush', 'spice', 'wine']), // the folder's colour
-      price: z.number(), // the starting price in US dollars
+      price: z.number(), // the fixed price in US dollars, shown without "from"
       time: z.string(), // how long the design and build take ("1 week"; calls before and after not counted)
       title: z.string(), // one line under the price
+      badge: z.string().optional(), // a small tag on the experience to steer people to it ("Recommended")
       text: z.string(),
       items: z.array(z.string()).min(1).max(6), // what's included
       image: z.object({ src: image(), alt: z.string().default('') }),

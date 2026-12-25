@@ -316,6 +316,7 @@ const marquee = Array.from({ length: 4 });
           all.map((s) => (
             <li>
               <a class="xp-decide__option" href={`/services/${s.id}`} aria-current={s.id === service.id ? 'page' : undefined}>
+                {s.data.badge && <span class="xp-decide__badge">{s.data.badge}</span>}
                 <span class="xp-decide__name">{s.data.name}</span>
                 <span class="xp-decide__meta">
                   {usd(s.data.price)} · {s.data.time}
@@ -410,8 +411,9 @@ const marquee = Array.from({ length: 4 });
     opacity: 0.5;
     pointer-events: none;
   }
+  /* lighter paper on blush, so the pink stays bright (owner's request: the 30% made it dusty) */
   .xp--blush .xp-hero__card::before {
-    opacity: 0.3;
+    opacity: 0.1;
   }
   .xp-hero :global(.xp-hero__photo) {
     display: block;
@@ -605,6 +607,11 @@ const marquee = Array.from({ length: 4 });
     height: calc(170 * var(--u));
     background: var(--color-spice);
     color: var(--color-paper);
+  }
+  /* the Website Experience's band in its own blush, the words in wine (owner's request) */
+  .xp--blush .xp-inc__band {
+    background: var(--color-blush);
+    color: var(--color-wine);
   }
   .xp-inc__track {
     display: inline-flex;
@@ -1049,6 +1056,17 @@ const marquee = Array.from({ length: 4 });
     line-height: 1.3;
   }
   .xp-decide__scope {
+    text-transform: uppercase;
+  }
+/* the experience's tag (the CMS's "Tag": "Recommended"), a small pill (owner's request: steer people to it) */
+  .xp-decide__badge {
+    align-self: flex-start;
+    padding: 4px 12px 3px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-spice);
+    font-size: var(--text-small);
+    line-height: 1.2;
     text-transform: uppercase;
   }
   .xp-decide__here {

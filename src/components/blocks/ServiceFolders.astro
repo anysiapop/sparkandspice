@@ -32,6 +32,7 @@ const folders = entries.map((e, i) => {
     after: at >= 0 ? d.name.slice(at + d.short.length) : '',
     meta: `$${d.price.toLocaleString('en-US')} · ${d.time}`,
     title: d.title,
+    badge: d.badge,
     text: d.text,
     items: d.items,
     image: d.image.src,
@@ -55,7 +56,7 @@ const folders = entries.map((e, i) => {
         </h3>
         <div class="folder__body">
           <div class="folder__text">
-            <p class="folder__meta">{f.meta}</p>
+            <p class="folder__meta">{f.meta}{f.badge && <span class="folder__badge">{f.badge}</span>}</p>
             <p class="folder__title">{f.title}</p>
             <p class="folder__lead">{f.text}</p>
             <ul class="folder__items">
@@ -243,6 +244,18 @@ const folders = entries.map((e, i) => {
     line-height: var(--text-body--line-height);
     letter-spacing: var(--tracking-tight);
     text-transform: uppercase;
+  }
+/* the experience's tag (the CMS's "Tag": "Recommended"), a small pill (owner's request: steer people to it) */
+  .folder__badge {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 4px 12px 3px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-spice);
+    font-size: var(--text-small);
+    line-height: 1.2;
+    vertical-align: 2px;
   }
   .folder__title {
     margin: calc(18 * var(--u)) 0 0;

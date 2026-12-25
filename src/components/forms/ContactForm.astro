@@ -8,7 +8,7 @@ import Button from '../ui/Button.astro';
 import { timing, sources, notSure, limits, honeypot } from '../../lib/contact';
 
 interface Props {
-  experiences: { id: string; name: string; price: number; time: string }[];
+  experiences: { id: string; name: string; price: number; time: string; badge?: string }[];
 }
 const { experiences } = Astro.props;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -55,7 +55,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
             <label class="choice">
               <input type="radio" name="experience" value={e.name} required={i === 0} data-missing="Please choose an experience, or “Not sure yet”." data-pick={e.id} />
               <span class="choice__name">{e.name}</span>
-              <span class="choice__meta">{usd(e.price)} · {e.time}</span>
+              <span class="choice__meta">{usd(e.price)} · {e.time}{e.badge && <span class="choice__badge">{e.badge}</span>}</span>
             </label>
           ))}
           <label class="choice">
@@ -465,6 +465,18 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     grid-column: 2;
     font-size: var(--text-ui);
     line-height: var(--text-ui--line-height);
+  }
+  /* the experience's tag (the CMS's "Tag": "Recommended"), a small pill (owner's request: steer people to it) */
+  .choice__badge {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 3px 10px 2px;
+    border-radius: 999px;
+    background: var(--color-spice);
+    color: var(--color-paper);
+    font-size: var(--text-small);
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   /* Off screen for people, there for bots */

@@ -350,15 +350,19 @@ content:
             - { value: spice, label: Spice red }
             - { value: wine, label: Wine }
       - name: price
-        label: Starting price (US dollars)
+        label: Price (US dollars)
         type: number
         required: true
-        description: Shown as "From $2,000". Numbers only.
+        description: Shown as "$2,000". Numbers only.
       - name: time
         label: How long it takes
         type: string
         required: true
-        description: e.g. 1–2 weeks
+        description: The design and build only, e.g. 1 week
+      - name: badge
+        label: Tag
+        type: string
+        description: A small tag on this experience, to point people to it (e.g. Recommended). Leave empty on the others. Only write "Most popular" once it's true.
       - name: title
         label: Title
         type: string
