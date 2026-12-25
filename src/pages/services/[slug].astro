@@ -26,7 +26,6 @@ import grain from '../../assets/images/method-paper.jpg';
 import curtain from '../../assets/images/svc-curtain.jpg';
 import owner from '../../assets/images/svc-owner.jpg';
 import portrait from '../../assets/images/portfolio-portrait.jpg';
-import fitOwner from '../../assets/images/svc-fit-owner.jpg';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import { site } from '../../lib/site';
@@ -278,8 +277,7 @@ const marquee = Array.from({ length: 4 });
               </div>
             )}
           </div>
-          <div class="xp-fit__half xp-fit__half--photo">
-            <Picture src={fitOwner} alt="" sizes="(min-width: 75rem) 50vw, 100vw" pictureClass="xp-fit__photo" />
+          <div class="xp-fit__half xp-fit__half--pattern">
             {d.notForYou.length > 0 && (
               <div class="xp-fit__card xp-fit__card--not">
                 <h2 class="xp-fit__title reveal-heading">
@@ -1042,7 +1040,31 @@ const marquee = Array.from({ length: 4 });
     font-size: 0.75rem;
     color: var(--color-spice);
   }
-  /* Who it's not for: on its own photo of the owner, a black card with cream words and blush crosses between
+  /* Who it's not for: on the page's cream with the hero's pattern (the fleur, or the Website Experience's
+     stripes; owner's request) */
+  .xp-fit__half--pattern {
+    background: var(--color-paper);
+  }
+  .xp-fit__half--pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-blush) 11%, transparent);
+    mask: var(--fleur) top center / calc(162 * var(--u)) calc(320 * var(--u)) repeat;
+    -webkit-mask: var(--fleur) top center / calc(162 * var(--u)) calc(320 * var(--u)) repeat;
+    pointer-events: none;
+  }
+  .xp--blush .xp-fit__half--pattern::before {
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-blush) 20%, transparent) 0 20px,
+      color-mix(in srgb, var(--color-blush) 7%, transparent) 20px 40px
+    );
+    mask: none;
+    -webkit-mask: none;
+  }
+  /* Who it's not for: a black card with cream words and blush crosses between
      the lines, so it reads as the opposite of the petal card (owner's request) */
   .xp-fit__card--not {
     border-color: var(--color-paper);
