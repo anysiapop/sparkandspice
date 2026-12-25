@@ -88,8 +88,8 @@ const pattern = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
 // The photo frames' scalloped ink edge (frame signature-1440, owner's screenshot): a 3px edge with shallow
 // rounded bumps along its outside every 12px, as a border image (34 × 34: 5px corners, two bumps between)
 const scallop = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g id='e' fill='#0b0402'><rect x='2' y='2' width='30' height='3'/><path d='M6.5 2.2Q11 -1.6 15.5 2.2ZM18.5 2.2Q23 -1.6 27.5 2.2Z'/></g><use href='#e' transform='rotate(90 17 17)'/><use href='#e' transform='rotate(180 17 17)'/><use href='#e' transform='rotate(270 17 17)'/></svg>`)}")`;
-// the same frame in --color-rose-deep for the pink card (owner's request: black was too strong there)
-const scallopPink = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g id='e' fill='#e4586d'><rect x='2' y='2' width='30' height='3'/><path d='M6.5 2.2Q11 -1.6 15.5 2.2ZM18.5 2.2Q23 -1.6 27.5 2.2Z'/></g><use href='#e' transform='rotate(90 17 17)'/><use href='#e' transform='rotate(180 17 17)'/><use href='#e' transform='rotate(270 17 17)'/></svg>`)}")`;
+// the same frame in paper (the page's cream) for the pink card (owner's request: black was too strong there)
+const scallopPaper = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g id='e' fill='#fbf8ef'><rect x='2' y='2' width='30' height='3'/><path d='M6.5 2.2Q11 -1.6 15.5 2.2ZM18.5 2.2Q23 -1.6 27.5 2.2Z'/></g><use href='#e' transform='rotate(90 17 17)'/><use href='#e' transform='rotate(180 17 17)'/><use href='#e' transform='rotate(270 17 17)'/></svg>`)}")`;
 
 // Search: own title and description, the photo as share image
 const cut = (s: string) => (s.length <= 158 ? s : `${s.slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}…`);
@@ -135,7 +135,7 @@ const marquee = Array.from({ length: 4 });
 ---
 
 <BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
-  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${d.colour === 'blush' ? scallopPink : scallop}`}>
+  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${d.colour === 'blush' ? scallopPaper : scallop}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
       <p class="xp-hero__eyebrow">{d.name}</p>
       <h1 id="xp-title" class="xp-hero__title">
@@ -369,7 +369,7 @@ const marquee = Array.from({ length: 4 });
   .xp--blush {
     --xp-card: var(--color-rose);
     --xp-on-card: var(--color-ink); /* the card's text is black on pink (owner's request) */
-    --xp-frame: var(--color-rose-deep);
+    --xp-frame: var(--color-paper);
   }
   .xp--wine {
     --xp-card: var(--color-wine);
@@ -489,6 +489,8 @@ const marquee = Array.from({ length: 4 });
   }
   .xp-hero__duo--portrait {
     --over: calc(132 * var(--u));
+    /* the tilted photo reaches up, so the pair sits lower under the heading (owner's request) */
+    margin-top: max(10px, calc(24 * var(--u)));
   }
   .xp-hero__duo :global(.xp-hero__portrait) {
     position: absolute;
@@ -581,11 +583,12 @@ const marquee = Array.from({ length: 4 });
       }
     }
   }
-  /* from the screen's edges (the page clips the sliver under a scrollbar), square, to the card */
+  /* from 10px inside the screen's edges (100cqw: the page's width without the scrollbar), its corners a little
+     rounded, to the card (owner's request) */
   @keyframes xp-card-open {
     from {
-      inset-inline: calc((100% - 100vw) / 2);
-      border-radius: 0;
+      inset-inline: calc((100% - 100cqw) / 2 + 10px);
+      border-radius: var(--radius-md);
     }
   }
   @keyframes xp-portrait-in {
