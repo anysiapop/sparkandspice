@@ -443,7 +443,9 @@ const marquee = Array.from({ length: 4 });
     position: relative;
     isolation: isolate;
     width: min(calc(1145 * var(--u)), 100%);
-    margin: calc(-89 * var(--u)) auto 0;
+    /* its top edge falls between the heading's two lines, at every width as at 1440 (-89 there): 1.016 of the
+       heading's size up from its foot (owner's request) */
+    margin: calc(var(--text-display) * -1.016) auto 0;
     padding: calc(128 * var(--u)) 24px calc(82 * var(--u));
     border-radius: var(--radius-lg);
     color: var(--xp-on-card);
@@ -1260,11 +1262,10 @@ const marquee = Array.from({ length: 4 });
     .xp-hero__title {
       margin-top: 20px;
       font-size: min(2.375rem, 9.4vw);
-      line-height: 42px;
     }
-    /* the heading's second line (one line of 40) sits inside the card's top */
+    /* the card's top edge between the heading's lines, as on desktop */
     .xp-hero__card {
-      margin-top: -50px;
+      margin-top: calc(min(2.375rem, 9.4vw) * -1.016);
       padding: 74px 20px 40px;
     }
     .xp-hero__meta {
