@@ -468,12 +468,16 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     font-size: var(--text-ui);
     line-height: var(--text-ui--line-height);
   }
-  /* how it can be paid, under the price (owner's request: the payment options matter) */
+  /* how it can be paid, under the price, shown only on the chosen card so the cards don't crowd (owner's requests) */
   .choice__pay {
+    display: none;
     grid-column: 2;
     font-size: var(--text-small);
     line-height: 1.35;
     color: var(--color-wine);
+  }
+  .choice:has(input:checked) .choice__pay {
+    display: block;
   }
   /* the experience's tag (the CMS's "Tag": "Recommended"), a small pill (owner's request: steer people to it) */
   .choice__badge {
