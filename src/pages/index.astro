@@ -25,7 +25,7 @@ const jsonLd = [
     url: site.url,
     description: site.description,
     // only real profiles: a placeholder (a site's home page) would tell Google the wrong thing
-    sameAs: socials.map((s) => s.href).filter((href) => new URL(href).pathname.length > 1),
+    sameAs: socials.filter((s) => !s.soon).map((s) => s.href),
   },
   {
     '@context': 'https://schema.org',

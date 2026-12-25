@@ -325,3 +325,47 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* A social profile that doesn't exist yet (TikTok, Pinterest; owner's request): greyed out, not a link, and
+   "Coming soon" in a small bubble above it on hover (the words are also there for screen readers) */
+.social-soon {
+  position: relative;
+  cursor: not-allowed;
+}
+/* only the icon fades (the bubble must stay crisp); boxed icons (footer, menu) fade their box too */
+.social-soon svg {
+  opacity: 0.45;
+}
+.footer-socials .social-soon,
+.site-menu__socials .social-soon {
+  background: color-mix(in srgb, var(--color-paper) 45%, transparent);
+}
+.footer-socials .social-soon svg,
+.site-menu__socials .social-soon svg {
+  opacity: 0.7;
+}
+.social-soon::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out-soft),
+    translate 200ms var(--ease-out-soft);
+}
+.social-soon:hover::after {
+  opacity: 1;
+  translate: -50% 0;
+}

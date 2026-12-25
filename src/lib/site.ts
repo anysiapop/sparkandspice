@@ -25,11 +25,14 @@ export const nav = [
 ] as const;
 
 // TODO: TikTok and Pinterest profile URLs (Instagram is the studio's own)
-export const socials = [
+// `soon`: no profile yet, so the icon shows greyed out, not a link, with "Coming soon" on hover (owner's
+// request). To switch one on: give it its profile's href and take `soon` away.
+type Social = { label: string; icon: 'instagram' | 'tiktok' | 'pinterest'; href: string; soon?: boolean };
+export const socials: readonly Social[] = [
   { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/sparkandspice.studio/' },
-  { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/' },
-  { label: 'Pinterest', icon: 'pinterest', href: 'https://www.pinterest.com/' },
-] as const;
+  { label: 'TikTok', icon: 'tiktok', href: '', soon: true },
+  { label: 'Pinterest', icon: 'pinterest', href: '', soon: true },
+];
 
 export const legal = [
   { label: 'Privacy Policy', href: '/privacy' },

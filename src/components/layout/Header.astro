@@ -64,10 +64,17 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     {
       socials.map((s) => (
         <li>
-          <a href={s.href} rel="noopener" target="_blank">
-            <Icon name={s.icon} size={22} />
-            <span class="sr-only">{s.label} (opens in a new tab)</span>
-          </a>
+          {s.soon ? (
+            <span class="social-soon" data-tip="Coming soon">
+              <Icon name={s.icon} size={22} />
+              <span class="sr-only">{s.label}: coming soon</span>
+            </span>
+          ) : (
+            <a href={s.href} rel="noopener" target="_blank">
+              <Icon name={s.icon} size={22} />
+              <span class="sr-only">{s.label} (opens in a new tab)</span>
+            </a>
+          )}
         </li>
       ))
     }
@@ -311,7 +318,8 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     justify-content: center;
     gap: 12px;
   }
-  .site-menu__socials a {
+  .site-menu__socials a,
+  .site-menu__socials .social-soon {
     display: grid;
     place-items: center;
     width: 54px;
