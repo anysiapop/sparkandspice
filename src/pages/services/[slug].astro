@@ -85,6 +85,9 @@ const flower = (x: number, y: number) =>
   `<circle cx='${x}' cy='${y}' r='2'/>`;
 const tile = `<svg xmlns='http://www.w3.org/2000/svg' width='162' height='320' viewBox='0 0 162 320'><g opacity='.3'><rect x='40' width='1' height='320'/><rect x='121' width='1' height='320'/></g><circle cx='40' cy='220' r='2'/><circle cx='121' cy='60' r='2'/>${flower(40, 60)}${flower(121, 220)}</svg>`;
 const pattern = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+// The photo frames' scalloped ink edge (frame signature-1440, owner's screenshot): a 3px edge with shallow
+// rounded bumps along its outside every 12px, as a border image (34 × 34: 5px corners, two bumps between)
+const scallop = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g id='e' fill='#0b0402'><rect x='2' y='2' width='30' height='3'/><path d='M6.5 2.2Q11 -1.6 15.5 2.2ZM18.5 2.2Q23 -1.6 27.5 2.2Z'/></g><use href='#e' transform='rotate(90 17 17)'/><use href='#e' transform='rotate(180 17 17)'/><use href='#e' transform='rotate(270 17 17)'/></svg>`)}")`;
 
 // Search: own title and description, the photo as share image
 const cut = (s: string) => (s.length <= 158 ? s : `${s.slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}…`);
@@ -130,7 +133,7 @@ const marquee = Array.from({ length: 4 });
 ---
 
 <BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
-  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}`}>
+  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${scallop}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
       <p class="xp-hero__eyebrow">{d.name}</p>
       <h1 id="xp-title" class="xp-hero__title">
@@ -431,8 +434,10 @@ const marquee = Array.from({ length: 4 });
      3.87:1, large text) */
   .xp--blush .xp-hero__line--card {
     color: var(--color-spice);
-    /* a fine white outline round the letters, 0.3px (owner's request) */
-    -webkit-text-stroke: 0.3px var(--color-white);
+    /* a fine white outline round the letters, 0.3px, outside them only (owner's requests): the stroke is
+       twice that and drawn under the fill, which covers its inner half */
+    -webkit-text-stroke: 0.6px var(--color-white);
+    paint-order: stroke fill;
   }
   .xp-hero__card {
     position: relative;
@@ -441,8 +446,18 @@ const marquee = Array.from({ length: 4 });
     margin: calc(-89 * var(--u)) auto 0;
     padding: calc(128 * var(--u)) 24px calc(82 * var(--u));
     border-radius: var(--radius-lg);
-    background: var(--xp-card);
     color: var(--xp-on-card);
+  }
+  /* The card's colour (::after) and its paper (::before) are layers behind it, so they can open wider than the
+     card: as the page starts to scroll they run edge to edge, square, then settle into the card (owner's
+     request); without motion they're simply the card */
+  .xp-hero__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    background: var(--xp-card);
   }
   .xp-hero__card::before {
     content: '';
@@ -460,7 +475,7 @@ const marquee = Array.from({ length: 4 });
     opacity: 0.1;
   }
   /* The Website Experience (owner's request): a smaller photo of the owner, tilted, over the laptop photo's
-     right end, in the same dashed ink frame as the laptop photo (owner's screenshot); the two are centred together, so the laptop shifts left by half of
+     right end, in the same scalloped ink frame as the laptop photo (owner's screenshot); the two are centred together, so the laptop shifts left by half of
      what the portrait reaches past it */
   .xp-hero__duo {
     --over: 0px;
@@ -484,8 +499,9 @@ const marquee = Array.from({ length: 4 });
     display: block;
     width: calc(222 * var(--u));
     min-width: 124px;
-    outline: 3px dashed var(--color-ink);
-    outline-offset: 0;
+    box-sizing: border-box;
+    border: 5px solid var(--color-ink);
+    border-image: var(--scallop) 5 / 5px round;
     translate: 0 -46%;
     rotate: 7deg;
   }
@@ -498,11 +514,12 @@ const marquee = Array.from({ length: 4 });
   }
   .xp-hero :global(.xp-hero__photo) {
     position: relative;
+    box-sizing: border-box;
     display: block;
     width: min(calc(466 * var(--u)), 100%);
     margin-inline: auto;
-    outline: 3px dashed var(--color-ink);
-    outline-offset: 0;
+    border: 5px solid var(--color-ink);
+    border-image: var(--scallop) 5 / 5px round;
   }
   .xp-hero :global(.xp-hero__pic) {
     display: block;
@@ -555,6 +572,21 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-hero__duo :global(.xp-hero__portrait) {
       animation: xp-portrait-in 900ms var(--ease-out-soft) 700ms both;
+    }
+    @supports (animation-timeline: scroll()) {
+      .xp-hero__card::before,
+      .xp-hero__card::after {
+        animation: xp-card-open linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 55svh;
+      }
+    }
+  }
+  /* from the screen's edges (the page clips the sliver under a scrollbar), square, to the card */
+  @keyframes xp-card-open {
+    from {
+      inset-inline: calc((100% - 100vw) / 2);
+      border-radius: 0;
     }
   }
   @keyframes xp-portrait-in {
