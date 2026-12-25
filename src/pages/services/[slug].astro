@@ -918,7 +918,7 @@ const marquee = Array.from({ length: 4 });
   .xp-weeks__list {
     display: grid;
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: calc(40 * var(--u));
+    gap: calc(28 * var(--u)); /* 12 tighter than before (owner's request) */
     width: min(var(--container-max), 100%);
     margin: calc(72 * var(--u)) auto 0;
     padding: 0;
@@ -954,7 +954,7 @@ const marquee = Array.from({ length: 4 });
   @media (max-width: 74.99rem) {
     .xp-weeks__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 16px;
     }
     .xp-weeks__item {
       padding: 28px 24px 32px;
@@ -969,7 +969,7 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-weeks__list {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 12px;
       margin-top: 40px;
     }
     .xp-weeks__item {
