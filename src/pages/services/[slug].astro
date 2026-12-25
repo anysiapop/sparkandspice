@@ -29,6 +29,7 @@ import portrait from '../../assets/images/portfolio-portrait.jpg';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import { site } from '../../lib/site';
+import { payShort, payLong } from '../../lib/payment';
 
 export async function getStaticPaths() {
   const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -63,10 +64,11 @@ const parts = statement.map((s) => {
 // The FAQ: the experience's own questions, then two every visitor asks
 const faqs = [
   ...d.faqs.map((f) => ({ q: f.q, a: [f.a] })),
+  { q: 'How do I pay?', a: [`${payLong(d.instalments)} The price is fixed, so there are no surprises along the way.`] },
   {
     q: 'What happens after I book a call?',
     a: [
-      'I read every inquiry myself and reply within 24 hours. On our call we talk about your business, your customers and where you want to go. Afterwards you get a written proposal with the full scope, price, timeline and rounds of revisions, so you know everything before anything starts. Once you say yes, we sign, you pay the deposit and we set a start date.',
+      'I read every inquiry myself and reply within 24 hours. On our call we talk about your business, your customers and where you want to go. Afterwards you get a written proposal with the full scope, price, timeline and rounds of revisions, so you know everything before anything starts. Once you say yes, we sign, you pay the first instalment and we set a start date.',
     ],
   },
   {
@@ -229,6 +231,7 @@ const marquee = Array.from({ length: 4 });
             ))}
           </ul>
           <p class="xp-inc__price">{usd(d.price)} · {d.time}</p>
+          <p class="xp-inc__pay">{payShort(d.instalments)}{d.instalments === 2 && ': half to start, half at launch'}</p>
         </div>
       </div>
     </section>
@@ -875,6 +878,13 @@ const marquee = Array.from({ length: 4 });
     line-height: 1.1;
     color: var(--color-spice);
   }
+  /* how it's paid, under the price (owner's request: it matters) */
+  .xp-inc__pay {
+    margin: 12px 0 0 calc(10 * var(--u));
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
   @media (max-width: 74.99rem) {
     .xp-inc__panel {
       padding: 56px 40px 56px;
@@ -910,6 +920,9 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-inc__price {
       margin: 32px 0 0;
+    }
+    .xp-inc__pay {
+      margin-left: 0;
     }
   }
 
@@ -1476,7 +1489,8 @@ const marquee = Array.from({ length: 4 });
         animation-timeline: view();
         animation-range: entry 40% cover 30%;
       }
-      .xp-inc__price {
+      .xp-inc__price,
+      .xp-inc__pay {
         animation: rise-in linear both;
         animation-timeline: view();
         animation-range: entry 20% cover 35%;

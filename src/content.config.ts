@@ -58,6 +58,7 @@ const services = defineCollection({
       order: z.number(),
       colour: z.enum(['blush', 'spice', 'wine']), // the folder's colour
       price: z.number(), // the fixed price in US dollars, shown without "from"
+      instalments: z.number().int().min(1).max(6).default(1), // how many payments the price is split into
       time: z.string(), // how long the design and build take ("1 week"; calls before and after not counted)
       title: z.string(), // one line under the price
       badge: z.string().optional(), // a small tag on the experience to steer people to it ("Recommended")

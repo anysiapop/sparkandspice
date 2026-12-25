@@ -354,6 +354,11 @@ content:
         type: number
         required: true
         description: Shown as "$2,000". Numbers only.
+      - name: instalments
+        label: Paid in (instalments)
+        type: number
+        required: true
+        description: How many payments the price is split into. 2 is shown as half at the start, half at launch.
       - name: time
         label: How long it takes
         type: string

@@ -13,6 +13,7 @@ import Newsletter from '../components/blocks/Newsletter.astro';
 import HeartDivider from '../components/blocks/HeartDivider.astro';
 import curtain from '../assets/images/services-hero.jpg';
 import { site } from '../lib/site';
+import { payByExperience } from '../lib/payment';
 
 const og = await getImage({ src: curtain, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
@@ -21,7 +22,8 @@ const showNewsletter = import.meta.env.DEV;
 
 // The experiences, as the owner edits them in Pages CMS (src/content/services)
 const offers = (await getCollection('services')).map((e) => e.data).sort((a, b) => a.order - b.order);
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const usd = (n: number) => `${n.toLocaleString('en-US')}`;
+const paid = payByExperience(offers);
 const list = offers.map((o) => `${o.name}, ${usd(o.price)}`);
 const description = `Made from your story: ${list.slice(0, -1).join(', ')}${list.length > 1 ? ' or ' : ''}${list.at(-1)}.`;
 const jsonLd = [
@@ -71,8 +73,8 @@ const jsonLd = [
   <section class="sv-note" aria-labelledby="sv-note-title">
     <h2 id="sv-note-title" class="sv-note__title reveal-heading">Fixed prices, no surprises.</h2>
     <p class="sv-note__text">
-      Each price is fixed for everything in that experience. If you need more, like extra pages or a shop, we’ll
-      agree on it on the discovery call, before anything begins.
+      Each price is fixed for everything in that experience and paid in instalments: {paid}. If you need more,
+      like extra pages or a shop, we’ll agree on it on the discovery call, before anything begins.
     </p>
   </section>
   <div class="sv-ready">

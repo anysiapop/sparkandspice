@@ -5,6 +5,7 @@
 // spice "Fill out the form & get started" button, back up to the form. The frame's "We can" is "I can", as
 // everywhere on the site. The answers are mine (owner to confirm); prices and times come from the services.
 import { getCollection } from 'astro:content';
+import { payByExperience } from '../../lib/payment';
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import photos from '../../assets/images/contact-faq-photos.png';
@@ -30,7 +31,7 @@ const faqs = items ?? [
     q: 'How much does a project cost?',
     a: [
       `${join(offers.map((o) => `${o.name} is ${usd(o.price)}`))}.`,
-      'That price is fixed. After our discovery call you get the scope in writing, and anything beyond it is quoted before I start.',
+      `That price is fixed and paid in instalments: ${payByExperience(offers)}. After our discovery call you get the scope in writing, and anything beyond it is quoted before I start.`,
     ],
   },
   {
@@ -76,7 +77,7 @@ const faqs = items ?? [
       </div>
       <div class="faq__list">
         {faqs.map((f, i) => (
-          <details class="faq__item" open={i === 0}>
+          <details class="faq__item" name="faq" open={i === 0}>
             <summary class="faq__q">
               <span class="faq__num">{i + 1}.</span>
               <span class="faq__q-text">{f.q}</span>
