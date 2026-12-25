@@ -161,8 +161,9 @@ const steps = [
       padding-inline: 72px;
     }
     .hw-step__text {
-      width: auto;
+      width: 100%;
       max-width: 600px;
+      margin-inline: auto;
     }
     .hw-step :global(.hw-step__collage) {
       width: min(440px, 64%);
@@ -292,6 +293,13 @@ const steps = [
         animation: hw-step-in linear both;
         animation-timeline: --hw-steps;
         animation-range: cover 4% cover 20%;
+      }
+      /* portrait tablets: each step in the middle of the held screen, below the header (owner's request) */
+      @media (min-width: 48rem) and (max-width: 74.99rem) and (orientation: portrait) {
+        .hw-steps__list {
+          align-items: center;
+          padding-top: var(--header-h);
+        }
       }
       /* phones: a smaller collage, and the step kept clear of the header, so it fits the held screen; the
          steps sit at the top of the stage (owner's request) */
