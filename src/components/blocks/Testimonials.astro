@@ -213,6 +213,31 @@ const items = [
       }
     }
   }
+  /* From three columns up the outer cards start square and arch as they scroll in (owner's request) */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    @supports (animation-timeline: view()) {
+      .card--arch-left {
+        animation: arch-left ease-out both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 50%;
+      }
+      .card--arch-right {
+        animation: arch-right ease-out both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 50%;
+      }
+    }
+  }
+  @keyframes arch-left {
+    from {
+      border-top-left-radius: 0;
+    }
+  }
+  @keyframes arch-right {
+    from {
+      border-top-right-radius: 0;
+    }
+  }
   @keyframes heart-pop {
     from {
       opacity: 0;
