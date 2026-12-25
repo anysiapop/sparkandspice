@@ -65,11 +65,11 @@ const folders = entries.map((e, i) => {
               {f.items.map((item) => <li>{item}</li>)}
             </ul>
             <div class="folder__actions">
-              <Button href={`/contact?experience=${f.id}#inquiry`} variant={f.colour === 'blush' ? 'outline-wine' : 'outline-paper'} class="folder__cta">
-                START YOUR PROJECT<span class="sr-only">: {f.tab}</span>
+              <Button href={`/services/${f.id}`} variant={f.colour === 'blush' ? 'wine' : 'paper'} class="folder__cta">
+                SEE WHAT’S INCLUDED<span class="sr-only"> in {f.tab}</span>
               </Button>
-              <a class="folder__more" href={`/services/${f.id}`}>
-                See what’s included<span class="sr-only"> in {f.tab}</span> <span aria-hidden="true">→</span>
+              <a class="folder__more" href={`/contact?experience=${f.id}#inquiry`}>
+                Start your project<span class="sr-only">: {f.tab}</span> <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -307,7 +307,8 @@ const folders = entries.map((e, i) => {
   .folder--spice .folder__items li::before {
     color: var(--color-paper);
   }
-  /* "Start your project" and, beside it, the experience's own page */
+  /* the experience's own page as the main button (filled), and beside it "Start your project" as a link for
+     those ready to go straight on (owner's request) */
   .folder__actions {
     display: flex;
     flex-wrap: wrap;
