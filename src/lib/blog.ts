@@ -1,5 +1,6 @@
 // Blog helpers: which posts show, their order, reading time, dates and search descriptions.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { readdirSync } from 'node:fs';
 
 export type Post = CollectionEntry<'blog'>;
 export type Category = Post['data']['category'];
@@ -16,6 +17,14 @@ export const perPage = 6;
 
 /** Published posts, newest first; drafts only while developing */
 export async function getPosts(): Promise<Post[]> {
+  // no posts written yet: nothing to read (asking for an empty collection only fills the build with warnings)
+  let any = false;
+  try {
+    any = readdirSync('./src/content/blog', { recursive: true }).some((f) => String(f).endsWith('.yml'));
+  } catch {
+    any = false;
+  }
+  if (!any) return [];
   const posts = await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft);
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }

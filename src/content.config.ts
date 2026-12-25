@@ -3,7 +3,8 @@
 // one YAML file per experience on the services page in src/content/services, images in src/assets/services;
 // one YAML file per blog post in src/content/blog, images in src/assets/blog.
 import { defineCollection, reference } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
+import { readdirSync } from 'node:fs';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
@@ -91,8 +92,32 @@ const services = defineCollection({
 // Blog posts, newest first. A post's address comes from its file name (/blog/<file name>), so it stays the
 // same when the title changes. Every photo needs a description for screen readers and search engines.
 // Drafts are shown while developing, never on the live site.
+// While there are no posts yet, the folder is simply empty: the glob loader would warn about that on every
+// build, so it only runs once a post exists (and, while developing, as soon as the first one is added).
+const blogGlob = glob({ pattern: '**/*.yml', base: './src/content/blog' });
+const hasPosts = () => {
+  try {
+    return readdirSync('./src/content/blog', { recursive: true }).some((f) => String(f).endsWith('.yml'));
+  } catch {
+    return false;
+  }
+};
+const blogLoader: Loader = {
+  name: 'blog-loader',
+  load: async (ctx) => {
+    if (hasPosts()) return blogGlob.load(ctx);
+    ctx.store.clear();
+    let started = false;
+    ctx.watcher?.on('add', (path) => {
+      if (started || !path.replace(/\\/g, '/').includes('src/content/blog/') || !path.endsWith('.yml')) return;
+      started = true;
+      void blogGlob.load(ctx);
+    });
+  },
+};
+
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.yml', base: './src/content/blog' }),
+  loader: blogLoader,
   schema: ({ image }) => {
     const pic = z.object({ src: image(), alt: z.string().trim().min(1, 'Every photo needs a description') });
     const section = z.discriminatedUnion('_block', [
