@@ -7,8 +7,8 @@ export const site = {
   locale: 'en',
   description:
     'Signature brands and websites for independent businesses with character. Built from your story, made to sell the way your customers buy today.',
-  // TODO: studio email address (not the owner's personal address)
-  email: '',
+  // the studio's public address (Cloudflare Email Routing forwards it to the owner's inbox); never the personal address
+  email: 'hello@sparkandspicestudio.com',
   themeColor: '#fbf8ef',
   // The person behind the studio: named as the author of blog posts (as on the site: "Hi! I'm Tijana")
   owner: { name: 'Tijana', story: '/my-story' },
