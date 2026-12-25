@@ -460,8 +460,12 @@ const projects = (await getCollection('projects'))
      to rest on a whole project instead of half-way between two (proximity: only near those points). */
   @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (max-width: 47.99rem) {
     @supports (animation-timeline: view()) {
+      /* The stage centres heading, image and card in the screen, which leaves room above the heading; on short
+         phones they fill the screen and that room is gone, so the section adds what's missing up to 40px
+         (owner's request; the projects themselves are unchanged). --spare: the room the centring leaves. */
       .portfolio {
-        padding-top: 0;
+        --spare: calc((100svh - 376px - 82.4cqw) / 2);
+        padding-top: max(0px, calc(40px - max(0px, var(--spare))));
       }
       .portfolio__scroller {
         margin-top: 28px;
