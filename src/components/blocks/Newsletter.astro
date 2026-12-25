@@ -12,12 +12,14 @@ import grain from '../../assets/images/method-paper.jpg';
 import seal from '../../assets/images/wax-seal-monogram.png';
 interface Props {
   gap?: string;
+  /** the card peeking out from behind: black, or pink (blush) on the contact page's wine (owner's request) */
+  back?: 'ink' | 'blush';
 }
-const { gap } = Astro.props;
+const { gap, back = 'ink' } = Astro.props;
 ---
 
 <section class="newsletter" aria-labelledby="newsletter-title" style={gap ? `--newsletter-gap: ${gap}` : undefined}>
-  <div class="newsletter__back" aria-hidden="true"></div>
+  <div class:list={['newsletter__back', { 'newsletter__back--blush': back === 'blush' }]} aria-hidden="true"></div>
   <div class="newsletter__card">
     <div class="newsletter__grain-wrap" aria-hidden="true">
       <Image class="newsletter__grain" src={grain} alt="" widths={[1050, 2100]} sizes="1050px" />
@@ -73,6 +75,9 @@ const { gap } = Astro.props;
     background: var(--color-ink);
     rotate: -3.5deg;
     translate: 10px 6px;
+  }
+  .newsletter__back--blush {
+    background: var(--color-blush);
   }
   /* The postcard: stamp perforations cut round the edge (a grid of holes centred on the edges, the middle
      filled back in) */

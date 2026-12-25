@@ -130,11 +130,16 @@ import { site } from '../../lib/site';
   }
   /* Phones: one column, the buttons full width */
   @media (max-width: 47.99rem) {
+    .pa {
+      width: 100%;
+    }
     .pa__card {
       padding: 28px 20px 24px;
     }
+    /* one line on phones too (owner's request) */
     .pa__title {
-      font-size: 2.25rem;
+      font-size: min(2.25rem, 6.6vw);
+      white-space: nowrap;
     }
     .pa__me {
       grid-template-columns: minmax(0, 1fr);
