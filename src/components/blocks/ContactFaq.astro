@@ -26,15 +26,15 @@ const faqs = items ?? [
   {
     q: 'How much does a project cost?',
     a: [
-      `${join(offers.map((o) => `${o.name} starts at ${usd(o.price)}`))}.`,
-      'After our discovery call you get a written proposal with the exact price, so you know it before anything starts.',
+      `${join(offers.map((o) => `${o.name} is ${usd(o.price)}`))}.`,
+      'That price is fixed. After our discovery call you get the scope in writing, and anything beyond it is quoted before I start.',
     ],
   },
   {
     q: 'How long does a project take?',
     a: [
       `${join(offers.map((o) => `${o.name}: ${o.time}`))}.`,
-      'The time starts once we’ve agreed on the plan and I have what I need from you, so nothing waits on the calendar.',
+      'That’s the design and build itself: our first call comes before it and the launch walkthrough after. It starts once we’ve agreed on the plan and I have what I need from you.',
     ],
   },
   {

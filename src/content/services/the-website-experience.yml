@@ -3,7 +3,7 @@ short: Website
 order: 1
 colour: blush
 price: 2000
-time: 1–2 weeks
+time: 1 week
 title: Your story, online
 text: >-
   You already have a look you love, just not a website that does it justice. I design and build one around
@@ -39,12 +39,15 @@ included:
   - A walkthrough, so you can update it yourself
   - Two weeks’ support after launch
 weeks:
+  - when: Before
+    title: Plan
+    text: Our discovery call and the plan for every page, so your week starts with everything ready.
   - when: Week 1
-    title: Plan and design
-    text: Our discovery call, the plan for every page and the design of your home page, refined with your feedback.
-  - when: Week 2
-    title: Build and launch
-    text: The other pages, built and tested on every screen. A walkthrough, then we launch together.
+    title: Design and build
+    text: Every page designed around your brand, refined with your feedback, then built and tested on every screen.
+  - when: Launch
+    title: Walkthrough and launch
+    text: A walkthrough so you can update it yourself, then we launch together.
 forYou:
   - You have a logo, colours and fonts you’re happy with
   - Your website is the weak link, or you don’t have one yet

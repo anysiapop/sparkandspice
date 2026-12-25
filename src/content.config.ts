@@ -58,7 +58,7 @@ const services = defineCollection({
       order: z.number(),
       colour: z.enum(['blush', 'spice', 'wine']), // the folder's colour
       price: z.number(), // the starting price in US dollars
-      time: z.string(), // how long it takes ("1–2 weeks")
+      time: z.string(), // how long the design and build take ("1 week"; calls before and after not counted)
       title: z.string(), // one line under the price
       text: z.string(),
       items: z.array(z.string()).min(1).max(6), // what's included

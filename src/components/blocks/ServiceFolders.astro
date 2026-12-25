@@ -30,7 +30,7 @@ const folders = entries.map((e, i) => {
     before: at >= 0 ? d.name.slice(0, at) : '',
     short: at >= 0 ? d.short : d.name,
     after: at >= 0 ? d.name.slice(at + d.short.length) : '',
-    meta: `From $${d.price.toLocaleString('en-US')} · ${d.time}`,
+    meta: `$${d.price.toLocaleString('en-US')} · ${d.time}`,
     title: d.title,
     text: d.text,
     items: d.items,

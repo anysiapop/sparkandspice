@@ -3,7 +3,7 @@ short: Complete Brand
 order: 3
 colour: wine
 price: 4500
-time: 3–5 weeks
+time: 3 weeks
 title: The whole menu
 text: >-
   For a new business or a full makeover: strategy, a complete identity, a website and the pieces that carry
@@ -42,18 +42,18 @@ included:
   - Your own client portal
   - Launch day together, plus four weeks’ support
 weeks:
-  - when: Week 1
+  - when: Before
     title: Strategy
     text: Our discovery session, your questionnaire and research, then your positioning and voice on paper.
-  - when: Weeks 2–3
+  - when: Week 1
     title: Identity
     text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines.
-  - when: Weeks 3–4
+  - when: Week 2
     title: Website
     text: Every page designed and built from the new brand, and tested on every screen.
-  - when: Week 5
+  - when: Week 3
     title: Launch
-    text: Your social kit, launch day together, then four weeks of support while it all settles in.
+    text: Your social kit and launch day together, then four weeks of support while it all settles in.
 forYou:
   - You’re starting a business, or starting over
   - You want a strategy, not only a pretty logo

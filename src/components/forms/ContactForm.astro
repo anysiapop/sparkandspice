@@ -55,7 +55,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
             <label class="choice">
               <input type="radio" name="experience" value={e.name} required={i === 0} data-missing="Please choose an experience, or “Not sure yet”." data-pick={e.id} />
               <span class="choice__name">{e.name}</span>
-              <span class="choice__meta">From {usd(e.price)} · {e.time}</span>
+              <span class="choice__meta">{usd(e.price)} · {e.time}</span>
             </label>
           ))}
           <label class="choice">

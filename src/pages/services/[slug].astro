@@ -112,7 +112,7 @@ const jsonLd = [
       price: d.price,
       priceCurrency: 'USD',
       url,
-      description: `From ${usd(d.price)}, ${d.time}`,
+      description: `${usd(d.price)}, ${d.time}`,
     },
   },
   {
@@ -127,7 +127,7 @@ const showNewsletter = import.meta.env.DEV;
 const marquee = Array.from({ length: 4 });
 ---
 
-<BaseLayout title={`${d.name}, from ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
+<BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
   <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
       <p class="xp-hero__eyebrow">{d.name}</p>
@@ -200,7 +200,7 @@ const marquee = Array.from({ length: 4 });
               <li>{item}</li>
             ))}
           </ul>
-          <p class="xp-inc__price">From {usd(d.price)} · {d.time}</p>
+          <p class="xp-inc__price">{usd(d.price)} · {d.time}</p>
         </div>
       </div>
     </section>
@@ -318,7 +318,7 @@ const marquee = Array.from({ length: 4 });
               <a class="xp-decide__option" href={`/services/${s.id}`} aria-current={s.id === service.id ? 'page' : undefined}>
                 <span class="xp-decide__name">{s.data.name}</span>
                 <span class="xp-decide__meta">
-                  From {usd(s.data.price)} · {s.data.time}
+                  {usd(s.data.price)} · {s.data.time}
                 </span>
                 {s.data.scope && <span class="xp-decide__scope">{s.data.scope}</span>}
                 {s.id === service.id && <span class="xp-decide__here">You’re here</span>}

@@ -22,7 +22,7 @@ const showNewsletter = import.meta.env.DEV;
 // The experiences, as the owner edits them in Pages CMS (src/content/services)
 const offers = (await getCollection('services')).map((e) => e.data).sort((a, b) => a.order - b.order);
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
-const list = offers.map((o) => `${o.name} from ${usd(o.price)}`);
+const list = offers.map((o) => `${o.name}, ${usd(o.price)}`);
 const description = `Made from your story: ${list.slice(0, -1).join(', ')}${list.length > 1 ? ' or ' : ''}${list.at(-1)}.`;
 const jsonLd = [
   {
@@ -40,7 +40,8 @@ const jsonLd = [
     itemListElement: offers.map((o) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: o.name, description: `${o.title}. Delivered in ${o.time}.` },
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: o.price, priceCurrency: 'USD' },
+      price: o.price,
+      priceCurrency: 'USD',
     })),
   },
 ];
@@ -66,8 +67,8 @@ const jsonLd = [
   <ServiceFolders />
   <!-- A plain note on the prices after the folders (not in the frame; my words) -->
   <p class="sv-note">
-    The prices are where each experience starts. A bigger shop, more pages or a tight launch date can change
-    things, and we’ll agree on all of it on the discovery call, before anything begins.
+    Each price is fixed for everything in that experience. If you need more, like extra pages or a shop, we’ll
+    agree on it on the discovery call, before anything begins.
   </p>
   <div class="sv-ready">
     <ReadyNext

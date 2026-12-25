@@ -3,7 +3,7 @@ short: Signature
 order: 2
 colour: spice
 price: 3000
-time: 2–3 weeks
+time: 2 weeks
 title: A look to remember
 text: >-
   The favourite: a brand identity and a website made together, so the logo on your bag and the button on
@@ -44,15 +44,15 @@ included:
   - 4 key sessions plus scheduled check-ins
   - Launch day together, plus short post-launch support
 weeks:
-  - when: Week 1
+  - when: Before
     title: The Spark
-    text: Our discovery session and your questionnaire, then the strategy and the first direction for your brand.
-  - when: Week 2
+    text: Our discovery session and your questionnaire, then the strategy behind your brand.
+  - when: Week 1
     title: The Recipe
-    text: Your logo suite, colours and type, refined together, then the design of your home page.
-  - when: Week 3
+    text: Your brand essentials, logo suite, colours and type, designed and refined together.
+  - when: Week 2
     title: The Spice
-    text: The rest of the website, built and tested on every screen, and launch day together.
+    text: Your website, designed and built from the new brand, tested on every screen, then launch day together.
 forYou:
   - Your business has grown past its first logo
   - You need a brand and a website that match

@@ -16,7 +16,8 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const one: CollectionEntry<'services'> | undefined = service ? await getEntry(service) : undefined;
 if (service && !one) throw new Error(`Blog post names an experience that doesn't exist: ${service.id}`);
 const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const from = Math.min(...all.map((s) => s.data.price));
+const low = Math.min(...all.map((s) => s.data.price));
+const high = Math.max(...all.map((s) => s.data.price));
 const colour = one?.data.colour ?? 'spice';
 const solid = colour === 'blush' ? 'wine' : 'paper';
 const outline = colour === 'blush' ? 'outline-wine' : 'outline-paper';
@@ -41,7 +42,7 @@ const outline = colour === 'blush' ? 'outline-wine' : 'outline-paper';
       one ? (
         <>
           <p class="po__meta">
-            From {usd(one.data.price)} · {one.data.time}
+            {usd(one.data.price)} · {one.data.time}
           </p>
           <p class="po__lead">{one.data.title}</p>
           <ul class="po__items">
@@ -52,11 +53,11 @@ const outline = colour === 'blush' ? 'outline-wine' : 'outline-paper';
         </>
       ) : (
         <>
-          <p class="po__meta">From {usd(from)}</p>
+          <p class="po__meta">{usd(low)} to {usd(high)}</p>
           <ul class="po__items">
             {all.map((s) => (
               <li>
-                {s.data.name}: from {usd(s.data.price)}, {s.data.time}
+                {s.data.name}: {usd(s.data.price)}, {s.data.time}
               </li>
             ))}
           </ul>
