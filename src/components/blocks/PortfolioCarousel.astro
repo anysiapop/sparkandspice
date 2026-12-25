@@ -124,9 +124,9 @@ const projects = (await getCollection('projects'))
     top: calc(12 * var(--u));
     translate: -50% 0;
     font-family: var(--font-script);
-    /* a size up from the frame's 81px (owner's request) */
-    font-size: var(--text-script-xl);
-    line-height: var(--text-script-xl--line-height);
+    /* a little bigger than the frame's 81px: 90px at 1440, 60px on phones (owner's request; 101px was too big) */
+    font-size: clamp(3.75rem, 6.25vw, 5.625rem);
+    line-height: 1.2;
     letter-spacing: var(--tracking-tight);
     color: var(--color-white);
     white-space: nowrap;
