@@ -46,11 +46,14 @@ const stages = [
 ---
 
 <section class="hw-process" aria-labelledby="hw-process-title">
-  <h2 id="hw-process-title" class="hw-process__title reveal-heading">The process: from “Hello” to “Launch!”</h2>
-  <p class="hw-process__lead reveal-rise">
-    From the first hello to launch day, you always know what’s happening and what comes next. Four stages, four key
-    sessions and progress updates in between, so your project moves fast without ever feeling rushed.
-  </p>
+  <div class="hw-process__stage">
+  <div class="hw-process__intro" data-hw-intro>
+    <h2 id="hw-process-title" class="hw-process__title reveal-heading">The process: from “Hello” to “Launch!”</h2>
+    <p class="hw-process__lead reveal-rise">
+      From the first hello to launch day, you always know what’s happening and what comes next. Four stages, four key
+      sessions and progress updates in between, so your project moves fast without ever feeling rushed.
+    </p>
+  </div>
   <ol class="hw-cards" data-hw-cards>
     {
       stages.map((s, i) => (
@@ -71,16 +74,22 @@ const stages = [
       ))
     }
   </ol>
+  </div>
   <div class="hw-cards__hold" aria-hidden="true"></div>
 </section>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-hw-cards]').forEach((root) => {
     const cards = [...root.querySelectorAll<HTMLElement>('[data-hw-card]')];
-    const hold = root.nextElementSibling as HTMLElement | null;
+    const hold = root.parentElement?.nextElementSibling as HTMLElement | null;
+    const intro = root.parentElement?.querySelector<HTMLElement>('[data-hw-intro]') ?? null;
+    const GAP = 32;
     const layout = () => {
       root.classList.remove('is-stacked');
       hold?.classList.remove('is-stacked');
+      intro?.classList.remove('is-held');
+      intro?.style.removeProperty('margin-bottom');
+      root.style.removeProperty('margin-top');
       root.style.removeProperty('--card-h');
       // every card as tall as the tallest, so each covers the last exactly; on a shorter screen the cards
       // give up some of the frame's height (never their content) so the pile still fits (owner's request)
@@ -89,10 +98,39 @@ const stages = [
       const content = Math.max(...cards.map((c) => c.offsetHeight));
       root.style.removeProperty('--card-h');
       const step = cards[0].querySelector<HTMLElement>('.hw-card__head')!.offsetHeight;
-      const room = innerHeight - 32 - step * (cards.length - 1);
+      const piles = step * (cards.length - 1);
+
+      // The heading and its paragraph stay at the top while the cards pile up under them, where the screen
+      // has room for both (owner's request: the top looked empty); otherwise the pile is centred alone
+      const introH = intro?.offsetHeight ?? 0;
+      // held just under the header's place (its top comes from the CSS), so the header never covers it
+      intro?.classList.add('is-held');
+      const INTRO_TOP = intro ? parseFloat(getComputedStyle(intro).top) || 0 : 0;
+      intro?.classList.remove('is-held');
+      const below = INTRO_TOP + introH + GAP;
+      const roomHeld = innerHeight - below - 16 - piles;
+      if (intro && content <= roomHeld) {
+        const cardH = Math.min(tallest, roomHeld);
+        const stackBottom = below + cardH + piles;
+        // the heading's margin reaches the pile's foot, so the two leave together; the list is pulled back up
+        // by the same amount, so nothing moves in the page's flow
+        const extra = stackBottom - (INTRO_TOP + introH);
+        const gap = parseFloat(getComputedStyle(root).marginTop);
+        intro.style.marginBottom = extra + 'px';
+        root.style.marginTop = gap - extra + 'px';
+        intro.classList.add('is-held');
+        root.style.setProperty('--card-h', cardH + 'px');
+        root.style.setProperty('--step', step + 'px');
+        root.style.setProperty('--stack-top', below + 'px');
+        root.classList.add('is-stacked');
+        hold?.classList.add('is-stacked');
+        return;
+      }
+
+      const room = innerHeight - 32 - piles;
       if (content > room) return;
       const cardH = Math.min(tallest, room);
-      const stack = cardH + step * (cards.length - 1);
+      const stack = cardH + piles;
       root.style.setProperty('--card-h', cardH + 'px');
       root.style.setProperty('--step', step + 'px');
       root.style.setProperty('--stack-top', Math.max(16, Math.round((innerHeight - stack) / 2)) + 'px');
@@ -266,6 +304,11 @@ const stages = [
   }
   .hw-cards__hold.is-stacked {
     height: 8vh;
+  }
+  /* the heading and paragraph held at the top while the cards pile up (set by the script) */
+  .hw-process__intro.is-held {
+    position: sticky;
+    top: var(--header-h);
   }
 
   @media (max-width: 74.99rem) {
