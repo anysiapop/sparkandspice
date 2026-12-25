@@ -16,6 +16,9 @@ export const payShort = (n: number) =>
 /** The note under the price box */
 export const payInFullNote = 'Or pay in full before we start and enjoy 5% off, as a little thank-you.';
 
+/** The payment options on the form's experience cards */
+export const payChoice = (n: number) => (n > 1 ? `Pay in ${n} instalments, or in full for 5% off` : '');
+
 /** The pay-in-full thank-you, for the questions */
 export const payInFull = 'Prefer to pay in full? Enjoy 5% off as a little thank-you.';
 

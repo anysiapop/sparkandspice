@@ -20,7 +20,7 @@ const showNewsletter = import.meta.env.DEV;
 
 const experiences = (await getCollection('services'))
   .sort((a, b) => a.data.order - b.data.order)
-  .map(({ id, data: { name, price, time, badge } }) => ({ id, name, price, time, badge }));
+  .map(({ id, data: { name, price, time, badge, instalments } }) => ({ id, name, price, time, badge, instalments }));
 
 const jsonLd = [
   {
