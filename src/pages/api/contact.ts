@@ -1,8 +1,9 @@
 // Receives the contact form, checks every answer again, and emails it to the owner.
 //
-// Sending: Cloudflare Email Routing's "send email" binding, named INQUIRIES, which can only send to the
-// owner's verified inbox. Two settings go with it, kept in Cloudflare and never in this public repo:
-// INQUIRY_TO (the inbox) and INQUIRY_FROM (an address on the site's domain, such as website@<domain>).
+// Sending: Cloudflare Email Service's send-email binding, named INQUIRIES (the domain must be onboarded under
+// Compute > Email Service > Email Sending; on the Workers Free plan it sends only to verified addresses, so the
+// owner's inbox). Both it and INQUIRY_FROM (website@<domain>) are declared in cloudflare.config.ts; INQUIRY_TO
+// (the inbox) is a secret in the Cloudflare dashboard, never in this public repo.
 // The client's address is the Reply-To, so answering is one click. While developing, without the binding,
 // the inquiry is printed in the terminal instead.
 //
@@ -113,7 +114,8 @@ export const POST: APIRoute = async ({ request }) => {
     await config.INQUIRIES.send({
       from: { name: 'Spark & Spice website', email: config.INQUIRY_FROM },
       to: config.INQUIRY_TO,
-      replyTo: { name: oneLine(data.name), email: data.email },
+      // a plain address, as in Cloudflare's Email Service docs (address objects are documented for from and to only)
+      replyTo: data.email,
       subject,
       text,
     });
