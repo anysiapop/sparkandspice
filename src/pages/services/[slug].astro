@@ -14,6 +14,7 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Picture from '../../components/ui/Picture.astro';
 import LaptopScreen from '../../components/ui/LaptopScreen.astro';
+import heroPortrait from '../../assets/services/website.jpg';
 import Button from '../../components/ui/Button.astro';
 import Signature from '../../components/ui/Signature.astro';
 import MethodCard from '../../components/blocks/MethodCard.astro';
@@ -137,9 +138,23 @@ const marquee = Array.from({ length: 4 });
         <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
       </h1>
       <div class="xp-hero__card">
-        <div class="xp-hero__photo">
-          <Picture src={hero.src} alt={hero.alt} sizes="(min-width: 48rem) 461px, calc(100vw - 72px)" priority pictureClass="xp-hero__pic" />
-          {d.laptop && d.heroImage && <LaptopScreen crop="wide" priority />}
+        <div class:list={['xp-hero__duo', { 'xp-hero__duo--portrait': d.laptop }]}>
+          <div class="xp-hero__photo">
+            <Picture src={hero.src} alt={hero.alt} sizes="(min-width: 48rem) 461px, calc(100vw - 72px)" priority pictureClass="xp-hero__pic" />
+            {d.laptop && d.heroImage && <LaptopScreen crop="wide" priority />}
+          </div>
+          {
+            d.laptop && (
+              <Picture
+                src={heroPortrait}
+                alt="Tijana, the designer behind Spark & Spice, smiling in sunglasses"
+                sizes="(min-width: 48rem) 222px, 124px"
+                widths={[240, 360, 480]}
+                priority
+                pictureClass="xp-hero__portrait"
+              />
+            )
+          }
         </div>
         <p class="xp-hero__meta">
           {usd(d.price)} <span aria-hidden="true">|</span> {d.time}{d.scope && <> <span aria-hidden="true">|</span> {d.scope}</>}
@@ -354,6 +369,13 @@ const marquee = Array.from({ length: 4 });
     --xp-card: var(--color-wine);
   }
 
+  /* "See what's included" glides down to the list instead of jumping (owner's request); reduced motion jumps */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.xp)) {
+      scroll-behavior: smooth;
+    }
+  }
+
   /* ---------- Hero (frame: eyebrow caps at 328, heading lines 91 apart, the card 1146 × 828 at 483) ---------- */
   .xp-hero {
     position: relative;
@@ -437,6 +459,43 @@ const marquee = Array.from({ length: 4 });
   .xp--blush .xp-hero__card::before {
     opacity: 0.1;
   }
+  /* The Website Experience (owner's request): a smaller photo of the owner, tilted, over the laptop photo's
+     right end, in the same dashed ink frame as the laptop photo (owner's screenshot); the two are centred together, so the laptop shifts left by half of
+     what the portrait reaches past it */
+  .xp-hero__duo {
+    --over: 0px;
+    position: relative;
+    width: min(calc(466 * var(--u) + var(--over)), 100%);
+    margin-inline: auto;
+    padding-right: var(--over);
+    box-sizing: border-box;
+  }
+  .xp-hero .xp-hero__duo :global(.xp-hero__photo) {
+    width: 100%;
+  }
+  .xp-hero__duo--portrait {
+    --over: calc(132 * var(--u));
+  }
+  .xp-hero__duo :global(.xp-hero__portrait) {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    z-index: 1;
+    display: block;
+    width: calc(222 * var(--u));
+    min-width: 124px;
+    outline: 3px dashed var(--color-ink);
+    outline-offset: 0;
+    translate: 0 -46%;
+    rotate: 7deg;
+  }
+  .xp-hero__duo :global(.xp-hero__portrait img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
   .xp-hero :global(.xp-hero__photo) {
     position: relative;
     display: block;
@@ -493,6 +552,16 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-hero__card {
       animation: xp-card-in 1000ms var(--ease-out-soft) 200ms both;
+    }
+    .xp-hero__duo :global(.xp-hero__portrait) {
+      animation: xp-portrait-in 900ms var(--ease-out-soft) 700ms both;
+    }
+  }
+  @keyframes xp-portrait-in {
+    from {
+      opacity: 0;
+      rotate: 0deg;
+      translate: -24px -40%;
     }
   }
   @keyframes xp-rise {
@@ -1120,6 +1189,23 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-hero :global(.xp-hero__photo) {
       width: min(466px, 100%);
+    }
+    .xp-hero__duo {
+      width: min(calc(466px + var(--over)), 100%);
+    }
+    .xp-hero__duo--portrait {
+      --over: 92px;
+    }
+  }
+  /* phones: a little smaller, so the laptop still shows, and room under it before the price */
+  @media (max-width: 47.99rem) {
+    .xp-hero__duo--portrait {
+      --over: 64px;
+      margin-bottom: 26px;
+    }
+    .xp-hero__duo :global(.xp-hero__portrait) {
+      min-width: 0;
+      width: 112px;
     }
     .xp-inc__list {
       width: auto;
