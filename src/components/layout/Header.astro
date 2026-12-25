@@ -12,8 +12,10 @@ import { nav, socials } from '../../lib/site';
 // tablet up only, for a page whose phone layout starts its photo below the header (How it works).
 interface Props {
   tone?: 'dark' | 'light' | 'light-wide';
+  /** the "Start your project" button's colour: ink everywhere, spice (red, wine on hover) on the links page */
+  cta?: 'ink' | 'spice';
 }
-const { tone = 'dark' } = Astro.props;
+const { tone = 'dark', cta = 'ink' } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
@@ -27,7 +29,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 
     <a class="logo" href="/" aria-label="Spark & Spice, home" aria-current={current === '/' ? 'page' : undefined}>Spark &amp; Spice</a>
 
-    <Button href="/contact" size="sm" variant="ink" class="header-cta" aria-label="Start your project"
+    <Button href="/contact" size="sm" variant={cta} class="header-cta" aria-label="Start your project"
       >Start<span class="header-cta__more">&nbsp;your project</span></Button
     >
   </div>

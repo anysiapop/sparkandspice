@@ -16,9 +16,11 @@ interface Props {
   ogImageAlt?: string;
   /** "light" when the page opens on a dark photo behind the header (services) */
   headerTone?: 'dark' | 'light' | 'light-wide';
+  /** the header button's colour (links page: spice) */
+  headerCta?: 'ink' | 'spice';
 }
 
-const { headerTone, ...props } = Astro.props;
+const { headerTone, headerCta, ...props } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,7 +30,7 @@ const { headerTone, ...props } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header tone={headerTone} />
+    <Header tone={headerTone} cta={headerCta} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
