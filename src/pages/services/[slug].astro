@@ -166,8 +166,8 @@ const marquee = Array.from({ length: 4 });
         </p>
         <p class="xp-hero__summary">{d.summary ?? d.text}</p>
         <div class="xp-hero__actions">
-          <Button href="#included" variant={d.colour === 'blush' ? 'outline-spice' : 'outline-paper'}>SEE WHAT’S INCLUDED</Button>
-          <Button href={book} variant={d.colour === 'blush' ? 'spice' : 'ink'}>BOOK A DISCOVERY CALL</Button>
+          <Button href="#included" variant={d.colour === 'blush' ? 'outline-wine' : 'outline-paper'}>SEE WHAT’S INCLUDED</Button>
+          <Button href={book} variant={d.colour === 'blush' ? 'wine' : 'ink'}>BOOK A DISCOVERY CALL</Button>
         </div>
       </div>
     </section>
@@ -368,7 +368,7 @@ const marquee = Array.from({ length: 4 });
   /* The card takes the experience's folder colour; on blush the text is wine (white on blush is 2.3:1) */
   .xp--blush {
     --xp-card: var(--color-rose);
-    --xp-on-card: var(--color-wine);
+    --xp-on-card: var(--color-ink); /* the card's text is black on pink (owner's request) */
     --xp-frame: var(--color-rose-deep);
   }
   .xp--wine {
@@ -433,9 +433,10 @@ const marquee = Array.from({ length: 4 });
   .xp-hero__line--card {
     color: var(--xp-on-card);
   }
-  /* on the pink card the heading's second line is wine (burgundy, owner's request; 8.47:1) */
+  /* on the pink card the heading's second line is spice, so it stands apart from the first (owner's request;
+     3.87:1, large text) */
   .xp--blush .xp-hero__line--card {
-    color: var(--color-wine);
+    color: var(--color-spice);
   }
   .xp-hero__card {
     position: relative;
