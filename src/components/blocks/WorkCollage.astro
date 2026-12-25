@@ -181,6 +181,27 @@ const words = ['A', 'world', 'of', 'taste', '&', 'spice'];
     }
   }
 
+  /* Portrait tablets (owner's request): the screen is tall next to the collage, so the formula above leaves
+     almost no pinned stretch and the images shot past at the end. Here the section is a screen and a third, the
+     images wait just under the screen and start rising as the heading pins, then pass it at a steady pace. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (max-width: 74.99rem) and (orientation: portrait) {
+    @supports (animation-timeline: view()) {
+      .taste {
+        height: 135svh;
+      }
+      .taste__images li {
+        top: calc(58svh + var(--my) * var(--u));
+        animation: rise-tablet linear both;
+        animation-timeline: --taste;
+        animation-range: entry 55% contain 100%;
+      }
+    }
+  }
+  @keyframes rise-tablet {
+    to {
+      transform: translateY(calc(14svh + (60 - var(--extra)) * var(--u)));
+    }
+  }
   @keyframes word-in {
     from {
       opacity: 0.3;

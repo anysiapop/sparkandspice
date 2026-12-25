@@ -60,12 +60,14 @@ const projects = (await getCollection('projects'))
   </div>
   </div>
 
-  <p class="portfolio__line">
-    Every project starts with one question: what makes this business impossible to copy?<br />
-    Here’s how the answer looks in colour, type and pixels.
-  </p>
-  <div class="portfolio__cta">
-    <Button href="/portfolio" variant="outline-paper">MY SPICY PORTFOLIO</Button>
+  <div class="portfolio__after">
+    <p class="portfolio__line">
+      Every project starts with one question: what makes this business impossible to copy?<br />
+      Here’s how the answer looks in colour, type and pixels.
+    </p>
+    <div class="portfolio__cta">
+      <Button href="/portfolio" variant="outline-paper">MY SPICY PORTFOLIO</Button>
+    </div>
   </div>
 </section>
 
@@ -335,6 +337,55 @@ const projects = (await getCollection('projects'))
       .portfolio__line {
         margin-top: calc(77 * var(--u) - var(--bottom));
       }
+    }
+  }
+  /* Portrait tablets, pinned (owner's request): the screen is tall, so the projects and the heading are bigger,
+     and the line and the button wait in the wine band under the row for the whole slide (sticky at the screen's
+     foot, fading in as the stage pins) instead of rising over the pinned screen at the end. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) and (min-width: 48rem) and (max-width: 74.99rem) and (orientation: portrait) {
+    @supports (animation-timeline: view()) {
+      .portfolio {
+        --pw: 70cqw;
+        --ph: calc(70cqw * 537 / 554);
+        --room: calc(100svh - 124px - var(--ph));
+        --g: 48px;
+        --top: max(32px, calc((var(--room) - var(--g)) * 0.36));
+        timeline-scope: --portfolio;
+      }
+      .portfolio__heading {
+        height: 124px;
+      }
+      .portfolio__eyebrow {
+        font-size: 1.375rem;
+      }
+      .portfolio__script {
+        top: 22px;
+        font-size: 5.5rem;
+      }
+      .portfolio__after {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        height: var(--bottom);
+        margin-top: calc(-1 * var(--bottom));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        animation: after-in linear both;
+        animation-timeline: --portfolio;
+        animation-range: contain 0% contain 8%;
+      }
+      .portfolio__after .portfolio__line {
+        margin-top: 0;
+      }
+      .portfolio__cta {
+        margin-top: 28px;
+      }
+    }
+  }
+  @keyframes after-in {
+    from {
+      opacity: 0;
     }
   }
   @keyframes slide-row {

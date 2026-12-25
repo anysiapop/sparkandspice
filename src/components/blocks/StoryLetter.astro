@@ -354,12 +354,13 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
       width: 100%;
       margin-top: 32px;
     }
+    /* centred under the photo and tucked well over its foot, never over the letter (owner's request) */
     .story__envelope {
       grid-column: 2;
       grid-row: 2;
+      justify-self: center;
       width: 62%;
-      margin-top: -28%;
-      margin-left: -14%;
+      margin-top: -46%;
     }
     .story__note {
       grid-column: 1 / -1;
