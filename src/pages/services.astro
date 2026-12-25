@@ -66,11 +66,15 @@ const jsonLd = [
     />
   </div>
   <ServiceFolders />
-  <!-- A plain note on the prices after the folders (not in the frame; my words) -->
-  <p class="sv-note">
-    Each price is fixed for everything in that experience. If you need more, like extra pages or a shop, we’ll
-    agree on it on the discovery call, before anything begins.
-  </p>
+  <!-- A note on the prices after the folders (not in the frame; my words): a one-line serif heading and the
+       note in capitals (owner's request) -->
+  <section class="sv-note" aria-labelledby="sv-note-title">
+    <h2 id="sv-note-title" class="sv-note__title reveal-heading">Fixed prices, no surprises.</h2>
+    <p class="sv-note__text">
+      Each price is fixed for everything in that experience. If you need more, like extra pages or a shop, we’ll
+      agree on it on the discovery call, before anything begins.
+    </p>
+  </section>
   <div class="sv-ready">
     <ReadyNext
       variant="paper"
@@ -90,13 +94,24 @@ const jsonLd = [
     margin-top: calc(167 * var(--u));
   }
   .sv-note {
-    width: min(600px, 100% - 48px);
+    width: min(680px, 100% - 48px);
     margin: calc(120 * var(--u)) auto 0;
+    text-align: center;
+  }
+  .sv-note__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h3);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .sv-note__text {
+    margin: 20px 0 0;
     font-family: var(--font-body);
     font-size: var(--text-lead);
-    line-height: var(--text-lead--line-height);
-    letter-spacing: var(--tracking-tight);
-    text-align: center;
+    line-height: 1.3;
+    text-transform: uppercase;
   }
   .sv-ready {
     margin-top: calc(200 * var(--u));
@@ -110,7 +125,14 @@ const jsonLd = [
     }
     .sv-note {
       margin-top: 72px;
-      font-size: 1.0625rem;
+    }
+    /* one line on every phone */
+    .sv-note__title {
+      font-size: min(2.125rem, 7.4vw);
+    }
+    .sv-note__text {
+      margin-top: 16px;
+      font-size: var(--text-ui);
     }
     .sv-ready {
       margin-top: 120px;
