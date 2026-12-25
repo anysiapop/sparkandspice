@@ -249,6 +249,10 @@ const marquee = Array.from({ length: 4 });
               </li>
             ))}
           </ol>
+          <p class="xp-weeks__note">
+            The weeks start once I have everything from you (your answers, words and photos) and count on your feedback
+            within two working days.
+          </p>
         </section>
       )
     }
@@ -959,6 +963,12 @@ const marquee = Array.from({ length: 4 });
   .xp-weeks__text {
     margin: 14px 0 0;
     font-size: var(--text-body);
+    line-height: 1.45;
+  }
+  .xp-weeks__note {
+    max-width: 640px;
+    margin: calc(40 * var(--u)) auto 0;
+    font-size: var(--text-ui);
     line-height: 1.45;
   }
   @media (max-width: 74.99rem) {
