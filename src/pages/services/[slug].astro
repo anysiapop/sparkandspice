@@ -424,7 +424,8 @@ const marquee = Array.from({ length: 4 });
     margin: calc(46 * var(--u)) 0 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: var(--text-display-sm);
+    /* a step bigger than the frame's 81.56 (owner's request) */
+    font-size: var(--text-display);
     line-height: 1.116;
   }
   .xp-hero__line {
@@ -1258,8 +1259,8 @@ const marquee = Array.from({ length: 4 });
     }
     .xp-hero__title {
       margin-top: 20px;
-      font-size: min(2.125rem, 8.6vw);
-      line-height: 40px;
+      font-size: min(2.375rem, 9.4vw);
+      line-height: 42px;
     }
     /* the heading's second line (one line of 40) sits inside the card's top */
     .xp-hero__card {
