@@ -14,8 +14,12 @@ items:
   - Made for every screen, with basic SEO set up
   - A handover and guidance, so you can run it on your own
 image:
-  src: ../../assets/services/website.jpg
-  alt: The owner of Spark & Spice smiling in sunglasses in a garden
+  src: ../../assets/services/website-laptop.jpg
+  alt: A laptop on a pink sofa against a pink wall, a website scrolling on its screen
+heroImage:
+  src: ../../assets/services/website-laptop-wide.jpg
+  alt: A laptop on a pink sofa, a website scrolling on its screen
+laptop: true
 heading:
   top: A website that finally
   card: does your brand justice

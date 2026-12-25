@@ -13,6 +13,7 @@
 // made for three: the first two tabs sit where the frame puts them, the last is anchored to the right.
 import { getCollection } from 'astro:content';
 import Picture from '../ui/Picture.astro';
+import LaptopScreen from '../ui/LaptopScreen.astro';
 import Button from '../ui/Button.astro';
 
 const entries = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -37,6 +38,7 @@ const folders = entries.map((e, i) => {
     items: d.items,
     image: d.image.src,
     alt: d.image.alt,
+    laptop: d.laptop,
   };
 });
 ---
@@ -71,7 +73,10 @@ const folders = entries.map((e, i) => {
               </a>
             </div>
           </div>
-          <Picture src={f.image} alt={f.alt} sizes="(min-width: 48rem) 335px, calc(100vw - 80px)" pictureClass="folder__photo" class="folder__img" />
+          <div class="folder__photo">
+            <Picture src={f.image} alt={f.alt} sizes="(min-width: 48rem) 335px, calc(100vw - 80px)" pictureClass="folder__pic" class="folder__img" />
+            {f.laptop && <LaptopScreen crop="folder" />}
+          </div>
         </div>
       </article>
     ))
@@ -325,11 +330,16 @@ const folders = entries.map((e, i) => {
     outline-offset: 3px;
   }
   .folder :global(.folder__photo) {
+    position: relative;
     flex: none;
     display: block;
     width: calc(335 * var(--u));
     min-width: 220px;
     aspect-ratio: 335 / 447;
+  }
+  .folder :global(.folder__pic) {
+    display: block;
+    height: 100%;
   }
   .folder :global(.folder__img) {
     display: block;

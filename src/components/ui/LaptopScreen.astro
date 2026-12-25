@@ -1,0 +1,62 @@
+---
+// A web page scrolling on its own on the laptop in the Website Experience's photo (owner's request: one of the
+// owner's projects, the Crescent Studio landing page, scrolled from top to bottom). It sits over the photo's
+// white screen, measured on the 500 × 750 photo (screen x 63–269, y 446–575), in percent of the crop it's used
+// on: `folder` (500 × 667 from y 83, the services folder) or `wide` (500 × 339 from y 340, the experience
+// page's hero). The page is decoration (the photo's alt text names it), so it's hidden from screen readers.
+// Under reduced motion it stays still at the top of the page.
+import Picture from './Picture.astro';
+import page from '../../assets/services/website-screen-page.jpg';
+
+interface Props {
+  crop: 'folder' | 'wide';
+  priority?: boolean; // in the first screen (the experience page's hero): load it straight away
+}
+const { crop, priority = false } = Astro.props;
+const box = {
+  folder: { top: 54.42, height: 19.34 },
+  wide: { top: 31.27, height: 38.05 },
+}[crop];
+---
+
+<div class="laptop-screen" style={`--top: ${box.top}%; --height: ${box.height}%`} aria-hidden="true">
+  <Picture src={page} alt="" sizes="(min-width: 48rem) 230px, 50vw" widths={[320, 640]} priority={priority} class="laptop-screen__page" />
+</div>
+
+<style>
+  .laptop-screen {
+    position: absolute;
+    left: 12.6%;
+    top: var(--top);
+    width: 41.2%;
+    height: var(--height);
+    overflow: hidden;
+    container-type: size;
+    background: var(--color-white);
+    pointer-events: none;
+  }
+  .laptop-screen :global(.laptop-screen__page) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .laptop-screen :global(.laptop-screen__page) {
+      animation: laptop-scroll 42s ease-in-out infinite;
+    }
+  }
+  /* a short look at the top, a slow scroll to the bottom, a pause, then back up */
+  @keyframes laptop-scroll {
+    0%,
+    6% {
+      translate: 0 0;
+    }
+    82%,
+    90% {
+      translate: 0 calc(-100% + 100cqh);
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+</style>

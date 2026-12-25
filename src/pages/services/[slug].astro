@@ -13,6 +13,7 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Picture from '../../components/ui/Picture.astro';
+import LaptopScreen from '../../components/ui/LaptopScreen.astro';
 import Button from '../../components/ui/Button.astro';
 import Signature from '../../components/ui/Signature.astro';
 import MethodCard from '../../components/blocks/MethodCard.astro';
@@ -136,7 +137,10 @@ const marquee = Array.from({ length: 4 });
         <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
       </h1>
       <div class="xp-hero__card">
-        <Picture src={hero.src} alt={hero.alt} sizes="(min-width: 48rem) 461px, calc(100vw - 72px)" priority pictureClass="xp-hero__photo" />
+        <div class="xp-hero__photo">
+          <Picture src={hero.src} alt={hero.alt} sizes="(min-width: 48rem) 461px, calc(100vw - 72px)" priority pictureClass="xp-hero__pic" />
+          {d.laptop && d.heroImage && <LaptopScreen crop="wide" priority />}
+        </div>
         <p class="xp-hero__meta">
           {usd(d.price)} <span aria-hidden="true">|</span> {d.time}{d.scope && <> <span aria-hidden="true">|</span> {d.scope}</>}
         </p>
@@ -432,13 +436,17 @@ const marquee = Array.from({ length: 4 });
     opacity: 0.1;
   }
   .xp-hero :global(.xp-hero__photo) {
+    position: relative;
     display: block;
     width: min(calc(466 * var(--u)), 100%);
     margin-inline: auto;
     outline: 3px dashed var(--color-ink);
     outline-offset: 0;
   }
-  .xp-hero :global(.xp-hero__photo img) {
+  .xp-hero :global(.xp-hero__pic) {
+    display: block;
+  }
+  .xp-hero :global(.xp-hero__pic img) {
     display: block;
     width: 100%;
     height: auto;

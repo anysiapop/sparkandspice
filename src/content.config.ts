@@ -70,6 +70,7 @@ const services = defineCollection({
       scope: z.string().optional(), // after the price and time: "Brand + website"
       summary: z.string().optional(), // the hero's uppercase paragraph (fallback: the text)
       heroImage: z.object({ src: image(), alt: z.string().default('') }).optional(), // fallback: the photo
+      laptop: z.boolean().default(false), // a page scrolls on the laptop's screen (only with the laptop photos)
       statement: z.string().optional(), // words in *asterisks* are italic, the first one red
       pains: z.array(z.string()).max(4).default([]), // "Sound familiar?"
       included: z.array(z.string()).max(10).default([]), // the full list (fallback: the items)

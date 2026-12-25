@@ -409,6 +409,10 @@ content:
         label: Summary
         type: text
         description: The paragraph on the card at the top (shown in capitals), and the page's search description.
+      - name: laptop
+        label: Scrolling page on the laptop
+        type: boolean
+        description: Only with the laptop photos (The Website Experience). A project page scrolls on its screen.
       - name: heroImage
         label: Photo on the card (optional)
         type: object
