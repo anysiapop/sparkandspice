@@ -139,7 +139,7 @@ const marquee = Array.from({ length: 4 });
 <BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
   <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${d.colour === 'blush' ? scallopPaper : scallop}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
-      <p class="xp-hero__eyebrow">{d.name}{d.badge && <span class="xp-hero__badge">{d.badge}</span>}</p>
+      <p class="xp-hero__eyebrow">{d.badge && <span class="xp-hero__badge">{d.badge}</span>}{d.name}</p>
       <h1 id="xp-title" class="xp-hero__title">
         <span class="xp-hero__line">{heading.top}</span>
         <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
@@ -906,16 +906,16 @@ const marquee = Array.from({ length: 4 });
       background: var(--color-ink);
     }
   }
+  /* above the name, centred (owner's request) */
   .xp-hero__badge {
-    display: inline-block;
-    margin-left: 12px;
+    display: table;
+    margin: 0 auto 12px;
     padding: 4px 12px 3px;
     border-radius: 999px;
     background: var(--color-spice);
     color: var(--color-paper);
     font-size: var(--text-small);
     line-height: 1.2;
-    vertical-align: 2px;
   }
   .xp-inc__price {
     margin: 0;
@@ -1440,11 +1440,6 @@ const marquee = Array.from({ length: 4 });
   }
   /* phones: a little smaller, so the laptop still shows, and room under it before the price */
   @media (max-width: 47.99rem) {
-    /* the tag on its own line under the name, centred, with room before the heading */
-    .xp-hero__badge {
-      display: table;
-      margin: 8px auto 14px;
-    }
     .xp-hero__duo--portrait {
       --over: 64px;
       margin-bottom: 26px;
