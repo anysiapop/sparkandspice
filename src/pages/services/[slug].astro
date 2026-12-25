@@ -416,6 +416,18 @@ const marquee = Array.from({ length: 4 });
     mask: linear-gradient(to bottom, #000 75%, transparent);
     -webkit-mask: linear-gradient(to bottom, #000 75%, transparent);
   }
+  /* The Complete Brand Experience: wine polka dots in staggered rows instead of the fleur (owner's image),
+     drawn in CSS, faint so the words read, fading out under the card like the stripes */
+  .xp--wine {
+    --dot: color-mix(in srgb, var(--color-wine) 22%, transparent);
+  }
+  .xp--wine .xp-hero::before {
+    background: radial-gradient(circle at 15px 16px, var(--dot) 3.5px, transparent 4.5px),
+      radial-gradient(circle at 45px 48px, var(--dot) 3.5px, transparent 4.5px);
+    background-size: 60px 64px;
+    mask: linear-gradient(to bottom, #000 75%, transparent);
+    -webkit-mask: linear-gradient(to bottom, #000 75%, transparent);
+  }
   .xp-hero__eyebrow {
     margin: 0;
     font-size: var(--text-body);
@@ -1061,6 +1073,13 @@ const marquee = Array.from({ length: 4 });
       color-mix(in srgb, var(--color-blush) 20%, transparent) 0 20px,
       color-mix(in srgb, var(--color-blush) 7%, transparent) 20px 40px
     );
+    mask: none;
+    -webkit-mask: none;
+  }
+  .xp--wine .xp-fit__half--pattern::before {
+    background: radial-gradient(circle at 15px 16px, var(--dot) 3.5px, transparent 4.5px),
+      radial-gradient(circle at 45px 48px, var(--dot) 3.5px, transparent 4.5px);
+    background-size: 60px 64px;
     mask: none;
     -webkit-mask: none;
   }
