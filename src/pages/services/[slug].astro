@@ -887,12 +887,13 @@ const marquee = Array.from({ length: 4 });
     }
   }
   @media (max-width: 47.99rem) {
+    /* smaller on phones, so more of the words read at once (owner's request) */
     .xp-inc__band {
-      height: 96px;
+      height: 60px;
     }
     .xp-inc__phrase {
-      font-size: 104px;
-      line-height: 104px;
+      font-size: 64px;
+      line-height: 66px;
     }
     .xp-inc__body {
       grid-template-columns: 1fr;
