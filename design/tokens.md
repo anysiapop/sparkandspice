@@ -18,6 +18,7 @@ Hex values given by the owner, confirmed by the Figma CSS and by sampling the fr
 | `--color-sage-deep` | `#5A796C` | sage, a bit darker (owner's choice) | Method card, so its paragraph passes 4.5:1 |
 | `--color-blush` | `#F88294` | here and there | Pink zebra paper, footer "MENU" label |
 | `--color-rose` | `#FAA1AF` | (not in Figma) | The Website Experience's colour: blush lightened 25% towards white (owner's request) |
+| `--color-rose-deep` | `#E4586D` | (not in Figma) | Rose twice as dark (lightness 81% → 62%): the scalloped photo frames on the Website Experience page (owner's request: black was too strong) |
 | `--color-petal` | `#FAE3DF` | (not named) | The blog post's author card |
 | `--color-gold-deep`, `--color-gold`, `--color-gold-light` | `#9A7432`, `#C9A55C`, `#F2DEB0` | (not in Figma) | The contact opener's gold edge, under the carved frame image (owner's request); decoration only, never text |
 | `--color-white` | `#FFFFFF` | (not named) | Testimonial cards, photo borders, headings on photos |

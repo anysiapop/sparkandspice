@@ -88,6 +88,8 @@ const pattern = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
 // The photo frames' scalloped ink edge (frame signature-1440, owner's screenshot): a 3px edge with shallow
 // rounded bumps along its outside every 12px, as a border image (34 × 34: 5px corners, two bumps between)
 const scallop = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g id='e' fill='#0b0402'><rect x='2' y='2' width='30' height='3'/><path d='M6.5 2.2Q11 -1.6 15.5 2.2ZM18.5 2.2Q23 -1.6 27.5 2.2Z'/></g><use href='#e' transform='rotate(90 17 17)'/><use href='#e' transform='rotate(180 17 17)'/><use href='#e' transform='rotate(270 17 17)'/></svg>`)}")`;
+// the same frame in --color-rose-deep for the pink card (owner's request: black was too strong there)
+const scallopPink = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g id='e' fill='#e4586d'><rect x='2' y='2' width='30' height='3'/><path d='M6.5 2.2Q11 -1.6 15.5 2.2ZM18.5 2.2Q23 -1.6 27.5 2.2Z'/></g><use href='#e' transform='rotate(90 17 17)'/><use href='#e' transform='rotate(180 17 17)'/><use href='#e' transform='rotate(270 17 17)'/></svg>`)}")`;
 
 // Search: own title and description, the photo as share image
 const cut = (s: string) => (s.length <= 158 ? s : `${s.slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}…`);
@@ -133,7 +135,7 @@ const marquee = Array.from({ length: 4 });
 ---
 
 <BaseLayout title={`${d.name}, ${usd(d.price)} | Spark & Spice`} description={description} ogImage={og.src} jsonLd={jsonLd}>
-  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${scallop}`}>
+  <div class:list={['xp', `xp--${d.colour}`]} style={`--grain:url(${grainImg.src}); --fleur:${pattern}; --scallop:${d.colour === 'blush' ? scallopPink : scallop}`}>
     <section class="xp-hero" aria-labelledby="xp-title">
       <p class="xp-hero__eyebrow">{d.name}</p>
       <h1 id="xp-title" class="xp-hero__title">
@@ -164,8 +166,8 @@ const marquee = Array.from({ length: 4 });
         </p>
         <p class="xp-hero__summary">{d.summary ?? d.text}</p>
         <div class="xp-hero__actions">
-          <Button href="#included" variant={d.colour === 'blush' ? 'outline-wine' : 'outline-paper'}>SEE WHAT’S INCLUDED</Button>
-          <Button href={book} variant={d.colour === 'blush' ? 'wine' : 'ink'}>BOOK A DISCOVERY CALL</Button>
+          <Button href="#included" variant={d.colour === 'blush' ? 'outline-spice' : 'outline-paper'}>SEE WHAT’S INCLUDED</Button>
+          <Button href={book} variant={d.colour === 'blush' ? 'spice' : 'ink'}>BOOK A DISCOVERY CALL</Button>
         </div>
       </div>
     </section>
@@ -367,6 +369,7 @@ const marquee = Array.from({ length: 4 });
   .xp--blush {
     --xp-card: var(--color-rose);
     --xp-on-card: var(--color-wine);
+    --xp-frame: var(--color-rose-deep);
   }
   .xp--wine {
     --xp-card: var(--color-wine);
@@ -434,10 +437,6 @@ const marquee = Array.from({ length: 4 });
      3.87:1, large text) */
   .xp--blush .xp-hero__line--card {
     color: var(--color-spice);
-    /* a fine white outline round the letters, 0.3px, outside them only (owner's requests): the stroke is
-       twice that and drawn under the fill, which covers its inner half */
-    -webkit-text-stroke: 0.6px var(--color-white);
-    paint-order: stroke fill;
   }
   .xp-hero__card {
     position: relative;
@@ -500,7 +499,7 @@ const marquee = Array.from({ length: 4 });
     width: calc(222 * var(--u));
     min-width: 124px;
     box-sizing: border-box;
-    border: 5px solid var(--color-ink);
+    border: 5px solid var(--xp-frame, var(--color-ink));
     border-image: var(--scallop) 5 / 5px round;
     translate: 0 -46%;
     rotate: 7deg;
@@ -518,7 +517,7 @@ const marquee = Array.from({ length: 4 });
     display: block;
     width: min(calc(466 * var(--u)), 100%);
     margin-inline: auto;
-    border: 5px solid var(--color-ink);
+    border: 5px solid var(--xp-frame, var(--color-ink));
     border-image: var(--scallop) 5 / 5px round;
   }
   .xp-hero :global(.xp-hero__pic) {

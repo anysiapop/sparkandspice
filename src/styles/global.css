@@ -82,7 +82,8 @@
   --color-sage: #698d7e;
   --color-sage-deep: #5a796c;
   --color-blush: #f88294;
-  --color-rose: #faa1af; /* the Website Experience: blush lightened a quarter towards white (owner's request: lighter, not pale) */
+  --color-rose: #faa1af;
+  --color-rose-deep: #e4586d; /* rose twice as dark: the photo frames on the Website Experience (owner's request) */ /* the Website Experience: blush lightened a quarter towards white (owner's request: lighter, not pale) */
   --color-petal: #fae3df; /* the blog post's author card (frame blog-detail-1440) */
   --color-white: #ffffff;
   /* Gold for the contact opener's frame (owner's request, not in Figma): deep, mid and light for a metal sheen */
