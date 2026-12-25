@@ -7,5 +7,7 @@ export default defineConfig({
   worker: {
     name: 'sparkandspice',
     compatibilityDate: '2026-12-17',
+    // attached on every deploy (the domain is on Cloudflare); www is sent to the bare domain by a Redirect Rule in the dashboard
+    domains: ['sparkandspicestudio.com', 'www.sparkandspicestudio.com'],
   },
 });
