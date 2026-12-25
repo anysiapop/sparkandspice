@@ -276,6 +276,9 @@ const { gap } = Astro.props;
 
   /* Phones: one column, the stamp at the top right, the rule laid flat */
   @media (max-width: 47.99rem) {
+    .newsletter__form button {
+      font-size: 1.125rem;
+    }
     /* more room either side of the postcard on phones (owner's request) */
     .newsletter {
       width: calc(100% - 64px);

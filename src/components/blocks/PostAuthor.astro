@@ -107,6 +107,9 @@ import { site } from '../../lib/site';
 
   /* Phones: the card, then the question, both full width */
   @media (max-width: 47.99rem) {
+    .pa__card :global(.pa__story) {
+      font-size: 1.125rem;
+    }
     .pa {
       grid-template-columns: minmax(0, 1fr);
       gap: 48px;

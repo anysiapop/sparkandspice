@@ -63,10 +63,18 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, uppercase && 'btn--up
     font-size: var(--text-button-lg);
     line-height: var(--text-button-lg--line-height);
   }
+  /* Phones: a little smaller, so the buttons don't crowd the screen (owner's request); the header button keeps
+     its size */
   @media (max-width: 47.99rem) {
+    .btn--md {
+      padding: 12px 18px;
+      min-height: 48px;
+      font-size: 1.125rem;
+    }
     .btn--lg {
-      padding: 16px 18px;
-      min-height: 56px;
+      padding: 12px 16px;
+      min-height: 48px;
+      font-size: 1.125rem;
       white-space: normal;
     }
   }

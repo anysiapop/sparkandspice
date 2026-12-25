@@ -70,7 +70,7 @@ Every value comes from the Figma file (its colour styles, text styles and auto l
 - `SkipLink`, `Header`, `Nav`: "Skip to content" as the first focusable element. A real `<nav>` with `aria-current="page"`. The phone menu is a `<button>` with `aria-expanded` and `aria-controls`; Escape closes it and focus returns to the button.
 - `Footer`: contact, socials, privacy link, ©.
 - `Heading`: the level (`h1`–`h6`) is separate from the look (`variant`), so the design never forces a wrong level. One `h1` per page.
-- `Button`: a `<button>` for actions and an `<a>` for links, styled the same. Visible `:focus-visible` ring from the tokens.
+- `Button`: a `<button>` for actions and an `<a>` for links, styled the same. On phones every button is a little smaller: 48 tall, 18px text (owner's request: less in your face); the header button keeps its size. Visible `:focus-visible` ring from the tokens.
 - `Picture`: wraps Astro's `<Picture>` (AVIF and WebP, `srcset`, `sizes`, width and height, lazy loading except the first image on screen). `alt` is required; pass `alt=""` only for decoration.
 - `Icon`: inline SVG, `aria-hidden` unless it carries meaning alone.
 - `Container`, `Section`, `Card`: layout from the tokens.
