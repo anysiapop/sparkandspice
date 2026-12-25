@@ -6,7 +6,7 @@ Marketing website for the Spark & Spice studio, built from the Figma designs to 
 
 - Astro (current stable), mostly static: every page is built to plain HTML at build time. The only server code is the contact form endpoint (`src/pages/api/contact.ts`, `prerender = false`), run on Cloudflare through `@astrojs/cloudflare`.
 - Tailwind CSS v4 through `@tailwindcss/vite`. Design tokens live in `src/styles/global.css` under `@theme`. Tailwind's default palette is switched off (`--color-*: initial;`), so only brand colours exist.
-- Hosting on Cloudflare (Workers with static assets, deployed with `wrangler`). `@astrojs/cloudflare` v15 reads `cloudflare.config.ts`, not `wrangler.jsonc`; images are optimised at build time (`imageService: 'compile'`). Headers in `public/_headers`, redirects in `public/_redirects`.
+- Hosting on Cloudflare (Workers with static assets). `@astrojs/cloudflare` v15 builds to Cloudflare's Build Output Specification (`.cloudflare/output/v1`), which plain `wrangler deploy` does not read: deploy with Cloudflare's `cf` CLI (`npm run deploy` = `cf deploy`, which builds and uploads; `cf deploy --dry-run` checks without uploading). `cloudflare.config.ts` (Worker name `sparkandspice`, compatibility date) is read by the adapter and by `cf`, not `wrangler.jsonc`; the adapter adds the entrypoint and its bindings (ASSETS, and SESSION, a KV namespace created on the first deploy); images are optimised at build time (`imageService: 'compile'`). Headers in `public/_headers`, redirects in `public/_redirects`.
 - No UI framework (React, Vue). Interactivity is small vanilla `<script>` blocks in Astro components. Add a dependency only when it clearly earns its place.
 - Node 22+. `npm run dev` for local work, `npm run build` and `npm run preview` before each commit.
 
@@ -45,7 +45,7 @@ sparkandspice/
     styles/global.css        Tailwind import, @theme tokens, @font-face, base styles
   scripts/compare.mjs        (not built yet: comparisons run in the built-in browser at a 1455px viewport, so the page body is 1440)
   .pages.yml               Pages CMS settings: the project and service fields and where images go
-  astro.config.mjs  cloudflare.config.ts (when needed; the adapter's defaults are used for now)  package.json  .gitignore
+  astro.config.mjs  cloudflare.config.ts (Worker name and compatibility date)  package.json  .gitignore
 ```
 
 URLs come from file names in `src/pages`: lowercase, words joined by hyphens, no `.html`, no trailing slash (`trailingSlash: 'never'`, `build.format: 'file'`).
