@@ -211,7 +211,7 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 - [x] 404 page returns status 404 and is `noindex`
 
 **Security**
-- [ ] HTTPS only: "Always Use HTTPS" on, HSTS with a long max-age (HSTS 1 year is live; "Always Use HTTPS" still off: http:// pages load without moving to https)
+- [x] HTTPS only: "Always Use HTTPS" on, HSTS with a long max-age (http:// moves to https with a 301, HSTS 1 year; securityheaders.com A+, 2026-12-26)
 - [x] `public/_headers`: `Content-Security-Policy` (no `unsafe-inline` for scripts; only the sources actually used), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` turning off unused features, `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy: same-origin` (script and style policy in a `<meta>` from Astro, the rest in `_headers`; verified live)
 - [x] No secret keys in the repo or the built files
 - [ ] Forms: Cloudflare Turnstile plus a hidden honeypot field, validation on the server (required fields, lengths, email format), rate limiting, no HTML from input echoed back
