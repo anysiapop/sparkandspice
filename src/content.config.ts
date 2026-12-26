@@ -73,6 +73,7 @@ const services = defineCollection({
       summary: z.string().optional(), // the hero's uppercase paragraph (fallback: the text)
       heroImage: z.object({ src: image(), alt: z.string().default('') }).optional(), // fallback: the photo
       laptop: z.boolean().default(false), // a page scrolls on the laptop's screen (only with the laptop photos)
+      portrait: z.boolean().default(false), // the owner's photo, tilted, over the card photo's right end
       statement: z.string().optional(), // words in *asterisks* are italic, the first one red
       painsIntro: z.string().optional(), // the paragraph under "Sound familiar?"
       pains: z

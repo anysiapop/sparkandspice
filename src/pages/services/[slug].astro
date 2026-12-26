@@ -145,13 +145,13 @@ const marquee = Array.from({ length: 4 });
         <span class="xp-hero__line xp-hero__line--card">{heading.card}</span>
       </h1>
       <div class="xp-hero__card">
-        <div class:list={['xp-hero__duo', { 'xp-hero__duo--portrait': d.laptop }]}>
+        <div class:list={['xp-hero__duo', { 'xp-hero__duo--portrait': d.portrait || d.laptop }]}>
           <div class="xp-hero__photo">
             <Picture src={hero.src} alt={hero.alt} sizes="(min-width: 48rem) 461px, calc(100vw - 72px)" priority pictureClass="xp-hero__pic" />
             {d.laptop && d.heroImage && <LaptopScreen crop="wide" priority />}
           </div>
           {
-            d.laptop && (
+            (d.portrait || d.laptop) && (
               <Picture
                 src={heroPortrait}
                 alt="Tijana, the designer behind Spark & Spice, smiling in sunglasses"

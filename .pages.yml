@@ -417,7 +417,11 @@ content:
       - name: laptop
         label: Scrolling page on the laptop
         type: boolean
-        description: Only with the laptop photos (The Website Experience). A project page scrolls on its screen.
+        description: Only with the laptop-on-the-pink-sofa photos. A project page scrolls on its screen.
+      - name: portrait
+        label: My photo beside the card photo
+        type: boolean
+        description: Your photo, tilted, over the right end of the photo on the card (The Website Experience).
       - name: heroImage
         label: Photo on the card (optional)
         type: object
