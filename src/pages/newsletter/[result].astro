@@ -1,0 +1,64 @@
+---
+// Where the newsletter postcard leads in a browser without JavaScript (with it, the answer shows on the postcard
+// itself). Not for search engines, and left out of the sitemap (astro.config.mjs).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import HeartDivider from '../../components/blocks/HeartDivider.astro';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { result: 'welcome' },
+      props: {
+        title: 'You’re in!',
+        text: 'Welcome to the studio’s newsletter. Watch your inbox for a little hello from me.',
+        ok: true,
+      },
+    },
+    {
+      params: { result: 'not-added' },
+      props: {
+        title: 'Sorry, that didn’t work.',
+        text: 'Your email address wasn’t added. Please check it and try again in a few minutes.',
+        ok: false,
+      },
+    },
+  ];
+}
+const { title, text, ok } = Astro.props;
+---
+
+<BaseLayout title={`${ok ? 'Welcome' : 'Not added'} | Spark & Spice`} description={text} ogImage="/og/home.jpg" noindex>
+  <section class="result">
+    <h1 class="result__title">{title}</h1>
+    <p class="result__text">{text}</p>
+    <div class="result__actions">
+      <Button href="/" variant={ok ? 'ink' : 'spice'} uppercase>{ok ? 'Back to the website' : 'Try again'}</Button>
+    </div>
+  </section>
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  .result {
+    width: min(760px, 100% - 2 * var(--gutter));
+    margin: calc(160 * var(--u) + 40px) auto 0;
+    text-align: center;
+  }
+  .result__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    color: var(--color-spice);
+  }
+  .result__text {
+    margin: 24px 0 0;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .result__actions {
+    margin-top: 40px;
+  }
+</style>

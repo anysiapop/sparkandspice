@@ -11,12 +11,12 @@ import AboutClose from '../components/blocks/AboutClose.astro';
 import Newsletter from '../components/blocks/Newsletter.astro';
 import HeartDivider from '../components/blocks/HeartDivider.astro';
 import blazer from '../assets/images/about-blazer.jpg';
-import { site } from '../lib/site';
+import { site, newsletterOn } from '../lib/site';
 
 const og = await getImage({ src: blazer, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
 
 // No newsletter provider yet: the section shows while developing, never on the live site.
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 
 const jsonLd = [
   {

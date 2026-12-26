@@ -4,12 +4,14 @@
 // carries the heading and the words, a thin rule splits it, the right half has the S&S seal as a stamp under a
 // round postmark and the email field written on dashed address lines, "see you soon" handwritten in red under it, at the right end.
 // Never promise how often it comes (owner's request: no "weekly").
-// No newsletter provider yet: shown in development only, hidden on the live site (see index.astro).
-// TODO: the provider's form action.
+// The email goes to /api/newsletter, which adds it to the owner's Brevo list (no confirmation email; Brevo sends the
+// welcome). Shown on a page only while `newsletterOn` in src/lib/site.ts is true. Works without JavaScript (a result
+// page); with it, the answer shows on the postcard. The hidden field is the same bot trap as the contact form's.
 // `gap`: space above the card.
 import { Image } from 'astro:assets';
 import grain from '../../assets/images/method-paper.jpg';
 import seal from '../../assets/images/wax-seal-monogram.png';
+import { honeypot } from '../../lib/contact';
 interface Props {
   gap?: string;
   /** the card peeking out from behind: black, or red (spice) on the contact page's wine (owner's request) */
@@ -47,18 +49,67 @@ const { gap, back = 'ink' } = Astro.props;
         </svg>
       </div>
 
-      <form class="newsletter__form" action="#" method="post">
+      <form class="newsletter__form" action="/api/newsletter" method="post" data-newsletter>
         <label class="newsletter__label" for="newsletter-email">Send it to</label>
         <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="your email address" required />
         <span class="newsletter__line newsletter__line--script" aria-hidden="true"><span>see you soon</span></span>
         <span class="newsletter__line" aria-hidden="true"></span>
-        <button type="submit">SUBSCRIBE</button>
+        <div class="newsletter__trap" aria-hidden="true">
+          <label for="newsletter-trap">Leave this empty</label>
+          <input id="newsletter-trap" name={honeypot} type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="newsletter__send">
+          <button type="submit">SUBSCRIBE</button>
+          <p class="newsletter__note">Unsubscribe anytime.</p>
+        </div>
+        <p class="newsletter__status" role="status" data-newsletter-status></p>
       </form>
     </div>
 
     <p class="newsletter__sign">With love, <span>Spark &amp; Spice</span></p>
   </div>
 </section>
+
+<script>
+  // Sends the postcard without leaving the page and shows the answer on it (without JavaScript the browser posts
+  // the form and lands on a result page instead).
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-newsletter-status]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!status || !button || !input) return;
+      button.disabled = true;
+      status.removeAttribute('data-state');
+      status.textContent = 'Sending…';
+      let ok = false;
+      let message = 'Sorry, that didn’t work. Please try again in a few minutes.';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+        ok = res.ok && data.ok === true;
+        if (data.message) message = data.message;
+      } catch {
+        // network error: the message above
+      }
+      if (ok) {
+        status.dataset.state = 'ok';
+        status.textContent = 'You’re in! Watch your inbox for a little hello.';
+        input.value = '';
+        input.disabled = true;
+        button.textContent = 'SUBSCRIBED';
+      } else {
+        status.dataset.state = 'error';
+        status.textContent = message;
+        button.disabled = false;
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+      }
+    });
+    input?.addEventListener('input', () => input.removeAttribute('aria-invalid'));
+  });
+</script>
 
 <style>
   .newsletter {
@@ -250,6 +301,48 @@ const { gap, back = 'ink' } = Astro.props;
   .newsletter__form button:hover {
     background: var(--color-spice);
   }
+  .newsletter__form button:disabled {
+    background: var(--color-ink);
+    cursor: default;
+  }
+  .newsletter__send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 24px;
+  }
+  .newsletter__send button {
+    margin-top: 0;
+  }
+  .newsletter__note {
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+  /* the answer after sending: the welcome, or what went wrong (spice on cream is 7:1) */
+  .newsletter__status {
+    margin: 12px 0 0;
+    font-size: 0.9375rem;
+  }
+  .newsletter__status:empty {
+    display: none;
+  }
+  .newsletter__status[data-state='error'] {
+    color: var(--color-spice);
+  }
+  .newsletter__status[data-state='ok'] {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  /* the bot trap: off screen, out of the tab order, hidden from screen readers */
+  .newsletter__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
 
   .newsletter__sign {
     grid-column: 1 / -1;
@@ -320,6 +413,10 @@ const { gap, back = 'ink' } = Astro.props;
     }
     .newsletter__form button {
       align-self: stretch;
+    }
+    /* the button keeps the card's full width on phones, the note under it */
+    .newsletter__send button {
+      flex: 1 1 100%;
     }
     .newsletter__sign {
       margin-top: 28px;

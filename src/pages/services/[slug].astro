@@ -28,7 +28,7 @@ import owner from '../../assets/images/svc-owner.jpg';
 import portrait from '../../assets/images/portfolio-portrait.jpg';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
-import { site } from '../../lib/site';
+import { site, newsletterOn } from '../../lib/site';
 import { payShort, payLong, payInFull, payInFullNote } from '../../lib/payment';
 
 export async function getStaticPaths() {
@@ -132,7 +132,7 @@ const jsonLd = [
 ];
 
 // No newsletter provider yet: the section shows while developing, never on the live site.
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 const marquee = Array.from({ length: 4 });
 ---
 

@@ -13,8 +13,10 @@ export default defineConfig({
   build: { format: 'file' },
   // Images are optimised at build time (sharp); no Cloudflare Images binding needed.
   adapter: cloudflare({ imageService: 'compile' }),
-  // The contact form's result pages are not for search engines
-  integrations: [sitemap({ filter: (page) => !/\/contact\/(thank-you|not-sent)$/.test(page) })],
+  // The contact form's and the newsletter's result pages are not for search engines
+  integrations: [
+    sitemap({ filter: (page) => !/\/(contact\/(thank-you|not-sent)|newsletter\/(welcome|not-added))$/.test(page) }),
+  ],
   vite: { plugins: [tailwindcss()] },
   // No code blocks on the site; Shiki's inline styles would also clash with the CSP below
   markdown: { syntaxHighlight: false },

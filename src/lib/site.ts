@@ -43,3 +43,7 @@ export const legal = [
     (used for the canonical address, share links, structured data and the menu's current page) */
 export const cleanPath = (pathname: string) =>
   pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+
+/** The newsletter postcard (and the links page's newsletter button, and the privacy page's newsletter section) shows
+ *  on the live site only while this is true; it always shows while developing. Brevo: src/pages/api/newsletter.ts. */
+export const newsletterOn = import.meta.env.DEV || false;

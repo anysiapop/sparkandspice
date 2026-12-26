@@ -10,7 +10,7 @@ import ProjectSection from '../../components/blocks/ProjectSection.astro';
 import IntroStatement from '../../components/blocks/IntroStatement.astro';
 import Newsletter from '../../components/blocks/Newsletter.astro';
 import HeartDivider from '../../components/blocks/HeartDivider.astro';
-import { site } from '../../lib/site';
+import { site, newsletterOn } from '../../lib/site';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -38,7 +38,7 @@ const description =
 const og = await getImage({ src: (p.hero ?? p.cover).src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 // No newsletter provider yet: the section shows while developing, never on the live site.
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 
 const url = `${site.url}/portfolio/${project.id}`;
 const jsonLd = [

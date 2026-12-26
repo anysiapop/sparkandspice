@@ -4,10 +4,10 @@
 // text and `updated`. The studio is not a registered business yet (owner, 2026-12-26): once it is, its registered
 // name and postal address belong in "Who I am".
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { site } from '../lib/site';
+import { site, newsletterOn } from '../lib/site';
 
 // The newsletter section shows only while the newsletter itself does (development, until a provider is chosen)
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 
 const sections = [
   { id: 'short-version', label: 'The short version' },
@@ -99,6 +99,7 @@ const sections = [
   <ul>
     <li><strong>Cloudflare</strong> hosts the website, delivers the contact form to my inbox, keeps the backup copy of each inquiry, checks for spam and counts visits.</li>
     <li><strong>My email provider</strong> stores the inquiries I receive, as with any email.</li>
+    <li><strong>Brevo</strong> (Sendinblue SAS, France) delivers the emails I send from the studio’s address, so your address passes through it when I reply to you.</li>
   </ul>
   <p>
     If we go on to work together, I will tell you which tools I use for the project (for example to share files or
@@ -114,8 +115,14 @@ const sections = [
     <>
       <h2 id="newsletter">The newsletter</h2>
       <p>
-        If you sign up, I keep your email address to send you the newsletter and nothing else, every so often. Every
-        email has a link to unsubscribe; once you click it, your address is removed from the list.
+        If you sign up, I keep your email address to send you the newsletter and nothing else, every so often. I rely
+        on your consent, which you give by subscribing and can take back at any time: every email has a link to
+        unsubscribe, and once you click it, your address is removed from the list.
+      </p>
+      <p>
+        The list is kept and the newsletter sent by <strong>Brevo</strong> (Sendinblue SAS, France), which stores the
+        data in the European Union. Brevo counts whether a newsletter is opened and which links are clicked, so I can
+        see what you find useful; it never sells your address or uses it for its own marketing.
       </p>
     </>
   )}

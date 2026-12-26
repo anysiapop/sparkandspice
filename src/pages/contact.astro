@@ -11,12 +11,12 @@ import ContactFaq from '../components/blocks/ContactFaq.astro';
 import Newsletter from '../components/blocks/Newsletter.astro';
 import HeartDivider from '../components/blocks/HeartDivider.astro';
 import portrait from '../assets/images/about-blazer.jpg';
-import { site } from '../lib/site';
+import { site, newsletterOn } from '../lib/site';
 
 const og = await getImage({ src: portrait, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 // No newsletter provider yet: the section shows while developing, never on the live site.
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 
 const experiences = (await getCollection('services'))
   .sort((a, b) => a.data.order - b.data.order)

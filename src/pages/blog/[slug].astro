@@ -33,7 +33,7 @@ import {
   relatedPosts,
   type Post,
 } from '../../lib/blog';
-import { site } from '../../lib/site';
+import { site, newsletterOn } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -70,7 +70,7 @@ const calloutLinks = await Promise.all(
 const og = await getImage({ src: p.cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 // No newsletter provider yet: the section shows while developing, never on the live site.
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 
 const url = `${site.url}/blog/${post.id}`;
 const organization = { '@type': 'Organization', name: site.name, url: site.url };

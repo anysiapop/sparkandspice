@@ -10,12 +10,12 @@ import LinksFounder from '../components/blocks/LinksFounder.astro';
 import Newsletter from '../components/blocks/Newsletter.astro';
 import HeartDivider from '../components/blocks/HeartDivider.astro';
 import cover from '../assets/images/links-hero.jpg';
-import { site } from '../lib/site';
+import { site, newsletterOn } from '../lib/site';
 
 const og = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 // No newsletter provider yet: the section (and its button) show while developing, never on the live site.
-const showNewsletter = import.meta.env.DEV;
+const showNewsletter = newsletterOn;
 
 const jsonLd = [
   {
