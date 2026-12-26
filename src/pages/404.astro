@@ -49,10 +49,16 @@ import HeartDivider from '../components/blocks/HeartDivider.astro';
   .nf__title em {
     color: var(--color-spice);
   }
+  /* body text (owner's request: the larger prose size read too big) */
   .nf__text {
     margin: 24px 0 0;
-    font-size: var(--text-prose);
-    line-height: var(--text-prose--line-height);
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+  @media (max-width: 47.99rem) {
+    .nf__text {
+      font-size: var(--text-ui);
+    }
   }
   .nf__actions {
     margin-top: 40px;
