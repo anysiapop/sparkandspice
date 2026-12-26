@@ -1,0 +1,64 @@
+---
+// Shown for any address that doesn't exist (status 404, kept out of search results and the sitemap).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import HeartDivider from '../components/blocks/HeartDivider.astro';
+---
+
+<BaseLayout
+  title="Page not found | Spark & Spice"
+  description="This page doesn’t exist, or it has moved. Start again from the home page, the portfolio or the services."
+  ogImage="/og/home.jpg"
+  noindex
+>
+  <section class="nf">
+    <p class="nf__code" aria-hidden="true">404</p>
+    <h1 class="nf__title">This page has left the <em>party</em>.</h1>
+    <p class="nf__text">
+      The address may have a typo, or the page has moved. Here are the best places to pick things up again.
+    </p>
+    <div class="nf__actions">
+      <Button href="/" variant="spice" uppercase>Back to the home page</Button>
+      <Button href="/services" variant="ink" uppercase>See the services</Button>
+    </div>
+  </section>
+  <HeartDivider />
+</BaseLayout>
+
+<style>
+  .nf {
+    width: min(760px, 100% - 2 * var(--gutter));
+    margin: calc(160 * var(--u) + 40px) auto 0;
+    text-align: center;
+  }
+  .nf__code {
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: var(--text-script-xl);
+    line-height: 1;
+    color: var(--color-spice);
+  }
+  .nf__title {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    color: var(--color-ink);
+  }
+  .nf__title em {
+    color: var(--color-spice);
+  }
+  .nf__text {
+    margin: 24px 0 0;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+  .nf__actions {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+</style>
