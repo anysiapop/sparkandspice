@@ -17,7 +17,7 @@ import curtain from '../../assets/images/contact-curtain.jpg';
 const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
 ---
 
-<section class="ct-hero" aria-labelledby="ct-title" style={`--ct-frame: url(${frame.src})`}>
+<section class="ct-hero" aria-labelledby="ct-title">
   <div class="ct-hero__pin">
     <div class="ct-hero__curtain" aria-hidden="true">
       <Image src={curtain} alt="" widths={[960, 1440, 2000]} sizes="100vw" loading="eager" />
@@ -26,6 +26,9 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
       <div class="ct-hero__grain-wrap" aria-hidden="true">
         <Image class="ct-hero__grain" src={grain} alt="" widths={[720, 1440, 2160]} sizes="100vw" loading="eager" />
       </div>
+      <!-- the gold frame: a real element with its image set right here, as iPhone Safari drew nothing for a
+           ::after frame whose image came through a custom property -->
+      <span class="ct-hero__gold" aria-hidden="true" style={`border-image-source: url(${frame.src})`}></span>
       <div class="ct-hero__text">
         <h1 id="ct-title" class="ct-hero__title">
           {'Get ready for your'.split(' ').map((w, i) => <><span class="ct-hero__word" style={`--i: ${i}`}>{w}</span>{' '}</>)}
@@ -92,6 +95,10 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
     background: var(--color-paper);
     isolation: isolate;
     overflow: hidden;
+  }
+  /* the gold frame shows only on the small opener (motion below) */
+  .ct-hero__gold {
+    display: none;
   }
   /* The method card's paper, multiplied over the cream */
   /* softened: the frame's crumpled paper is gentler (its texture file is still needed) */
@@ -253,13 +260,14 @@ const frame = await getImage({ src: goldFrame, format: 'webp', quality: 88 });
       }
       /* The opener's gold frame (owner's request, from their gilded oval): carved gold sides with mitred
          corners round the small card, fading as the card opens */
-      .ct-hero__card::after {
-        content: '';
+      .ct-hero__gold {
+        display: block;
         position: absolute;
         inset: 0;
         z-index: 1;
         border: max(22px, calc(40 * var(--u))) solid transparent;
-        border-image: var(--ct-frame) 58 round;
+        border-image-slice: 58;
+        border-image-repeat: round;
         pointer-events: none;
         animation: ct-gold linear both;
         animation-timeline: --ct-hero;
