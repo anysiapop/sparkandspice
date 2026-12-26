@@ -1,7 +1,7 @@
 ---
 // Terms & Conditions for using the website (my words, owner to confirm; not legal advice). They cover the site
-// only: each design project has its own written proposal and agreement. TODO (owner): the studio's registered
-// name and address, and which country's law applies (a "Governing law" section), once the business details exist.
+// only: each design project has its own written proposal and agreement. The studio is not a registered business
+// yet (owner, 2026-12-26): once it is, add its registered name and address to "About these terms".
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { site } from '../lib/site';
 
@@ -15,6 +15,7 @@ const sections = [
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'other-sites', label: 'Links to other sites' },
   { id: 'liability', label: 'Availability and liability' },
+  { id: 'governing-law', label: 'Governing law' },
   { id: 'changes', label: 'Changes to these terms' },
   { id: 'contact', label: 'Questions' },
 ];
@@ -25,7 +26,7 @@ const sections = [
   title="Terms & Conditions | Spark & Spice"
   description="The terms for using the Spark & Spice website: copyright in the work shown, what the prices on the site mean, inquiries, the blog, links and liability."
   path="/terms"
-  updated="2026-12-25"
+  updated="2026-12-26"
   sections={sections}
 >
   <p slot="intro">
@@ -35,8 +36,8 @@ const sections = [
 
   <h2 id="about">About these terms</h2>
   <p>
-    This website is run by Spark &amp; Spice, a brand and website design studio run by me, Tijana (“I”, “me”, “the
-    studio”). By using the site you agree to these terms. If you don’t agree, please don’t use it.
+    This website is run by Spark &amp; Spice, a brand and website design studio run by me, Tijana Stojkovska, from
+    North Macedonia (“I”, “me”, “the studio”). By using the site you agree to these terms. If you don’t agree, please don’t use it.
   </p>
 
   <h2 id="using-the-site">Using the site</h2>
@@ -104,6 +105,14 @@ const sections = [
     As far as the law allows, I am not liable for any indirect or consequential loss that comes from using the site
     or relying on its content. Nothing in these terms limits any liability that the law does not allow to be
     limited, or your rights as a consumer.
+  </p>
+
+  <h2 id="governing-law">Governing law</h2>
+  <p>
+    These terms are governed by the law of the Republic of North Macedonia, and any dispute about them or about the
+    site goes to the courts of North Macedonia. If you use the site as a consumer, you also keep any protection that
+    the law of the country where you live gives you and that can’t be signed away. If something ever goes wrong,
+    please write to me first: most things are easiest to sort out with a conversation.
   </p>
 
   <h2 id="changes">Changes to these terms</h2>
