@@ -189,47 +189,47 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 ## Launch checklist
 
 **Accessibility (WCAG 2.2 AA)**
-- [ ] Semantic landmarks, one `h1` per page, headings in order
+- [x] Semantic landmarks, one `h1` per page, headings in order (audit 2026-12-26: every built page)
 - [ ] Every function reachable and usable by keyboard; skip link; no keyboard trap; phone menu closes with Escape
 - [ ] Visible focus on everything focusable, never hidden behind a sticky header (2.4.11)
 - [ ] Contrast: 4.5:1 text, 3:1 large text and UI parts, checked per token pair
-- [ ] Alt text on meaningful images, `alt=""` on decoration
+- [x] Alt text on meaningful images, `alt=""` on decoration
 - [ ] `prefers-reduced-motion` respected; nothing flashes; no autoplay with sound
 - [ ] Touch targets at least 24×24px (2.5.8); text readable at 200% zoom and at 320px wide
-- [ ] Form labels, error messages and success messages announced
-- [ ] `lang` set on `<html>`
+- [x] Form labels, error messages and success messages announced
+- [x] `lang` set on `<html>`
 
 **SEO**
-- [ ] A unique title (about 60 characters) and description (about 155) per page
-- [ ] One `h1` per page
-- [ ] Clean URLs: lowercase, hyphens, no `.html`, no trailing slash
-- [ ] `sitemap-index.xml` from `@astrojs/sitemap`, named in `robots.txt`
-- [ ] Canonical URL on every page, on the final domain
-- [ ] A share image per page (1200×630) with Open Graph and Twitter tags
-- [ ] `_redirects`: `www` to the bare domain (or the other way), old URLs to new ones with 301
+- [x] A unique title (about 60 characters) and description (about 155) per page (My story 168 and How it works 159 a little long)
+- [x] One `h1` per page
+- [x] Clean URLs: lowercase, hyphens, no `.html`, no trailing slash (`.html` and trailing slashes redirect to the clean address)
+- [x] `sitemap-index.xml` from `@astrojs/sitemap`, named in `robots.txt`
+- [x] Canonical URL on every page, on the final domain
+- [x] A share image per page (1200×630) with Open Graph and Twitter tags
+- [x] `_redirects`: `www` to the bare domain (or the other way), old URLs to new ones with 301 (done with a Cloudflare Redirect Rule, 301)
 - [ ] Structured data: `Organization` (or `LocalBusiness`) and `WebSite` on the home page, `BreadcrumbList` where it helps; checked with Google's Rich Results Test
-- [ ] 404 page returns status 404 and is `noindex`
+- [x] 404 page returns status 404 and is `noindex`
 
 **Security**
-- [ ] HTTPS only: "Always Use HTTPS" on, HSTS with a long max-age
-- [ ] `public/_headers`: `Content-Security-Policy` (no `unsafe-inline` for scripts; only the sources actually used), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` turning off unused features, `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy: same-origin`
-- [ ] No secret keys in the repo or the built files
+- [ ] HTTPS only: "Always Use HTTPS" on, HSTS with a long max-age (HSTS 1 year is live; "Always Use HTTPS" still off: http:// pages load without moving to https)
+- [x] `public/_headers`: `Content-Security-Policy` (no `unsafe-inline` for scripts; only the sources actually used), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` turning off unused features, `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy: same-origin` (script and style policy in a `<meta>` from Astro, the rest in `_headers`; verified live)
+- [x] No secret keys in the repo or the built files
 - [ ] Forms: Cloudflare Turnstile plus a hidden honeypot field, validation on the server (required fields, lengths, email format), rate limiting, no HTML from input echoed back
-- [ ] `npm audit` clean; dependencies up to date; Dependabot or Renovate on the repo
+- [ ] `npm audit` clean; dependencies up to date; Dependabot or Renovate on the repo (audit clean with `overrides`; Dependabot still to switch on)
 
 **Speed**
-- [ ] Images compressed and responsive (AVIF and WebP, `srcset` and `sizes`), width and height set, below-the-fold images lazy
-- [ ] Fonts self-hosted woff2, subset where possible, the main weights preloaded
-- [ ] Minimal JavaScript: none on a page that doesn't need it
+- [x] Images compressed and responsive (AVIF and WebP, `srcset` and `sizes`), width and height set, below-the-fold images lazy
+- [x] Fonts self-hosted woff2, subset where possible, the main weights preloaded
+- [x] Minimal JavaScript: none on a page that doesn't need it (under 10KB a page)
 - [ ] Targets: LCP under 2.5 s, CLS under 0.1, INP under 200 ms on a phone
 
 **Essentials**
-- [ ] 404 page in the site's design
-- [ ] Favicon set: SVG, ICO, apple-touch-icon, web manifest
+- [x] 404 page in the site's design
+- [x] Favicon set: SVG, ICO, apple-touch-icon, web manifest
 - [x] Contact form sends to the owner's inbox and shows a clear success or error (tested on the live site)
-- [ ] Analytics: Cloudflare Web Analytics (no cookies, so no consent banner needed for it)
+- [ ] Analytics: Cloudflare Web Analytics (no cookies, so no consent banner needed for it) (the CSP already allows it; the owner switches it on in the dashboard; the privacy page already names it)
 - [ ] Privacy page: what the form collects, where it goes, how long it is kept, analytics, contact
-- [ ] Cookie consent only if a tool that sets cookies or tracks is added (none planned)
+- [x] Cookie consent only if a tool that sets cookies or tracks is added (none planned)
 
 **Before launch:** the owner asks for an audit; I go through this list on the built site and report every item as passing, fixed or open. Then the owner checks it with Lighthouse (aims: 100 accessibility, best practices and SEO, 95+ performance on mobile), WAVE (no errors, no contrast errors) and securityheaders.com (aim A+).
 
