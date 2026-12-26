@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  The newsletter's welcome email, sent by the Brevo automation to everyone who joins (Brevo: Automations >
+  Welcome email > the email's design > "Paste your code"). Built from the website's postcard (Newsletter.astro):
+  cream card with stamp-perforated edges on ink, the S&S seal under the spice postmark, "see you soon" in red script.
+  Not part of the website. Its images live in public/email/ (served at sparkandspicestudio.com/email/) and must keep
+  their names. Email rules: tables, inline styles, 540 wide, one column on phones; the script words, logo and stamp are
+  images because Gmail and Outlook don't load web fonts (they fall back to Georgia and Arial).
+  {{ unsubscribe }} is Brevo's own unsubscribe link: never remove it.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>You’re in, darling</title>
+<style>
+  @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; src: url("https://sparkandspicestudio.com/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("https://sparkandspicestudio.com/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Momo Trust Sans"; font-style: normal; font-weight: 400; src: url("https://sparkandspicestudio.com/fonts/momo-trust-sans-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Momo Trust Sans"; font-style: normal; font-weight: 600; src: url("https://sparkandspicestudio.com/fonts/momo-trust-sans-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Libertinus Serif"; font-style: normal; font-weight: 400; src: url("https://sparkandspicestudio.com/fonts/libertinus-serif-latin-400-normal.woff2") format("woff2"); }
+  :root { color-scheme: light only; }
+  body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+  table { border-collapse: collapse; }
+  a { color: #A22127; }
+  .btn a:hover { opacity: 0.88; }
+  @media (max-width: 600px) {
+    .outer { padding: 20px 10px !important; }
+    .px { padding-left: 22px !important; padding-right: 22px !important; }
+    .kicker-cell { padding-top: 6px !important; }
+    .stamp { width: 112px !important; height: auto !important; }
+    .h1 { font-size: 40px !important; line-height: 42px !important; }
+    .col { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+    .btn, .btn a { width: 100% !important; box-sizing: border-box; }
+    .soon { width: 140px !important; height: auto !important; }
+  }
+</style>
+<!--[if mso]><style>.h1, .serif { font-family: Georgia, serif !important; } .sans { font-family: Arial, sans-serif !important; }</style><![endif]-->
+</head>
+<body style="margin:0; padding:0; background-color:#0B0402;">
+  <!-- preview text in the inbox list -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#0B0402; opacity:0;">A little spice is on its way.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0B0402" style="background-color:#0B0402;">
+    <tr>
+      <td class="outer" align="center" style="padding:36px 12px 32px;">
+        <table role="presentation" class="wrap" width="540" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:540px;">
+
+          <!-- the script logo on the ink -->
+          <tr>
+            <td align="center" style="padding:0 0 22px;">
+              <a href="https://sparkandspicestudio.com" target="_blank" style="text-decoration:none;">
+                <img src="https://sparkandspicestudio.com/email/logo.png" width="210" height="53" alt="Spark &amp; Spice" style="display:block; width:210px; height:auto; color:#FBF8EF; font-family:Georgia, serif; font-size:28px;">
+              </a>
+            </td>
+          </tr>
+
+          <!-- the postcard: stamp-perforated top edge -->
+          <tr>
+            <td style="line-height:0; font-size:0;">
+              <img src="https://sparkandspicestudio.com/email/edge-top.png" width="540" height="9" alt="" style="display:block; width:100%; height:auto;">
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <!-- perforated left and right edges (a plain cream edge where background images don't show) -->
+                  <td width="9" bgcolor="#FBF8EF" style="width:9px; background:#0B0402 url('https://sparkandspicestudio.com/email/edge-left.png') repeat-y left top;">&nbsp;</td>
+                  <td class="px" bgcolor="#FBF8EF" style="background-color:#FBF8EF; padding:30px 34px 30px; color:#0B0402;">
+
+                    <!-- kicker and stamp -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="kicker-cell sans" valign="top" style="padding-top:14px; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:2px; text-transform:uppercase; color:#0B0402;">
+                          Fresh from the studio
+                        </td>
+                        <td valign="top" align="right" width="150">
+                          <img class="stamp" src="https://sparkandspicestudio.com/email/stamp.png" width="150" height="128" alt="" style="display:block; width:150px; height:auto;">
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- heading -->
+                    <h1 class="h1 serif" style="margin:6px 0 0; font-family:'Instrument Serif', Georgia, 'Times New Roman', serif; font-weight:400; font-size:50px; line-height:52px; letter-spacing:-1px; color:#0B0402;">
+                      You’re in, <em style="font-style:italic; color:#A22127;">darling</em>.
+                    </h1>
+
+                    <p class="sans" style="margin:24px 0 0; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:16px; line-height:25px; color:#0B0402;">
+                      Welcome to the studio’s inbox. I’m Tijana, the designer behind Spark &amp; Spice, and I’m so glad you’re here.
+                    </p>
+                    <p class="sans" style="margin:16px 0 0; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:16px; line-height:25px; color:#0B0402;">
+                      Every so often I’ll send you a note from the studio: a spicy detail worth stealing, a brand I can’t stop thinking about, and one small fix that makes your website work harder. Never generic, and you can leave whenever you like.
+                    </p>
+
+                    <!-- the thin ink rule -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr><td style="padding:28px 0 0;"><div style="height:1px; line-height:1px; font-size:1px; background-color:#0B0402;">&nbsp;</div></td></tr>
+                    </table>
+
+                    <p class="sans" style="margin:24px 0 16px; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:2px; text-transform:uppercase; color:#0B0402;">
+                      While you wait for the first one
+                    </p>
+
+                    <!-- two buttons, side by side; stacked on phones -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="col" valign="top" width="50%" style="padding:0 6px 0 0;">
+                          <table role="presentation" class="btn" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td align="center" bgcolor="#0B0402" style="background-color:#0B0402;">
+                                <a href="https://sparkandspicestudio.com/portfolio" target="_blank" style="display:block; padding:15px 10px; font-family:'Libertinus Serif', Georgia, serif; font-size:17px; line-height:20px; letter-spacing:0.5px; text-transform:uppercase; color:#FBF8EF; text-decoration:none;">See my work</a>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td class="col" valign="top" width="50%" style="padding:0 0 0 6px;">
+                          <table role="presentation" class="btn" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td align="center" bgcolor="#A22127" style="background-color:#A22127;">
+                                <a href="https://sparkandspicestudio.com/services" target="_blank" style="display:block; padding:15px 10px; font-family:'Libertinus Serif', Georgia, serif; font-size:17px; line-height:20px; letter-spacing:0.5px; text-transform:uppercase; color:#FFFFFF; text-decoration:none;">The experiences</a>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <p class="sans" style="margin:24px 0 0; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:16px; line-height:25px; color:#0B0402;">
+                      And if you’re already dreaming about a new brand or website, just hit reply. I read every message myself.
+                    </p>
+
+                    <!-- "see you soon" handwritten on a dashed address line -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="right" style="padding:18px 8px 0 0; border-bottom:1px dashed #0B0402; line-height:0; font-size:0;">
+                          <img class="soon" src="https://sparkandspicestudio.com/email/see-you-soon.png" width="162" height="46" alt="see you soon" style="display:inline-block; width:162px; height:auto; margin-bottom:-6px; color:#A22127; font-family:Georgia, serif; font-size:22px; font-style:italic;">
+                        </td>
+                      </tr>
+                      <tr><td style="height:30px; border-bottom:1px dashed #0B0402; line-height:30px; font-size:1px;">&nbsp;</td></tr>
+                    </table>
+
+                    <p class="sans" style="margin:30px 0 0; text-align:center; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:12px; line-height:16px; letter-spacing:2px; text-transform:uppercase; color:#0B0402;">
+                      With love, <strong style="font-weight:600;">Spark &amp; Spice</strong>
+                    </p>
+
+                  </td>
+                  <td width="9" bgcolor="#FBF8EF" style="width:9px; background:#0B0402 url('https://sparkandspicestudio.com/email/edge-right.png') repeat-y right top;">&nbsp;</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="line-height:0; font-size:0;">
+              <img src="https://sparkandspicestudio.com/email/edge-bottom.png" width="540" height="9" alt="" style="display:block; width:100%; height:auto;">
+            </td>
+          </tr>
+
+          <!-- small print on the ink -->
+          <tr>
+            <td align="center" class="sans" style="padding:26px 16px 0; font-family:'Momo Trust Sans', Helvetica, Arial, sans-serif; font-size:12px; line-height:19px; color:#CFC9BD;">
+              You’re getting this because you joined the Spark &amp; Spice newsletter at
+              <a href="https://sparkandspicestudio.com" target="_blank" style="color:#FBF8EF; text-decoration:underline;">sparkandspicestudio.com</a>.<br>
+              Not for you anymore? <a href="{{ unsubscribe }}" target="_blank" style="color:#FBF8EF; text-decoration:underline;">Unsubscribe</a> in one click.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

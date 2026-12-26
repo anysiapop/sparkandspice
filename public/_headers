@@ -9,3 +9,7 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
+
+# the newsletter emails load the site's fonts (Apple Mail and other clients that allow web fonts)
+/fonts/*
+  Access-Control-Allow-Origin: *
