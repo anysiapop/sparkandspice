@@ -89,7 +89,14 @@ const folders = entries.map((e, i) => {
     const cards = [...root.querySelectorAll<HTMLElement>('[data-folder]')];
     const bodies = cards.map((c) => c.querySelector<HTMLElement>('.folder__body')!);
 
+    // the screen's height with the browser's bars showing (100svh): steady while iPhone Safari's bars slide
+    // away during a scroll, so the stack never switches on or off mid-scroll
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.append(probe);
+
     const layout = () => {
+      const screenH = probe.offsetHeight || innerHeight;
       root.classList.add('is-stacked');
       root.style.removeProperty('--folder-h');
       // every folder as tall as the tallest, so each one covers the last exactly
@@ -98,13 +105,15 @@ const folders = entries.map((e, i) => {
       // each folder sticks this much lower than the one before (30 at 1440)
       const step = Math.max(14, Math.round(30 * Math.min(1, root.offsetWidth / 1122)));
       const stack = cards[0].offsetHeight + step * (cards.length - 1);
-      if (stack + 32 > innerHeight) {
+      // room kept above and below the stack: less on phones, where every pixel counts (phones only)
+      const phone = matchMedia('(max-width: 47.99rem)').matches;
+      if (stack + (phone ? 12 : 32) > screenH) {
         root.classList.remove('is-stacked');
         root.style.removeProperty('--folder-h');
         return;
       }
       root.style.setProperty('--step', step + 'px');
-      root.style.setProperty('--stack-top', Math.max(16, Math.round((innerHeight - stack) / 2)) + 'px');
+      root.style.setProperty('--stack-top', Math.max(phone ? 6 : 16, Math.round((screenH - stack) / 2)) + 'px');
     };
 
     // A covered folder dims a touch as the next one slides over it, so the one in front reads first
@@ -453,6 +462,28 @@ const folders = entries.map((e, i) => {
     }
     .folder :global(.folder__photo) {
       width: 100%;
+    }
+    /* While stacking, a little more compact (owner's request: the folders must stack on an iPhone too, where
+       the roomy folder was about 150px taller than the screen); one under the other they stay roomy */
+    .folders.is-stacked .folder__body {
+      padding: 22px 22px 24px;
+    }
+    .folders.is-stacked .folder__title {
+      margin-top: 10px;
+    }
+    .folders.is-stacked .folder__lead {
+      margin-top: 14px;
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+    .folders.is-stacked .folder__items {
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    .folders.is-stacked .folder__actions {
+      margin-top: 22px;
     }
   }
 </style>
