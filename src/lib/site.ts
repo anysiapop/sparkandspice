@@ -46,4 +46,4 @@ export const cleanPath = (pathname: string) =>
 
 /** The newsletter postcard (and the links page's newsletter button, and the privacy page's newsletter section) shows
  *  on the live site only while this is true; it always shows while developing. Brevo: src/pages/api/newsletter.ts. */
-export const newsletterOn = import.meta.env.DEV || false;
+export const newsletterOn = true;
