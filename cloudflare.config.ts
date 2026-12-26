@@ -19,6 +19,10 @@ export default defineConfig({
       INQUIRIES: bindings.sendEmail({ allowedSenderAddresses: ['website@sparkandspicestudio.com'] }),
       INQUIRY_FROM: bindings.text('website@sparkandspicestudio.com'),
       INQUIRY_TO: bindings.secret(),
+      // the newsletter postcard (src/pages/api/newsletter.ts) adds sign-ups to this Brevo list; the API key is a
+      // secret set in the dashboard like INQUIRY_TO
+      BREVO_LIST_ID: bindings.text('3'),
+      BREVO_API_KEY: bindings.secret(),
     },
   },
 });
