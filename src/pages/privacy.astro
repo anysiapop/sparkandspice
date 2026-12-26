@@ -67,7 +67,8 @@ const sections = [
   <p>
     I use it to reply to you, to understand your project and to prepare a proposal. I rely on the fact that you
     asked me to get in touch, which means taking the steps you requested before we might work together. The form
-    is sent to my inbox by email; it is not stored in a database on the website.
+    is sent to my inbox by email. So that no inquiry gets lost if an email ever fails, a backup copy is also kept
+    in Cloudflare’s storage, which only I can open, and is deleted automatically after 12 months.
   </p>
   <h3>Keeping spam out</h3>
   <p>
@@ -96,7 +97,7 @@ const sections = [
   <h2 id="who-else">Who else sees it</h2>
   <p>Only the services that make the website and my inbox work:</p>
   <ul>
-    <li><strong>Cloudflare</strong> hosts the website, delivers the contact form to my inbox, checks for spam and counts visits.</li>
+    <li><strong>Cloudflare</strong> hosts the website, delivers the contact form to my inbox, keeps the backup copy of each inquiry, checks for spam and counts visits.</li>
     <li><strong>My email provider</strong> stores the inquiries I receive, as with any email.</li>
   </ul>
   <p>
@@ -123,7 +124,8 @@ const sections = [
   <ul>
     <li>
       <strong>Inquiries that don’t become a project:</strong> as long as our conversation needs, and deleted
-      within 12 months of my last message.
+      within 12 months of my last message. The backup copy on Cloudflare deletes itself 12 months after you send
+      the form.
     </li>
     <li>
       <strong>Clients:</strong> for the length of the project, and afterwards only what the law asks me to keep for

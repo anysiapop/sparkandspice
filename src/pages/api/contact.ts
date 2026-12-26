@@ -7,6 +7,11 @@
 // The client's address is the Reply-To, so answering is one click. While developing, without the binding,
 // the inquiry is printed in the terminal instead.
 //
+// Backup: every inquiry is also saved in Cloudflare KV (the SESSION namespace from cloudflare.config.ts, which
+// Astro would use for sessions; the site has none, so it holds only these), under
+// inquiry:<sent|failed>:<time>:<id>, deleted automatically after 12 months as the privacy page says. So an
+// inquiry whose email fails is never lost: the owner finds it in the dashboard (Storage & Databases > KV).
+//
 // Spam: a hidden field only bots fill in (they get a polite "sent"), and Cloudflare Turnstile once its keys
 // exist (TURNSTILE_SECRET_KEY here, PUBLIC_TURNSTILE_SITE_KEY for the form). Rate limiting is a Cloudflare
 // rule on /api/contact (see CLAUDE.md). Nothing typed in the form is ever written back into a page.
@@ -19,6 +24,7 @@ import { site } from '../../lib/site';
 export const prerender = false;
 
 type Env = {
+  SESSION?: { put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void> };
   INQUIRIES?: { send(message: Record<string, unknown>): Promise<unknown> };
   INQUIRY_TO?: string;
   INQUIRY_FROM?: string;
@@ -60,6 +66,26 @@ function letter(d: Inquiry) {
     ``,
     `Reply to this email to answer ${d.name} directly.`,
   ].join('\n');
+}
+
+// 12 months, as promised in the privacy page ("How long I keep it")
+const keepFor = 365 * 24 * 60 * 60;
+
+// Saves a copy of the inquiry; a failure here is logged but never stops the answer to the visitor
+async function backup(config: Env, data: Inquiry, subject: string, emailed: boolean) {
+  if (!config.SESSION) {
+    console.error('[contact form] No SESSION storage: inquiry not backed up');
+    return;
+  }
+  const receivedAt = new Date().toISOString();
+  const key = `inquiry:${emailed ? 'sent' : 'failed'}:${receivedAt}:${crypto.randomUUID().slice(0, 8)}`;
+  try {
+    await config.SESSION.put(key, JSON.stringify({ receivedAt, emailed, subject, ...data }, null, 2), {
+      expirationTtl: keepFor,
+    });
+  } catch (error) {
+    console.error('[contact form] Backup failed', error);
+  }
 }
 
 async function passesTurnstile(form: FormData, secret: string, ip: string | null) {
@@ -104,9 +130,11 @@ export const POST: APIRoute = async ({ request }) => {
   if (!config.INQUIRIES || !config.INQUIRY_TO || !config.INQUIRY_FROM) {
     if (import.meta.env.DEV) {
       console.log(`\n[contact form] Not sent (no email binding while developing):\n${subject}\n\n${text}\n`);
+      await backup(config, data, subject, false);
       return reply(request, true, 200);
     }
     console.error('[contact form] INQUIRIES, INQUIRY_TO or INQUIRY_FROM is missing');
+    await backup(config, data, subject, false);
     return reply(request, false, 503, { message: sorry });
   }
 
@@ -121,8 +149,10 @@ export const POST: APIRoute = async ({ request }) => {
     });
   } catch (error) {
     console.error('[contact form] Sending failed', error);
+    await backup(config, data, subject, false);
     return reply(request, false, 502, { message: sorry });
   }
+  await backup(config, data, subject, true);
   return reply(request, true, 200);
 };
 
