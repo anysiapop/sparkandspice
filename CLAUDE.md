@@ -226,7 +226,7 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 **Essentials**
 - [ ] 404 page in the site's design
 - [ ] Favicon set: SVG, ICO, apple-touch-icon, web manifest
-- [ ] Contact form sends to the owner's inbox and shows a clear success or error
+- [x] Contact form sends to the owner's inbox and shows a clear success or error (tested on the live site)
 - [ ] Analytics: Cloudflare Web Analytics (no cookies, so no consent banner needed for it)
 - [ ] Privacy page: what the form collects, where it goes, how long it is kept, analytics, contact
 - [ ] Cookie consent only if a tool that sets cookies or tracks is added (none planned)
@@ -245,4 +245,4 @@ Browsers draw text slightly differently from Figma; a pixel or two in text is ac
 - Where the code lives: a GitHub repository to push to
 - English only, or English and Macedonian
 - The domain: sparkandspicestudio.com (owner's, bought outside Cloudflare; set in `astro.config.mjs` and `src/lib/site.ts`). Live: the domain is on Cloudflare (registrar Namecheap, nameservers changed), the GitHub repository deploys to the Worker on every push (Workers Builds, build command `npx cf build`), both addresses are attached from `cloudflare.config.ts`, and www goes to the bare domain with a Redirect Rule ("Redirect from WWW to root", query string kept)
-- Email (done): the domain is on Cloudflare with Email Routing; hello@ (on the site, `site.email`) and tijana@ forward to the owner's inbox, and Gmail sends as both through smtp.gmail.com (SPF includes Cloudflare and Google; DMARC `p=none`, keep it so: Gmail-sent mail is not aligned). The contact form sends through `INQUIRIES`. Still to add: a rate-limiting rule on `/api/contact`, and Turnstile keys if spam gets through
+- Email (done): the domain is on Cloudflare with Email Routing; hello@ (on the site, `site.email`) and tijana@ forward to the owner's inbox, and Gmail sends as both through smtp.gmail.com (SPF includes Cloudflare and Google; DMARC `p=none`, keep it so: Gmail-sent mail is not aligned). The contact form sends through `INQUIRIES` (tested: inquiries arrive from website@, Reply-To the client). Still to add: a rate-limiting rule on `/api/contact`, and Turnstile keys if spam gets through
