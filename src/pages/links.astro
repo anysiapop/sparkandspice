@@ -52,6 +52,13 @@ const jsonLd = [
   :root {
     --header-top: calc(44 * var(--u));
   }
+  /* Phones (owner's request): the header sits a little lower inside the photo card, 16 under its top edge
+     instead of right on it; the card pulls up by the taller header (LinksHero) */
+  @media (max-width: 47.99rem) {
+    .site-header:not(.is-floating) .site-header__bar {
+      padding-top: 28px;
+    }
+  }
 </style>
 
 <style>
