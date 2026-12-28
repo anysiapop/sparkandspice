@@ -90,9 +90,10 @@ const stages = [
     const probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
     document.body.append(probe);
+    const phone = matchMedia('(max-width: 47.99rem)');
     const layout = () => {
       const screenH = probe.offsetHeight || innerHeight;
-      root.classList.remove('is-stacked');
+      root.classList.remove('is-stacked', 'is-compact');
       hold?.classList.remove('is-stacked');
       intro?.classList.remove('is-held');
       intro?.style.removeProperty('margin-bottom');
@@ -134,13 +135,31 @@ const stages = [
         return;
       }
 
-      const room = screenH - 32 - piles;
-      if (content > room) return;
-      const cardH = Math.min(tallest, room);
-      const stack = cardH + piles;
+      let room = screenH - 32 - piles;
+      let [t, c, st, pl, edge] = [tallest, content, step, piles, 16];
+      // Phones with less room (Chrome on iPhone's toolbars take a lot of the screen): the cards' headers and
+      // spacing tighten (is-compact, never the content) and the pile goes nearer the screen's edges (the
+      // header stays tucked away over it), so the cards still stack (owner's report)
+      if (c > room && phone.matches) {
+        root.classList.add('is-compact');
+        t = Math.max(...cards.map((x) => x.offsetHeight));
+        root.style.setProperty('--card-h', '0px');
+        c = Math.max(...cards.map((x) => x.offsetHeight));
+        root.style.removeProperty('--card-h');
+        st = cards[0].querySelector<HTMLElement>('.hw-card__head')!.offsetHeight;
+        pl = st * (cards.length - 1);
+        edge = 10;
+        room = screenH - 2 * edge - pl;
+      }
+      if (c > room) {
+        root.classList.remove('is-compact');
+        return;
+      }
+      const cardH = Math.min(t, room);
+      const stack = cardH + pl;
       root.style.setProperty('--card-h', cardH + 'px');
-      root.style.setProperty('--step', step + 'px');
-      root.style.setProperty('--stack-top', Math.max(16, Math.round((screenH - stack) / 2)) + 'px');
+      root.style.setProperty('--step', st + 'px');
+      root.style.setProperty('--stack-top', Math.max(edge, Math.round((screenH - stack) / 2)) + 'px');
       root.classList.add('is-stacked');
       hold?.classList.add('is-stacked');
     };
@@ -377,6 +396,28 @@ const stages = [
     }
     .hw-cards.is-stacked .hw-card + .hw-card {
       margin-top: 16vh;
+    }
+    /* tighter, where the screen is short (set by the script) */
+    .hw-cards.is-compact .hw-card__head {
+      min-height: 42px;
+      padding-top: 2px;
+      font-size: 1rem;
+    }
+    .hw-cards.is-compact .hw-card__body {
+      gap: 14px;
+      padding: 16px 20px 20px;
+    }
+    .hw-cards.is-compact .hw-card__title {
+      font-size: 1.875rem;
+    }
+    .hw-cards.is-compact .hw-card__text {
+      margin-top: 10px;
+    }
+    .hw-cards.is-compact .hw-card__items li {
+      padding-bottom: 7px;
+    }
+    .hw-cards.is-compact .hw-card__items li + li {
+      margin-top: 7px;
     }
     .hw-cards__hold.is-stacked {
       height: 8vh;
