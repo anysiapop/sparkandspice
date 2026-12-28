@@ -101,10 +101,23 @@ const current = cleanPath(Astro.url.pathname);
   }
 
   // Show the header when scrolling up, hide it when scrolling down (past the header's own height).
+  // A section marked data-header-quiet="<media query>" tucks it away while it runs under the header
+  // on screens matching the query (How it works' held steps on phones: the header slid in over the step on the
+  // way back up, owner's report).
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (header) {
     let lastY = window.scrollY;
     let ticking = false;
+    const quiet = [...document.querySelectorAll<HTMLElement>('[data-header-quiet]')].map((el) => ({
+      el,
+      mq: window.matchMedia(el.dataset.headerQuiet || 'all'),
+    }));
+    const isQuiet = (height: number) =>
+      quiet.some(({ el, mq }) => {
+        if (!mq.matches) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < height && r.bottom > height;
+      });
     const update = () => {
       const y = window.scrollY;
       const height = header.offsetHeight;
@@ -117,6 +130,8 @@ const current = cleanPath(Astro.url.pathname);
           header.classList.add('is-floating', 'is-hidden');
           // slide only once it is already tucked away, so it never flashes in while switching
           requestAnimationFrame(() => header.classList.add('is-animated'));
+        } else if (isQuiet(height) && !header.contains(document.activeElement)) {
+          header.classList.add('is-hidden');
         } else if (y > lastY + 4) {
           header.classList.add('is-hidden');
         } else if (y < lastY - 4) {
