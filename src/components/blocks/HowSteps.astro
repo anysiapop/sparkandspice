@@ -79,6 +79,28 @@ const steps = [
   </ol>
 </section>
 
+<script>
+  // Phones: is the screen tall enough to hold the steps one at a time? Judged on 100svh (the bars showing), and
+  // again only when the width changes, so the browser's toolbars never switch it mid-scroll
+  const steps = document.querySelector<HTMLElement>('.hw-steps');
+  if (steps) {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
+    document.body.append(probe);
+    const phone = window.matchMedia('(max-width: 47.99rem)');
+    const decide = () => {
+      steps.toggleAttribute('data-short', phone.matches && probe.offsetHeight < 656); // 41rem
+    };
+    decide();
+    let lastW = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === lastW) return;
+      lastW = innerWidth;
+      decide();
+    });
+  }
+</script>
+
 <style>
   .hw-steps {
     position: relative;
@@ -341,15 +363,18 @@ const steps = [
     }
   }
   /* One step at a time: the list is a stage the height of the screen, held while the section (three
-     screens' worth of scroll) passes; the steps share its one place and take turns */
+     screens' worth of scroll) passes; the steps share its one place and take turns. On phones the
+     choice is made once, on the screen's height with the browser's bars showing (the script below marks a
+     phone too short with data-short): a height media query flipped while scrolling up in Chrome on iPhone,
+     whose toolbars come back and shorten the screen, and the steps fell out of their stage (owner's report) */
   @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 36rem),
-    (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) and (min-height: 41rem) {
+    (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
     @supports (animation-timeline: view()) {
-      .hw-steps {
+      .hw-steps:not([data-short]) {
         height: 280svh;
         padding: 0;
       }
-      .hw-steps__list {
+      .hw-steps:not([data-short]) .hw-steps__list {
         position: sticky;
         top: 0;
         display: grid;
@@ -358,34 +383,34 @@ const steps = [
       }
       /* the steps sit near the top of the stage, not its middle, so the first follows the paragraph
          closely (owner's request) */
-      .hw-steps {
+      .hw-steps:not([data-short]) {
         margin-top: calc(72 * var(--u));
       }
-      .hw-steps__list {
+      .hw-steps:not([data-short]) .hw-steps__list {
         align-items: start;
         padding-top: calc(120 * var(--u));
       }
-      .hw-step,
-      .hw-step + .hw-step {
+      .hw-steps:not([data-short]) .hw-step,
+      .hw-steps:not([data-short]) .hw-step + .hw-step {
         grid-area: 1 / 1;
         margin-top: 0;
       }
       /* the stage is sticky, so a view() timeline would freeze part way: the first step's arrival follows
          the section instead */
-      .hw-step:first-child :global(.hw-step__collage) {
+      .hw-steps:not([data-short]) .hw-step:first-child :global(.hw-step__collage) {
         animation: hw-swing linear both;
         animation-timeline: --hw-steps;
         animation-range: cover 2% cover 20%;
       }
-      .hw-step:first-child .hw-step__n,
-      .hw-step:first-child .hw-step__title {
+      .hw-steps:not([data-short]) .hw-step:first-child .hw-step__n,
+      .hw-steps:not([data-short]) .hw-step:first-child .hw-step__title {
         animation: hw-step-in linear both;
         animation-timeline: --hw-steps;
         animation-range: cover 4% cover 20%;
       }
       /* portrait tablets: each step in the middle of the held screen, below the header (owner's request) */
       @media (min-width: 48rem) and (max-width: 74.99rem) and (orientation: portrait) {
-        .hw-steps__list {
+        .hw-steps:not([data-short]) .hw-steps__list {
           align-items: center;
           padding-top: var(--header-h);
         }
@@ -393,50 +418,50 @@ const steps = [
       /* phones: a smaller collage, and the step kept clear of the header, so it fits the held screen; the
          steps sit at the top of the stage (owner's request) */
       @media (max-width: 47.99rem) {
-        .hw-steps {
+        .hw-steps:not([data-short]) {
           height: 250svh;
           margin-top: 40px;
         }
-        .hw-steps__list {
+        .hw-steps:not([data-short]) .hw-steps__list {
           align-items: start;
           padding-top: 72px;
         }
         /* the first step's words wait for the wine, so they never show cream on cream */
-        .hw-step:first-child .hw-step__text {
+        .hw-steps:not([data-short]) .hw-step:first-child .hw-step__text {
           animation: hw-text-wine linear both;
           animation-timeline: --hw-steps;
           animation-range: cover 0% cover 100%;
         }
 
-        .hw-step {
+        .hw-steps:not([data-short]) .hw-step {
           gap: 20px;
         }
-        .hw-step :global(.hw-step__collage) {
+        .hw-steps:not([data-short]) .hw-step :global(.hw-step__collage) {
           width: min(52%, 200px);
         }
       }
-      .hw-step:nth-child(1) {
+      .hw-steps:not([data-short]) .hw-step:nth-child(1) {
         animation: hw-turn-1 linear both;
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
       }
-      .hw-step:nth-child(2) {
+      .hw-steps:not([data-short]) .hw-step:nth-child(2) {
         animation: hw-turn-2 linear both;
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
       }
-      .hw-step:nth-child(3) {
+      .hw-steps:not([data-short]) .hw-step:nth-child(3) {
         animation: hw-turn-3 linear both;
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
       }
       /* the collage of each later step settles from a slight tilt as it comes in */
-      .hw-step:nth-child(2) :global(.hw-step__collage) {
+      .hw-steps:not([data-short]) .hw-step:nth-child(2) :global(.hw-step__collage) {
         animation: hw-tilt-2 linear both;
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
       }
-      .hw-step:nth-child(3) :global(.hw-step__collage) {
+      .hw-steps:not([data-short]) .hw-step:nth-child(3) :global(.hw-step__collage) {
         animation: hw-tilt-3 linear both;
         animation-timeline: --hw-steps;
         animation-range: contain 0% contain 100%;
