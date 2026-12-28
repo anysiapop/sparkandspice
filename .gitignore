@@ -25,3 +25,6 @@ Thumbs.db
 # contact details, and the raw assets are already copied into src/assets
 design/frames/
 design/assets/
+
+# logo explorations (hundreds of SVG and PNG files) stay local until one is chosen
+design/logo/
