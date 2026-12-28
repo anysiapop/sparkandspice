@@ -108,8 +108,8 @@ const current = cleanPath(Astro.url.pathname);
   if (header) {
     let lastY = window.scrollY;
     let ticking = false;
-    // Until the visitor scrolls themself, the header is never tucked away: a page that opens part way down (a
-    // refresh: the browser puts it back where it was) shows it on its bar, and the scrolling a browser does on
+    // Until the visitor scrolls themself, the header is never tucked away: a page that opens even a little way
+    // down (a refresh: the browser puts it back where it was) shows it on its bar, and the scrolling a browser does on
     // its own (Chrome on iPhone settles the page and its toolbar after a refresh) doesn't hide it (owner's
     // reports, phones)
     let touched = false;
@@ -128,7 +128,7 @@ const current = cleanPath(Astro.url.pathname);
     const update = () => {
       const y = window.scrollY;
       const height = header.offsetHeight;
-      if (y <= height) {
+      if (y <= height && (touched || y <= 0)) {
         header.classList.remove('is-floating', 'is-hidden', 'is-animated');
         header.style.height = '';
       } else {
@@ -159,8 +159,14 @@ const current = cleanPath(Astro.url.pathname);
       },
       { passive: true },
     );
-    // the page may open (or come back from the history) part way down without a scroll event
-    addEventListener('pageshow', () => requestAnimationFrame(update));
+    // the page may open (or come back from the history) part way down without a scroll event; Chrome on
+    // iPhone settles a refreshed page a moment later, with the top of the page (the header) under its address
+    // bar, so the header shows on its bar until the visitor scrolls (owner's report)
+    addEventListener('pageshow', () => {
+      requestAnimationFrame(update);
+      setTimeout(update, 300);
+      setTimeout(update, 1000);
+    });
     // Keyboard users tabbing into the header always see it
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   }
