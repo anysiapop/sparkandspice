@@ -26,21 +26,21 @@ const steps = [
     title: 'The Spark',
     text: 'Every project starts with a conversation about you: your story, your values, your goals and the people you want to reach. I dig into your business, your competitors and your customers, and into the moments where they fall in love with you or quietly drift away. This is where we find the spark that makes your business impossible to copy.',
     get: 'What you get: a clear picture of who you are, and exactly who you’re for.',
-    collage: { big: me, small: book, card: 'your story', tone: 'spice', nudge: '-0.03em -0.43em' },
+    collage: { big: me, small: book, card: 'your story', tone: 'spice', nudge: { y: -0.43, x: [-0.01, -0.07] } },
   },
   {
     n: '2/3',
     title: 'The Bridge',
     text: 'Now I build the bridge between your business and the people you want to reach. I turn everything we discovered into a strategy: how you’re positioned, what makes you different, and the key messages your customers need to hear. Then I map the journey from first scroll to booking, so every page has a job and every button knows where it’s going. No guessing, just a clear direction made for you.',
     get: 'What you get: your positioning, your message and a website plan built to sell.',
-    collage: { big: screens, small: moodboard, card: 'the plan', tone: 'petal', nudge: '0.08em -0.21em' },
+    collage: { big: screens, small: moodboard, card: 'the plan', tone: 'petal', nudge: { y: -0.21, x: [-0.05, 0.09] } },
   },
   {
     n: '3/3',
     title: 'The Spice',
     text: 'This is where it all comes to life. Your logo, colour palette, typography and brand guidelines, then a custom website designed and built around them. Every page works beautifully on mobile, is set up to be found on Google and sounds like you. The result is a brand that looks as good as what you sell.',
     get: 'What you get: a signature brand and website, ready to launch and ready to sell.',
-    collage: { big: identity, small: wordmark, card: 'the reveal', tone: 'rose', nudge: '-0.26em -0.04em' },
+    collage: { big: identity, small: wordmark, card: 'the reveal', tone: 'rose', nudge: { y: -0.04, x: [-0.1, -0.28] } },
   },
 ];
 ---
@@ -69,10 +69,10 @@ const steps = [
               <Picture src={s.collage.small} alt="" widths={[200, 400]} sizes="(min-width: 48rem) 195px, 30vw" />
             </div>
             <p class="hw-collage__card">
-              <span style={`--nudge: ${s.collage.nudge}`}>
-                {s.collage.card.split(' ')[0]}
-                <br />
-                {s.collage.card.split(' ')[1]}
+              <span class="hw-collage__words" style={`--ny: ${s.collage.nudge.y}em`}>
+                {s.collage.card.split(' ').map((w, k) => (
+                  <span style={`--nx: ${s.collage.nudge.x[k]}em`}>{w}</span>
+                ))}
               </span>
             </p>
           </div>
@@ -189,10 +189,18 @@ const steps = [
     letter-spacing: 0;
     text-align: center;
   }
-  /* the script's tails (the y's, the swash on "reveal") pull the letters off centre: each word is moved by
-     its own measured amount, in em, so its ink sits in the middle of the card at every size */
-  .hw-collage__card > span {
-    translate: var(--nudge, 0 0);
+  /* The two words as two pieces, close together (owner's request): each centred on its own letters, then the
+     pair centred in the card. The script's tails (the y's, the swash on "reveal") pull the letters off their
+     boxes, so each word moves by its own measured amount, in em, and so does the pair: centred at every size */
+  .hw-collage__words {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    translate: 0 var(--ny, 0);
+  }
+  .hw-collage__words > span {
+    line-height: 0.62;
+    translate: var(--nx, 0) 0;
   }
   .hw-collage--spice .hw-collage__card {
     background: var(--color-spice);
