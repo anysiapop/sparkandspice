@@ -6,7 +6,8 @@
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 import grain from '../../assets/images/method-paper.jpg';
-import laptop from '../../assets/images/portfolio-laptop.png';
+// the Website in a week photo (laptop and tulips) as a tilted polaroid, 2x (owner's request)
+import laptop from '../../assets/images/ready-tulips.png';
 import portrait from '../../assets/images/portfolio-portrait.jpg';
 
 // `variant="paper"` (frame services-1440): the same paper texture multiplied over cream, a thin spice
@@ -49,7 +50,7 @@ const lines = Array.isArray(text) ? text : [text];
       </div>
       <Picture
         src={laptop}
-        alt="A laptop on a white bed showing a website, with flowers beside it"
+        alt="A laptop on a white desk beside a mouse and pink and orange tulips"
         sizes="(min-width: 48rem) 192px, 40vw"
         pictureClass="ready__laptop"
       />
