@@ -1,31 +1,27 @@
 ---
 // "What you get" (frame howitworks-1440): a sage card 27 from the sides, "WHAT YOU GET ·" running across its
 // top as a marquee (owner's request; "GET" in italic, as in the frame), an uppercase paragraph and six things
-// every project comes with, each a photo in a 10px white frame, a bold label and a line (the frame's words;
-// the photos are 1x crops from the frame). The card is sage-deep with the method card's paper texture
+// every project comes with, each a small drawn card in a 10px cream frame (owner's request, in place of the
+// frame's stock photos: each shows the thing itself, in the brand's colours, as inline SVG), a bold label and
+// a line (the frame's words). The card is sage-deep with the method card's paper texture
 // multiplied over it, so the cream text passes 4.5:1.
 // Motion: the marquee runs (CSS only; it stands still under reduced motion, and the heading is read once);
 // the six rise in one after another as they scroll in, their frames settling from a slight tilt.
 import { getImage } from 'astro:assets';
-import Picture from '../ui/Picture.astro';
 import grain from '../../assets/images/method-paper.jpg';
-import p1 from '../../assets/images/hiw-get-1.jpg';
-import p2 from '../../assets/images/hiw-get-2.jpg';
-import p3 from '../../assets/images/hiw-get-3.jpg';
-import p4 from '../../assets/images/hiw-get-4.jpg';
-import p5 from '../../assets/images/hiw-get-5.jpg';
-import p6 from '../../assets/images/hiw-get-6.jpg';
 
 const grainImg = await getImage({ src: grain, format: 'webp', width: 1400, quality: 70 });
 
 const items = [
-  { img: p1, alt: 'A woman working late at a desk under a wall of notes and photos', label: 'A clear timeline', text: 'Every date and next step agreed at the start, so you always know what happens when.' },
-  { img: p2, alt: 'A table crowded with flowers, a lamp and leather bags', label: 'Discovery session', text: 'A deep dive into your story, goals and customers, so every decision after it has a reason.' },
-  { img: p3, alt: 'A typewriter with a sheet of paper that reads Review', label: 'Presentations & reviews', text: 'Four key sessions plus written summaries, so you can review everything in your own time.' },
-  { img: p4, alt: 'A woman sorting through clothes in a shop', label: 'Brand strategy', text: 'Your positioning, key messages and customer journey, mapped from the first scroll to the booking.' },
-  { img: p5, alt: 'A colourful mood board of clothes and accessories', label: 'Visual identity', text: 'Logo, colour palette, typography and guidelines that feel like you and sell like it.' },
-  { img: p6, alt: 'A hand holding a phone with a website open on it', label: 'Custom website', text: 'Designed and built just for you, beautiful on every screen and set up to be found.' },
+  { art: 'timeline', label: 'A clear timeline', text: 'Every date and next step agreed at the start, so you always know what happens when.' },
+  { art: 'discovery', label: 'Discovery session', text: 'A deep dive into your story, goals and customers, so every decision after it has a reason.' },
+  { art: 'reviews', label: 'Presentations & reviews', text: 'Four key sessions plus written summaries, so you can review everything in your own time.' },
+  { art: 'strategy', label: 'Brand strategy', text: 'Your positioning, key messages and customer journey, mapped from the first scroll to the booking.' },
+  { art: 'identity', label: 'Visual identity', text: 'Logo, colour palette, typography and guidelines that feel like you and sell like it.' },
+  { art: 'website', label: 'Custom website', text: 'Designed and built just for you, beautiful on every screen and set up to be found.' },
 ];
+// a small heart, 10 wide, centred on 0 0
+const heart = 'M0 4C-7-1-5-8 0-4C5-8 7-1 0 4Z';
 const run = Array.from({ length: 4 });
 ---
 
@@ -54,7 +50,93 @@ const run = Array.from({ length: 4 });
     {
       items.map((it, i) => (
         <li class="hw-get__item" style={`--col: ${i % 3}`}>
-          <Picture src={it.img} alt={it.alt} sizes="(min-width: 48rem) 213px, 40vw" pictureClass="hw-get__photo" />
+          <div class={`hw-get__photo hw-art hw-art--${it.art}`}>
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              {it.art === 'timeline' && (
+                <>
+                  <rect class="bg" width="200" height="200" />
+                  <rect class="sheet" x="22" y="36" width="156" height="128" rx="8" />
+                  <text class="cap" x="36" y="60">The timeline</text>
+                  <line class="rule" x1="36" y1="70" x2="164" y2="70" />
+                  <text class="small" x="36" y="92">Week 1</text>
+                  <text class="small" x="36" y="116">Week 2</text>
+                  <text class="small" x="36" y="140">Week 3</text>
+                  <rect class="bar-sage" x="78" y="84" width="40" height="10" rx="5" />
+                  <rect class="bar-spice" x="104" y="108" width="34" height="10" rx="5" />
+                  <rect class="bar-wine" x="128" y="132" width="20" height="10" rx="5" />
+                  <path class="heart" d={heart} transform="translate(160 137) scale(1.3)" />
+                </>
+              )}
+              {it.art === 'discovery' && (
+                <>
+                  <rect class="bg" width="200" height="200" />
+                  <g transform="rotate(-4 100 100)">
+                    <rect class="sheet" x="30" y="46" width="140" height="108" rx="6" />
+                    <text class="cap spice" x="46" y="70">Question 01</text>
+                    <text class="serif" x="46" y="102">Tell me</text>
+                    <text class="serif" x="46" y="126">your story…</text>
+                    <text class="small wine" x="46" y="142">our first call</text>
+                  </g>
+                </>
+              )}
+              {it.art === 'reviews' && (
+                <>
+                  <rect class="bg" width="200" height="200" />
+                  <rect class="sheet" x="22" y="58" width="156" height="98" rx="4" />
+                  <text class="script spice" x="100" y="108" text-anchor="middle">The reveal</text>
+                  <circle class="dot-spice" cx="86" cy="130" r="5" />
+                  <circle class="dot-blush" cx="100" cy="130" r="5" />
+                  <circle class="dot-sage" cx="114" cy="130" r="5" />
+                  <text class="tiny" x="32" y="148">04 / 12</text>
+                  <rect class="bubble" x="108" y="30" width="70" height="26" rx="13" />
+                  <path class="bubble" d="M124 54l-4 10 12-9z" />
+                  <text class="cap wine" x="143" y="47" text-anchor="middle">Love it!</text>
+                </>
+              )}
+              {it.art === 'strategy' && (
+                <>
+                  <rect class="bg" width="200" height="200" />
+                  <path class="route" d="M38 150C62 150 62 112 84 112S112 132 126 130 148 70 164 64" />
+                  <circle class="stop" cx="38" cy="150" r="6" />
+                  <circle class="stop" cx="84" cy="112" r="6" />
+                  <circle class="stop" cx="126" cy="130" r="6" />
+                  <path class="heart" d={heart} transform="translate(164 64) scale(1.9)" />
+                  <text class="small" x="38" y="172" text-anchor="middle">Scroll</text>
+                  <text class="small" x="84" y="98" text-anchor="middle">Look</text>
+                  <text class="small" x="126" y="152" text-anchor="middle">Trust</text>
+                  <text class="small" x="164" y="46" text-anchor="middle">Book</text>
+                </>
+              )}
+              {it.art === 'identity' && (
+                <>
+                  <rect class="bg" width="200" height="200" />
+                  <text class="big" x="100" y="112" text-anchor="middle">Aa</text>
+                  <circle class="dot-spice" cx="58" cy="146" r="11" />
+                  <circle class="dot-wine" cx="86" cy="146" r="11" />
+                  <circle class="dot-blush" cx="114" cy="146" r="11" />
+                  <circle class="dot-sage" cx="142" cy="146" r="11" />
+                  <text class="tiny" x="100" y="178" text-anchor="middle">Logo · colour · type</text>
+                </>
+              )}
+              {it.art === 'website' && (
+                <>
+                  <rect class="bg" width="200" height="200" />
+                  <rect class="phone" x="64" y="22" width="72" height="156" rx="12" />
+                  <rect class="sheet" x="69" y="30" width="62" height="140" rx="7" />
+                  <rect class="phone" x="92" y="34" width="16" height="3" rx="1.5" />
+                  <rect class="bar-spice" x="74" y="44" width="52" height="42" rx="4" />
+                  <text class="script paper" x="100" y="71" text-anchor="middle">Hello</text>
+                  <rect class="line" x="74" y="94" width="52" height="4" rx="2" />
+                  <rect class="line" x="74" y="102" width="40" height="4" rx="2" />
+                  <rect class="line" x="74" y="110" width="46" height="4" rx="2" />
+                  <rect class="bar-wine" x="80" y="122" width="40" height="13" rx="6.5" />
+                  <text class="tiny paper" x="100" y="131" text-anchor="middle">Book now</text>
+                  <rect class="dot-blush" x="74" y="143" width="24" height="20" rx="3" />
+                  <rect class="dot-rose" x="102" y="143" width="24" height="20" rx="3" />
+                </>
+              )}
+            </svg>
+          </div>
           <h3 class="hw-get__label">{it.label}</h3>
           <p class="hw-get__text">{it.text}</p>
         </li>
@@ -128,12 +210,126 @@ const run = Array.from({ length: 4 });
     display: block;
     border: 10px solid var(--color-paper);
   }
-  .hw-get__item :global(.hw-get__photo img) {
+  .hw-art svg {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
     height: auto;
-    object-fit: cover;
+    aspect-ratio: 1;
+  }
+  /* the drawings: each card its own colour, the pieces from the brand's tokens */
+  .hw-art .bg {
+    fill: var(--color-paper);
+  }
+  .hw-art--timeline .bg {
+    fill: var(--color-petal);
+  }
+  .hw-art--discovery .bg {
+    fill: var(--color-spice);
+  }
+  .hw-art--reviews .bg {
+    fill: var(--color-wine);
+  }
+  .hw-art--strategy .bg {
+    fill: var(--color-rose);
+  }
+  .hw-art--website .bg {
+    fill: var(--color-blush);
+  }
+  .hw-art .sheet {
+    fill: var(--color-paper);
+  }
+  .hw-art--timeline .sheet {
+    fill: var(--color-white);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+  }
+  .hw-art .rule {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    opacity: 0.25;
+  }
+  .hw-art text {
+    fill: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  .hw-art .cap {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hw-art .small {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hw-art .tiny {
+    font-size: 7.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hw-art .serif {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 24px;
+  }
+  .hw-art .script {
+    font-family: var(--font-script);
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+  .hw-art--website .script {
+    font-size: 20px;
+  }
+  .hw-art .big {
+    font-family: var(--font-display);
+    font-size: 84px;
+  }
+  .hw-art .spice,
+  .hw-art .heart,
+  .hw-art .bar-spice,
+  .hw-art .dot-spice {
+    fill: var(--color-spice);
+  }
+  .hw-art .wine,
+  .hw-art .bar-wine,
+  .hw-art .dot-wine {
+    fill: var(--color-wine);
+  }
+  .hw-art .bar-sage,
+  .hw-art .dot-sage {
+    fill: var(--color-sage-deep);
+  }
+  .hw-art .dot-blush,
+  .hw-art .bubble {
+    fill: var(--color-blush);
+  }
+  .hw-art .dot-rose {
+    fill: var(--color-rose);
+  }
+  .hw-art .paper {
+    fill: var(--color-paper);
+  }
+  .hw-art .phone {
+    fill: var(--color-ink);
+  }
+  .hw-art .line {
+    fill: var(--color-ink);
+    opacity: 0.22;
+  }
+  .hw-art .route {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+  .hw-art .stop {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+  }
+  .hw-art--reviews .dot-blush {
+    fill: var(--color-blush);
   }
   .hw-get__label {
     margin: calc(14 * var(--u)) 0 0;

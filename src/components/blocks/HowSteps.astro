@@ -1,7 +1,9 @@
 ---
 // The three steps (frame howitworks-1440): The Spark, The Bridge, The Spice (the owner's method) on wine, each a number, a script
-// title, a paragraph and "What you get", beside the photo collage (the frame shows the same collage three
-// times; per-step photos are still to come). Text and collage swap sides on the middle step.
+// title, a paragraph and "What you get", beside a collage of its own (owner's request, in place of the frame's
+// stranger's photos): two photos in cream frames and a small card with a script word, built in HTML so it stays
+// sharp; the owner's own photo and work only. Text and collage swap sides on the middle step, and so do the
+// collage's pieces.
 // The words are the frame's.
 // Motion (owner's request, as on the links page): the whole screen turns wine as the steps come in and back
 // to cream as they leave: a fixed layer behind the page (the page wrapper isolates it; this section must not
@@ -11,7 +13,12 @@
 // scrolls through it, and each step takes the place of the one before: the current one rises out and fades,
 // the next rises in from below. Without support (or under reduced motion) the steps sit one under the other.
 import Picture from '../ui/Picture.astro';
-import collage from '../../assets/images/hiw-collage.png';
+import me from '../../assets/images/hiw-spark-me.jpg';
+import book from '../../assets/images/about-book.jpg';
+import screens from '../../assets/projects/igralishte-app-screens.jpg';
+import moodboard from '../../assets/projects/igralishte-moodboard.jpg';
+import identity from '../../assets/projects/igralishte-identity.jpg';
+import wordmark from '../../assets/projects/igralishte-wordmark.jpg';
 
 const steps = [
   {
@@ -19,18 +26,21 @@ const steps = [
     title: 'The Spark',
     text: 'Every project starts with a conversation about you: your story, your values, your goals and the people you want to reach. I dig into your business, your competitors and your customers, and into the moments where they fall in love with you or quietly drift away. This is where we find the spark that makes your business impossible to copy.',
     get: 'What you get: a clear picture of who you are, and exactly who you’re for.',
+    collage: { big: me, small: book, card: 'your story', tone: 'spice' },
   },
   {
     n: '2/3',
     title: 'The Bridge',
     text: 'Now I build the bridge between your business and the people you want to reach. I turn everything we discovered into a strategy: how you’re positioned, what makes you different, and the key messages your customers need to hear. Then I map the journey from first scroll to booking, so every page has a job and every button knows where it’s going. No guessing, just a clear direction made for you.',
     get: 'What you get: your positioning, your message and a website plan built to sell.',
+    collage: { big: screens, small: moodboard, card: 'the plan', tone: 'petal' },
   },
   {
     n: '3/3',
     title: 'The Spice',
     text: 'This is where it all comes to life. Your logo, colour palette, typography and brand guidelines, then a custom website designed and built around them. Every page works beautifully on mobile, is set up to be found on Google and sounds like you. The result is a brand that looks as good as what you sell.',
     get: 'What you get: a signature brand and website, ready to launch and ready to sell.',
+    collage: { big: identity, small: wordmark, card: 'the reveal', tone: 'rose' },
   },
 ];
 ---
@@ -51,12 +61,15 @@ const steps = [
             <p class="hw-step__p">{s.text}</p>
             <p class="hw-step__p hw-step__get">{s.get}</p>
           </div>
-          <Picture
-            src={collage}
-            alt={i === 0 ? 'Photos in white frames: a woman in a glittering star headpiece and sunglasses, a woman holding up a small gold mirror, and a card that reads FAQ' : ''}
-            sizes="(min-width: 48rem) 411px, 80vw"
-            pictureClass="hw-step__collage"
-          />
+          <div class={`hw-step__collage hw-collage hw-collage--${s.collage.tone}`} aria-hidden="true">
+            <div class="hw-collage__big">
+              <Picture src={s.collage.big} alt="" widths={[260, 520]} sizes="(min-width: 48rem) 260px, 40vw" />
+            </div>
+            <div class="hw-collage__small">
+              <Picture src={s.collage.small} alt="" widths={[200, 400]} sizes="(min-width: 48rem) 195px, 30vw" />
+            </div>
+            <p class="hw-collage__card">{s.collage.card}</p>
+          </div>
         </li>
       ))
     }
@@ -126,10 +139,82 @@ const steps = [
     flex: none;
     width: calc(411 * var(--u));
   }
-  .hw-step :global(.hw-step__collage img) {
+  /* The collage: a square-ish stage (the frame's 411 × 403) its three pieces are placed on in percent, so it
+     scales as one; the cream frames and the card's word are sized from the stage's width */
+  .hw-collage {
+    position: relative;
+    aspect-ratio: 411 / 403;
+    container-type: inline-size;
+  }
+  .hw-collage__big,
+  .hw-collage__small,
+  .hw-collage__card {
+    position: absolute;
+    margin: 0;
+    border: 2.4cqw solid var(--color-paper);
+    background: var(--color-paper);
+  }
+  .hw-collage__big {
+    left: 1%;
+    top: 2%;
+    width: 62%;
+    height: 82%;
+    rotate: -3deg;
+  }
+  .hw-collage__small {
+    left: 52%;
+    top: 4%;
+    width: 46%;
+    height: 54%;
+    rotate: 6deg;
+  }
+  .hw-collage__card {
+    left: 44%;
+    top: 56%;
+    width: 42%;
+    height: 41%;
+    rotate: 4deg;
+    display: grid;
+    place-items: center;
+    padding: 0 4%;
+    font-family: var(--font-script);
+    font-size: 14cqw;
+    line-height: 1;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  .hw-collage--spice .hw-collage__card {
+    background: var(--color-spice);
+    color: var(--color-petal);
+  }
+  .hw-collage--petal .hw-collage__card {
+    background: var(--color-petal);
+    color: var(--color-wine);
+  }
+  .hw-collage--rose .hw-collage__card {
+    background: var(--color-rose);
+    color: var(--color-wine);
+  }
+  /* The Bridge: the pieces mirrored, as its words and collage swap sides */
+  .hw-step--flip .hw-collage__big {
+    left: auto;
+    right: 1%;
+    rotate: 3deg;
+  }
+  .hw-step--flip .hw-collage__small {
+    left: 2%;
+    rotate: -6deg;
+  }
+  .hw-step--flip .hw-collage__card {
+    left: 14%;
+    rotate: -4deg;
+  }
+  .hw-collage :global(picture),
+  .hw-collage :global(img) {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* Tablet: a little narrower, the same two columns */
