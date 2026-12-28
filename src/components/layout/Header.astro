@@ -113,6 +113,11 @@ const current = cleanPath(Astro.url.pathname);
     // its own (Chrome on iPhone settles the page and its toolbar after a refresh) doesn't hide it (owner's
     // reports, phones)
     let touched = false;
+    // Chrome and the Google app on iPhone put a refreshed page's top under their address bar, where the header
+    // can't be reached even at the very top (owner's report): after a refresh there, the header shows on its
+    // bar until the visitor scrolls
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const pinAfterReload = nav?.type === 'reload' && /CriOS|GSA\//.test(navigator.userAgent);
     const touch = () => (touched = true);
     for (const type of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(type, touch, { passive: true, once: true });
     const quiet = [...document.querySelectorAll<HTMLElement>('[data-header-quiet]')].map((el) => ({
@@ -128,7 +133,7 @@ const current = cleanPath(Astro.url.pathname);
     const update = () => {
       const y = window.scrollY;
       const height = header.offsetHeight;
-      if (y <= height && (touched || y <= 0)) {
+      if (y <= height && (touched || (y <= 0 && !pinAfterReload))) {
         header.classList.remove('is-floating', 'is-hidden', 'is-animated');
         header.style.height = '';
       } else {
