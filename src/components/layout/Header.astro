@@ -133,14 +133,21 @@ const current = cleanPath(Astro.url.pathname);
     const update = () => {
       const y = window.scrollY;
       const height = header.offsetHeight;
-      if (y <= height && (touched || (y <= 0 && !pinAfterReload))) {
+      const up = y < lastY - 4;
+      const floating = header.classList.contains('is-floating');
+      // At the very top it sits in its place. A little way down it scrolls away with the page, until the visitor
+      // scrolls back up: then it comes back on its bar at once, as further down (owner's recording: in Chrome on
+      // iPhone, whose address bar is at the top, a small scroll left it out of reach under the address bar)
+      const atTop = y <= 0 && (touched || !pinAfterReload);
+      const scrollingAway = y <= height && touched && !floating && !up;
+      if (atTop || scrollingAway) {
         header.classList.remove('is-floating', 'is-hidden', 'is-animated');
         header.style.height = '';
       } else {
-        if (!header.classList.contains('is-floating')) {
+        if (!floating) {
           header.style.height = `${height}px`; // keep its space in the page
           header.classList.add('is-floating');
-          if (touched) header.classList.add('is-hidden');
+          if (touched && !up) header.classList.add('is-hidden');
           // slide only once it is already tucked away, so it never flashes in while switching
           requestAnimationFrame(() => header.classList.add('is-animated'));
         } else if (isQuiet(height) && !header.contains(document.activeElement)) {
@@ -172,30 +179,6 @@ const current = cleanPath(Astro.url.pathname);
       setTimeout(update, 300);
       setTimeout(update, 1000);
     });
-    // TEMPORARY readout for finding the refresh problem in Chrome on iPhone: only with ?hdebug in the address
-    if (location.search.includes('hdebug')) {
-      const box = document.createElement('pre');
-      box.style.cssText =
-        'position:fixed;left:8px;bottom:90px;z-index:999;margin:0;padding:8px;background:#000;color:#fff;font:12px/1.35 monospace;white-space:pre-wrap;max-width:70vw;pointer-events:none';
-      document.body.append(box);
-      const t0 = performance.now();
-      const show = () => {
-        const vv = window.visualViewport;
-        const bar = header.querySelector('.site-header__bar')!.getBoundingClientRect();
-        box.textContent = [
-          't ' + Math.round(performance.now() - t0),
-          'ua ' + (/CriOS/.test(navigator.userAgent) ? 'CriOS ' : '') + (/GSA\//.test(navigator.userAgent) ? 'GSA' : ''),
-          'nav ' + (nav?.type ?? '?') + ' pin ' + pinAfterReload + ' touched ' + touched,
-          'y ' + Math.round(window.scrollY) + ' ih ' + innerHeight + ' sh ' + screen.height,
-          'vv ' + (vv ? [vv.offsetTop, vv.pageTop, Math.round(vv.height)].map(Math.round).join(' ') : '-'),
-          'bar ' + Math.round(bar.top) + ' ' + Math.round(bar.height),
-          'doc ' + Math.round(document.documentElement.getBoundingClientRect().top),
-          header.className.replace('site-header', '').trim() || 'default',
-        ].join('\n');
-      };
-      show();
-      setInterval(show, 250);
-    }
     // Keyboard users tabbing into the header always see it
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   }
