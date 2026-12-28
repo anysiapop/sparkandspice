@@ -180,6 +180,15 @@ import seal from '../../assets/images/wax-seal-monogram.png';
     }
   }
 
+  /* tablets (iPad mini included): the heading only as wide as the script name, so "the" starts at its left
+     edge, "method" ends at its right and the whole lockup sits in the middle of the card (owner's report:
+     the name sat to the left) */
+  @media (min-width: 37.5rem) and (max-width: 74.99rem) {
+    .hw-hero__title {
+      width: fit-content;
+      max-width: 90%;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     /* Arrival: "the" drops in, the name writes itself on from left to right, "method" rises; then the seal
        is pressed on. Played on every visit, intro or not. */
