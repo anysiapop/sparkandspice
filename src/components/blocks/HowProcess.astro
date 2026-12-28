@@ -54,7 +54,7 @@ const stages = [
       sessions and progress updates in between, so your project moves fast without ever feeling rushed.
     </p>
   </div>
-  <ol class="hw-cards" data-hw-cards>
+  <ol class="hw-cards" data-hw-cards data-header-quiet="(max-width: 47.99rem)">
     {
       stages.map((s, i) => (
         <li class:list={['hw-card', `hw-card--${s.colour}`]} style={`--i: ${i}`} data-hw-card>
@@ -84,7 +84,14 @@ const stages = [
     const hold = root.parentElement?.nextElementSibling as HTMLElement | null;
     const intro = root.parentElement?.querySelector<HTMLElement>('[data-hw-intro]') ?? null;
     const GAP = 32;
+    // The screen's height with the browser's bars showing (100svh): on phones the address bar comes and goes
+    // while scrolling, and measuring the live height re-laid the pile out mid-scroll, so the cards jumped on
+    // the way back up (owner's report)
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
+    document.body.append(probe);
     const layout = () => {
+      const screenH = probe.offsetHeight || innerHeight;
       root.classList.remove('is-stacked');
       hold?.classList.remove('is-stacked');
       intro?.classList.remove('is-held');
@@ -108,7 +115,7 @@ const stages = [
       const INTRO_TOP = intro ? parseFloat(getComputedStyle(intro).top) || 0 : 0;
       intro?.classList.remove('is-held');
       const below = INTRO_TOP + introH + GAP;
-      const roomHeld = innerHeight - below - 16 - piles;
+      const roomHeld = screenH - below - 16 - piles;
       if (intro && content <= roomHeld) {
         const cardH = Math.min(tallest, roomHeld);
         const stackBottom = below + cardH + piles;
@@ -127,13 +134,13 @@ const stages = [
         return;
       }
 
-      const room = innerHeight - 32 - piles;
+      const room = screenH - 32 - piles;
       if (content > room) return;
       const cardH = Math.min(tallest, room);
       const stack = cardH + piles;
       root.style.setProperty('--card-h', cardH + 'px');
       root.style.setProperty('--step', step + 'px');
-      root.style.setProperty('--stack-top', Math.max(16, Math.round((innerHeight - stack) / 2)) + 'px');
+      root.style.setProperty('--stack-top', Math.max(16, Math.round((screenH - stack) / 2)) + 'px');
       root.classList.add('is-stacked');
       hold?.classList.add('is-stacked');
     };
@@ -164,8 +171,14 @@ const stages = [
       },
       { passive: true },
     );
+    // On touch screens only a change of width (turning the phone) lays the pile out again: the height changes
+    // with the address bar while scrolling
     let timer = 0;
+    let lastW = innerWidth;
+    const touch = matchMedia('(pointer: coarse)');
     addEventListener('resize', () => {
+      if (touch.matches && innerWidth === lastW) return;
+      lastW = innerWidth;
       clearTimeout(timer);
       timer = window.setTimeout(layout, 150);
     });

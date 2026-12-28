@@ -108,6 +108,12 @@ const current = cleanPath(Astro.url.pathname);
   if (header) {
     let lastY = window.scrollY;
     let ticking = false;
+    // Until the visitor scrolls themself, a page that opens part way down (a refresh: the browser puts it back
+    // where it was) shows the header on its bar instead of tucking it away, so it never stays out of sight
+    // above the screen (owner's report, phones)
+    let touched = false;
+    const touch = () => (touched = true);
+    for (const type of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(type, touch, { passive: true, once: true });
     const quiet = [...document.querySelectorAll<HTMLElement>('[data-header-quiet]')].map((el) => ({
       el,
       mq: window.matchMedia(el.dataset.headerQuiet || 'all'),
@@ -127,7 +133,8 @@ const current = cleanPath(Astro.url.pathname);
       } else {
         if (!header.classList.contains('is-floating')) {
           header.style.height = `${height}px`; // keep its space in the page
-          header.classList.add('is-floating', 'is-hidden');
+          header.classList.add('is-floating');
+          if (touched) header.classList.add('is-hidden');
           // slide only once it is already tucked away, so it never flashes in while switching
           requestAnimationFrame(() => header.classList.add('is-animated'));
         } else if (isQuiet(height) && !header.contains(document.activeElement)) {
@@ -151,6 +158,8 @@ const current = cleanPath(Astro.url.pathname);
       },
       { passive: true },
     );
+    // the page may open (or come back from the history) part way down without a scroll event
+    addEventListener('pageshow', () => requestAnimationFrame(update));
     // Keyboard users tabbing into the header always see it
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   }
