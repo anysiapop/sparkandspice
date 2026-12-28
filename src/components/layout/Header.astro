@@ -108,9 +108,10 @@ const current = cleanPath(Astro.url.pathname);
   if (header) {
     let lastY = window.scrollY;
     let ticking = false;
-    // Until the visitor scrolls themself, a page that opens part way down (a refresh: the browser puts it back
-    // where it was) shows the header on its bar instead of tucking it away, so it never stays out of sight
-    // above the screen (owner's report, phones)
+    // Until the visitor scrolls themself, the header is never tucked away: a page that opens part way down (a
+    // refresh: the browser puts it back where it was) shows it on its bar, and the scrolling a browser does on
+    // its own (Chrome on iPhone settles the page and its toolbar after a refresh) doesn't hide it (owner's
+    // reports, phones)
     let touched = false;
     const touch = () => (touched = true);
     for (const type of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(type, touch, { passive: true, once: true });
@@ -139,7 +140,7 @@ const current = cleanPath(Astro.url.pathname);
           requestAnimationFrame(() => header.classList.add('is-animated'));
         } else if (isQuiet(height) && !header.contains(document.activeElement)) {
           header.classList.add('is-hidden');
-        } else if (y > lastY + 4) {
+        } else if (touched && y > lastY + 4) {
           header.classList.add('is-hidden');
         } else if (y < lastY - 4) {
           header.classList.remove('is-hidden');
