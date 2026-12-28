@@ -34,8 +34,15 @@ import seal from '../../assets/images/wax-seal-monogram.png';
   const hero = document.querySelector<HTMLElement>('[data-hw-hero]');
   const media = document.querySelector<HTMLElement>('[data-hw-media]');
 
+  // Phones play the photo's opening in CSS (hw-open below), so it starts with the first frame even before
+  // this script has loaded (owner's report: on a first visit the photo showed in its card, then jumped)
+  const phone = window.matchMedia('(max-width: 47.99rem)').matches;
+  if (hero && phone && !reduce) {
+    hero.classList.add('is-intro');
+    setTimeout(() => hero.classList.remove('is-intro'), 2000);
+  }
   // The landing hero's intro: only when the page opens at the top
-  if (hero && media && !reduce && window.scrollY < 10) {
+  if (hero && media && !reduce && !phone && window.scrollY < 10) {
     const rect = media.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;
     const vh = window.innerHeight;
@@ -188,6 +195,13 @@ import seal from '../../assets/images/wax-seal-monogram.png';
     .hw-hero__method {
       animation: hw-rise 1000ms var(--ease-out-soft) 1300ms both;
     }
+    /* phones: the photo fills the screen (the card sits 80 from the top under the header, 12 from the
+       sides), holds, then shrinks into the card; the same timing as the script's intro on larger screens */
+    @media (max-width: 47.99rem) {
+      .hw-hero__media {
+        animation: hw-open 1900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+      }
+    }
     .hw-hero__seal {
       animation: hw-stamp 700ms cubic-bezier(0.3, 1.4, 0.5, 1) 1900ms both;
     }
@@ -200,6 +214,23 @@ import seal from '../../assets/images/wax-seal-monogram.png';
         animation-timeline: scroll(root);
         animation-range: 0px 80svh;
       }
+    }
+  }
+  @keyframes hw-open {
+    0%,
+    50% {
+      top: -80px;
+      left: -12px;
+      width: 100vw;
+      height: max(100svh, 100%);
+      border-radius: 0;
+    }
+    100% {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-xl);
     }
   }
   @keyframes hw-drop {
