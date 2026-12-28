@@ -19,6 +19,7 @@ import screens from '../../assets/projects/igralishte-app-screens.jpg';
 import moodboard from '../../assets/projects/igralishte-moodboard.jpg';
 import identity from '../../assets/projects/igralishte-identity.jpg';
 import wordmark from '../../assets/projects/igralishte-wordmark.jpg';
+import { collageViewBox, collageWords } from '../../lib/collage-words';
 
 const steps = [
   {
@@ -26,21 +27,21 @@ const steps = [
     title: 'The Spark',
     text: 'Every project starts with a conversation about you: your story, your values, your goals and the people you want to reach. I dig into your business, your competitors and your customers, and into the moments where they fall in love with you or quietly drift away. This is where we find the spark that makes your business impossible to copy.',
     get: 'What you get: a clear picture of who you are, and exactly who you’re for.',
-    collage: { big: me, small: book, card: 'your story', tone: 'spice', nudge: { y: -0.43, x: [-0.01, -0.07] } },
+    collage: { big: me, small: book, card: 'your story', tone: 'spice' },
   },
   {
     n: '2/3',
     title: 'The Bridge',
     text: 'Now I build the bridge between your business and the people you want to reach. I turn everything we discovered into a strategy: how you’re positioned, what makes you different, and the key messages your customers need to hear. Then I map the journey from first scroll to booking, so every page has a job and every button knows where it’s going. No guessing, just a clear direction made for you.',
     get: 'What you get: your positioning, your message and a website plan built to sell.',
-    collage: { big: screens, small: moodboard, card: 'the plan', tone: 'petal', nudge: { y: -0.21, x: [-0.05, 0.09] } },
+    collage: { big: screens, small: moodboard, card: 'the plan', tone: 'petal' },
   },
   {
     n: '3/3',
     title: 'The Spice',
     text: 'This is where it all comes to life. Your logo, colour palette, typography and brand guidelines, then a custom website designed and built around them. Every page works beautifully on mobile, is set up to be found on Google and sounds like you. The result is a brand that looks as good as what you sell.',
     get: 'What you get: a signature brand and website, ready to launch and ready to sell.',
-    collage: { big: identity, small: wordmark, card: 'the reveal', tone: 'rose', nudge: { y: -0.04, x: [-0.1, -0.28] } },
+    collage: { big: identity, small: wordmark, card: 'the reveal', tone: 'rose' },
   },
 ];
 ---
@@ -68,13 +69,9 @@ const steps = [
             <div class="hw-collage__small">
               <Picture src={s.collage.small} alt="" widths={[200, 400]} sizes="(min-width: 48rem) 195px, 30vw" />
             </div>
-            <p class="hw-collage__card">
-              <span class="hw-collage__words" style={`--ny: ${s.collage.nudge.y}em`}>
-                {s.collage.card.split(' ').map((w, k) => (
-                  <span style={`--nx: ${s.collage.nudge.x[k]}em`}>{w}</span>
-                ))}
-              </span>
-            </p>
+            <div class="hw-collage__card">
+              <svg viewBox={collageViewBox} focusable="false" set:html={collageWords[s.collage.card]} />
+            </div>
           </div>
         </li>
       ))
@@ -180,27 +177,15 @@ const steps = [
     width: 42%;
     height: 41%;
     rotate: 4deg;
-    display: grid;
-    place-items: center;
-    padding: 0 4%;
-    font-family: var(--font-script);
-    font-size: 14cqw;
-    line-height: 1;
-    letter-spacing: 0;
-    text-align: center;
   }
-  /* The two words as two pieces, close together (owner's request): each centred on its own letters, then the
-     pair centred in the card. The script's tails (the y's, the swash on "reveal") pull the letters off their
-     boxes, so each word moves by its own measured amount, in em, and so does the pair: centred at every size */
-  .hw-collage__words {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    translate: 0 var(--ny, 0);
-  }
-  .hw-collage__words > span {
-    line-height: 0.62;
-    translate: var(--nx, 0) 0;
+  /* The two words, close together and each centred on its own letters, the pair centred in the card (owner's
+     requests): drawn from the script font's outlines (scripts/collage-words.mjs), as text the browser centred
+     each word by its spacing and the swashes pulled it off centre */
+  .hw-collage__card svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
   }
   .hw-collage--spice .hw-collage__card {
     background: var(--color-spice);
