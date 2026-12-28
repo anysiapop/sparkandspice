@@ -80,18 +80,40 @@ const steps = [
 </section>
 
 <script>
-  // Phones: is the screen tall enough to hold the steps one at a time? Judged on 100svh (the bars showing), and
-  // again only when the width changes, so the browser's toolbars never switch it mid-scroll
+  // Phones: the steps are held one at a time on a screen-high stage, so each must fit the screen with the
+  // browser's bars showing (100svh: Chrome on iPhone's toolbars take a lot of it). Where one doesn't, the stage
+  // starts nearer the top (the header stays tucked away over the steps) and then its collage gets smaller;
+  // only if even a small collage won't do are the steps shown one under the other (data-short). Judged once,
+  // and again only when the width changes, so the toolbars coming and going never switch it mid-scroll
+  // (owner's recording: they fell out of their stage while scrolling up)
   const steps = document.querySelector<HTMLElement>('.hw-steps');
   if (steps) {
     const probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
     document.body.append(probe);
     const phone = window.matchMedia('(max-width: 47.99rem)');
+    const items = [...steps.querySelectorAll<HTMLElement>('.hw-step')];
+    const GAP = 20; // between the collage and the words (CSS)
+    const FOOT = 12; // room under the step
+    const RATIO = 403 / 411; // the collage's height to its width
     const decide = () => {
-      steps.toggleAttribute('data-short', phone.matches && probe.offsetHeight < 656); // 41rem
+      steps.style.removeProperty('--hw-pad');
+      items.forEach((it) => it.style.removeProperty('--hw-cw'));
+      if (!phone.matches) return steps.removeAttribute('data-short');
+      const screen = probe.offsetHeight;
+      const natural = Math.min(items[0].clientWidth * 0.52, 200);
+      const texts = items.map((it) => it.querySelector<HTMLElement>('.hw-step__text')!.offsetHeight);
+      const need = Math.max(...texts) + GAP + natural * RATIO;
+      const pad = Math.max(24, Math.min(72, screen - FOOT - need));
+      const widths = texts.map((t) => Math.min(natural, (screen - pad - FOOT - t - GAP) / RATIO));
+      const fits = Math.min(...widths) >= 96;
+      steps.toggleAttribute('data-short', !fits);
+      if (!fits) return;
+      steps.style.setProperty('--hw-pad', pad + 'px');
+      items.forEach((it, i) => it.style.setProperty('--hw-cw', Math.floor(widths[i]) + 'px'));
     };
     decide();
+    document.fonts.ready.then(decide);
     let lastW = innerWidth;
     addEventListener('resize', () => {
       if (innerWidth === lastW) return;
@@ -364,8 +386,8 @@ const steps = [
   }
   /* One step at a time: the list is a stage the height of the screen, held while the section (three
      screens' worth of scroll) passes; the steps share its one place and take turns. On phones the
-     choice is made once, on the screen's height with the browser's bars showing (the script below marks a
-     phone too short with data-short): a height media query flipped while scrolling up in Chrome on iPhone,
+     script below fits each step to the screen's height with the browser's bars showing (a smaller start and
+     collage) and marks a phone too short even so with data-short: a height media query flipped while scrolling up in Chrome on iPhone,
      whose toolbars come back and shorten the screen, and the steps fell out of their stage (owner's report) */
   @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 36rem),
     (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
@@ -424,7 +446,7 @@ const steps = [
         }
         .hw-steps:not([data-short]) .hw-steps__list {
           align-items: start;
-          padding-top: 72px;
+          padding-top: var(--hw-pad, 72px);
         }
         /* the first step's words wait for the wine, so they never show cream on cream */
         .hw-steps:not([data-short]) .hw-step:first-child .hw-step__text {
@@ -437,7 +459,7 @@ const steps = [
           gap: 20px;
         }
         .hw-steps:not([data-short]) .hw-step :global(.hw-step__collage) {
-          width: min(52%, 200px);
+          width: var(--hw-cw, min(52%, 200px));
         }
       }
       .hw-steps:not([data-short]) .hw-step:nth-child(1) {
