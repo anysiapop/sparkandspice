@@ -15,8 +15,11 @@ items:
   - A full visual identity, with brand guidelines
   - A custom website, handed over ready to use
 image:
-  src: ../../assets/services/complete-brand.jpg
-  alt: A woman with pink eye make-up and space buns behind a red wordmark
+  src: ../../assets/services/complete-tray.jpg
+  alt: "A card reading \"the full experience, xoxo\" with an S&S seal, beside a martini on a silver tray"
+heroImage:
+  src: ../../assets/services/complete-tray-wide.jpg
+  alt: "A card reading \"the full experience, xoxo\" with an S&S seal, beside a martini on a silver tray"
 heading:
   top: Your whole brand, built
   card: from one story
