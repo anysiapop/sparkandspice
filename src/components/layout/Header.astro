@@ -113,6 +113,7 @@ const current = cleanPath(Astro.url.pathname);
     // its own (Chrome on iPhone settles the page and its toolbar after a refresh) doesn't hide it (owner's
     // reports, phones)
     let touched = false;
+    const phoneMq = window.matchMedia('(max-width: 47.99rem)');
     // Chrome and the Google app on iPhone put a refreshed page's top under their address bar, where the header
     // can't be reached even at the very top (owner's report): after a refresh there, the header shows on its
     // bar until the visitor scrolls
@@ -139,7 +140,10 @@ const current = cleanPath(Astro.url.pathname);
       // scrolls back up: then it comes back on its bar at once, as further down (owner's recording: in Chrome on
       // iPhone, whose address bar is at the top, a small scroll left it out of reach under the address bar)
       const atTop = y <= 0 && (touched || !pinAfterReload);
-      const scrollingAway = y <= height && touched && !floating && !up;
+      // Phones: near the top (within its own height) it never leaves the screen; it stays on its bar, so it can
+      // always be reached there (Chrome on iPhone: owner's reports)
+      const nearTop = phoneMq.matches && y > 0 && y <= height;
+      const scrollingAway = !phoneMq.matches && y <= height && touched && !floating && !up;
       if (atTop || scrollingAway) {
         header.classList.remove('is-floating', 'is-hidden', 'is-animated');
         header.style.height = '';
@@ -147,9 +151,11 @@ const current = cleanPath(Astro.url.pathname);
         if (!floating) {
           header.style.height = `${height}px`; // keep its space in the page
           header.classList.add('is-floating');
-          if (touched && !up) header.classList.add('is-hidden');
+          if (touched && !up && !nearTop) header.classList.add('is-hidden');
           // slide only once it is already tucked away, so it never flashes in while switching
           requestAnimationFrame(() => header.classList.add('is-animated'));
+        } else if (nearTop) {
+          header.classList.remove('is-hidden');
         } else if (isQuiet(height) && !header.contains(document.activeElement)) {
           header.classList.add('is-hidden');
         } else if (touched && y > lastY + 4) {
