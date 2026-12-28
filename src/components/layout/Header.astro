@@ -108,19 +108,19 @@ const current = cleanPath(Astro.url.pathname);
   if (header) {
     let lastY = window.scrollY;
     let ticking = false;
-    // Until the visitor scrolls themself, the header is never tucked away: a page that opens even a little way
-    // down (a refresh: the browser puts it back where it was) shows it on its bar, and the scrolling a browser does on
-    // its own (Chrome on iPhone settles the page and its toolbar after a refresh) doesn't hide it (owner's
-    // reports, phones)
+    // Until the visitor scrolls themself, the header is never tucked away: a page that opens further down (a
+    // refresh, the history) shows it on its bar, and the scrolling a browser does on its own doesn't hide it
     let touched = false;
-    const phoneMq = window.matchMedia('(max-width: 47.99rem)');
-    // Chrome and the Google app on iPhone put a refreshed page's top under their address bar, where the header
-    // can't be reached even at the very top (owner's report): after a refresh there, the header shows on its
-    // bar until the visitor scrolls
-    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    const pinAfterReload = nav?.type === 'reload' && /CriOS|GSA\//.test(navigator.userAgent);
     const touch = () => (touched = true);
     for (const type of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(type, touch, { passive: true, once: true });
+    // Chrome and the Google app on iPhone (address bar at the top) put a refreshed page back a little way down,
+    // the header under their address bar, out of reach (owner's reports and recording): after a refresh there,
+    // a page that comes back near the top goes to the very top, so the header is in its own place
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const toTopAfterReload = nav?.type === 'reload' && /CriOS|GSA\//.test(navigator.userAgent);
+    const settleTop = () => {
+      if (!touched && window.scrollY > 0 && window.scrollY <= header.offsetHeight * 3) window.scrollTo(0, 0);
+    };
     const quiet = [...document.querySelectorAll<HTMLElement>('[data-header-quiet]')].map((el) => ({
       el,
       mq: window.matchMedia(el.dataset.headerQuiet || 'all'),
@@ -134,28 +134,17 @@ const current = cleanPath(Astro.url.pathname);
     const update = () => {
       const y = window.scrollY;
       const height = header.offsetHeight;
-      const up = y < lastY - 4;
-      const floating = header.classList.contains('is-floating');
-      // At the very top it sits in its place. A little way down it scrolls away with the page, until the visitor
-      // scrolls back up: then it comes back on its bar at once, as further down (owner's recording: in Chrome on
-      // iPhone, whose address bar is at the top, a small scroll left it out of reach under the address bar)
-      const atTop = y <= 0 && (touched || !pinAfterReload);
-      // Phones: near the top (within its own height) it never leaves the screen; it stays on its bar, so it can
-      // always be reached there (Chrome on iPhone: owner's reports)
-      const nearTop = phoneMq.matches && y > 0 && y <= height;
-      const scrollingAway = !phoneMq.matches && y <= height && touched && !floating && !up;
-      if (atTop || scrollingAway) {
+      // within its own height it sits in its place and scrolls with the page
+      if (y <= height) {
         header.classList.remove('is-floating', 'is-hidden', 'is-animated');
         header.style.height = '';
       } else {
-        if (!floating) {
+        if (!header.classList.contains('is-floating')) {
           header.style.height = `${height}px`; // keep its space in the page
           header.classList.add('is-floating');
-          if (touched && !up && !nearTop) header.classList.add('is-hidden');
+          if (touched) header.classList.add('is-hidden');
           // slide only once it is already tucked away, so it never flashes in while switching
           requestAnimationFrame(() => header.classList.add('is-animated'));
-        } else if (nearTop) {
-          header.classList.remove('is-hidden');
         } else if (isQuiet(height) && !header.contains(document.activeElement)) {
           header.classList.add('is-hidden');
         } else if (touched && y > lastY + 4) {
@@ -177,13 +166,15 @@ const current = cleanPath(Astro.url.pathname);
       },
       { passive: true },
     );
-    // the page may open (or come back from the history) part way down without a scroll event; Chrome on
-    // iPhone settles a refreshed page a moment later, with the top of the page (the header) under its address
-    // bar, so the header shows on its bar until the visitor scrolls (owner's report)
+    // the page may open (or come back from the history) part way down without a scroll event; Chrome on iPhone
+    // settles a refreshed page a moment later
     addEventListener('pageshow', () => {
-      requestAnimationFrame(update);
-      setTimeout(update, 300);
-      setTimeout(update, 1000);
+      for (const ms of [0, 150, 400, 800, 1500]) {
+        setTimeout(() => {
+          if (toTopAfterReload) settleTop();
+          update();
+        }, ms);
+      }
     });
     // Keyboard users tabbing into the header always see it
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
