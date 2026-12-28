@@ -172,6 +172,30 @@ const current = cleanPath(Astro.url.pathname);
       setTimeout(update, 300);
       setTimeout(update, 1000);
     });
+    // TEMPORARY readout for finding the refresh problem in Chrome on iPhone: only with ?hdebug in the address
+    if (location.search.includes('hdebug')) {
+      const box = document.createElement('pre');
+      box.style.cssText =
+        'position:fixed;left:8px;bottom:90px;z-index:999;margin:0;padding:8px;background:#000;color:#fff;font:12px/1.35 monospace;white-space:pre-wrap;max-width:70vw;pointer-events:none';
+      document.body.append(box);
+      const t0 = performance.now();
+      const show = () => {
+        const vv = window.visualViewport;
+        const bar = header.querySelector('.site-header__bar')!.getBoundingClientRect();
+        box.textContent = [
+          't ' + Math.round(performance.now() - t0),
+          'ua ' + (/CriOS/.test(navigator.userAgent) ? 'CriOS ' : '') + (/GSA\//.test(navigator.userAgent) ? 'GSA' : ''),
+          'nav ' + (nav?.type ?? '?') + ' pin ' + pinAfterReload + ' touched ' + touched,
+          'y ' + Math.round(window.scrollY) + ' ih ' + innerHeight + ' sh ' + screen.height,
+          'vv ' + (vv ? [vv.offsetTop, vv.pageTop, Math.round(vv.height)].map(Math.round).join(' ') : '-'),
+          'bar ' + Math.round(bar.top) + ' ' + Math.round(bar.height),
+          'doc ' + Math.round(document.documentElement.getBoundingClientRect().top),
+          header.className.replace('site-header', '').trim() || 'default',
+        ].join('\n');
+      };
+      show();
+      setInterval(show, 250);
+    }
     // Keyboard users tabbing into the header always see it
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   }
