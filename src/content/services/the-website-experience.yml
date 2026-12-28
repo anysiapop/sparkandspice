@@ -21,7 +21,7 @@ heroImage:
   src: ../../assets/services/website-tulips-wide.jpg
   alt: A laptop on a white desk beside a mouse and pink and orange tulips
 laptop: false
-portrait: true
+portrait: false
 heading:
   top: A website that finally
   card: does your brand justice

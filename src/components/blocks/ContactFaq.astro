@@ -18,8 +18,10 @@ interface Props {
   /** room under the button before the next section (the experience pages) */
   spaced?: boolean;
   cta?: { href: string; label: string };
+  /** the polaroid and FAQ card beside the questions: the experience pages pass one with the owner's photo */
+  photo?: ImageMetadata;
 }
-const { items, tone = 'wine', spaced = false, cta = { href: '#inquiry', label: 'Fill out the form & get started' } } = Astro.props;
+const { items, tone = 'wine', spaced = false, cta = { href: '#inquiry', label: 'Fill out the form & get started' }, photo = photos } = Astro.props;
 const ctaVariant = tone === 'spice' ? 'ink' : tone === 'rose' ? 'wine' : 'spice';
 
 const offers = (await getCollection('services')).map((s) => s.data).sort((a, b) => a.order - b.order);
@@ -74,7 +76,7 @@ const faqs = items ?? [
     <h2 id="faq-title" class="faq__title reveal-heading">What’s on your mind?<br /> I can <em>answer</em> it.</h2>
     <div class="faq__body">
       <div class="faq__photos">
-        <Picture src={photos} alt="" widths={[376, 752]} sizes="(min-width: 48rem) 376px, 70vw" />
+        <Picture src={photo} alt="" widths={[376, 752]} sizes="(min-width: 48rem) 376px, 70vw" />
       </div>
       <div class="faq__list">
         {faqs.map((f, i) => (

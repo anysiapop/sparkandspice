@@ -26,6 +26,10 @@ import grain from '../../assets/images/method-paper.jpg';
 import curtain from '../../assets/images/svc-curtain.jpg';
 import owner from '../../assets/images/svc-owner.jpg';
 import portrait from '../../assets/images/portfolio-portrait.jpg';
+// the FAQ polaroid with the owner's photo, one per experience (owner's request)
+import faqWebsite from '../../assets/images/faq-photos-website.png';
+import faqSignature from '../../assets/images/faq-photos-signature.png';
+import faqComplete from '../../assets/images/faq-photos-complete.png';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import { site, newsletterOn } from '../../lib/site';
@@ -344,7 +348,7 @@ const marquee = Array.from({ length: 4 });
       )
     }
 
-    <ContactFaq items={faqs} tone={d.colour === 'blush' ? 'rose' : d.colour === 'wine' ? 'wine' : 'spice'} spaced cta={{ href: book, label: 'Book a discovery call' }} />
+    <ContactFaq items={faqs} tone={d.colour === 'blush' ? 'rose' : d.colour === 'wine' ? 'wine' : 'spice'} spaced cta={{ href: book, label: 'Book a discovery call' }} photo={d.colour === 'blush' ? faqWebsite : d.colour === 'wine' ? faqComplete : faqSignature} />
 
     <section class="xp-decide" aria-labelledby="xp-decide-title" style={`--glitter:url(${glitterImg.src})`}>
       <p class="xp-decide__eyebrow">Still deciding?</p>
