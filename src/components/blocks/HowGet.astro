@@ -9,6 +9,8 @@
 // the six rise in one after another as they scroll in, their frames settling from a slight tilt.
 import { getImage } from 'astro:assets';
 import grain from '../../assets/images/method-paper.jpg';
+// fine film grain over the six cards (owner's request: a little grain and a cinematic feel)
+import filmGrain from '../../assets/images/grain.png';
 
 const grainImg = await getImage({ src: grain, format: 'webp', width: 1400, quality: 70 });
 
@@ -25,7 +27,7 @@ const heart = 'M0 4C-7-1-5-8 0-4C5-8 7-1 0 4Z';
 const run = Array.from({ length: 4 });
 ---
 
-<section class="hw-get" aria-labelledby="hw-get-title" style={`--grain:url(${grainImg.src})`}>
+<section class="hw-get" aria-labelledby="hw-get-title" style={`--grain:url(${grainImg.src}); --film-grain:url(${filmGrain.src})`}>
   <h2 id="hw-get-title" class="sr-only">What you get</h2>
   <div class="hw-get__marquee" aria-hidden="true">
     <div class="hw-get__track">
@@ -209,6 +211,36 @@ const run = Array.from({ length: 4 });
   .hw-get__item :global(.hw-get__photo) {
     display: block;
     border: 10px solid var(--color-paper);
+  }
+  /* A cinematic look (owner's request): the colours a touch warm and faded, soft dark corners, a faint warm
+     light at the top left, and fine film grain that flickers a little, as film does (still when motion is
+     unwelcome) */
+  .hw-art {
+    position: relative;
+    overflow: clip;
+  }
+  .hw-art::before,
+  .hw-art::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+  .hw-art::before {
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(120% 90% at 18% 10%, color-mix(in srgb, var(--color-blush) 22%, transparent), transparent 55%),
+      radial-gradient(closest-corner circle at 50% 50%, transparent 62%, color-mix(in srgb, var(--color-ink) 38%, transparent) 135%);
+  }
+  .hw-art::after {
+    inset: -50%;
+    z-index: 2;
+    background: var(--film-grain) repeat;
+    background-size: 240px;
+    opacity: 0.16;
+  }
+  .hw-art svg {
+    filter: sepia(0.14) saturate(0.9) contrast(1.05);
   }
   .hw-art svg {
     display: block;
@@ -404,6 +436,21 @@ const run = Array.from({ length: 4 });
         animation-range: entry 10% cover 30%;
       }
     }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hw-art::after {
+      animation: hw-grain 0.9s steps(1) infinite;
+    }
+  }
+  @keyframes hw-grain {
+    0% { translate: 0 0; }
+    12% { translate: -3% 2%; }
+    25% { translate: 2% -4%; }
+    37% { translate: -4% -1%; }
+    50% { translate: 3% 3%; }
+    62% { translate: -1% 4%; }
+    75% { translate: 4% -2%; }
+    87% { translate: -2% -3%; }
   }
   .hw-get__marquee:hover .hw-get__track {
     animation-play-state: paused;
