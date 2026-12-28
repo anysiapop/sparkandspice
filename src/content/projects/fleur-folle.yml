@@ -4,18 +4,18 @@ order: 1
 categories:
   - branding
   - website
-summary: Florist in the making. I will change this.
+summary: Floral atelier in Paris.
 cover:
-  src: ../../assets/projects/fleur-folle-cover.png
-  alt: Website design for author Giana Darling
+  src: ../../assets/projects/fleur-folle-cover.jpg
+  alt: The Fleur Folle wordmark in deep red over a photo of a flower arrangement in a silver cup, “Atelier floral · Paris” beneath
 intro: >-
   A florist in the making, with a name that already smells like spring. The brief was a brand that feels
   hand-tied rather than mass-produced, and a website that lets the flowers do the talking.
 sections:
   - _block: wide
     image:
-      src: ../../assets/projects/fleur-folle-cover.png
-      alt: Website design for author Giana Darling
+      src: ../../assets/projects/fleur-folle-cover.jpg
+      alt: The Fleur Folle wordmark in deep red over a photo of a flower arrangement in a silver cup, “Atelier floral · Paris” beneath
   - _block: story
     heading: Wild at heart, tidy at the till
     text: >-
