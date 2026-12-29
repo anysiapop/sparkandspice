@@ -10,6 +10,12 @@ media:
     output: ../../assets/projects
     categories: [image]
     rename: safe
+  - name: project-videos
+    label: Project films
+    input: public/video/projects
+    output: /video/projects
+    categories: [video]
+    rename: safe
   - name: services
     label: Services images
     input: src/assets/services
@@ -308,6 +314,39 @@ content:
                   - { name: alt, label: The review's words, for screen readers, type: string, required: true }
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, type: text, required: true }
+          - name: video
+            label: Website film (plays in a browser window)
+            fields:
+              - name: src
+                label: Film (MP4, silent, under about 8 MB)
+                type: file
+                required: true
+                options: { media: project-videos }
+              - name: poster
+                label: Still (the film's first frame, same size)
+                type: object
+                required: true
+                fields:
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
+                  - { name: alt, label: What the film shows, for screen readers, type: string, required: true }
+              - { name: url, label: Address shown in the window (optional), type: string }
+          - name: fullpage
+            label: Whole website page (scrolls inside a browser, with a phone beside it)
+            fields:
+              - name: desktop
+                label: Full-page screenshot, desktop
+                type: object
+                required: true
+                fields:
+                  - { name: src, label: Image, type: image, required: true, options: { media: projects } }
+                  - { name: alt, label: Description for screen readers, type: string, required: true }
+              - name: phone
+                label: Full-page screenshot, phone (optional)
+                type: object
+                fields:
+                  - { name: src, label: Image, type: image, options: { media: projects } }
+                  - { name: alt, label: Description for screen readers, type: string }
+              - { name: url, label: Address shown in the window (optional), type: string }
 
   - name: services
     label: Services

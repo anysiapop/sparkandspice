@@ -33,6 +33,21 @@ const projects = defineCollection({
       z.object({ _block: z.literal('gallery'), images: z.array(pic).min(1) }),
       // A client's words (as an image) beside a heading and text
       z.object({ _block: z.literal('testimonial'), image: pic, heading: z.string(), text: z.string() }),
+      // A short silent film of a website (an MP4 in public/video/projects), playing in a browser window;
+      // the still shows before it plays and instead of it when motion is unwelcome
+      z.object({
+        _block: z.literal('video'),
+        src: z.string().regex(/^\/video\/projects\/[\w.-]+\.mp4$/, 'An MP4 uploaded to Project videos'),
+        poster: pic,
+        url: z.string().optional(), // the address shown in the window's bar
+      }),
+      // A whole website page, as one long screenshot, that scrolls inside a browser window (and a phone beside it)
+      z.object({
+        _block: z.literal('fullpage'),
+        desktop: pic,
+        phone: pic.optional(),
+        url: z.string().optional(),
+      }),
     ]);
 
     return z.object({

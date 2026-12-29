@@ -4,20 +4,79 @@ order: 3
 categories:
   - branding
   - website
-summary: Florist in the making. I will change this.
+summary: My first studio, a moonlit website for startup founders.
 cover:
-  src: ../../assets/projects/crescent-studio-cover.png
-  alt: Personal portfolio website, “Hi, I’m Tijana”
+  src: ../../assets/projects/crescent-cover.jpg
+  alt: >-
+    The word “crescent” on a starry black card: “helps you make your product feel like it was built with
+    intention”, and an orange label below, “show the world what your business actually is”
 intro: >-
-  A portfolio website that introduces the person before the projects. Warm, direct and easy to scan, so the
-  right clients know within a scroll that they have found their designer.
+  Before Spark & Spice there was Crescent Studio, my design studio for early-stage founders. I gave it its
+  name, its look and its words, then built the website myself: dark and quiet like a night sky, with a moon
+  that turns into the studio’s C as you scroll.
+hero:
+  src: ../../assets/projects/crescent-hero.jpg
+  alt: >-
+    Crescent Studio’s home page: a copper C over a dark, starry sky and the headline “You need your designer.
+    Monthly.”
 sections:
+  - _block: story
+    heading: A moon that becomes a mark
+    text: >-
+      The site opens on a full moon and a question founders ask themselves: do I really need a whole design
+      team? Scroll, and the moon wanes into a crescent, then into the studio’s copper C, while the answer
+      changes word by word. The brand idea, a designer who is there month after month, plays out before
+      anyone reads a paragraph.
+  - _block: video
+    src: /video/projects/crescent-hero.mp4
+    poster:
+      src: ../../assets/projects/crescent-hero-still.jpg
+      alt: >-
+        Crescent Studio’s opening as you scroll: a full moon over “You don’t need a full design team.” wanes
+        into a copper C, and the headline becomes “You need your designer. Monthly.”, then “Retained.”
+    url: crescentstudio.cc
+  - _block: feature
+    image:
+      src: ../../assets/projects/crescent-story-card.jpg
+      alt: >-
+        An orange card with wavy edges on a black arch: “Every business has a story. Boring design hides it,
+        and most founders never show it. Design is the bridge where that story lands your people.”
+    heading: Every section has one job
+    text: >-
+      The page reads like a conversation: the problem, then the studio, then how working together looks,
+      what it costs and what changes. Each section answers one question, so a founder can decide in a single
+      scroll. The cards, the arches and the hand-drawn stars keep it warm, never corporate.
+  - _block: fullpage
+    desktop:
+      src: ../../assets/projects/crescent-home-full.jpg
+      alt: >-
+        Crescent Studio’s whole home page, from the moon at the top through the problems, the studio, the two
+        ways to work together, before and after, client words and questions, to the footer
+    phone:
+      src: ../../assets/projects/crescent-home-phone.jpg
+      alt: Crescent Studio’s whole home page as it looks on a phone
+    url: crescentstudio.cc
   - _block: wide
     image:
-      src: ../../assets/projects/crescent-studio-cover.png
-      alt: Personal portfolio website, “Hi, I’m Tijana”
+      src: ../../assets/projects/crescent-working.jpg
+      alt: >-
+        “What working with me looks like”: a short list on a starry black panel beside a photo of me working
+        at a laptop
+  - _block: wide
+    image:
+      src: ../../assets/projects/crescent-before-after.jpg
+      alt: >-
+        “What changes when design is finally handled”: a cream “before” list and an orange “after” list side
+        by side, with gold stars
   - _block: story
-    heading: A hello that does the selling
+    heading: Work that tells its own story
     text: >-
-      A friendly first line, a clear offer and the work right behind it. Every page leads somewhere useful,
-      and the contact button is never more than a thumb away.
+      The work page keeps it simple: one card per project, each with the line that sums it up and a short
+      story of what I did, from a whole marketplace to a recycling app and a shop for a vintage store.
+  - _block: fullpage
+    desktop:
+      src: ../../assets/projects/crescent-work-full.jpg
+      alt: >-
+        Crescent Studio’s work page, “Work I’m most proud of”: Vinstreet, REDI Recycling, Kantina and
+        Igralishte, each with a short story
+    url: crescentstudio.cc/work

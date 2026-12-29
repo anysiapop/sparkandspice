@@ -1,10 +1,13 @@
 ---
 // One section of a project page (frame project-detail-1440), chosen by its kind in Pages CMS:
 // feature (photo, heading, text, a second photo beside), wide (one large photo), pair (two photos),
-// story (heading and text), gallery (two staggered columns, edge to edge), testimonial (the client's words).
+// story (heading and text), gallery (two staggered columns, edge to edge), testimonial (the client's words),
+// video (a short film of a website in a browser window), fullpage (a whole page scrolling inside a browser
+// window, a phone beside it).
 // Sizes and gaps in Figma pixels from the 1440 frame (var(--u)); below 1200px and on phones the
 // layout flows (stacked, roomier text), as there is no frame for them yet.
 import Picture from '../ui/Picture.astro';
+import { getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 type Section = CollectionEntry<'projects'>['data']['sections'][number];
@@ -18,6 +21,10 @@ const columns =
   section._block === 'gallery'
     ? [section.images.filter((_, i) => i % 2 === 0), section.images.filter((_, i) => i % 2 === 1)]
     : [];
+
+// Video: the still, optimised, shown before the film plays (and instead of it under reduced motion)
+const poster =
+  section._block === 'video' ? await getImage({ src: section.poster.src, width: Math.min(1720, section.poster.src.width), format: 'webp' }) : null;
 ---
 
 {
@@ -126,6 +133,83 @@ const columns =
     </section>
   )
 }
+
+{
+  section._block === 'video' && poster && (
+    <figure class="pd-video reveal-rise">
+      <div class="pd-browser" aria-hidden="true">
+        <span class="pd-browser__dots"><i /><i /><i /></span>
+        {section.url && <span class="pd-browser__url">{section.url}</span>}
+      </div>
+      <video
+        class="pd-video__film"
+        src={section.src}
+        poster={poster.src}
+        width={poster.attributes.width}
+        height={poster.attributes.height}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={section.poster.alt}
+        data-pd-video
+      />
+    </figure>
+  )
+}
+
+{
+  section._block === 'fullpage' && (
+    <figure class:list={['pd-full', { 'pd-full--solo': !section.phone }]}>
+      <div class="pd-full__desktop reveal-rise">
+        <div class="pd-browser" aria-hidden="true">
+          <span class="pd-browser__dots"><i /><i /><i /></span>
+          {section.url && <span class="pd-browser__url">{section.url}</span>}
+        </div>
+        <div class="pd-full__screen" tabindex="0" role="region" aria-label={`${section.desktop.alt} (scrolls)`}>
+          <Picture
+            src={section.desktop.src}
+            alt={section.desktop.alt}
+            sizes="(min-width: 75rem) 860px, (min-width: 48rem) calc(100vw - 64px), calc(100vw - 32px)"
+            widths={[800, 1200, 1600].filter((w) => w <= section.desktop.src.width)}
+            class="pd-full__img"
+          />
+        </div>
+      </div>
+      {section.phone && (
+        <div class="pd-full__phone reveal-rise">
+          <div class="pd-full__screen" tabindex="0" role="region" aria-label={`${section.phone.alt} (scrolls)`}>
+            <Picture
+              src={section.phone.src}
+              alt={section.phone.alt}
+              sizes="(min-width: 48rem) 270px, 64vw"
+              widths={[300, 540].filter((w) => w <= section.phone!.src.width)}
+              class="pd-full__img"
+            />
+          </div>
+        </div>
+      )}
+      <figcaption class="pd-full__hint">Scroll inside to see the whole page</figcaption>
+    </figure>
+  )
+}
+
+<script>
+  // Project films play only while on screen, and only when motion is welcome; otherwise the still stays
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const video of document.querySelectorAll<HTMLVideoElement>('[data-pd-video]')) {
+    let visible = false;
+    const sync = () => {
+      if (motion.matches && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(video);
+    motion.addEventListener('change', sync);
+  }
+</script>
 
 <style>
   /* Shared */
@@ -251,6 +335,114 @@ const columns =
     width: max(calc(490 * var(--u)), 300px);
   }
 
+  /* Video and full page: a plain browser window (bar with three dots and the address) round the site */
+  .pd-browser {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 36px;
+    padding: 0 14px;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .pd-browser__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .pd-browser__dots i {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+  }
+  .pd-browser__dots i:first-child {
+    background: var(--color-spice);
+    border-color: var(--color-spice);
+  }
+  .pd-browser__url {
+    flex: 1;
+    max-width: 320px;
+    margin-inline: auto;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--color-ink);
+    transform: translateX(-24px); /* centred in the window, not in the space beside the dots */
+  }
+  .pd-video {
+    width: min(calc(1000 * var(--u)), 100% - 64px);
+    margin: calc(165 * var(--u)) auto 0;
+    overflow: hidden;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    background: var(--color-ink);
+  }
+  .pd-video__film {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pd-full {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: calc(48 * var(--u));
+    margin: calc(165 * var(--u)) 0 0;
+  }
+  .pd-full__desktop {
+    width: calc(860 * var(--u));
+    overflow: hidden;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+  .pd-full__desktop .pd-full__screen {
+    aspect-ratio: 16 / 10;
+  }
+  .pd-full__phone {
+    width: calc(270 * var(--u));
+    padding: 10px;
+    border: 1px solid var(--color-ink);
+    border-radius: 36px;
+    background: var(--color-ink);
+  }
+  .pd-full__phone .pd-full__screen {
+    aspect-ratio: 9 / 19.5;
+    border-radius: 27px;
+    scrollbar-width: none; /* a phone shows no scrollbar */
+  }
+  .pd-full__phone .pd-full__screen::-webkit-scrollbar {
+    display: none;
+  }
+  .pd-full__screen {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+  .pd-full__screen:focus-visible {
+    outline: 3px solid var(--color-spice);
+    outline-offset: -3px;
+  }
+  :global(.pd-full__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pd-full__hint {
+    flex-basis: 100%;
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    text-align: center;
+    color: var(--color-ink);
+  }
+
   /* Below 1200px (no frame): the photos keep the frame's proportions, the text stays readable */
   @media (max-width: 74.99rem) {
     .pd-feature {
@@ -301,8 +493,68 @@ const columns =
     }
   }
 
+  /* Below 1200px the browser and the phone share the row by their own widths */
+  @media (max-width: 74.99rem) {
+    .pd-full {
+      width: min(100% - 64px, 1035px);
+      margin-inline: auto;
+      gap: 24px;
+    }
+    .pd-full__desktop {
+      width: auto;
+      flex: 1;
+    }
+    .pd-full__phone {
+      width: 26%;
+      max-width: 240px;
+    }
+    .pd-full--solo .pd-full__desktop {
+      max-width: 860px;
+    }
+  }
+
   /* Phones: one column, roomy */
   @media (max-width: 47.99rem) {
+    .pd-video {
+      width: calc(100% - 32px);
+      margin-top: 80px;
+      border-radius: var(--radius-sm);
+    }
+    .pd-browser {
+      height: 28px;
+      gap: 10px;
+      padding: 0 10px;
+    }
+    .pd-browser__dots i {
+      width: 8px;
+      height: 8px;
+    }
+    .pd-browser__url {
+      font-size: 0.6875rem;
+      padding: 2px 10px;
+      transform: none; /* no room to centre it in the window: it stays clear of the dots */
+    }
+    /* the phone first (the page as a phone shows it), the browser under it */
+    .pd-full {
+      flex-direction: column;
+      align-items: center;
+      width: calc(100% - 32px);
+      margin-top: 80px;
+      gap: 24px;
+    }
+    .pd-full__phone {
+      order: -1;
+      width: min(68%, 270px);
+      max-width: none;
+    }
+    .pd-full__desktop {
+      width: 100%;
+      flex: none;
+      border-radius: var(--radius-sm);
+    }
+    .pd-full__desktop .pd-full__screen {
+      aspect-ratio: 4 / 3;
+    }
     .pd-prose,
     .pd-feature__text .pd-prose,
     .pd-story .pd-prose,
