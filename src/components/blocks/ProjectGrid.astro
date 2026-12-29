@@ -25,6 +25,7 @@ const projects = (await getCollection('projects'))
     text: data.summary,
     image: data.cover.src,
     alt: data.cover.alt,
+    focus: { top: '0%', center: '50%', bottom: '100%' }[data.coverFocus],
     cats: data.categories as Category[],
   }));
 const pageSize = 4;
@@ -57,6 +58,7 @@ const pageSize = 4;
               sizes="(min-width: 48rem) 416px, calc(100vw - 62px)"
               pictureClass="project__picture"
               class="project__img"
+              style={`--focus: ${p.focus}`}
             />
             <p class="project__cats">{p.cats.map((c) => label[c]).join(' · ')}</p>
             <h3 class="project__name">
@@ -240,6 +242,7 @@ const pageSize = 4;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% var(--focus, 50%); /* the card's "Show which part" setting (owner's request: Vinstreet from the top) */
   }
   .project__cats {
     margin: calc(18 * var(--u)) 0 0 calc(3 * var(--u));

@@ -57,6 +57,7 @@ const projects = defineCollection({
       categories: z.array(z.enum(['branding', 'website'])).min(1),
       summary: z.string(), // one line on the portfolio card
       cover: pic, // the portfolio card's image (shown square)
+      coverFocus: z.enum(['top', 'center', 'bottom']).default('center'), // which part of a tall cover the square card shows
       intro: z.string(),
       hero: pic.optional(), // full-width photo under the intro
       sections: z.array(section).default([]),
