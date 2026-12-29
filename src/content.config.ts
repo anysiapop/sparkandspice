@@ -84,7 +84,7 @@ const services = defineCollection({
       // The experience's own page (/services/<file name>, frame signature-1440). Everything below is optional:
       // a part left empty is left out of the page (or falls back as noted).
       heading: z.object({ top: z.string(), card: z.string() }).optional(), // the hero heading's two lines (fallback: the title)
-      scope: z.string().optional(), // after the price and time: "Brand + website"
+      scope: z.string().optional(), // after the price and time: "Visual identity + website"
       summary: z.string().optional(), // the hero's uppercase paragraph (fallback: the text)
       heroImage: z.object({ src: image(), alt: z.string().default('') }).optional(), // fallback: the photo
       laptop: z.boolean().default(false), // a page scrolls on the laptop's screen (only with the laptop photos)
