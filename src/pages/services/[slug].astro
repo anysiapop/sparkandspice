@@ -1039,6 +1039,12 @@ const marquee = Array.from({ length: 4 });
     text-align: left;
   }
   /* each week on its own white card in a thin ink frame, as the "Sound familiar?" cards (owner's request) */
+  /* exactly four steps (Signature) share one row, so Launch never sits alone (owner's request) */
+  @media (min-width: 75rem) {
+    .xp-weeks__list:has(> :nth-child(4):last-child) > .xp-weeks__item {
+      flex-basis: calc((100% - 3 * var(--gap)) / 4);
+    }
+  }
   .xp-weeks__item {
     flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
     box-sizing: border-box;
