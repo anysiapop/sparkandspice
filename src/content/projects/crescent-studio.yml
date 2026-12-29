@@ -6,10 +6,8 @@ categories:
   - website
 summary: My first studio, a moonlit website for startup founders.
 cover:
-  src: ../../assets/projects/crescent-cover.jpg
-  alt: >-
-    The word “crescent” on a starry black card: “helps you make your product feel like it was built with
-    intention”, and an orange label below, “show the world what your business actually is”
+  src: ../../assets/projects/crescent-studio-cover.png
+  alt: Personal portfolio website, “Hi, I’m Tijana”
 intro: >-
   Before Spark & Spice there was Crescent Studio, my design studio for early-stage founders. I gave it its
   name, its look and its words, then built the website myself: dark and quiet like a night sky, with a moon
