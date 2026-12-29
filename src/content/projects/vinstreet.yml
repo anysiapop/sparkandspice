@@ -15,10 +15,8 @@ intro: >-
 sections:
   - _block: wide
     image:
-      src: ../../assets/projects/vinstreet-home-top.jpg
-      alt: >-
-        The top of Vinstreet’s new home page: search, categories, a photo of a market stall with “The biggest
-        second-hand platform in Macedonia.” and four counters beside it
+      src: ../../assets/projects/vinstreet-cover.png
+      alt: Online marketplace website design
   - _block: story
     heading: Shop consciously, sell easily
     text: >-
