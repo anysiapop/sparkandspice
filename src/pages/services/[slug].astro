@@ -1059,6 +1059,10 @@ const marquee = Array.from({ length: 4 });
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+    /* an odd last step (Launch) takes the whole row, so no card sits alone */
+    .xp-weeks__item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
     .xp-weeks__item {
       padding: 28px 24px 32px;
     }

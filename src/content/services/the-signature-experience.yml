@@ -63,7 +63,10 @@ weeks:
     text: A clear direction from what we discovered, then your logo suite, colours and type, presented and refined together.
   - when: Week 2
     title: The Spice
-    text: Your website, designed and built from the new brand, tested on every screen, then our handover and launch day.
+    text: Your website, designed and built from the new brand, refined with your feedback and tested on every screen.
+  - when: Launch
+    title: Handover and launch
+    text: Your brand files and a walkthrough so you can update the website yourself, then we launch together. Two weeks’ support follow.
 forYou:
   - Your business has grown past its first logo
   - You need a brand and a website that match

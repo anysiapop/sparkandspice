@@ -67,7 +67,10 @@ weeks:
     text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines and Instagram starter kit.
   - when: Week 3
     title: The Spice, your website
-    text: Every page designed and built from the new brand, tested on every screen, then our handover and launch day.
+    text: Every page designed and built from the new brand, refined with your feedback and tested on every screen.
+  - when: Launch
+    title: Handover and launch
+    text: Your brand files, guidelines and a walkthrough so you can run it all yourself, then we launch together. Four weeks’ support follow.
 forYou:
   - You’re starting a business, or starting over
   - You want a strategy, not only a pretty logo
