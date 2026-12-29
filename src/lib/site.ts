@@ -50,4 +50,4 @@ export const newsletterOn = true;
 
 /** The experience pages' "Checked before launch" section and its Google question: shown while developing only,
  *  until the owner has seen them; then set to true. */
-export const launchCheckOn = import.meta.env.DEV;
+export const launchCheckOn = true;
