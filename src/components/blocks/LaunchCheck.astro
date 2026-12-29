@@ -1,0 +1,299 @@
+---
+// "Checked before launch" on the experience pages, after Week by week: what every website gets besides its design
+// (the studio's launch audit, the personal skill website-launch-audit, in plain words). Left: heading, lead and
+// the proof (this site's own grade); right: a paper checklist, each line ticked as it scrolls in, a round spice
+// "passed" stamp on its corner. My design, in the page's type. Claims stay true: "checked against", never
+// guaranteed rankings or "unhackable".
+import paper from '../../assets/images/method-paper.jpg';
+
+const checks = [
+  ['Secure by default', 'A secure connection only, protected from fake copies, and no passwords or keys left where anyone could find them.'],
+  ['Found on Google', 'Every page has its own title, description and share image, and Google understands what you offer.'],
+  ['Fast on a phone', 'Images sized for every screen and nothing that jumps around while the page loads.'],
+  ['Usable by everyone', 'Works with a keyboard and a screen reader, with readable colours and calmer motion for those who ask for it.'],
+  ['Inquiries that arrive', 'Your form is tested on the live site, spam is filtered, and messages land in your inbox, not in junk.'],
+  ['Honest and legal', 'A privacy policy and terms that describe what your site really does, and images you’re allowed to use.'],
+  ['Nothing broken', 'A designed error page, icons for every phone and browser, no dead links and no placeholder text.'],
+] as const;
+---
+
+<section class="lc" aria-labelledby="lc-title" style={`--lc-paper: url(${paper.src})`}>
+  <div class="lc__intro">
+    <h2 id="lc-title" class="lc__title reveal-heading">Checked before <em>launch</em></h2>
+    <p class="lc__lead">
+      Before we go live, your website passes my launch check, so it works as hard as it looks. You get the report at
+      handover.
+    </p>
+    <p class="lc__proof">
+      <span class="lc__grade" aria-hidden="true">A+</span>
+      <span>This website passed the same check, with an A+ on securityheaders.com.</span>
+    </p>
+  </div>
+
+  <div class="lc__card">
+    <p class="lc__card-title">The launch check</p>
+    <ul class="lc__list">
+      {
+        checks.map(([name, text], i) => (
+          <li class="lc__item" style={`--i: ${i}`}>
+            <svg class="lc__tick" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="1" y="1" width="22" height="22" rx="3" />
+              <path d="M6 12.5l4 4L18.5 7" pathLength="1" />
+            </svg>
+            <p>
+              <strong>{name}</strong> {text}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <svg class="lc__stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <path id="lc-ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
+      </defs>
+      <circle cx="60" cy="60" r="56" />
+      <circle cx="60" cy="60" r="33" />
+      <text><textPath href="#lc-ring" textLength="268" lengthAdjust="spacing">CHECKED · READY TO LAUNCH ·</textPath></text>
+      <text class="lc__stamp-word" x="60" y="66" text-anchor="middle">PASSED</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .lc {
+    display: grid;
+    grid-template-columns: minmax(0, 470fr) minmax(0, 700fr);
+    align-items: center;
+    gap: calc(92 * var(--u));
+    width: min(var(--container-max), 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: calc(120 * var(--u)) 0 calc(60 * var(--u));
+  }
+  .lc__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: 1.1;
+  }
+  .lc__title em {
+    font-style: italic;
+    color: var(--color-spice);
+  }
+  .lc__lead {
+    margin: 24px 0 0;
+    font-size: var(--text-lead);
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .lc__proof {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0 0;
+    font-size: var(--text-ui);
+    line-height: 1.45;
+  }
+  .lc__grade {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    letter-spacing: 0;
+    color: var(--color-spice);
+    background: var(--color-white);
+  }
+
+  /* The card: white paper in a thin ink frame, the method card's paper multiplied faintly over it */
+  .lc__card {
+    position: relative;
+    padding: calc(44 * var(--u)) calc(48 * var(--u)) calc(40 * var(--u));
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
+    isolation: isolate;
+  }
+  .lc__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--lc-paper) center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+  }
+  .lc__card-title {
+    margin: 0 0 calc(20 * var(--u));
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--color-ink);
+    font-size: var(--text-ui);
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--color-spice);
+  }
+  .lc__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lc__item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+  }
+  .lc__item + .lc__item {
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+  .lc__item p {
+    margin: 0;
+    font-size: var(--text-ui);
+    line-height: 1.45;
+  }
+  .lc__item strong {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  .lc__tick {
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lc__tick rect {
+    stroke: var(--color-ink);
+    stroke-width: 1.2;
+  }
+  .lc__tick path {
+    stroke: var(--color-spice);
+    stroke-width: 2.6;
+  }
+
+  /* The stamp: a round spice "passed" mark on the card's top right corner, turned a little */
+  .lc__stamp {
+    position: absolute;
+    top: calc(-56 * var(--u));
+    right: calc(-44 * var(--u));
+    width: calc(150 * var(--u));
+    min-width: 104px;
+    rotate: -12deg;
+    fill: none;
+    stroke: var(--color-spice);
+    pointer-events: none;
+  }
+  .lc__stamp circle:first-of-type {
+    stroke-width: 2.4;
+  }
+  .lc__stamp circle + circle {
+    stroke-width: 1.2;
+  }
+  .lc__stamp text {
+    fill: var(--color-spice);
+    stroke: none;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+  .lc__stamp .lc__stamp-word {
+    font-family: var(--font-display);
+    font-size: 17px;
+    letter-spacing: 0.04em;
+  }
+
+  /* In motion: the ticks draw one after another as the list scrolls in, then the stamp lands */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .lc__tick path {
+        stroke-dasharray: 1;
+        animation: lc-tick linear both;
+        animation-timeline: view();
+        animation-range: entry calc(40% + var(--i) * 7%) entry calc(60% + var(--i) * 7%);
+      }
+      .lc__stamp {
+        animation: lc-stamp linear both;
+        animation-timeline: view();
+        animation-range: entry 70% cover 45%;
+      }
+    }
+  }
+  @keyframes lc-tick {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes lc-stamp {
+    from {
+      opacity: 0;
+      scale: 1.35;
+      rotate: -24deg;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      rotate: -12deg;
+    }
+  }
+
+  /* Below 1200px: one column, the card under the text, still roomy */
+  @media (max-width: 74.99rem) {
+    .lc {
+      grid-template-columns: 1fr;
+      gap: 56px;
+      width: min(760px, 100% - 64px);
+      padding-top: 112px;
+    }
+    .lc__card {
+      padding: 36px 36px 32px;
+    }
+    .lc__stamp {
+      top: -48px;
+      right: -20px;
+      width: 120px;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .lc {
+      width: calc(100% - 40px);
+      gap: 48px;
+      padding-top: 88px;
+    }
+    .lc__lead {
+      margin-top: 16px;
+      font-size: var(--text-ui);
+    }
+    .lc__proof {
+      margin-top: 24px;
+    }
+    .lc__grade {
+      width: 54px;
+      height: 54px;
+      font-size: 1.5rem;
+    }
+    .lc__card {
+      padding: 28px 20px 20px;
+    }
+    .lc__card-title {
+      margin-bottom: 8px;
+      padding-right: 72px; /* clear of the stamp */
+    }
+    .lc__stamp {
+      top: -40px;
+      right: -8px;
+      width: 96px;
+      min-width: 0;
+    }
+    .lc__item p {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

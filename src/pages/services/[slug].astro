@@ -32,7 +32,8 @@ import faqSignature from '../../assets/images/faq-photos-signature.png';
 import faqComplete from '../../assets/images/faq-photos-complete.png';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
-import { site, newsletterOn } from '../../lib/site';
+import LaunchCheck from '../../components/blocks/LaunchCheck.astro';
+import { site, newsletterOn, launchCheckOn } from '../../lib/site';
 import { payShort, payLong, payInFull, payInFullNote } from '../../lib/payment';
 
 export async function getStaticPaths() {
@@ -68,6 +69,22 @@ const parts = statement.map((s) => {
 // The FAQ: the experience's own questions, then two every visitor asks
 const faqs = [
   ...d.faqs.map((f) => ({ q: f.q, a: [f.a] })),
+  ...(launchCheckOn
+    ? [
+        {
+          q: 'Will people find my website on Google?',
+          a: [
+            'It’s set up for it from day one: every page has its own title, description and share image, Google gets a map of your site, and it understands your services, prices and questions. Once it’s live, we add it to Google Search Console together. No one can honestly promise you the first page, but your site starts with everything Google looks for.',
+          ],
+        },
+        {
+          q: 'Do you offer maintenance once the website is live?',
+          a: [
+            'Yes, by arrangement. I can look after your website once it’s live: updates, small changes, new pages and regular checks that everything still works. We agree what you need and the price before anything starts.',
+          ],
+        },
+      ]
+    : []),
   { q: 'How do I pay?', a: [`${payLong(d.instalments)} The price is fixed, so there are no surprises along the way.`, payInFull] },
   {
     q: 'What happens after I book a call?',
@@ -254,7 +271,7 @@ const marquee = Array.from({ length: 4 });
             Week by <em>week</em>
           </h2>
           <p class="xp-weeks__lead">From our first call to launch day, so you always know what happens next.</p>
-          <ol class="xp-weeks__list" style={`--n: ${d.weeks.length}`}>
+          <ol class="xp-weeks__list">
             {d.weeks.map((w, i) => (
               <li class="xp-weeks__item" style={`--i: ${i}`}>
                 <p class="xp-weeks__when">{w.when}</p>
@@ -270,6 +287,8 @@ const marquee = Array.from({ length: 4 });
         </section>
       )
     }
+
+    {launchCheckOn && <LaunchCheck />}
 
     <MethodCard
       bare
@@ -1012,10 +1031,13 @@ const marquee = Array.from({ length: 4 });
     line-height: 1.25;
     text-transform: uppercase;
   }
+  /* three cards a row at most (owner's request), the rest wrap underneath, centred */
   .xp-weeks__list {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: calc(28 * var(--u)); /* 12 tighter than before (owner's request) */
+    --gap: calc(28 * var(--u)); /* 12 tighter than before (owner's request) */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
     width: min(var(--container-max), 100%);
     margin: calc(72 * var(--u)) auto 0;
     padding: 0;
@@ -1024,6 +1046,7 @@ const marquee = Array.from({ length: 4 });
   }
   /* each week on its own white card in a thin ink frame, as the "Sound familiar?" cards (owner's request) */
   .xp-weeks__item {
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
     box-sizing: border-box;
     padding: calc(36 * var(--u)) calc(32 * var(--u)) calc(40 * var(--u));
     border: 1px solid var(--color-ink);
@@ -1056,15 +1079,15 @@ const marquee = Array.from({ length: 4 });
   }
   @media (max-width: 74.99rem) {
     .xp-weeks__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      --gap: 16px;
+    }
+    .xp-weeks__item {
+      flex-basis: calc((100% - var(--gap)) / 2);
+      padding: 28px 24px 32px;
     }
     /* an odd last step (Launch) takes the whole row, so no card sits alone */
     .xp-weeks__item:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-    .xp-weeks__item {
-      padding: 28px 24px 32px;
+      flex-basis: 100%;
     }
   }
   @media (max-width: 47.99rem) {
@@ -1075,11 +1098,12 @@ const marquee = Array.from({ length: 4 });
       font-size: var(--text-ui);
     }
     .xp-weeks__list {
-      grid-template-columns: 1fr;
-      gap: 12px;
+      --gap: 12px;
       margin-top: 40px;
     }
-    .xp-weeks__item {
+    .xp-weeks__item,
+    .xp-weeks__item:last-child:nth-child(odd) {
+      flex-basis: 100%;
       padding: 24px 20px 28px;
     }
   }
