@@ -56,17 +56,20 @@ included:
   - Two rounds of refinements at every stage
   - Launch day together, plus two weeks’ support for questions and small fixes
 weeks:
-  - when: Before
-    title: The Spark
+  - when: Before · The Spark
+    title: Discovery
     text: Our discovery & kickoff session and your questionnaire, uncovering your story, values and audience.
-  - when: Week 1
-    title: The Bridge and your brand
-    text: A clear direction from what we discovered, then your logo suite, colours and type, presented and refined together.
-  - when: Week 2
-    title: The Spice
-    text: Your website, designed and built from the new brand, refined with your feedback and tested on every screen.
+  - when: Week 1 · The Bridge
+    title: Direction
+    text: "A clear direction from what we discovered: how you stand out, what you say and the plan for every page."
+  - when: Week 1 · The Spice
+    title: Brand design
+    text: Your logo suite, colours and type, presented and refined together.
+  - when: Week 2 · The Spice
+    title: Design and build
+    text: Every page designed from your new brand, refined with your feedback, then built and tested on every screen.
   - when: Launch
-    title: Handover and launch
+    title: Walkthrough and launch
     text: Your brand files and a walkthrough so you can update the website yourself, then we launch together. Two weeks’ support follow.
 forYou:
   - Your business has grown past its first logo

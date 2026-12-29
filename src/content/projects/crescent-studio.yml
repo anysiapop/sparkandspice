@@ -21,6 +21,10 @@ sections:
         Crescent Studio’s opening as you scroll: a full moon over “You don’t need a full design team.” wanes
         into a copper C, and the headline becomes “You need your designer. Monthly.”, then “Retained.”
     url: crescentstudio.cc
+  - _block: wide
+    image:
+      src: ../../assets/projects/crescent-studio-cover.png
+      alt: Personal portfolio website, “Hi, I’m Tijana”
   - _block: story
     heading: A moon that becomes a mark
     text: >-

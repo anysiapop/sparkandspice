@@ -56,20 +56,20 @@ included:
   - Two rounds of refinements at every stage
   - Launch day together, plus four weeks’ support for questions and small fixes
 weeks:
-  - when: Before
-    title: The Spark
+  - when: Before · The Spark
+    title: Discovery
     text: Our discovery & kickoff session, your questionnaire and research into your business, customers and competitors.
-  - when: Week 1
-    title: The Bridge
-    text: Your strategy, positioning, key messages and voice, presented to you and agreed together.
-  - when: Week 2
-    title: The Spice, your brand
+  - when: Week 1 · The Bridge
+    title: Strategy
+    text: Your strategy, positioning, key messages, voice and the plan for every page, presented to you and agreed together.
+  - when: Week 2 · The Spice
+    title: Brand design
     text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines and Instagram starter kit.
-  - when: Week 3
-    title: The Spice, your website
-    text: Every page designed and built from the new brand, refined with your feedback and tested on every screen.
+  - when: Week 3 · The Spice
+    title: Design and build
+    text: Every page designed from your new brand, refined with your feedback, then built and tested on every screen.
   - when: Launch
-    title: Handover and launch
+    title: Walkthrough and launch
     text: Your brand files, guidelines and a walkthrough so you can run it all yourself, then we launch together. Four weeks’ support follow.
 forYou:
   - You’re starting a business, or starting over

@@ -56,10 +56,13 @@ included:
   - A walkthrough, so you can update it yourself
   - Two weeks’ support after launch, for questions and small fixes
 weeks:
-  - when: Before
+  - when: Before · The Spark
+    title: Discovery
+    text: Our discovery call, uncovering your story, your goals and the people you want to reach.
+  - when: Before · The Bridge
     title: Plan
-    text: Our discovery call and the plan for every page, so your week starts with everything ready.
-  - when: Week 1
+    text: The plan for every page, so each one has a job and your week starts with everything ready.
+  - when: Week 1 · The Spice
     title: Design and build
     text: Every page designed around your brand, refined with your feedback, then built and tested on every screen.
   - when: Launch
