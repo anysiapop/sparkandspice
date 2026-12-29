@@ -7,13 +7,13 @@ instalments: 3
 time: 3 weeks
 title: The whole menu
 text: >-
-  For a new business or a full makeover: your positioning and strategy first, then a complete brand world and
-  a website, all made from one story and ready to launch.
+  For a new business or a full makeover: your strategy, a complete brand, a website and an Instagram starter
+  kit, all made from one story and ready to launch.
 items:
-  - A deep dive into your story, vision and audience
-  - 'A strategy: your positioning, key messages and voice'
+  - 'Your strategy: positioning, key messages and voice'
   - A full visual identity, with brand guidelines
   - A custom website, handed over ready to use
+  - An Instagram starter kit, ready for your first posts
 image:
   src: ../../assets/services/complete-tray.jpg
   alt: "A card reading \"the full experience, xoxo\" with an S&S seal, beside a martini on a silver tray"
@@ -23,9 +23,9 @@ heroImage:
 heading:
   top: Your whole brand, built
   card: from one story
-scope: Strategy + full brand world + website
+scope: Everything, launch-ready
 summary: >-
-  Positioning and strategy first, then a complete identity and a website, all ready to launch. For new
+  Your strategy, a complete identity, a website and an Instagram starter kit, all ready to launch. For new
   businesses and full makeovers that want everything made together.
 statement: >-
   Every *detail*, from your voice to your website, comes from the same story, so your brand *feels* whole
@@ -51,6 +51,7 @@ included:
   - Brand guidelines, so anyone can use your brand right
   - A custom website of up to 12 pages, built to sell, mobile-ready and set up to be found on Google
   - 'Brand messaging: your story and key messages'
+  - 'An Instagram starter kit: post and story templates, a profile picture and highlight covers in your brand'
   - Four 1:1 sessions at the key moments, with updates in between
   - Two rounds of refinements at every stage
   - Launch day together, plus four weeks’ support for questions and small fixes
@@ -63,7 +64,7 @@ weeks:
     text: Your strategy, positioning, key messages and voice, presented to you and agreed together.
   - when: Week 2
     title: The Spice, your brand
-    text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines.
+    text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines and Instagram starter kit.
   - when: Week 3
     title: The Spice, your website
     text: Every page designed and built from the new brand, tested on every screen, then our handover and launch day.
@@ -72,6 +73,7 @@ forYou:
   - You want a strategy, not only a pretty logo
   - You want everything made together, in one go
   - You’re building a brand to last for years
+  - You want to start strong on Instagram
 notForYou:
   - You only need a website for a brand you love
   - You know your strategy and need a brand and website
@@ -80,12 +82,13 @@ notForYou:
 faqs:
   - q: How is it different from The Signature Experience?
     a: >-
-      Strategy, messaging and brand guidelines. We start by deciding who you’re for and how you sound, and you
-      finish with everything you need to show up the same way everywhere.
-  - q: Can you also make Instagram templates?
+      Strategy, messaging, brand guidelines and an Instagram starter kit. We start by deciding who you’re for
+      and how you sound, and you finish with everything you need to show up the same way everywhere.
+  - q: What’s in the Instagram starter kit?
     a: >-
-      Yes, as an add-on. Instagram setup and templates, presentations, email signatures, deeper SEO and website
-      care can all be added, quoted before I start.
+      Post and story templates in your brand that you can edit yourself, a profile picture and highlight covers,
+      so your first posts look like the rest of your brand. Presentations, email signatures, deeper SEO and
+      website care can be added, quoted before I start.
   - q: Can we spread the work over more time?
     a: >-
       Yes. If your launch date is further away, we plan the stages around it.
