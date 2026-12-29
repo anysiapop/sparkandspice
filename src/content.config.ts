@@ -96,7 +96,7 @@ const services = defineCollection({
         .max(6)
         .default([]), // "Sound familiar?": a bold title and a sentence or two each
       included: z.array(z.string()).max(10).default([]), // the full list (fallback: the items)
-      weeks: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })).max(5).default([]),
+      weeks: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })).max(6).default([]),
       forYou: z.array(z.string()).max(5).default([]),
       notForYou: z.array(z.string()).max(5).default([]),
       project: reference('projects').optional(), // a project made with this experience

@@ -61,7 +61,10 @@ weeks:
     text: Our discovery & kickoff session, your questionnaire and research into your business, customers and competitors.
   - when: Week 1 · The Bridge
     title: Strategy
-    text: Your strategy, positioning, key messages, voice and the plan for every page, presented to you and agreed together.
+    text: Your strategy, positioning, key messages and voice, presented to you and agreed together.
+  - when: Week 1 · The Bridge
+    title: Plan
+    text: The plan for every page, built on your strategy, so each one has a job and knows what to say.
   - when: Week 2 · The Spice
     title: Brand design
     text: Your logo suite, colours, type and patterns, refined together, then your brand guidelines and Instagram starter kit.

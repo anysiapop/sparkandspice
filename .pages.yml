@@ -496,7 +496,7 @@ content:
       - name: weeks
         label: Week by week
         type: object
-        list: { max: 5 }
+        list: { max: 6 }
         fields:
           - { name: when, label: When, type: string, required: true, description: e.g. Week 1 or Weeks 2–3 }
           - { name: title, label: Title, type: string, required: true }
