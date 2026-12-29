@@ -1,32 +1,31 @@
 ---
 // "Checked before launch" on the experience pages, after Week by week: what every website gets besides its design
-// (the studio's launch audit, the personal skill website-launch-audit, in plain words). Left: heading, lead and
-// the proof (this site's own grade); right: a paper checklist, each line ticked as it scrolls in, a round spice
-// "passed" stamp on its corner. My design, in the page's type. Claims stay true: "checked against", never
+// (the studio's launch audit, the personal skill website-launch-audit, kept short: no technical detail, no other
+// website named; owner's requests). Left: heading, lead and the A+ every website must reach; right: a paper
+// checklist, each line ticked as it scrolls in, a round spice "passed" stamp on its corner. My design, in the page's type. Claims stay true: "checked against", never
 // guaranteed rankings or "unhackable".
 import paper from '../../assets/images/method-paper.jpg';
 
+// Short and sweet (owner's request): names only, nothing technical
 const checks = [
-  ['Secure by default', 'A secure connection only, protected from fake copies, and no passwords or keys left where anyone could find them.'],
-  ['Found on Google', 'Every page has its own title, description and share image, and Google understands what you offer.'],
-  ['Fast on a phone', 'Images sized for every screen and nothing that jumps around while the page loads.'],
-  ['Usable by everyone', 'Works with a keyboard and a screen reader, with readable colours and calmer motion for those who ask for it.'],
-  ['Inquiries that arrive', 'Your form is tested on the live site, spam is filtered, and messages land in your inbox, not in junk.'],
-  ['Honest and legal', 'A privacy policy and terms that describe what your site really does, and images you’re allowed to use.'],
-  ['Nothing broken', 'A designed error page, icons for every phone and browser, no dead links and no placeholder text.'],
+  'Secure',
+  'Found on Google',
+  'Fast on every phone',
+  'Easy for everyone to use',
+  'Inquiries that reach you',
+  'Honest and legal',
+  'Nothing broken',
+  'Easy for you to update',
 ] as const;
 ---
 
 <section class="lc" aria-labelledby="lc-title" style={`--lc-paper: url(${paper.src})`}>
   <div class="lc__intro">
     <h2 id="lc-title" class="lc__title reveal-heading">Checked before <em>launch</em></h2>
-    <p class="lc__lead">
-      Before we go live, your website passes my launch check, so it works as hard as it looks. You get the report at
-      handover.
-    </p>
+    <p class="lc__lead">There’s more to a website than how it looks. I take care of the small things too.</p>
     <p class="lc__proof">
       <span class="lc__grade" aria-hidden="true">A+</span>
-      <span>This website passed the same check, with an A+ on securityheaders.com.</span>
+      <span>Your website has to pass with an A+ before it goes live.</span>
     </p>
   </div>
 
@@ -34,15 +33,13 @@ const checks = [
     <p class="lc__card-title">The launch check</p>
     <ul class="lc__list">
       {
-        checks.map(([name, text], i) => (
+        checks.map((name, i) => (
           <li class="lc__item" style={`--i: ${i}`}>
             <svg class="lc__tick" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="1" y="1" width="22" height="22" rx="3" />
               <path d="M6 12.5l4 4L18.5 7" pathLength="1" />
             </svg>
-            <p>
-              <strong>{name}</strong> {text}
-            </p>
+            <p>{name}</p>
           </li>
         ))
       }
@@ -136,6 +133,9 @@ const checks = [
     color: var(--color-spice);
   }
   .lc__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(40 * var(--u));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -143,21 +143,16 @@ const checks = [
   .lc__item {
     display: grid;
     grid-template-columns: 24px 1fr;
-    gap: 16px;
-    padding: 12px 0;
-  }
-  .lc__item + .lc__item {
-    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
   }
   .lc__item p {
     margin: 0;
-    font-size: var(--text-ui);
-    line-height: 1.45;
-  }
-  .lc__item strong {
-    display: block;
-    margin-bottom: 2px;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.15;
   }
   .lc__tick {
     width: 24px;
@@ -292,8 +287,11 @@ const checks = [
       width: 96px;
       min-width: 0;
     }
+    .lc__list {
+      grid-template-columns: 1fr;
+    }
     .lc__item p {
-      font-size: 0.9375rem;
+      font-size: 1.3125rem;
     }
   }
 </style>
