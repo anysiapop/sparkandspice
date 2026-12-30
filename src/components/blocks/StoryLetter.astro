@@ -56,6 +56,7 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
   <!-- An uppercase line after the envelope (owner's request; my words, owner to confirm) -->
   <p class="story__note">
     Every brand I make starts with your story, then gets the taste and the details that make people stay.
+    <span class="story__hand">Made by hand, not by prompt.</span>
   </p>
 </section>
 
@@ -234,6 +235,17 @@ const paperBg = await getImage({ src: paper, format: 'webp', width: 628, quality
     font-size: calc(20 * var(--u));
     line-height: var(--text-lead--line-height);
     text-transform: uppercase;
+  }
+  /* The design is made by hand (owner's request): its own line, in the display font */
+  .story__hand {
+    display: block;
+    margin-top: 0.6em;
+    color: var(--color-spice);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.4em;
+    line-height: 1.1;
+    text-transform: none;
   }
 
   /* Below 1200px: flowing layout */

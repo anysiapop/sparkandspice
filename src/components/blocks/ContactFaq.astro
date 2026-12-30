@@ -6,6 +6,7 @@
 // everywhere on the site. The answers are mine (owner to confirm); prices and times come from the services.
 import { getCollection } from 'astro:content';
 import { payByExperience, payInFull } from '../../lib/payment';
+import { handmadeFaq } from '../../lib/site';
 import Picture from '../ui/Picture.astro';
 import Button from '../ui/Button.astro';
 // the contact page's polaroid: the owner's photo (me6) and a red FAQ card, clean white frames, 2x (owner's request)
@@ -69,6 +70,7 @@ const faqs = items ?? [
       'Then we build on what already works. If you love your logo and colours, The Website Experience gives them the website they deserve. If they no longer feel like you, we refresh them first, and I’ll tell you honestly which one you need.',
     ],
   },
+  handmadeFaq,
 ];
 ---
 

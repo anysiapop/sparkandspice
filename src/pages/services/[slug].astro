@@ -33,7 +33,7 @@ import faqComplete from '../../assets/images/faq-photos-complete.png';
 import glitter from '../../assets/images/about-glitter.jpg';
 import heart from '../../assets/images/heart.png';
 import LaunchCheck from '../../components/blocks/LaunchCheck.astro';
-import { site, newsletterOn, launchCheckOn } from '../../lib/site';
+import { site, newsletterOn, launchCheckOn, handmadeFaq } from '../../lib/site';
 import { payShort, payLong, payInFull, payInFullNote } from '../../lib/payment';
 
 export async function getStaticPaths() {
@@ -69,6 +69,7 @@ const parts = statement.map((s) => {
 // The FAQ: the experience's own questions, then two every visitor asks
 const faqs = [
   ...d.faqs.map((f) => ({ q: f.q, a: [f.a] })),
+  handmadeFaq,
   ...(launchCheckOn
     ? [
         {

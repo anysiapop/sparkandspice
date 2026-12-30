@@ -51,3 +51,11 @@ export const newsletterOn = true;
 /** The experience pages' "Checked before launch" section and its Google question: shown while developing only,
  *  until the owner has seen them; then set to true. */
 export const launchCheckOn = true;
+
+// The FAQ question on every experience page and on Contact: the design is made by hand (owner's request)
+export const handmadeFaq = {
+  q: 'Do you use AI to design?',
+  a: [
+    'No, never. Every logo, layout and detail is designed by me, by hand, from your story. AI can make something that looks fine; it can’t make something that’s yours.',
+  ],
+};
