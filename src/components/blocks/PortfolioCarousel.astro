@@ -22,6 +22,7 @@ const projects = (await getCollection('projects'))
     href: `/portfolio/${id}`,
     image: data.cover.src,
     alt: data.cover.alt,
+    focus: { top: '0%', center: '50%', bottom: '100%' }[data.coverFocus],
     text: data.intro,
   }));
 ---
@@ -42,7 +43,7 @@ const projects = (await getCollection('projects'))
           <li class="project">
             <a class="project__hit" href={p.href} tabindex="-1" aria-hidden="true" />
             <div class="project__image">
-              <Picture src={p.image} alt={p.alt} sizes="(max-width: 767px) 85vw, 554px" />
+              <Picture src={p.image} alt={p.alt} sizes="(max-width: 767px) 85vw, 554px" style={`--focus: ${p.focus}`} />
               <p class="project__name" aria-hidden="true">{p.name}</p>
             </div>
             <div class="project__card">
@@ -181,6 +182,7 @@ const projects = (await getCollection('projects'))
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% var(--focus, 50%); /* the CMS "Card image, show which part" setting */
   }
   .project__name {
     position: absolute;
